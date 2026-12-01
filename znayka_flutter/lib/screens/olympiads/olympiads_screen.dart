@@ -29,6 +29,14 @@ const _senior = [7, 8, 9, 10, 11];
 
 const _olympiads = <_Olympiad>[
   _Olympiad(
+    name: 'Эверест',
+    description: 'Олимпиадная подготовка по окружающему миру',
+    classes: [1, 2, 3, 4],
+    subjects: {
+      'Окружающий мир': [1, 2, 3, 4],
+    },
+  ),
+  _Olympiad(
     name: 'Всероссийская и республиканская олимпиада школьников РТ',
     description: 'Школьный и муниципальный этапы · Республика Татарстан',
     classes: _primaryAndMiddle,
