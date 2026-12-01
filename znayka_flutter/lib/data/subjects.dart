@@ -18,8 +18,8 @@ const subjects = <Subject>[
   Subject('Геометрия', Icons.change_history_rounded, Color(0xFF57B8D9), 'Фигуры и измерения', minClass: 7),
   Subject('Информатика', Icons.computer_rounded, Color(0xFF42B7C8), 'Алгоритмы и код', minClass: 7),
   Subject('Химия', Icons.science_rounded, Color(0xFF43BFA0), 'Вещества и реакции', minClass: 8),
-  Subject('Труд (технология)', Icons.build_rounded, Color(0xFFB88B62)),
-  Subject('Музыка', Icons.music_note_rounded, Color(0xFFDA8AB0), maxClass: 8),
-  Subject('Изобразительное искусство', Icons.palette_rounded, Color(0xFFE5A45E), maxClass: 7),
-  Subject('Физическая культура', Icons.sports_handball_rounded, Color(0xFF61A7C9)),
+  Subject('Труд (технология)', Icons.build_rounded, Color(0xFFB88B62), 'Технологии, материалы и практические навыки'),
+  Subject('Музыка', Icons.music_note_rounded, Color(0xFFDA8AB0), 'Музыкальные произведения и ритм', maxClass: 8),
+  Subject('Изобразительное искусство', Icons.palette_rounded, Color(0xFFE5A45E), 'Рисование, композиция и искусство', maxClass: 7),
+  Subject('Физическая культура', Icons.sports_handball_rounded, Color(0xFF61A7C9), 'Движение, упражнения и здоровье'),
 ];
