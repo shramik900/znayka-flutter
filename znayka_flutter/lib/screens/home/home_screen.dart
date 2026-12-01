@@ -1,0 +1,37 @@
+import 'package:flutter/material.dart';
+import '../../core/services/save_manager.dart';
+import '../../core/services/voice_manager.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/clay_card.dart';
+import '../../data/subjects.dart';
+import '../subject/subject_screen.dart';
+import '../olympiads/olympiads_screen.dart';
+import '../games/games_screen.dart';
+import '../mistakes/mistakes_screen.dart';
+import '../settings/settings_screen.dart';
+
+class HomeScreen extends StatefulWidget { const HomeScreen({super.key}); @override State<HomeScreen> createState()=>_HomeScreenState(); }
+class _HomeScreenState extends State<HomeScreen> {
+ int _class = 7; int _tab = 0;
+ @override void initState(){ super.initState(); _class=SaveManager.instance.schoolClass; }
+ void _open(Widget page)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>page)).then((_)=>setState((){}));
+ @override Widget build(BuildContext context) {
+  final pages = <Widget>[_school(), const OlympiadsScreen(), const GamesScreen(), const MistakesScreen(), const SettingsScreen()];
+  return Scaffold(drawer: Drawer(child: SafeArea(child: ListView(padding: const EdgeInsets.all(16), children:[
+   const ListTile(title: Text('Знайка',style: TextStyle(fontSize:26,fontWeight:FontWeight.w900)),subtitle: Text('Учиться интересно!')),
+   for(final item in <(String,IconData,int)>[('Школа',Icons.school,0),('Олимпиады',Icons.emoji_events,1),('Игры',Icons.sports_esports,2),('Работа над ошибками',Icons.assignment_late,3),('Настройки',Icons.settings,4)])
+    ListTile(leading:Icon(item.$2),title:Text(item.$1),selected:_tab==item.$3,onTap:(){setState(()=>_tab=item.$3);Navigator.pop(context);}),
+   const Divider(), const ListTile(title:Text('Премиум возможности'),leading:Icon(Icons.workspace_premium,color:Colors.amber)),
+  ]))),
+  appBar: AppBar(title: Text(['ШКОЛА','ОЛИМПИАДЫ','ИГРЫ','РАБОТА НАД ОШИБКАМИ','НАСТРОЙКИ'][_tab]), actions:[Padding(padding:const EdgeInsets.only(right:16),child:Center(child:Text('⭐ ${SaveManager.instance.stars}',style:const TextStyle(fontWeight:FontWeight.bold))))]),
+  body: pages[_tab], bottomNavigationBar: NavigationBar(selectedIndex:_tab,onDestinationSelected:(v)=>setState(()=>_tab=v),destinations:const[
+   NavigationDestination(icon:Icon(Icons.school_outlined),label:'Школа'),NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),NavigationDestination(icon:Icon(Icons.sports_esports_outlined),label:'Игры'),NavigationDestination(icon:Icon(Icons.assignment_late_outlined),label:'Ошибки'),NavigationDestination(icon:Icon(Icons.settings_outlined),label:'Настройки')]),
+  );
+ }
+ Widget _school()=>LayoutBuilder(builder:(context,c)=>SingleChildScrollView(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+  ClayCard(color:AppTheme.sky,child:Row(children:[const CircleAvatar(radius:34,backgroundColor:Colors.white,child:Icon(Icons.smart_toy_rounded,size:40,color:AppTheme.blue)),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Привет, друг!',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900)),const Text('Учись, развивайся и побеждай!'),Text('Твой класс: $_class')])) ,IconButton(onPressed:()=>VoiceManager.instance.speak('Привет, друг! Я Знайка! Готов учиться, развиваться и побеждать?'),icon:const Icon(Icons.volume_up))])),
+  const SizedBox(height:16),Row(children:[const Expanded(child:Text('Школьные предметы',style:TextStyle(fontSize:21,fontWeight:FontWeight.w900))),DropdownButton<int>(value:_class,items:[for(int i=1;i<=11;i++) DropdownMenuItem(value:i,child:Text('$i класс'))],onChanged:(v)async{if(v!=null){await SaveManager.instance.setSchoolClass(v);setState(()=>_class=v);}})]),
+  GridView.builder(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:c.maxWidth>650?3:2,crossAxisSpacing:12,mainAxisSpacing:12,childAspectRatio:1.28),itemCount:subjects.length,itemBuilder:(context,i){final s=subjects[i];return ClayCard(color:s.color, onTap:()=>_open(SubjectScreen(subject:s,schoolClass:_class)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[Icon(s.icon,color:Colors.white,size:34),Text(s.title,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:16)),Text(s.description,style:const TextStyle(color:Colors.white70,fontSize:11))]));}),
+  const SizedBox(height:16),ClayCard(child:Row(children:[const Icon(Icons.insights,color:AppTheme.blue,size:34),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Твой прогресс',style:TextStyle(fontWeight:FontWeight.bold)),const Text('Звёзды за занятия сохраняются на устройстве')]))]))
+ ])));
+}
