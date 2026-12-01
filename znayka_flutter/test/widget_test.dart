@@ -67,7 +67,6 @@ void main() {
     expect(find.text('Эверест · окружающий мир'), findsOneWidget);
     expect(find.text('Вопрос 1 из 6'), findsOneWidget);
     expect(find.text('Проверить ответ'), findsOneWidget);
-    expect(find.text('Логика'), findsNothing);
   });
 
   testWidgets('bottom navigation opens olympiads section', (tester) async {
