@@ -83,6 +83,9 @@ void main() {
     await tester.tap(find.text('Эверест'));
     await tester.pumpAndSettle();
 
+    // Возвращаемся к верхней части списка, где расположен выбор класса.
+    await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
+    await tester.pumpAndSettle();
     // Открываем выпадающий список класса и выбираем 8-й класс.
     await tester.tap(find.byType(DropdownButton<int>));
     await tester.pumpAndSettle();
@@ -100,6 +103,8 @@ void main() {
     expect(find.text('История Татарстана и татарского народа'), findsOneWidget);
     expect(find.text('Геология'), findsOneWidget);
 
+    await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
+    await tester.pumpAndSettle();
     await tester.tap(find.byType(DropdownButton<int>));
     await tester.pumpAndSettle();
     await tester.tap(find.text('4 класс').last);
