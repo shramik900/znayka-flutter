@@ -113,6 +113,23 @@ void main() {
     expect(find.text('Олимпиада «Иннополис»'), findsNothing);
   });
 
+  testWidgets('fraction game checks answers and explains fractions', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Игры').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Дробный Слайсер'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Половина пиццы — это какая дробь?'), findsOneWidget);
+    await tester.tap(find.text('1/2').first);
+    await tester.tap(find.text('Проверить ответ'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Целое разделили на 2 равные части'), findsOneWidget);
+    expect(find.text('Следующий раунд'), findsOneWidget);
+  });
+
   testWidgets('bottom navigation opens olympiads section', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
