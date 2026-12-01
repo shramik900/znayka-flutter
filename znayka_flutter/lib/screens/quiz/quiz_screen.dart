@@ -17,6 +17,14 @@ class _Question {
   final String explanation;
 }
 
+class _DraftStroke {
+  _DraftStroke({required this.eraser, List<Offset?>? points})
+      : points = points ?? <Offset?>[];
+
+  final bool eraser;
+  final List<Offset?> points;
+}
+
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key, required this.subject, required this.topic, required this.schoolClass});
 
@@ -32,6 +40,7 @@ class _QuizScreenState extends State<QuizScreen> {
   int _answer = -1;
   bool _checked = false;
   bool _savedResult = false;
+  List<_DraftStroke> _draftStrokes = <_DraftStroke>[];
 
   _Question? get _question => _questionFor(widget.subject, widget.topic, widget.schoolClass);
 
@@ -48,7 +57,10 @@ class _QuizScreenState extends State<QuizScreen> {
             onPressed: () => showModalBottomSheet<void>(
               context: context,
               isScrollControlled: true,
-              builder: (_) => const _DraftSheet(),
+              builder: (_) => _DraftSheet(
+                initialStrokes: _draftStrokes,
+                onChanged: (strokes) => setState(() => _draftStrokes = strokes),
+              ),
             ),
             icon: const Icon(Icons.edit_note),
           ),
@@ -325,64 +337,148 @@ class _QuizScreenState extends State<QuizScreen> {
 }
 
 class _DraftSheet extends StatefulWidget {
-  const _DraftSheet();
+  const _DraftSheet({
+    required this.initialStrokes,
+    required this.onChanged,
+  });
+
+  final List<_DraftStroke> initialStrokes;
+  final ValueChanged<List<_DraftStroke>> onChanged;
 
   @override
   State<_DraftSheet> createState() => _DraftSheetState();
 }
 
 class _DraftSheetState extends State<_DraftSheet> {
-  final List<Offset?> _points = [];
+  late List<_DraftStroke> _strokes;
+  bool _eraser = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _strokes = _copyStrokes(widget.initialStrokes);
+  }
+
+  List<_DraftStroke> _copyStrokes(List<_DraftStroke> source) => source
+      .map((stroke) => _DraftStroke(
+            eraser: stroke.eraser,
+            points: List<Offset?>.of(stroke.points),
+          ))
+      .toList();
+
+  void _notifyChanged() {
+    widget.onChanged(_copyStrokes(_strokes));
+  }
 
   @override
   Widget build(BuildContext context) => SizedBox(
         height: MediaQuery.of(context).size.height * .72,
         child: Column(
           children: [
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: Text('Черновик', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+              child: Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'Черновик',
+                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Карандаш',
+                    onPressed: () => setState(() => _eraser = false),
+                    color: !_eraser ? Colors.indigo : Colors.blueGrey,
+                    icon: const Icon(Icons.edit),
+                  ),
+                  IconButton(
+                    tooltip: 'Ластик',
+                    onPressed: () => setState(() => _eraser = true),
+                    color: _eraser ? Colors.indigo : Colors.blueGrey,
+                    icon: const Icon(Icons.auto_fix_high),
+                  ),
+                ],
+              ),
             ),
             Expanded(
               child: GestureDetector(
-                onPanUpdate: (details) => setState(() => _points.add(details.localPosition)),
-                onPanEnd: (_) => setState(() => _points.add(null)),
+                onPanStart: (_) {
+                  setState(() => _strokes.add(_DraftStroke(eraser: _eraser)));
+                  _notifyChanged();
+                },
+                onPanUpdate: (details) {
+                  if (_strokes.isEmpty) return;
+                  setState(() => _strokes.last.points.add(details.localPosition));
+                  _notifyChanged();
+                },
+                onPanEnd: (_) {
+                  if (_strokes.isNotEmpty) {
+                    setState(() => _strokes.last.points.add(null));
+                    _notifyChanged();
+                  }
+                },
                 child: CustomPaint(
-                  painter: _DraftPainter(_points),
+                  painter: _DraftPainter(_strokes),
                   size: Size.infinite,
                 ),
               ),
             ),
-            TextButton.icon(
-              onPressed: () => setState(_points.clear),
-              icon: const Icon(Icons.delete_outline),
-              label: const Text('Очистить'),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                TextButton.icon(
+                  onPressed: () {
+                    setState(_strokes.clear);
+                    _notifyChanged();
+                  },
+                  icon: const Icon(Icons.delete_outline),
+                  label: const Text('Очистить'),
+                ),
+                TextButton.icon(
+                  onPressed: () {
+                    if (_strokes.isNotEmpty) {
+                      setState(_strokes.removeLast);
+                      _notifyChanged();
+                    }
+                  },
+                  icon: const Icon(Icons.undo),
+                  label: const Text('Отменить'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Готово'),
+                ),
+              ],
             ),
-            SafeArea(
-              child: TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Свернуть черновик'),
-              ),
-            ),
+            const SafeArea(top: false, child: SizedBox(height: 4)),
           ],
         ),
       );
 }
 
 class _DraftPainter extends CustomPainter {
-  const _DraftPainter(this.points);
+  const _DraftPainter(this.strokes);
 
-  final List<Offset?> points;
+  final List<_DraftStroke> strokes;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.indigo
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round;
-    for (var i = 0; i < points.length - 1; i++) {
-      if (points[i] != null && points[i + 1] != null) {
-        canvas.drawLine(points[i]!, points[i + 1]!, paint);
+    canvas.drawRect(Offset.zero & size, Paint()..color = Colors.white);
+    for (final stroke in strokes) {
+      final paint = Paint()
+        ..color = stroke.eraser ? Colors.white : Colors.indigo
+        ..strokeWidth = stroke.eraser ? 22 : 3
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
+      for (var i = 0; i < stroke.points.length - 1; i++) {
+        final start = stroke.points[i];
+        final end = stroke.points[i + 1];
+        if (start != null && end != null) {
+          canvas.drawLine(start, end, paint);
+        }
+      }
+      if (stroke.points.length == 1 && stroke.points.first != null) {
+        canvas.drawPoints(PointMode.points, [stroke.points.first!], paint);
       }
     }
   }
