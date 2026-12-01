@@ -56,7 +56,7 @@ void main() {
     expect(find.text('Знаменатель одинаковый: складываем числители. 1/4 + 1/4 = 2/4 = 1/2.'), findsNothing);
   });
 
-  testWidgets('olympiads show class-specific subjects and no Everest', (tester) async {
+  testWidgets('olympiads show Everest and class-specific subjects', (tester) async {
     await SaveManager.instance.setSchoolClass(7);
     await tester.pumpWidget(const ZnaykaApp());
 
@@ -64,8 +64,20 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
-    expect(find.text('Эверест'), findsNothing);
+    expect(find.text('Эверест'), findsOneWidget);
     expect(find.text('РОЦ Республики Татарстан'), findsOneWidget);
+
+    await tester.tap(find.text('Эверест'));
+    await tester.pumpAndSettle();
+    expect(find.text('Математика'), findsOneWidget);
+    expect(find.text('Русский язык'), findsOneWidget);
+    expect(find.text('Физика'), findsOneWidget);
+    expect(find.text('История'), findsOneWidget);
+    expect(find.text('Информатика'), findsOneWidget);
+    expect(find.text('Татарский язык'), findsOneWidget);
+    expect(find.text('Татарская литература'), findsOneWidget);
+    expect(find.text('Обществознание'), findsOneWidget);
+    expect(find.text('Геометрия'), findsOneWidget);
 
     await tester.tap(find.text('РОЦ Республики Татарстан'));
     await tester.pumpAndSettle();
