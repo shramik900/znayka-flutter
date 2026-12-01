@@ -123,6 +123,7 @@ void main() {
 
     expect(find.text('Половина пиццы — это какая дробь?'), findsOneWidget);
     await tester.tap(find.text('1/2').first);
+    await tester.ensureVisible(find.text('Проверить ответ'));
     await tester.tap(find.text('Проверить ответ'));
     await tester.pumpAndSettle();
 
