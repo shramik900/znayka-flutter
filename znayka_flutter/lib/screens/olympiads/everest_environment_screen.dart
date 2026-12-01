@@ -116,7 +116,24 @@ class _EverestEnvironmentScreenState extends State<EverestEnvironmentScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           Row(children: [
-            Expanded(child: Text('$_grade класс', style: const TextStyle(fontWeight: FontWeight.w800))),
+            DropdownButton<int>(
+              value: _grade,
+              underline: const SizedBox.shrink(),
+              items: [1, 2, 3, 4]
+                  .map((grade) => DropdownMenuItem<int>(
+                        value: grade,
+                        child: Text('$grade класс'),
+                      ))
+                  .toList(),
+              onChanged: (grade) {
+                if (grade == null) return;
+                setState(() {
+                  _grade = grade;
+                  _startRound();
+                });
+              },
+            ),
+            const Spacer(),
             Text('Вопрос ${_index + 1} из ${_round.length}', style: const TextStyle(color: Colors.blueGrey)),
           ]),
           const SizedBox(height: 8),
