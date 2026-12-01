@@ -88,6 +88,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('ОЛИМПИАДЫ'), findsOneWidget);
-    expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);\n    expect(find.text('Эверест'), findsNothing);
+    expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
+    expect(find.text('Эверест'), findsNothing);
   });
 }
