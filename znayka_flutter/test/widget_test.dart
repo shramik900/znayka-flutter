@@ -79,6 +79,8 @@ void main() {
     expect(find.text('Обществознание'), findsOneWidget);
     expect(find.text('Геометрия'), findsOneWidget);
 
+    await tester.tap(find.text('Эверест'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('РОЦ Республики Татарстан'));
     await tester.pumpAndSettle();
     expect(find.text('Татарский язык'), findsOneWidget);
