@@ -18,10 +18,11 @@ class _Question {
 }
 
 class QuizScreen extends StatefulWidget {
-  const QuizScreen({super.key, required this.subject, required this.topic});
+  const QuizScreen({super.key, required this.subject, required this.topic, required this.schoolClass});
 
   final String subject;
   final String topic;
+  final int schoolClass;
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -32,7 +33,7 @@ class _QuizScreenState extends State<QuizScreen> {
   bool _checked = false;
   bool _savedResult = false;
 
-  _Question? get _question => _questionFor(widget.subject, widget.topic);
+  _Question? get _question => _questionFor(widget.subject, widget.topic, widget.schoolClass);
 
   @override
   Widget build(BuildContext context) {
@@ -205,74 +206,121 @@ class _QuizScreenState extends State<QuizScreen> {
         ),
       );
 
-  _Question? _questionFor(String subject, String topic) {
-    final bank = <String, Map<String, _Question>>{
-      'Математика': {
-        'Сложение и вычитание': const _Question(
+  _Question? _questionFor(String subject, String topic, int grade) {
+    final normalized = topic.toLowerCase();
+
+    if (subject == 'Математика') {
+      if (normalized.contains('сложение и вычитание')) {
+        if (grade == 1) {
+          return const _Question(
+            prompt: 'Сколько будет 4 + 3?',
+            options: ['6', '7', '8', '9'],
+            correctIndex: 1,
+            explanation: 'Если к четырём прибавить три, получится семь: 4 + 3 = 7.',
+          );
+        }
+        if (grade == 2) {
+          return const _Question(
+            prompt: 'Сколько будет 28 + 14?',
+            options: ['32', '40', '42', '44'],
+            correctIndex: 2,
+            explanation: '28 + 14 = 28 + 10 + 4 = 42.',
+          );
+        }
+        return const _Question(
           prompt: 'Сколько будет 8 + 5?',
           options: ['12', '13', '14', '15'],
           correctIndex: 1,
           explanation: 'К восьми прибавляем пять: 8 + 5 = 13.',
-        ),
-        'Умножение и деление': const _Question(
+        );
+      }
+      if (normalized.contains('умножение') || normalized.contains('деление')) {
+        return const _Question(
           prompt: 'Сколько будет 6 × 7?',
           options: ['36', '40', '42', '48'],
           correctIndex: 2,
           explanation: 'Шесть групп по семь: 6 × 7 = 42.',
-        ),
-        'Доли и дроби': const _Question(
+        );
+      }
+      if (normalized.contains('дол') || normalized.contains('дроб')) {
+        return const _Question(
           prompt: 'Сколько будет 1/4 + 1/4?',
           options: ['1/4', '1/2', '3/4', '1'],
           correctIndex: 1,
           explanation: 'Знаменатель одинаковый: складываем числители. 1/4 + 1/4 = 2/4 = 1/2.',
-        ),
-        'Действия с числами': const _Question(
-          prompt: 'Вычисли: 18 − 7.',
-          options: ['9', '10', '11', '12'],
-          correctIndex: 2,
-          explanation: '18 − 7 = 11.',
-        ),
-        'Уравнения': const _Question(
+        );
+      }
+      if (normalized.contains('уравнен')) {
+        return const _Question(
           prompt: 'Найди x: x + 3 = 8.',
           options: ['3', '4', '5', '6'],
           correctIndex: 2,
-          explanation: 'Переносим 3 вычитанием: x = 8 − 3 = 5.',
-        ),
-        'Геометрические величины': const _Question(
-          prompt: 'Сторона квадрата равна 4 см. Чему равен его периметр?',
-          options: ['8 см', '12 см', '16 см', '20 см'],
+          explanation: 'Из обеих частей равенства вычитаем 3: x = 8 − 3 = 5.',
+        );
+      }
+      if (normalized.contains('квадратн') && normalized.contains('уравнен')) {
+        return const _Question(
+          prompt: 'Какие корни уравнения x² = 25?',
+          options: ['Только 5', 'Только −5', '−5 и 5', '0 и 5'],
           correctIndex: 2,
-          explanation: 'У квадрата четыре равные стороны: P = 4 × 4 = 16 см.',
-        ),
-      },
-      'Русский язык': {
-        'Части речи': const _Question(
+          explanation: 'И 5², и (−5)² равны 25, поэтому корни: −5 и 5.',
+        );
+      }
+      if (normalized.contains('тригонометр')) {
+        return const _Question(
+          prompt: 'Чему равно sin 30°?',
+          options: ['0', '1/2', '√2/2', '1'],
+          correctIndex: 1,
+          explanation: 'Это одно из основных значений тригонометрических функций: sin 30° = 1/2.',
+        );
+      }
+      if (normalized.contains('производн')) {
+        return const _Question(
+          prompt: 'Найди производную функции y = x².',
+          options: ['x', '2x', 'x³', '2'],
+          correctIndex: 1,
+          explanation: 'По правилу степени производная xⁿ равна n·xⁿ⁻¹, поэтому (x²)′ = 2x.',
+        );
+      }
+    }
+
+    if (subject == 'Русский язык') {
+      if (normalized.contains('части речи') || normalized.contains('существительное')) {
+        return const _Question(
           prompt: 'Какое слово является именем существительным?',
           options: ['Бежать', 'Красивый', 'Книга', 'Быстро'],
           correctIndex: 2,
           explanation: 'Существительное называет предмет и отвечает на вопросы «кто?» или «что?». Книга — что?',
-        ),
-        'Состав слова': const _Question(
-          prompt: 'В каком слове корень —лес-?',
-          options: ['Лесной', 'Лестница', 'Лесник', 'Лесной и лесник'],
-          correctIndex: 3,
-          explanation: 'В словах «лесной» и «лесник» общий корень -лес-. Слово «лестница» имеет другой корень.',
-        ),
-        'Правописание': const _Question(
-          prompt: 'Выбери правильное написание.',
+        );
+      }
+      if (normalized.contains('состав слова') ||
+          normalized.contains('морфем') ||
+          normalized.contains('корень')) {
+        return const _Question(
+          prompt: 'В какой паре слова являются однокоренными?',
+          options: ['Лесной и лесник', 'Лес и лестница', 'Вода и водитель', 'Гора и гореть'],
+          correctIndex: 0,
+          explanation: 'Слова «лесной» и «лесник» имеют общий корень -лес- и связаны по смыслу.',
+        );
+      }
+      if (normalized.contains('правописан') || normalized.contains('орфограф')) {
+        return const _Question(
+          prompt: 'Выбери слово, написанное правильно.',
           options: ['Чюдо', 'Чудо', 'Чюда', 'Чюддо'],
           correctIndex: 1,
-          explanation: 'В сочетании чу пишется буква у: чудо.',
-        ),
-        'Предложение и текст': const _Question(
+          explanation: 'В сочетании ЧУ пишется буква У: чудо.',
+        );
+      }
+      if (normalized.contains('предложен') || normalized.contains('синтаксис')) {
+        return const _Question(
           prompt: 'Что обычно выражает законченную мысль?',
           options: ['Слог', 'Звук', 'Предложение', 'Буква'],
           correctIndex: 2,
           explanation: 'Предложение служит для выражения законченной мысли.',
-        ),
-      },
-    };
-    return bank[subject]?[topic];
+        );
+      }
+    }
+    return null;
   }
 }
 
