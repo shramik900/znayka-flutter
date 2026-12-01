@@ -25,6 +25,31 @@ void main() {
     expect(find.text('7 класс'), findsOneWidget);
   });
 
+  testWidgets('subject list respects the selected school class', (tester) async {
+    await SaveManager.instance.setSchoolClass(3);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    expect(find.text('Математика'), findsOneWidget);
+    expect(find.text('Русский язык'), findsOneWidget);
+    expect(find.text('Физика'), findsNothing);
+    expect(find.text('Химия'), findsNothing);
+    expect(find.text('Геометрия'), findsNothing);
+  });
+
+  testWidgets('math lesson shows a topic-specific explanation', (tester) async {
+    await SaveManager.instance.setSchoolClass(3);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Математика'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Доли и простые дроби'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Правило'), findsOneWidget);
+    expect(find.textContaining('Знаменатель показывает'), findsOneWidget);
+    expect(find.text('Перейти к упражнениям'), findsOneWidget);
+  });
+
   testWidgets('bottom navigation opens olympiads section', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
