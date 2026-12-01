@@ -81,12 +81,18 @@ void main() {
 
     await tester.tap(find.text('Эверест'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('РОЦ Республики Татарстан'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('РОЦ Республики Татарстан'));
     await tester.pumpAndSettle();
     expect(find.text('Татарский язык'), findsOneWidget);
     expect(find.text('История Татарстана и татарского народа'), findsOneWidget);
     expect(find.text('Геология'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Мой класс'));
     await tester.tap(find.text('Мой класс'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('4 класс').last);
