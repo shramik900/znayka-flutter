@@ -56,6 +56,20 @@ void main() {
     expect(find.text('Знаменатель одинаковый: складываем числители. 1/4 + 1/4 = 2/4 = 1/2.'), findsNothing);
   });
 
+  testWidgets('Everest opens mixed environment and logic practice', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Олимпиады').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Эверест').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Эверест · окружающий мир'), findsOneWidget);
+    expect(find.text('Окружающий мир'), findsOneWidget);
+    expect(find.text('Проверить ответ'), findsOneWidget);
+    expect(find.text('Логика'), findsNothing);
+  });
+
   testWidgets('bottom navigation opens olympiads section', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
