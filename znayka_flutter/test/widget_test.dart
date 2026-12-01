@@ -65,7 +65,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Эверест · окружающий мир'), findsOneWidget);
-    expect(find.text('Окружающий мир'), findsOneWidget);
+    expect(find.text('Вопрос 1 из 6'), findsOneWidget);
     expect(find.text('Проверить ответ'), findsOneWidget);
     expect(find.text('Логика'), findsNothing);
   });
