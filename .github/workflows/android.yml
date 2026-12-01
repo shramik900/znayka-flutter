@@ -6,31 +6,24 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: znayka_flutter
     steps:
       - uses: actions/checkout@v4
-      - name: Restore Flutter source archive
-        run: |
-          cat source/part-*.txt > /tmp/znayka-source.zip.b64
-          base64 --decode /tmp/znayka-source.zip.b64 > /tmp/znayka-source.zip
-          unzip -q /tmp/znayka-source.zip -d .
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
       - name: Generate Android platform
-        working-directory: znayka_flutter
         run: flutter create --platforms=android --org com.znaika --project-name znayka .
       - name: Install dependencies
-        working-directory: znayka_flutter
         run: flutter pub get
       - name: Analyze
-        working-directory: znayka_flutter
         run: flutter analyze
       - name: Test
-        working-directory: znayka_flutter
         run: flutter test
       - name: Build debug APK
-        working-directory: znayka_flutter
         run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
         with:
