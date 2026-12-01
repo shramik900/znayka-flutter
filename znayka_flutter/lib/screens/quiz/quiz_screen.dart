@@ -250,20 +250,20 @@ class _QuizScreenState extends State<QuizScreen> {
           explanation: 'Знаменатель одинаковый: складываем числители. 1/4 + 1/4 = 2/4 = 1/2.',
         );
       }
-      if (normalized.contains('уравнен')) {
-        return const _Question(
-          prompt: 'Найди x: x + 3 = 8.',
-          options: ['3', '4', '5', '6'],
-          correctIndex: 2,
-          explanation: 'Из обеих частей равенства вычитаем 3: x = 8 − 3 = 5.',
-        );
-      }
-      if (normalized.contains('квадратн') && normalized.contains('уравнен')) {
+      if (normalized.contains('квадратные уравнения')) {
         return const _Question(
           prompt: 'Какие корни уравнения x² = 25?',
           options: ['Только 5', 'Только −5', '−5 и 5', '0 и 5'],
           correctIndex: 2,
           explanation: 'И 5², и (−5)² равны 25, поэтому корни: −5 и 5.',
+        );
+      }
+      if (normalized.contains('линейные уравнения')) {
+        return const _Question(
+          prompt: 'Найди x: x + 3 = 8.',
+          options: ['3', '4', '5', '6'],
+          correctIndex: 2,
+          explanation: 'Из обеих частей равенства вычитаем 3: x = 8 − 3 = 5.',
         );
       }
       if (normalized.contains('тригонометр')) {
