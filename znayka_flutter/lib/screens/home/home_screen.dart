@@ -28,10 +28,116 @@ class _HomeScreenState extends State<HomeScreen> {
    NavigationDestination(icon:Icon(Icons.school_outlined),label:'Школа'),NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),NavigationDestination(icon:Icon(Icons.sports_esports_outlined),label:'Игры'),NavigationDestination(icon:Icon(Icons.assignment_late_outlined),label:'Ошибки'),NavigationDestination(icon:Icon(Icons.settings_outlined),label:'Настройки')]),
   );
  }
- Widget _school()=>LayoutBuilder(builder:(context,c)=>SingleChildScrollView(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-  ClayCard(color:AppTheme.sky,child:Row(children:[const CircleAvatar(radius:34,backgroundColor:Colors.white,child:Icon(Icons.smart_toy_rounded,size:40,color:AppTheme.blue)),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Привет, друг!',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900)),const Text('Учись, развивайся и побеждай!'),Text('Твой класс: $_class')])) ,IconButton(onPressed:()=>VoiceManager.instance.speak('Привет, друг! Я Знайка! Готов учиться, развиваться и побеждать?'),icon:const Icon(Icons.volume_up))])),
-  const SizedBox(height:16),Row(children:[const Expanded(child:Text('Школьные предметы',style:TextStyle(fontSize:21,fontWeight:FontWeight.w900))),DropdownButton<int>(value:_class,items:[for(int i=1;i<=11;i++) DropdownMenuItem(value:i,child:Text('$i класс'))],onChanged:(v)async{if(v!=null){await SaveManager.instance.setSchoolClass(v);setState(()=>_class=v);}})]),
-  GridView.builder(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:c.maxWidth>650?3:2,crossAxisSpacing:12,mainAxisSpacing:12,childAspectRatio:1.28),itemCount:visibleSubjects.length,itemBuilder:(context,i){final s=visibleSubjects[i];return ClayCard(color:s.color, onTap:()=>_open(SubjectScreen(subject:s,schoolClass:_class)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[Icon(s.icon,color:Colors.white,size:34),Text(s.title,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:16)),Text(s.description,style:const TextStyle(color:Colors.white70,fontSize:11))]));}),
-  const SizedBox(height:16),ClayCard(child:Row(children:[const Icon(Icons.insights,color:AppTheme.blue,size:34),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Твой прогресс',style:TextStyle(fontWeight:FontWeight.bold)),const Text('Звёзды за занятия сохраняются на устройстве')]))]))
- ])));
+ Widget _school() => LayoutBuilder(
+   builder: (context, constraints) {
+     final visibleSubjects =
+         subjects.where((subject) => subject.isAvailableFor(_class)).toList();
+     return SingleChildScrollView(
+       padding: const EdgeInsets.all(16),
+       child: Column(
+         crossAxisAlignment: CrossAxisAlignment.start,
+         children: [
+           ClayCard(
+             color: AppTheme.sky,
+             child: Row(
+               children: [
+                 const CircleAvatar(
+                   radius: 34,
+                   backgroundColor: Colors.white,
+                   child: Icon(Icons.smart_toy_rounded, size: 40, color: AppTheme.blue),
+                 ),
+                 const SizedBox(width: 14),
+                 Expanded(
+                   child: Column(
+                     crossAxisAlignment: CrossAxisAlignment.start,
+                     children: [
+                       const Text('Привет, друг!', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
+                       const Text('Учись, развивайся и побеждай!'),
+                       Text('Твой класс: $_class'),
+                     ],
+                   ),
+                 ),
+                 IconButton(
+                   onPressed: () => VoiceManager.instance.speak(
+                     'Привет, друг! Я Знайка! Готов учиться, развиваться и побеждать?',
+                   ),
+                   icon: const Icon(Icons.volume_up),
+                 ),
+               ],
+             ),
+           ),
+           const SizedBox(height: 16),
+           Row(
+             children: [
+               const Expanded(
+                 child: Text('Школьные предметы', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
+               ),
+               DropdownButton<int>(
+                 value: _class,
+                 items: [
+                   for (int i = 1; i <= 11; i++)
+                     DropdownMenuItem(value: i, child: Text('$i класс')),
+                 ],
+                 onChanged: (value) async {
+                   if (value != null) {
+                     await SaveManager.instance.setSchoolClass(value);
+                     setState(() => _class = value);
+                   }
+                 },
+               ),
+             ],
+           ),
+           GridView.builder(
+             shrinkWrap: true,
+             physics: const NeverScrollableScrollPhysics(),
+             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+               crossAxisCount: constraints.maxWidth > 650 ? 3 : 2,
+               crossAxisSpacing: 12,
+               mainAxisSpacing: 12,
+               childAspectRatio: 1.28,
+             ),
+             itemCount: visibleSubjects.length,
+             itemBuilder: (context, index) {
+               final subject = visibleSubjects[index];
+               return ClayCard(
+                 color: subject.color,
+                 onTap: () => _open(SubjectScreen(subject: subject, schoolClass: _class)),
+                 child: Column(
+                   crossAxisAlignment: CrossAxisAlignment.start,
+                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                   children: [
+                     Icon(subject.icon, color: Colors.white, size: 34),
+                     Text(
+                       subject.title,
+                       style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16),
+                     ),
+                     Text(subject.description, style: const TextStyle(color: Colors.white70, fontSize: 11)),
+                   ],
+                 ),
+               );
+             },
+           ),
+           const SizedBox(height: 16),
+           ClayCard(
+             child: Row(
+               children: [
+                 const Icon(Icons.insights, color: AppTheme.blue, size: 34),
+                 const SizedBox(width: 12),
+                 const Expanded(
+                   child: Column(
+                     crossAxisAlignment: CrossAxisAlignment.start,
+                     children: [
+                       Text('Твой прогресс', style: TextStyle(fontWeight: FontWeight.bold)),
+                       Text('Звёзды за занятия сохраняются на устройстве'),
+                     ],
+                   ),
+                 ),
+               ],
+             ),
+           ),
+         ],
+       ),
+     );
+   },
+ );
 }
