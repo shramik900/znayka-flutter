@@ -17,7 +17,7 @@ class _HomeScreenState extends State<HomeScreen> {
  @override void initState(){ super.initState(); _class=SaveManager.instance.schoolClass; }
  void _open(Widget page)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>page)).then((_)=>setState((){}));
  @override Widget build(BuildContext context) {
-  final pages = <Widget>[_school(), const OlympiadsScreen(), const GamesScreen(), const MistakesScreen(), const SettingsScreen()];
+  final pages = <Widget>[_school(), OlympiadsScreen(schoolClass: _class, onClassChanged: (value) async { await SaveManager.instance.setSchoolClass(value); if (mounted) setState(() => _class = value); }), const GamesScreen(), const MistakesScreen(), const SettingsScreen()];
   return PopScope<void>(
    canPop: false,
    onPopInvokedWithResult: (didPop, result) {
