@@ -83,9 +83,8 @@ void main() {
     await tester.tap(find.text('Эверест'));
     await tester.pumpAndSettle();
 
-    // РОЦ публикует эти региональные направления для 8–11 классов.
-    await tester.ensureVisible(find.text('Мой класс'));
-    await tester.tap(find.text('Мой класс'));
+    // Открываем выпадающий список класса и выбираем 8-й класс.
+    await tester.tap(find.byType(DropdownButton<int>));
     await tester.pumpAndSettle();
     await tester.tap(find.text('8 класс').last);
     await tester.pumpAndSettle();
@@ -101,8 +100,7 @@ void main() {
     expect(find.text('История Татарстана и татарского народа'), findsOneWidget);
     expect(find.text('Геология'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Мой класс'));
-    await tester.tap(find.text('Мой класс'));
+    await tester.tap(find.byType(DropdownButton<int>));
     await tester.pumpAndSettle();
     await tester.tap(find.text('4 класс').last);
     await tester.pumpAndSettle();
