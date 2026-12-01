@@ -49,6 +49,7 @@ void main() {
     expect(find.textContaining('Знаменатель показывает'), findsOneWidget);
     expect(find.text('Перейти к упражнениям'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Перейти к упражнениям'));
     await tester.tap(find.text('Перейти к упражнениям'));
     await tester.pumpAndSettle();
     expect(find.text('Сколько будет 1/4 + 1/4?'), findsOneWidget);
