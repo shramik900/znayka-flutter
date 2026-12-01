@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/widgets/clay_card.dart';
+import 'everest_environment_screen.dart';
 
 class OlympiadsScreen extends StatelessWidget {
   const OlympiadsScreen({super.key});
@@ -33,7 +34,8 @@ class OlympiadsScreen extends StatelessWidget {
                   fontWeight: FontWeight.w900,
                 ),
               ),
-              Text('Покажи свой максимум!', style: TextStyle(color: Colors.white)),
+              Text('Окружающий мир и логика · вопросы перемешиваются',
+                  style: TextStyle(color: Colors.white)),
             ],
           ),
         ),
@@ -43,23 +45,35 @@ class OlympiadsScreen extends StatelessWidget {
             child: ListTile(
               leading: const Icon(Icons.workspace_premium, color: Colors.amber),
               title: Text(name),
-              subtitle: const Text('Выбери предмет и проверь свои знания'),
+              subtitle: Text(name == 'Эверест'
+                  ? 'Открыть тренировку · 1–4 классы'
+                  : 'Материалы готовятся и проходят проверку'),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => showDialog<void>(
-                context: context,
-                builder: (dialogContext) => AlertDialog(
-                  title: Text(name),
-                  content: const Text(
-                    'Олимпиадные задания будут доступны после наполнения и проверки базы материалов.',
-                  ),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(dialogContext),
-                      child: const Text('Понятно'),
+              onTap: () {
+                if (name == 'Эверест') {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const EverestEnvironmentScreen(),
                     ),
-                  ],
-                ),
-              ),
+                  );
+                  return;
+                }
+                showDialog<void>(
+                  context: context,
+                  builder: (dialogContext) => AlertDialog(
+                    title: Text(name),
+                    content: const Text(
+                      'Задания этого направления будут добавлены после проверки источников и учебных материалов.',
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(dialogContext),
+                        child: const Text('Понятно'),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           ),
       ],
