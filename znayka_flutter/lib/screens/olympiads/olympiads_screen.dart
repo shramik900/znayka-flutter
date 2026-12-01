@@ -30,10 +30,19 @@ const _senior = [7, 8, 9, 10, 11];
 const _olympiads = <_Olympiad>[
   _Olympiad(
     name: 'Эверест',
-    description: 'Олимпиадная подготовка по окружающему миру',
-    classes: [1, 2, 3, 4],
+    description: 'Предметная олимпиада · 10 направлений',
+    classes: _allClasses,
     subjects: {
-      'Окружающий мир': [1, 2, 3, 4],
+      'Математика': _allClasses,
+      'Русский язык': _allClasses,
+      'Химия': [8, 9, 10, 11],
+      'Физика': _senior,
+      'История': _middleAndHigh,
+      'Информатика': _middleAndHigh,
+      'Татарский язык': _allClasses,
+      'Татарская литература': _allClasses,
+      'Обществознание': [6, 7, 8, 9, 10, 11],
+      'Геометрия': _senior,
     },
   ),
   _Olympiad(
