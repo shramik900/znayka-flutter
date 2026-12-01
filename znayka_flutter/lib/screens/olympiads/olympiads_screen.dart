@@ -23,17 +23,50 @@ class _Olympiad {
 const _allClasses = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const _primaryAndMiddle = [4, 5, 6, 7, 8, 9, 10, 11];
 const _middleAndHigh = [5, 6, 7, 8, 9, 10, 11];
+const _tatarLanguageGrades = [4, 5, 6, 7, 8, 9, 10, 11];
+const _tatarRegionalGrades = [8, 9, 10, 11];
 const _senior = [7, 8, 9, 10, 11];
 
 const _olympiads = <_Olympiad>[
   _Olympiad(
-    name: 'РОЦ Республики Татарстан',
-    description: 'Региональные предметные олимпиады',
+    name: 'Всероссийская и республиканская олимпиада школьников РТ',
+    description: 'Школьный и муниципальный этапы · Республика Татарстан',
     classes: _primaryAndMiddle,
     subjects: {
-      'Татарский язык': _primaryAndMiddle,
-      'История Татарстана': _primaryAndMiddle,
-      'Геология': _middleAndHigh,
+      'Математика': _primaryAndMiddle,
+      'Русский язык': _middleAndHigh,
+      'Английский язык': _middleAndHigh,
+      'Астрономия': _middleAndHigh,
+      'Биология': _middleAndHigh,
+      'География': _middleAndHigh,
+      'Геология': _tatarRegionalGrades,
+      'Геометрия': _middleAndHigh,
+      'Литература': _middleAndHigh,
+      'Искусство (МХК)': _middleAndHigh,
+      'История': _middleAndHigh,
+      'История Татарстана и татарского народа': _tatarRegionalGrades,
+      'ОБЗР': _middleAndHigh,
+      'Обществознание': _middleAndHigh,
+      'Право': _middleAndHigh,
+      'Татарский язык': _tatarLanguageGrades,
+      'Татарская литература': _tatarLanguageGrades,
+      'Труд (технология)': _middleAndHigh,
+      'Физика': _senior,
+      'Физическая культура': _middleAndHigh,
+      'Химия': [8, 9, 10, 11],
+      'Экология': _middleAndHigh,
+      'Информатика': _senior,
+    },
+  ),
+  _Olympiad(
+    name: 'РОЦ Республики Татарстан',
+    description: 'Региональные предметные олимпиады',
+    classes: _tatarLanguageGrades,
+    subjects: {
+      'Татарский язык': _tatarLanguageGrades,
+      'Татарская литература': _tatarLanguageGrades,
+      'История Татарстана и татарского народа': _tatarRegionalGrades,
+      'Геология': _tatarRegionalGrades,
     },
   ),
   _Olympiad(
