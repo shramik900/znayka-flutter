@@ -117,9 +117,10 @@ const _olympiads = <_Olympiad>[
 ];
 
 class OlympiadsScreen extends StatefulWidget {
-  const OlympiadsScreen({super.key, this.schoolClass = 7});
+  const OlympiadsScreen({super.key, this.schoolClass = 7, this.onClassChanged});
 
   final int schoolClass;
+  final ValueChanged<int>? onClassChanged;
 
   @override
   State<OlympiadsScreen> createState() => _OlympiadsScreenState();
@@ -195,7 +196,10 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
                       ),
                   ],
                   onChanged: (value) {
-                    if (value != null) setState(() => _schoolClass = value);
+                    if (value != null) {
+                      setState(() => _schoolClass = value);
+                      widget.onClassChanged?.call(value);
+                    }
                   },
                 ),
               ],
