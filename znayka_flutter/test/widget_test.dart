@@ -48,6 +48,11 @@ void main() {
     expect(find.text('Правило'), findsOneWidget);
     expect(find.textContaining('Знаменатель показывает'), findsOneWidget);
     expect(find.text('Перейти к упражнениям'), findsOneWidget);
+
+    await tester.tap(find.text('Перейти к упражнениям'));
+    await tester.pumpAndSettle();
+    expect(find.text('Сколько будет 1/4 + 1/4?'), findsOneWidget);
+    expect(find.text('Знаменатель одинаковый: складываем числители. 1/4 + 1/4 = 2/4 = 1/2.'), findsNothing);
   });
 
   testWidgets('bottom navigation opens olympiads section', (tester) async {
