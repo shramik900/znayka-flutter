@@ -56,24 +56,29 @@ void main() {
     expect(find.text('Знаменатель одинаковый: складываем числители. 1/4 + 1/4 = 2/4 = 1/2.'), findsNothing);
   });
 
-  testWidgets('Everest opens mixed environment and logic practice', (tester) async {
+  testWidgets('olympiads show class-specific subjects and no Everest', (tester) async {
+    await SaveManager.instance.setSchoolClass(7);
     await tester.pumpWidget(const ZnaykaApp());
 
     await tester.tap(find.text('Олимпиады').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Эверест').last);
+
+    expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
+    expect(find.text('Эверест'), findsNothing);
+    expect(find.text('РОЦ Республики Татарстан'), findsOneWidget);
+
+    await tester.tap(find.text('РОЦ Республики Татарстан'));
     await tester.pumpAndSettle();
+    expect(find.text('Татарский язык'), findsOneWidget);
+    expect(find.text('История Татарстана'), findsOneWidget);
+    expect(find.text('Геология'), findsOneWidget);
 
-    expect(find.text('Эверест · окружающий мир'), findsOneWidget);
-    expect(find.text('Вопрос 1 из 6'), findsOneWidget);
-    expect(find.text('Проверить ответ'), findsOneWidget);
-
-    await tester.tap(find.text('1 класс'));
+    await tester.tap(find.text('Мой класс'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('4 класс').last);
     await tester.pumpAndSettle();
-    expect(find.text('4 класс'), findsOneWidget);
-    expect(find.text('Вопрос 1 из 6'), findsOneWidget);
+    expect(find.text('Олимпиады для 4 класса'), findsOneWidget);
+    expect(find.text('Олимпиада «Иннополис»'), findsNothing);
   });
 
   testWidgets('bottom navigation opens olympiads section', (tester) async {
@@ -83,6 +88,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('ОЛИМПИАДЫ'), findsOneWidget);
-    expect(find.text('Олимпиада «Эверест»'), findsOneWidget);
+    expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);\n    expect(find.text('Эверест'), findsNothing);
   });
 }
