@@ -19,6 +19,20 @@ class _HomeScreenState extends State<HomeScreen> {
   final pages = <Widget>[_school(), const OlympiadsScreen(), const GamesScreen(), const MistakesScreen(), const SettingsScreen()];
   return Scaffold(drawer: Drawer(child: SafeArea(child: ListView(padding: const EdgeInsets.all(16), children:[
    const ListTile(title: Text('Знайка',style: TextStyle(fontSize:26,fontWeight:FontWeight.w900)),subtitle: Text('Учиться интересно!')),
+   ListTile(
+    title: const Text('Выбранный класс'),
+    trailing: DropdownButton<int>(
+      value: _class,
+      items: [for (int grade = 1; grade <= 11; grade++)
+        DropdownMenuItem(value: grade, child: Text('$grade класс'))],
+      onChanged: (value) async {
+        if (value != null) {
+          await SaveManager.instance.setSchoolClass(value);
+          setState(() => _class = value);
+        }
+      },
+    ),
+   ),
    for(final item in <(String,IconData,int)>[('Школа',Icons.school,0),('Олимпиады',Icons.emoji_events,1),('Игры',Icons.sports_esports,2),('Работа над ошибками',Icons.assignment_late,3),('Настройки',Icons.settings,4)])
     ListTile(leading:Icon(item.$2),title:Text(item.$1),selected:_tab==item.$3,onTap:(){setState(()=>_tab=item.$3);Navigator.pop(context);}),
    const Divider(), const ListTile(title:Text('Премиум возможности'),leading:Icon(Icons.workspace_premium,color:Colors.amber)),
