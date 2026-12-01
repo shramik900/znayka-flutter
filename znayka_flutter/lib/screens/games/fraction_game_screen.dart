@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
 
 class GamesScreen extends StatelessWidget {
@@ -172,6 +173,14 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
                 const SizedBox(height: 18),
                 Text(_round.prompt, textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
+                IconButton(
+                  tooltip: 'Прочитать задание',
+                  onPressed: () => VoiceManager.instance.speak(
+                    _round.prompt,
+                    character: VoiceCharacter.owl,
+                  ),
+                  icon: const Icon(Icons.volume_up_rounded),
+                ),
               ],
             ),
           ),
