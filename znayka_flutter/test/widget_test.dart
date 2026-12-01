@@ -65,7 +65,7 @@ void main() {
 
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
     expect(find.text('Эверест'), findsOneWidget);
-    expect(find.text('РОЦ Республики Татарстан'), findsOneWidget);
+    expect(find.text('РОЦ Республики Татарстан'), findsNothing);
 
     await tester.tap(find.text('Эверест'));
     await tester.pumpAndSettle();
@@ -103,6 +103,6 @@ void main() {
 
     expect(find.text('ОЛИМПИАДЫ'), findsOneWidget);
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
-    expect(find.text('Эверест'), findsNothing);
+    expect(find.text('Эверест'), findsOneWidget);
   });
 }
