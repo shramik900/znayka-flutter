@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/theme/app_theme.dart';
@@ -17,7 +18,12 @@ class _HomeScreenState extends State<HomeScreen> {
  void _open(Widget page)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>page)).then((_)=>setState((){}));
  @override Widget build(BuildContext context) {
   final pages = <Widget>[_school(), const OlympiadsScreen(), const GamesScreen(), const MistakesScreen(), const SettingsScreen()];
-  return Scaffold(drawer: Drawer(child: SafeArea(child: ListView(padding: const EdgeInsets.all(16), children:[
+  return PopScope<void>(
+   canPop: false,
+   onPopInvokedWithResult: (didPop, result) {
+    if (!didPop) _confirmExit();
+   },
+   child: Scaffold(drawer: Drawer(child: SafeArea(child: ListView(padding: const EdgeInsets.all(16), children:[
    const ListTile(title: Text('Знайка',style: TextStyle(fontSize:26,fontWeight:FontWeight.w900)),subtitle: Text('Учиться интересно!')),
    ListTile(
     title: const Text('Выбранный класс'),
@@ -40,7 +46,22 @@ class _HomeScreenState extends State<HomeScreen> {
   appBar: AppBar(title: Text(['ШКОЛА','ОЛИМПИАДЫ','ИГРЫ','РАБОТА НАД ОШИБКАМИ','НАСТРОЙКИ'][_tab]), actions:[Padding(padding:const EdgeInsets.only(right:16),child:Center(child:Text('⭐ ${SaveManager.instance.stars}',style:const TextStyle(fontWeight:FontWeight.bold))))]),
   body: pages[_tab], bottomNavigationBar: NavigationBar(selectedIndex:_tab,onDestinationSelected:(v)=>setState(()=>_tab=v),destinations:const[
    NavigationDestination(icon:Icon(Icons.school_outlined),label:'Школа'),NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),NavigationDestination(icon:Icon(Icons.sports_esports_outlined),label:'Игры'),NavigationDestination(icon:Icon(Icons.assignment_late_outlined),label:'Ошибки'),NavigationDestination(icon:Icon(Icons.settings_outlined),label:'Настройки')]),
+  ),
   );
+ }
+ Future<void> _confirmExit() async {
+  final shouldExit = await showDialog<bool>(
+   context: context,
+   builder: (dialogContext) => AlertDialog(
+    title: const Text('Выйти из Знайки?'),
+    content: const Text('Ты можешь вернуться к занятиям в любое время.'),
+    actions: [
+     TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('Остаться')),
+     FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('Выйти')),
+    ],
+   ),
+  );
+  if (shouldExit == true) await SystemNavigator.pop();
  }
  Widget _school() => LayoutBuilder(
    builder: (context, constraints) {
