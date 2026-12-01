@@ -89,7 +89,7 @@ class _QuizScreenState extends State<QuizScreen> {
         ),
       );
 
-  Widget _buildQuestion(_Question question) => Padding(
+  Widget _buildQuestion(_Question question) => SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -170,7 +170,7 @@ class _QuizScreenState extends State<QuizScreen> {
                 ),
               ),
             ],
-            const Spacer(),
+            const SizedBox(height: 12),
             FilledButton(
               onPressed: _answer < 0
                   ? null
