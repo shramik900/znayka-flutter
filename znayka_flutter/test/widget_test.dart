@@ -67,6 +67,13 @@ void main() {
     expect(find.text('Эверест · окружающий мир'), findsOneWidget);
     expect(find.text('Вопрос 1 из 6'), findsOneWidget);
     expect(find.text('Проверить ответ'), findsOneWidget);
+
+    await tester.tap(find.text('1 класс'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('4 класс').last);
+    await tester.pumpAndSettle();
+    expect(find.text('4 класс'), findsOneWidget);
+    expect(find.text('Вопрос 1 из 6'), findsOneWidget);
   });
 
   testWidgets('bottom navigation opens olympiads section', (tester) async {
