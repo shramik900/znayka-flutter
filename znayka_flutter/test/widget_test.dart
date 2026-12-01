@@ -70,7 +70,7 @@ void main() {
     await tester.tap(find.text('РОЦ Республики Татарстан'));
     await tester.pumpAndSettle();
     expect(find.text('Татарский язык'), findsOneWidget);
-    expect(find.text('История Татарстана'), findsOneWidget);
+    expect(find.text('История Татарстана и татарского народа'), findsOneWidget);
     expect(find.text('Геология'), findsOneWidget);
 
     await tester.tap(find.text('Мой класс'));
