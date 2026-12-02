@@ -24,6 +24,8 @@ void main() {
     expect(find.text('Школьные предметы'), findsOneWidget);
     expect(find.text('Математика'), findsOneWidget);
     expect(find.text('7 класс'), findsOneWidget);
+    expect(find.text('Накоплено звёзд'), findsOneWidget);
+    expect(find.text('Твой рейтинг'), findsNothing);
   });
 
   testWidgets('subject list respects the selected school class', (tester) async {
