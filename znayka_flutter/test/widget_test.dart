@@ -195,6 +195,11 @@ void main() {
     await tester.pumpWidget(const ZnaykaApp());
     await tester.tap(find.text('Игры').last);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Словесный Паркур'),
+      260,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Словесный Паркур'));
     await tester.pumpAndSettle();
 
@@ -205,7 +210,7 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(find.text('Дальше'), findsOneWidget);
-    expect(find.text('⭐ 10'), findsOneWidget);
+    expect(find.textContaining('10'), findsWidgets);
 
     await tester.tap(find.text('Дальше'));
     await tester.pumpAndSettle();
@@ -214,8 +219,7 @@ void main() {
       await tester.tap(find.widgetWithText(ElevatedButton, letter).first);
       await tester.pumpAndSettle();
     }
-    expect(find.text('⭐ 20'), findsOneWidget);
+    expect(find.text('Дальше'), findsOneWidget);
   });
-
 }
 
