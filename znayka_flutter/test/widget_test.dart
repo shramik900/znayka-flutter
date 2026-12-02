@@ -175,5 +175,21 @@ void main() {
     }
     expect(find.byIcon(Icons.lock_rounded), findsNothing);
   });
+
+  testWidgets('element alchemist teaches atom structure with particle counters', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Игры').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Алхимик Элементов'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Собери атом Водород (H)'), findsOneWidget);
+    expect(find.text('МОДЕЛЬ АТОМА'), findsOneWidget);
+    expect(find.text('Протон'), findsOneWidget);
+    expect(find.text('Нейтрон'), findsOneWidget);
+    expect(find.text('Электрон'), findsOneWidget);
+    expect(find.text('Проверить строение атома'), findsOneWidget);
+  });
+
 }
 
