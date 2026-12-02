@@ -495,3 +495,588 @@ class Subject {
       schoolClass >= minClass && schoolClass <= maxClass;
 }
 
+
+===== FILE: znayka_flutter/lib/screens/games/arcade_game_screen.dart =====
+import 'package:flutter/material.dart';
+import '../../core/widgets/clay_card.dart';
+import '../../core/services/voice_manager.dart';
+class ArcadeGameScreen extends StatefulWidget {
+ const ArcadeGameScreen({super.key,required this.gameIndex}); final int gameIndex;
+ @override State<ArcadeGameScreen> createState()=>_ArcadeGameScreenState();
+}
+class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
+ static const titles=['','Алхимик Элементов','Словесный Паркур','Машина Времени','Код Робота'];
+ static const colors=[Colors.blue,Color(0xFF32A875),Color(0xFFFF9C42),Color(0xFF9278DE),Color(0xFF2CA9C0)];
+ static const events=['Появление динозавров','Первые люди','Изобретение колеса','Запуск первого спутника'];
+ static const shuffled=['Запуск первого спутника','Появление динозавров','Изобретение колеса','Первые люди'];
+ static const letters=['К','О','Т','М','А','С'];
+ final selectedLetters=<String>[],commandsQueue=<String>[],ingredients=<String>[];
+ late List<String> timeline;
+ int score=0,level=1,robot=0,protons=0,neutrons=0,electrons=0; bool success=false;
+ @override void initState(){super.initState();timeline=List.of(shuffled);}
+ @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text(titles[widget.gameIndex],style:const TextStyle(fontWeight:FontWeight.w900)),actions:[Padding(padding:const EdgeInsets.only(right:14),child:Center(child:Text('⭐ '+score.toString(),style:const TextStyle(fontWeight:FontWeight.w900))))]),
+ body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFFEAF5FF),Color(0xFFF9F1FF)])),child:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:Column(children:[
+ Row(children:[Expanded(child:Text('УРОВЕНЬ '+level.toString(),style:const TextStyle(fontWeight:FontWeight.w900))),Text('Комбо x'+(score>0?'2':'1'),style:TextStyle(color:colors[widget.gameIndex],fontWeight:FontWeight.w900))]),
+ const SizedBox(height:8),ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(value:success?1:.45,minHeight:9,color:colors[widget.gameIndex])),
+ const SizedBox(height:14),Expanded(child:_playArea()),
+ if(success)const ClayCard(color:Color(0xFFB8F2C2),child:Row(children:[Icon(Icons.stars_rounded,color:Color(0xFF299B4B),size:34),SizedBox(width:10),Expanded(child:Text('Правильно! Отличная работа! +10 ⭐',style:TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF176B36))))])),
+ const SizedBox(height:12),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:_reset,icon:const Icon(Icons.refresh),label:const Text('Сначала'))),const SizedBox(width:10),Expanded(child:FilledButton.icon(onPressed:success?_next:null,icon:const Icon(Icons.arrow_forward),label:const Text('Дальше')))])
+ ])))));
+ Widget _playArea(){switch(widget.gameIndex){case 1:return _alchemy();case 2:return _parkour();case 3:return _timeMachine();default:return _robot();}}
+ Widget _alchemy(){
+  final targets=[
+   {'name':'Водород','symbol':'H','number':1,'p':1,'n':0,'e':1,'hint':'Самый лёгкий элемент. В ядре один протон.'},
+   {'name':'Гелий','symbol':'He','number':2,'p':2,'n':2,'e':2,'hint':'У гелия два протона и обычно два нейтрона.'},
+   {'name':'Литий','symbol':'Li','number':3,'p':3,'n':4,'e':3,'hint':'У лития три протона. Собери нейтральный атом.'},
+  ];
+  final t=targets[(level-1).clamp(0,targets.length-1)];
+  return SingleChildScrollView(child:Column(children:[
+   Text('Собери атом ${t['name']} (${t['symbol']})',style:const TextStyle(fontSize:20,fontWeight:FontWeight.w900),textAlign:TextAlign.center),
+   const SizedBox(height:5),
+   Text('Порядковый номер ${t['number']} • ${t['hint']}',style:const TextStyle(color:Colors.blueGrey,fontWeight:FontWeight.w700),textAlign:TextAlign.center),
+   const SizedBox(height:14),
+   Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[
+    _particle('＋','Протон','p',const Color(0xFFE95B68)),
+    _particle('●','Нейтрон','n',const Color(0xFF68758B)),
+    _particle('−','Электрон','e',const Color(0xFF348FE5)),
+   ]),
+   const SizedBox(height:12),
+   SizedBox(height:270,child:Container(width:double.infinity,padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:Colors.white.withOpacity(.8),borderRadius:BorderRadius.circular(24),border:Border.all(color:Colors.white,width:2)),child:Column(children:[
+    const Text('МОДЕЛЬ АТОМА',style:TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF526783),letterSpacing:1)),
+    const SizedBox(height:10),
+    Expanded(child:Center(child:SizedBox(width:220,height:220,child:Stack(alignment:Alignment.center,children:[
+     Container(width:190,height:190,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:const Color(0xFF7CB9EF),width:2),boxShadow:const[BoxShadow(color:Color(0x223B8BD0),blurRadius:12)])),
+     Container(width:125,height:125,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:const Color(0xFF9BCDF2),width:2))),
+     DragTarget<String>(onWillAcceptWithDetails:(d)=>d.data=='p'||d.data=='n',onAcceptWithDetails:(d){setState(()=>d.data=='p'?protons++:neutrons++);},builder:(ctx,candidates,rejected)=>Container(width:100,height:100,decoration:BoxDecoration(shape:BoxShape.circle,gradient:const RadialGradient(colors:[Color(0xFFFFE6B8),Color(0xFFFFC96B)]),border:Border.all(color:Colors.white,width:3),boxShadow:const[BoxShadow(color:Color(0x334D6688),blurRadius:12,offset:Offset(0,4))]),child:Center(child:Text('＋ $protons\n● $neutrons',textAlign:TextAlign.center,style:const TextStyle(fontWeight:FontWeight.w900,fontSize:17,color:Color(0xFF65451F)))))),
+     for(var i=0;i<electrons.clamp(0,8);i++)Transform.rotate(angle:(i*2*3.14159/8),child:Transform.translate(offset:const Offset(0,-95),child:Container(width:17,height:17,decoration:const BoxDecoration(color:Color(0xFF348FE5),shape:BoxShape.circle,boxShadow:[BoxShadow(color:Color(0x55348FE5),blurRadius:7)])))),
+     DragTarget<String>(onWillAcceptWithDetails:(d)=>d.data=='e',onAcceptWithDetails:(d){setState(()=>electrons++);},builder:(ctx,candidates,rejected)=>const SizedBox(width:190,height:190)),
+    ])))),
+    Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[
+     _dropCounter('Ядро: протоны',protons,Color(0xFFE95B68), (v)=>setState(()=>protons=v)),
+     _dropCounter('Ядро: нейтроны',neutrons,Color(0xFF68758B), (v)=>setState(()=>neutrons=v)),
+     _dropCounter('Оболочка: e⁻',electrons,Color(0xFF348FE5), (v)=>setState(()=>electrons=v)),
+    ]),
+   ]))),
+   const SizedBox(height:12),
+   SizedBox(width:double.infinity,child:FilledButton.icon(onPressed:success?null:()=>_checkAtom(t),icon:const Icon(Icons.science),label:const Text('Проверить строение атома'))),
+   const SizedBox(height:5),
+   const Text('Подсказка: число протонов определяет химический элемент.',style:TextStyle(fontSize:12,color:Colors.blueGrey,fontWeight:FontWeight.w700),textAlign:TextAlign.center),
+  ]));
+ }
+ Widget _particle(String symbol,String name,String kind,Color color)=>Draggable<String>(
+  data:kind,feedback:Material(color:Colors.transparent,child:CircleAvatar(radius:27,backgroundColor:color,child:Text(symbol,style:const TextStyle(color:Colors.white,fontSize:24,fontWeight:FontWeight.w900)))),
+  child:Column(children:[CircleAvatar(radius:25,backgroundColor:color,child:Text(symbol,style:const TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900))),const SizedBox(height:4),Text(name,style:const TextStyle(fontSize:11,fontWeight:FontWeight.w900))]));
+ Widget _dropCounter(String label,int count,Color color,ValueChanged<int> update)=>Column(children:[
+  Text(label,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w800),textAlign:TextAlign.center),
+  const SizedBox(height:4),Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:5),decoration:BoxDecoration(color:color.withOpacity(.12),borderRadius:BorderRadius.circular(12)),child:Text(count.toString(),style:TextStyle(fontWeight:FontWeight.w900,fontSize:18,color:color))),
+  TextButton(onPressed:count==0?null:()=>update(count-1),child:const Text('− убрать',style:TextStyle(fontSize:10))),
+ ]);
+ void _checkAtom(Map<String,Object> target){
+  final ok=protons==target['p']&&neutrons==target['n']&&electrons==target['e'];
+  if(ok){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Верно! Ты собрал атом ${target['name']}!');}
+  else{ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Пока неверно. Нужно: протонов — ${target['p']}, нейтронов — ${target['n']}, электронов — ${target['e']}.')));}
+ }
+ Widget _parkour(){
+  final tasks=<Map<String,Object>>[
+   {'word':'КОТ','hint':'Домашнее животное, которое любит мурлыкать.','choices':['Т','К','М','О','А','С']},
+   {'word':'МИР','hint':'Когда нет войны и люди живут дружно.','choices':['Р','И','Л','М','С','А']},
+   {'word':'ЛЕС','hint':'Место, где растут высокие деревья.','choices':['С','Е','Л','О','Т','А']},
+   {'word':'ШАР','hint':'Круглый предмет, который можно надуть.','choices':['Р','А','Ш','О','М','К']},
+  ];
+  final task=tasks[(level-1).clamp(0,tasks.length-1)];
+  final word=task['word'] as String;
+  final hint=task['hint'] as String;
+  final choices=task['choices'] as List<String>;
+  return SingleChildScrollView(child:Column(children:[
+   Text('Уровень $level из ${tasks.length}',style:const TextStyle(fontWeight:FontWeight.w900,color:Color(0xFFB66B2B))),
+   const SizedBox(height:6),
+   const Text('Собери слово и помоги герою добежать до финиша!',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900),textAlign:TextAlign.center),
+   const SizedBox(height:6),
+   Container(width:double.infinity,padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:const Color(0xFFE4F4FF),borderRadius:BorderRadius.circular(18)),child:Row(children:[
+    const Text('💡',style:TextStyle(fontSize:25)),const SizedBox(width:8),Expanded(child:Text(hint,style:const TextStyle(fontWeight:FontWeight.w800,color:Color(0xFF315777))))
+   ])),
+   const SizedBox(height:14),
+   Container(height:112,width:double.infinity,decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF9CD9FF),Color(0xFFDBF4FF)]),borderRadius:BorderRadius.circular(25),border:Border.all(color:Colors.white,width:3)),child:Stack(children:[
+    Positioned(left:12,right:12,bottom:18,child:Container(height:13,decoration:BoxDecoration(color:const Color(0xFF3D9D59),borderRadius:BorderRadius.circular(12)))),
+    Center(child:Text(success?'🏁 🏃‍♂️ ⭐':'🏃‍♂️',style:const TextStyle(fontSize:42))),
+   ])),
+   const SizedBox(height:15),
+   Row(mainAxisAlignment:MainAxisAlignment.center,children:[
+    for(var i=0;i<word.length;i++)Container(width:54,height:58,margin:const EdgeInsets.symmetric(horizontal:5),decoration:BoxDecoration(color:i<selectedLetters.length?const Color(0xFFFFE0A8):Colors.white,borderRadius:BorderRadius.circular(15),border:Border.all(color:const Color(0xFFFFA64D),width:2),boxShadow:const[BoxShadow(color:Color(0x22345A82),blurRadius:6,offset:Offset(0,3))]),child:Center(child:Text(i<selectedLetters.length?selectedLetters[i]:'?',style:const TextStyle(fontSize:27,fontWeight:FontWeight.w900,color:Color(0xFF9A5724)))))
+   ]),
+   const SizedBox(height:15),
+   const Text('Выбери буквы в правильном порядке',style:TextStyle(fontWeight:FontWeight.w800,color:Color(0xFF536681))),
+   const SizedBox(height:8),
+   Wrap(spacing:9,runSpacing:9,alignment:WrapAlignment.center,children:[
+    for(final letter in choices)if(!selectedLetters.contains(letter)||choices.where((x)=>x==letter).length>1)
+     ElevatedButton(
+      onPressed:success||selectedLetters.length>=word.length||selectedLetters.contains(letter)?null:(){
+       final next=[...selectedLetters,letter];
+       if(next.length==word.length){
+        if(next.join()==word){
+         setState((){selectedLetters..clear()..addAll(next);success=true;score+=10;});
+         VoiceManager.instance.speak('Слово $word собрано! Отличная работа!');
+        }else{
+         setState(()=>selectedLetters.clear());
+         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Буквы не сложились в слово. Попробуй ещё раз!')));
+        }
+       }else{setState(()=>selectedLetters.add(letter));}
+      },
+      style:ElevatedButton.styleFrom(backgroundColor:const Color(0xFFFFA64D),foregroundColor:Colors.white,minimumSize:const Size(52,52),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(15))),
+      child:Text(letter,style:const TextStyle(fontSize:24,fontWeight:FontWeight.w900)),
+     )
+   ]),
+   const SizedBox(height:10),
+   Text(
+    success ? 'Слово собрано! Нажми «Дальше», чтобы продолжить.' : 'Собери слово, выбирая буквы по порядку.',
+    style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF536681)),
+    textAlign: TextAlign.center,
+   ),
+  ]));
+ }
+ Widget _timeMachine()=>Column(children:[
+ const Text('Расставь события от древнего к новому',style:TextStyle(fontSize:18,fontWeight:FontWeight.w900),textAlign:TextAlign.center),const SizedBox(height:14),
+ Expanded(child:ReorderableListView(children:[for(var i=0;i<timeline.length;i++)Container(key:ValueKey(timeline[i]),margin:const EdgeInsets.only(bottom:9),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x22345A82),blurRadius:8,offset:Offset(0,4))]),child:ListTile(leading:CircleAvatar(backgroundColor:colors[3],child:Text((i+1).toString(),style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900))),title:Text(timeline[i],style:const TextStyle(fontWeight:FontWeight.w800)),trailing:const Icon(Icons.drag_handle)))],onReorder:(a,b){setState((){if(b>a)b--;final item=timeline.removeAt(a);timeline.insert(b,item);});})),
+ const SizedBox(height:12),FilledButton(onPressed:(){if(timeline.join('|')==events.join('|')){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Хронология верна!');}else{ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Попробуй ещё раз: вспомни порядок событий.')));}},child:const Text('Проверить хронологию'))]);
+ Widget _robot()=>Column(children:[
+ const Text('Составь программу, чтобы робот дошёл до звезды',style:TextStyle(fontSize:18,fontWeight:FontWeight.w900),textAlign:TextAlign.center),const SizedBox(height:12),
+ Expanded(child:GridView.builder(itemCount:9,gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:3,crossAxisSpacing:7,mainAxisSpacing:7),itemBuilder:(ctx,i)=>Container(decoration:BoxDecoration(color:i==8?const Color(0xFFFFE58B):Colors.white,borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x22345A82),blurRadius:7,offset:Offset(0,4))]),child:Center(child:Text(i==robot?'🤖':i==8?'⭐':'',style:const TextStyle(fontSize:30)))))),
+ Wrap(spacing:8,children:[for(final cmd in ['↑','↓','←','→'])FilledButton(onPressed:()=>setState(()=>commandsQueue.add(cmd)),child:Text(cmd,style:const TextStyle(fontSize:22)))]),
+ const SizedBox(height:8),Text('Команды: '+(commandsQueue.isEmpty?'—':commandsQueue.join(' ')),style:const TextStyle(fontWeight:FontWeight.w900)),
+ Row(children:[TextButton(onPressed:()=>setState(()=>commandsQueue.clear()),child:const Text('Очистить')),const Spacer(),FilledButton(onPressed:(){var pos=0;for(final cmd in commandsQueue){if(cmd=='↑')pos-=3;if(cmd=='↓')pos+=3;if(cmd=='←')pos--;if(cmd=='→')pos++;}pos=pos.clamp(0,8).toInt();setState(()=>robot=pos);if(pos==8){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Робот нашёл звезду!');}else{ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Робот не дошёл. Измени команды!')));}},child:const Text('Запустить ▶'))])]);
+ void _reset(){setState((){success=false;ingredients.clear();selectedLetters.clear();commandsQueue.clear();timeline=List.of(shuffled);robot=0;protons=0;neutrons=0;electrons=0;});}
+ void _next(){setState((){success=false;level++;ingredients.clear();selectedLetters.clear();commandsQueue.clear();timeline=List.of(shuffled);robot=0;});}
+}
+
+===== FILE: znayka_flutter/lib/screens/games/fraction_game_screen.dart =====
+import 'dart:math' as math;
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import '../../core/services/voice_manager.dart';
+import '../../core/widgets/clay_card.dart';
+import 'arcade_game_screen.dart';
+
+class GamesScreen extends StatelessWidget {
+ const GamesScreen({super.key});
+ @override Widget build(BuildContext context) {
+  final games=< (String,String,String,Color) >[
+   ('Дробный Слайсер','Разрезай пиццу и собирай доли','game_pizza.svg',Color(0xFF368EE8)),
+   ('Алхимик Элементов','Смешивай реагенты в лаборатории','game_alchemy.svg',Color(0xFF48B98A)),
+   ('Словесный Паркур','Беги и собирай буквы','game_parkour.svg',Color(0xFFFF9B45)),
+   ('Машина Времени','Собирай события на шкале времени','game_time.svg',Color(0xFF9278DE)),
+   ('Код Робота','Программируй маршрут робота','game_robot.svg',Color(0xFF36AFC0)),
+  ];
+  return ListView(padding:const EdgeInsets.all(16),children:[
+   ClayCard(color:const Color(0xFF287FC4),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    SizedBox(width:58,height:58,child:SvgPicture.asset('assets/images/game_robot.svg')),SizedBox(height:8),
+    Text('Большая игровая площадка',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900)),
+    Text('Все пять приключений открыты! Играй, экспериментируй и собирай звёзды.',style:TextStyle(color:Colors.white)),
+   ])),
+   const SizedBox(height:18),const Text('ВЫБИРАЙ ПРИКЛЮЧЕНИЕ',style:TextStyle(fontSize:19,fontWeight:FontWeight.w900)),
+   const SizedBox(height:12),
+   for(var i=0;i<games.length;i++) Padding(padding:const EdgeInsets.only(bottom:13),child:ClayCard(color:games[i].$4,onTap:(){
+    if(i==0){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const FractionGameScreen()));}
+    else{Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>ArcadeGameScreen(gameIndex:i)));}
+   },child:Row(children:[
+    Container(width:62,height:62,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(19),border:Border.all(color:Colors.white70,width:1.5)),child:Padding(padding:const EdgeInsets.all(4),child:SvgPicture.asset('assets/images/'+games[i].$3,fit:BoxFit.contain))),
+    const SizedBox(width:13),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+     Text(games[i].$1,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:17)),
+     Text(games[i].$2,style:const TextStyle(color:Colors.white,fontSize:12)),
+     const SizedBox(height:5),const Text('Карта уровней • звёзды • награды',style:TextStyle(color:Colors.white70,fontSize:10,fontWeight:FontWeight.w700)),
+    ])),const Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:32),
+   ]))),
+  ]);
+ }
+}
+
+class FractionGameScreen extends StatefulWidget {
+ const FractionGameScreen({super.key});
+ @override State<FractionGameScreen> createState()=>_FractionGameScreenState();
+}
+class _FractionGameScreenState extends State<FractionGameScreen> {
+ static const targets=[2,3,4,6];
+ int level=0,score=0,combo=0;
+ final cuts=<double>[];
+ final trail=<Offset>[];
+ Offset? start,last;
+ bool done=false,wrong=false;
+ String message='Проведи ножом через центр пиццы от края до края!';
+ int get parts=>targets[level];
+ String get fraction=>'1/$parts';
+ int get requiredCuts=>parts==2?1:parts==3?3:parts~/2;
+
+ void finishCut(Size size){
+  if(done||start==null||last==null)return;
+  final center=Offset(size.width/2,size.height/2),radius=size.shortestSide*.43;
+  final a=start!-center,b=last!-center,mid=Offset((start!.dx+last!.dx)/2,(start!.dy+last!.dy)/2);
+  final radial=parts==3;
+  if(radial){
+   final endpoint=a.distance>b.distance?a:b;
+   final near=a.distance<b.distance?a:b;
+   if(endpoint.distance<radius*.68||near.distance>radius*.28){setState(()=>message='Для трёх долек веди нож от центра к краю.');return;}
+  }else if((mid-center).distance>radius*.2){setState(()=>message='Смотри на пунктир: веди нож через центр пиццы.');return;}
+  else if(a.distance<radius*.68||b.distance<radius*.68){
+   setState(()=>message='Проведи разрез от края до края через центр.');return;
+  }
+  var angle=math.atan2((radial?(a.distance>b.distance?a:b):a).dy,(radial?(a.distance>b.distance?a:b):a).dx);
+  if(radial){
+   angle=(angle%(math.pi*2)+math.pi*2)%(math.pi*2);
+   final expected=[0.0,math.pi*2/3,math.pi*4/3];
+   if((angle-expected[cuts.length.clamp(0,2).toInt()]).abs()>.42){setState(()=>message='Следуй следующей пунктирной линии — так дольки будут равными.');return;}
+  }else{
+   angle=(angle%math.pi+math.pi)%math.pi;
+   if(parts>2){
+    final expected=List<double>.generate(requiredCuts,(i)=>i*math.pi*2/parts);
+    if((angle-expected[cuts.length.clamp(0,requiredCuts-1).toInt()]).abs()>.38){setState(()=>message='Совмести нож со следующей пунктирной линией.');return;}
+   }
+  }
+  setState((){cuts.add(angle);message=cuts.length>=requiredCuts?'Готово! Перетащи долю $fraction на тарелку.':'Отлично! Повтори движение по следующей пунктирной линии.';});
+  if(cuts.length>=requiredCuts)VoiceManager.instance.speak('Отлично! Пицца разделена. Перетащи одну долю на тарелку.',character:VoiceCharacter.owl);
+ }
+ void drop(String value){
+  if(value!=fraction||cuts.length<requiredCuts||done){setState((){wrong=true;message='Почти! Сначала сделай нужные равные части.';});Future<void>.delayed(const Duration(milliseconds:600),(){if(mounted)setState(()=>wrong=false);});return;}
+  setState((){done=true;score+=10+combo*5;combo++;message='Молодец! Ты собрал долю $fraction!';});
+  VoiceManager.instance.speak('Молодец! Отличная работа!',character:VoiceCharacter.owl);
+ }
+ void reset(){cuts.clear();trail.clear();start=null;last=null;done=false;wrong=false;message='Проведи ножом через центр пиццы от края до края!';}
+ void next(){
+  if(level==targets.length-1){showDialog<void>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Пицца спасена! 🎉'),content:Text('Ты набрал $score очков. Отличная работа!'),actions:[
+   FilledButton(onPressed:(){Navigator.pop(ctx);Navigator.pop(context);},child:const Text('В игры')),
+   TextButton(onPressed:(){Navigator.pop(ctx);setState((){level=0;score=0;combo=0;reset();});},child:const Text('Ещё раз')),
+  ]));return;}
+  setState((){level++;reset();});
+ }
+ @override Widget build(BuildContext context)=>Scaffold(
+  appBar:AppBar(title:const Text('Дробный Слайсер',style:TextStyle(fontWeight:FontWeight.w900)),actions:[Padding(padding:const EdgeInsets.only(right:14),child:Center(child:Chip(avatar:const Icon(Icons.star_rounded,color:Colors.amber),label:Text('$score'))))]),
+  body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFFEAF5FF),Color(0xFFFFF4E9)])),
+   child:SafeArea(child:LayoutBuilder(builder:(context,c){
+    final side=math.min(c.maxWidth-56,c.maxHeight*.47).clamp(205.0,320.0).toDouble();
+    return Padding(padding:const EdgeInsets.fromLTRB(18,8,18,14),child:Column(children:[
+     Row(children:[Expanded(child:Text('УРОВЕНЬ '+(level+1).toString()+' ИЗ '+targets.length.toString(),style:const TextStyle(fontWeight:FontWeight.w900))),
+      Text('Комбо x'+(combo+1).toString(),style:const TextStyle(color:Color(0xFFB36B25),fontWeight:FontWeight.w900))]),
+     const SizedBox(height:7),ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(value:(level+(done?1:0))/targets.length,minHeight:9)),
+     const SizedBox(height:12),Text('Раздели пиццу на $parts равные части',textAlign:TextAlign.center,style:const TextStyle(fontSize:19,fontWeight:FontWeight.w900)),
+     const SizedBox(height:5),Text(message,key:const ValueKey('fraction-game-message'),textAlign:TextAlign.center,style:TextStyle(fontSize:13,color:wrong?Colors.red:const Color(0xFF536681),fontWeight:FontWeight.w700)),
+     const SizedBox(height:8),
+     Center(child:GestureDetector(key:const ValueKey('fraction-slice-surface'),onPanStart:(d){setState((){start=d.localPosition;last=d.localPosition;trail..clear()..add(d.localPosition);});},onPanUpdate:(d){setState((){last=d.localPosition;trail.add(d.localPosition);if(trail.length>28)trail.removeAt(0);});},onPanEnd:(d){finishCut(Size(side,side));setState(()=>trail.clear());},
+      child:SizedBox(width:side,height:side,child:CustomPaint(painter:PizzaPainter(cuts:cuts,done:done,parts:parts,trail:trail))))),
+     const Spacer(),
+     Row(children:[
+      Expanded(child:Draggable<String>(key:const ValueKey('fraction-token'),data:fraction,maxSimultaneousDrags:done||cuts.length<requiredCuts?0:1,
+       feedback:FractionToken(value:fraction),childWhenDragging:Opacity(opacity:.25,child:FractionToken(value:fraction)),child:FractionToken(value:fraction))),
+      const SizedBox(width:14),
+      Expanded(child:DragTarget<String>(key:const ValueKey('fraction-plate-target'),onAcceptWithDetails:(d)=>drop(d.data),builder:(context,candidates,rejected)=>AnimatedContainer(duration:const Duration(milliseconds:180),height:82,
+       decoration:BoxDecoration(color:wrong?const Color(0xFFFFE1E1):const Color(0xFFDCEBFA),borderRadius:BorderRadius.circular(24),border:Border.all(color:candidates.isNotEmpty?Colors.green:Colors.white,width:3),boxShadow:const [BoxShadow(color:Color(0x22345A82),blurRadius:12,offset:Offset(0,6))]),
+       child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(done?Icons.check_circle_rounded:Icons.restaurant_rounded,size:29,color:done?Colors.green:const Color(0xFF477EAE)),Text(done?'На тарелке!':'Тарелка',style:const TextStyle(fontWeight:FontWeight.w900))])))),
+     ]),
+     const SizedBox(height:10),
+     if(done)SizedBox(width:double.infinity,child:FilledButton.icon(key:const ValueKey('fraction-next'),onPressed:next,icon:const Icon(Icons.arrow_forward_rounded),label:Text(level==targets.length-1?'Завершить игру':'Следующий уровень')))
+     else const Text('Подсказка: веди нож по пунктирной линии. Дольки будут равными.',style:TextStyle(fontSize:11,color:Color(0xFF74849B))),
+    ]));
+   }))),
+ );
+}
+
+class FractionToken extends StatelessWidget {
+ const FractionToken({super.key,required this.value});final String value;
+ @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.symmetric(horizontal:14,vertical:16),decoration:BoxDecoration(
+  gradient:const LinearGradient(colors:[Color(0xFFFFC45B),Color(0xFFFF963F)]),borderRadius:BorderRadius.circular(22),border:Border.all(color:Colors.white,width:2),
+  boxShadow:const [BoxShadow(color:Color(0x55B66B2E),blurRadius:13,offset:Offset(0,7))]),
+  child:Row(mainAxisAlignment:MainAxisAlignment.center,children:[const Icon(Icons.touch_app_rounded,color:Colors.white),const SizedBox(width:6),Text(value,style:const TextStyle(fontSize:25,color:Colors.white,fontWeight:FontWeight.w900))]));
+}
+
+class PizzaPainter extends CustomPainter {
+ const PizzaPainter({required this.cuts,required this.done,required this.parts,required this.trail});final List<double> cuts;final bool done;final int parts;final List<Offset> trail;
+ @override void paint(Canvas canvas,Size size){
+  final c=Offset(size.width/2,size.height/2),r=size.shortestSide*.43,rect=Rect.fromCircle(center:c,radius:r);
+  canvas.drawCircle(c.translate(0,8),r+5,Paint()..color=const Color(0x333C4E68)..maskFilter=const MaskFilter.blur(BlurStyle.normal,12));
+  canvas.drawCircle(c,r+8,Paint()..shader=const LinearGradient(colors:[Color(0xFFFFD77A),Color(0xFFB96B30)]).createShader(rect.inflate(8)));
+  canvas.drawCircle(c,r,Paint()..shader=const RadialGradient(center:Alignment(-.3,-.35),colors:[Color(0xFFFFE8A6),Color(0xFFFFC45F),Color(0xFFE79A42)]).createShader(rect));
+  final guidePaint=Paint()..color=const Color(0xAAFFFFFF)..strokeWidth=2..style=PaintingStyle.stroke;
+  final guideCount=parts==2?1:parts==3?3:parts~/2;
+  for(var i=cuts.length;i<guideCount;i++){
+   final angle=parts==3?i*math.pi*2/3:i*math.pi/(parts~/2);
+   final v=Offset(math.cos(angle),math.sin(angle));
+   if(parts==3){_dashed(canvas,c,c+v*r*.96,guidePaint);}
+   else{_dashed(canvas,c-v*r*.96,c+v*r*.96,guidePaint);}
+  }
+  for(var i=0;i<9;i++){final a=i*math.pi*2/9,p=c+Offset(math.cos(a),math.sin(a))*r*.56;canvas.drawCircle(p,r*.065,Paint()..color=const Color(0xFFC94F43));canvas.drawCircle(p.translate(-2,-2),r*.018,Paint()..color=const Color(0xFFFFD9A2));}
+  for(final a in cuts){
+   final v=Offset(math.cos(a),math.sin(a));
+   final from=parts==3?c:c-v*r;
+   final to=c+v*r;
+   final cutPaint=Paint()..color=(done?const Color(0xFF39A96B):Colors.white)..strokeWidth=5..strokeCap=StrokeCap.round;
+   canvas.drawLine(from,to,cutPaint);
+   canvas.drawLine(from,to,Paint()..color=const Color(0xFF9A5A2D)..strokeWidth=1.5);
+  }
+  if(trail.length>1){
+   final path=Path()..moveTo(trail.first.dx,trail.first.dy);
+   for(final point in trail.skip(1)){path.lineTo(point.dx,point.dy);}
+   canvas.drawPath(path,Paint()..color=const Color(0x66FF8A28)..style=PaintingStyle.stroke..strokeWidth=13..strokeCap=StrokeCap.round..maskFilter=const MaskFilter.blur(BlurStyle.normal,7));
+   canvas.drawPath(path,Paint()..color=const Color(0xFFFFF4C7)..style=PaintingStyle.stroke..strokeWidth=4..strokeCap=StrokeCap.round);
+   final tip=trail.last;
+   canvas.drawCircle(tip,7,Paint()..color=const Color(0xFFFFB33F)..maskFilter=const MaskFilter.blur(BlurStyle.normal,5));
+   canvas.drawCircle(tip,3,Paint()..color=Colors.white);
+  }
+  canvas.drawCircle(c,r,Paint()..style=PaintingStyle.stroke..strokeWidth=3..color=const Color(0xFFB66D32));
+ }
+ void _dashed(Canvas canvas,Offset a,Offset b,Paint paint){final delta=b-a;final count=(delta.distance/10).floor();for(var i=0;i<count;i+=2){final p1=a+delta*(i/count);final p2=a+delta*(math.min(i+1,count)/count);canvas.drawLine(p1,p2,paint);}}
+ @override bool shouldRepaint(covariant PizzaPainter old)=>old.cuts.length!=cuts.length||old.done!=done||old.parts!=parts||old.trail.length!=trail.length||(!trail.isEmpty&&old.trail.isNotEmpty&&old.trail.last!=trail.last);
+}
+
+
+===== FILE: znayka_flutter/lib/screens/games/games_screen.dart =====
+export 'fraction_game_screen.dart' show GamesScreen;
+
+
+===== FILE: znayka_flutter/lib/screens/home/home_screen.dart =====
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import '../../core/services/save_manager.dart';
+import '../../core/services/voice_manager.dart';
+import '../../data/subjects.dart';
+import '../../core/widgets/clay_card.dart';
+import '../subject/subject_screen.dart';
+import '../olympiads/olympiads_screen.dart';
+import '../games/games_screen.dart';
+import '../mistakes/mistakes_screen.dart';
+import '../settings/settings_screen.dart';
+
+class HomeScreen extends StatefulWidget {
+ const HomeScreen({super.key});
+ @override State<HomeScreen> createState()=>_HomeScreenState();
+}
+class _HomeScreenState extends State<HomeScreen>{
+ int _class=7,_tab=0;
+ @override void initState(){super.initState();_class=SaveManager.instance.schoolClass;}
+ void _open(Widget page)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>page)).then((_){if(mounted)setState((){});});
+ @override Widget build(BuildContext context){
+  final pages=<Widget>[
+   _school(),
+   OlympiadsScreen(schoolClass:_class,onClassChanged:(v)async{await SaveManager.instance.setSchoolClass(v);if(mounted)setState(()=>_class=v);}),
+   const GamesScreen(),const MistakesScreen(),const SettingsScreen()
+  ];
+  return PopScope<void>(canPop:false,onPopInvokedWithResult:(didPop,result){if(!didPop)_confirmExit();},
+   child:Scaffold(
+    drawer:_drawer(),
+    appBar:AppBar(title:Text(['ШКОЛА','ОЛИМПИАДЫ','ИГРЫ','РАБОТА НАД ОШИБКАМИ','НАСТРОЙКИ'][_tab],style:const TextStyle(fontSize:20,fontWeight:FontWeight.w900)),
+     actions:[Padding(padding:const EdgeInsets.only(right:16),child:Center(child:Text('⭐ '+SaveManager.instance.stars.toString(),style:const TextStyle(fontWeight:FontWeight.w900))))]),
+    body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFEAF5FF),Color(0xFFF3F5FF),Color(0xFFFFF3F4)])),child:pages[_tab]),
+    bottomNavigationBar:NavigationBar(selectedIndex:_tab,onDestinationSelected:(v)=>setState(()=>_tab=v),destinations:const[
+     NavigationDestination(icon:Icon(Icons.school_outlined),label:'Школа'),
+     NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),
+     NavigationDestination(icon:Icon(Icons.sports_esports_outlined),label:'Игры'),
+     NavigationDestination(icon:Icon(Icons.assignment_late_outlined),label:'Ошибки'),
+     NavigationDestination(icon:Icon(Icons.settings_outlined),label:'Настройки')]),
+   ));
+ }
+ Widget _drawer()=>Drawer(width:292,child:Container(
+  decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFF9FCFF),Color(0xFFE1EDFF),Color(0xFFF0E8FF)])),
+  child:SafeArea(child:ListView(padding:const EdgeInsets.all(14),children:[
+   Container(padding:const EdgeInsets.symmetric(vertical:13),decoration:BoxDecoration(color:Colors.white.withOpacity(.86),borderRadius:BorderRadius.circular(24),boxShadow:const[BoxShadow(color:Color(0x223A68A5),blurRadius:15,offset:Offset(0,6))]),
+    child:Column(children:[SizedBox(height:72,child:SvgPicture.asset('assets/images/brand_cap.svg')),const Text('Знайка',style:TextStyle(fontSize:29,fontWeight:FontWeight.w900,color:Color(0xFF123A80))),const Text('Учиться интересно!',style:TextStyle(color:Color(0xFF60789E),fontWeight:FontWeight.w700))])),
+   const SizedBox(height:17),
+   _drawerItem('Школа','🏠',0),
+   _drawerItem('Классы','🔢',5,onTap:_chooseClass),
+   _drawerItem('Олимпиады','🏆',1),
+   _drawerItem('Экзамены','📝',1),
+   _drawerItem('Игры','🎮',2),
+   _drawerItem('Настройки','⚙️',4),
+   _drawerItem('Работа над ошибками','🎯',3),
+   const SizedBox(height:10),
+   _drawerItem('Премиум возможности','👑',6),
+  ]))));
+ Widget _drawerItem(String title,String emoji,int tab,{VoidCallback? onTap}){
+  final active=_tab==tab;
+  return Padding(padding:const EdgeInsets.only(bottom:8),child:Material(color:active?const Color(0xFF1689F5):Colors.white.withOpacity(.62),borderRadius:BorderRadius.circular(21),elevation:active?7:1,
+   child:InkWell(borderRadius:BorderRadius.circular(21),onTap:onTap??(){
+    if(tab==6){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Премиум-раздел готовится к запуску.')));return;}
+    setState(()=>_tab=tab);Navigator.pop(context);
+   },child:Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:10),child:Row(children:[
+    Container(width:44,height:44,decoration:BoxDecoration(gradient:const LinearGradient(colors:[Colors.white,Color(0xFFE1EEFF)]),borderRadius:BorderRadius.circular(15),boxShadow:const[BoxShadow(color:Color(0x223B69A4),blurRadius:7,offset:Offset(0,3))]),child:Center(child:Text(emoji,style:const TextStyle(fontSize:26)))),
+    const SizedBox(width:12),Expanded(child:Text(title,style:TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:active?Colors.white:const Color(0xFF18345F)))),
+    if(active)const Icon(Icons.chevron_right,color:Colors.white),
+   ])))));
+ }
+ Future<void> _chooseClass()async{
+  Navigator.pop(context);
+  final selected=await showModalBottomSheet<int>(context:context,backgroundColor:Colors.transparent,builder:(ctx)=>Container(padding:const EdgeInsets.all(20),decoration:const BoxDecoration(color:Color(0xFFF3F8FF),borderRadius:BorderRadius.vertical(top:Radius.circular(28))),
+   child:Column(mainAxisSize:MainAxisSize.min,children:[const Text('Выбери класс',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900)),const SizedBox(height:14),Wrap(spacing:9,runSpacing:9,children:[for(var g=1;g<=11;g++)ChoiceChip(label:Text('$g класс'),selected:_class==g,onSelected:(_)=>Navigator.pop(ctx,g))])])));
+  if(selected!=null){await SaveManager.instance.setSchoolClass(selected);if(mounted)setState(()=>_class=selected);}
+ }
+ Future<void> _confirmExit()async{
+  final exit=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Выйти из Знайки?'),content:const Text('Ты можешь вернуться к занятиям в любое время.'),actions:[
+   TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('Остаться')),
+   FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Выйти'))]));
+  if(exit==true)await SystemNavigator.pop();
+ }
+ Widget _school()=>LayoutBuilder(builder:(context,c){
+  final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
+  final columns=c.maxWidth>900?5:c.maxWidth>600?4:2;
+  return SingleChildScrollView(padding:const EdgeInsets.fromLTRB(14,12,14,24),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+   _hero(c.maxWidth),const SizedBox(height:17),
+   Row(children:[const Expanded(child:Text('Школьные предметы',style:TextStyle(fontSize:21,fontWeight:FontWeight.w900,color:Color(0xFF17345F)))),
+    DropdownButton<int>(value:_class,items:[for(int i=1;i<=11;i++)DropdownMenuItem(value:i,child:Text('$i класс'))],onChanged:(v)async{if(v!=null){await SaveManager.instance.setSchoolClass(v);setState(()=>_class=v);}})]),
+   GridView.builder(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:columns,crossAxisSpacing:12,mainAxisSpacing:13,childAspectRatio:c.maxWidth>600?1.12:1.03),itemCount:available.length,itemBuilder:(ctx,i){
+    final s=available[i];return ClayCard(color:s.color,padding:const EdgeInsets.fromLTRB(10,12,10,9),onTap:()=>_open(SubjectScreen(subject:s,schoolClass:_class)),
+     child:Column(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
+      Expanded(child:Center(child:Text(_emoji(s.title),style:const TextStyle(fontSize:43,shadows:[Shadow(color:Color(0x66502B86),blurRadius:8,offset:Offset(0,4))])))),
+      Text(s.title,maxLines:2,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:14,height:1.05))
+     ]));
+   }),
+   const SizedBox(height:17),_everest(),const SizedBox(height:12),
+   ClayCard(color:Colors.white,child:Row(children:[const Icon(Icons.insights,color:Color(0xFF2688E8),size:36),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Твой прогресс',style:TextStyle(fontWeight:FontWeight.w900,fontSize:16)),Text('⭐ '+SaveManager.instance.stars.toString()+' звёзд • '+_class.toString()+' класс')]))]))
+  ]));
+ });
+ Widget _hero(double width)=>Container(height:205,decoration:BoxDecoration(borderRadius:BorderRadius.circular(29),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x333C73B4),blurRadius:17,offset:Offset(0,8))]),child:ClipRRect(borderRadius:BorderRadius.circular(27),child:Stack(children:[
+  Positioned.fill(child:SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.cover)),
+  Positioned(left:width<500?8:20,top:12,child:Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:7),decoration:BoxDecoration(color:Colors.white.withOpacity(.88),borderRadius:BorderRadius.circular(17)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+   const Text('Привет, друг!',style:TextStyle(fontSize:16,fontWeight:FontWeight.w900,color:Color(0xFF102E65))),
+   Text('Учись, развивайся и побеждай! • '+_class.toString()+' класс',style:const TextStyle(fontWeight:FontWeight.w700,color:Color(0xFF183B70),fontSize:10))
+  ]))),
+  Positioned(right:8,top:9,child:Column(children:[_stat('⭐','Накоплено звёзд',SaveManager.instance.stars.toString()),const SizedBox(height:6),_stat('🎓','Твой класс','$_class класс')])),
+  Positioned(left:8,bottom:5,child:IconButton(onPressed:()=>VoiceManager.instance.speak('Привет, друг! Учись, развивайся и побеждай!'),icon:const Icon(Icons.volume_up,color:Colors.white)))
+ ])));
+ Widget _stat(String icon,String title,String value)=>Container(width:120,padding:const EdgeInsets.all(7),decoration:BoxDecoration(color:Colors.white.withOpacity(.93),borderRadius:BorderRadius.circular(16),boxShadow:const[BoxShadow(color:Color(0x223A5F94),blurRadius:8,offset:Offset(0,3))]),child:Row(children:[Text(icon,style:const TextStyle(fontSize:19)),const SizedBox(width:4),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:9,fontWeight:FontWeight.w800)),Text(value,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w900))]))]));
+ Widget _everest()=>Container(padding:const EdgeInsets.symmetric(horizontal:11,vertical:8),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF5931C9),Color(0xFF1659C8),Color(0xFF8C65E8)]),borderRadius:BorderRadius.circular(23),border:Border.all(color:Colors.white,width:1.5),boxShadow:const[BoxShadow(color:Color(0x553E2CA7),blurRadius:13,offset:Offset(0,6))]),child:Row(children:[
+  SizedBox(width:60,height:60,child:SvgPicture.asset('assets/images/everest_cup.svg')),const SizedBox(width:8),
+  const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('Олимпиада «Эверест»',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:15)),Text('Покажи свой максимум!',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w700,fontSize:11))])),
+  FilledButton(style:FilledButton.styleFrom(backgroundColor:const Color(0xFFFFC928),foregroundColor:const Color(0xFF49330B),padding:const EdgeInsets.symmetric(horizontal:10)),onPressed:()=>setState(()=>_tab=1),child:const Text('Участвовать ›',style:TextStyle(fontWeight:FontWeight.w900)))
+ ]));
+ String _emoji(String t){
+  if(t.contains('Матем'))return '➗';if(t.contains('Русск'))return '📖';if(t.contains('Хими'))return '⚗️';if(t.contains('Физ'))return '⚛️';if(t.contains('Истор'))return '🌍';if(t.contains('Информ'))return '💻';if(t.contains('Татарский язык'))return '🌺';if(t.contains('Татарская литература'))return '🪶';if(t.contains('Обществ'))return '🏛️';if(t.contains('Геометр'))return '📐';if(t.contains('Окружа'))return '🌱';return '📚';
+ }
+}
+
+===== FILE: znayka_flutter/lib/screens/lesson/lesson_screen.dart =====
+import 'package:flutter/material.dart';
+import '../../core/services/voice_manager.dart';
+import '../../core/widgets/clay_card.dart';
+import '../../data/lesson_materials.dart';
+import '../quiz/quiz_screen.dart';
+
+class LessonScreen extends StatelessWidget {
+  const LessonScreen({
+    super.key,
+    required this.subject,
+    required this.topic,
+    required this.schoolClass,
+  });
+
+  final String subject;
+  final String topic;
+  final int schoolClass;
+
+  @override
+  Widget build(BuildContext context) {
+    final material = lessonMaterialFor(subject, topic, schoolClass);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(topic)),
+      body: material == null
+          ? _materialPending()
+          : ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                ClayCard(
+                  color: const Color(0xFFEAF4FF),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '$subject • $schoolClass класс',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF5799F5),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        topic,
+                        style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(material.introduction),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+                const Text('Правило', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+                const SizedBox(height: 6),
+                Text(material.rule),
+                const SizedBox(height: 14),
+                const Text('Пример', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+                const SizedBox(height: 6),
+                ClayCard(child: Text(material.example)),
+                const SizedBox(height: 14),
+                const Text('Попробуй сам', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+                const SizedBox(height: 6),
+                Text(material.practiceHint),
+                const SizedBox(height: 20),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: () => VoiceManager.instance.speak(
+                        '${material.introduction} Правило. ${material.rule} Пример. ${material.example}',
+                        character: VoiceCharacter.owl,
+                      ),
+                      icon: const Icon(Icons.volume_up),
+                      label: const Text('Прослушать'),
+                    ),
+                    FilledButton.icon(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => QuizScreen(
+                            subject: subject,
+                            topic: topic,
+                            schoolClass: schoolClass,
+                          ),
+                        ),
+                      ),
+                      icon: const Icon(Icons.play_arrow),
+                      label: const Text('Перейти к упражнениям'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+    );
+  }
+
+  Widget _materialPending() => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.edit_note, size: 56, color: Colors.blueGrey),
+              const SizedBox(height: 16),
+              Text(
+                topic,
+                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Полный урок для этой темы ещё готовится. '
+                'Здесь появятся объяснение, правило, разобранные примеры и упражнения. '
+                'Пока не показываем общий текст вместо настоящего учебного материала.',
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+      );
+}
+
+
+===== FILE: znayka_flutter/lib/screens/mistakes/mistakes_screen.dart =====
+import 'package:flutter/material.dart';
+import '../../core/services/save_manager.dart';
+class MistakesScreen extends StatefulWidget{const MistakesScreen({super.key});@override State<MistakesScreen> createState()=>_MistakesScreenState();}
+class _MistakesScreenState extends State<MistakesScreen>{@override Widget build(BuildContext context){final items=SaveManager.instance.mistakes;return items.isEmpty?const Center(child:Text('Пока нет ошибок. Так держать!')):ListView(padding:const EdgeInsets.all(16),children:[for(final item in items)Card(child:ListTile(leading:const Icon(Icons.refresh,color:Colors.orange),title:Text(item),trailing:IconButton(icon:const Icon(Icons.check_circle_outline),onPressed:()async{await SaveManager.instance.removeMistake(item);setState((){});}))) ]);}}
+
