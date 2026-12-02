@@ -69,12 +69,12 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
   if(radial){
    angle=(angle%(math.pi*2)+math.pi*2)%(math.pi*2);
    final expected=[0.0,math.pi*2/3,math.pi*4/3];
-   if((angle-expected[cuts.length.clamp(0,2)]).abs()>.42){setState(()=>message='Следуй следующей пунктирной линии — так дольки будут равными.');return;}
+   if((angle-expected[cuts.length.clamp(0,2).toInt()]).abs()>.42){setState(()=>message='Следуй следующей пунктирной линии — так дольки будут равными.');return;}
   }else{
    angle=(angle%math.pi+math.pi)%math.pi;
    if(parts>2){
     final expected=List<double>.generate(requiredCuts,(i)=>i*math.pi*2/parts);
-    if((angle-expected[cuts.length.clamp(0,requiredCuts-1)]).abs()>.38){setState(()=>message='Совмести нож со следующей пунктирной линией.');return;}
+    if((angle-expected[cuts.length.clamp(0,requiredCuts-1).toInt()]).abs()>.38){setState(()=>message='Совмести нож со следующей пунктирной линией.');return;}
    }
   }
   setState((){cuts.add(angle);message=cuts.length>=requiredCuts?'Готово! Перетащи долю $fraction на тарелку.':'Отлично! Повтори движение по следующей пунктирной линии.';});
