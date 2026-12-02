@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class ClayCard extends StatelessWidget {
+class ClayCard extends StatefulWidget {
   const ClayCard({
     super.key,
     required this.child,
@@ -15,39 +15,55 @@ class ClayCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final highlight = Color.lerp(color, Colors.white, .18)!;
-    final shadow = Color.lerp(color, Colors.black, .18)!;
+  State<ClayCard> createState() => _ClayCardState();
+}
 
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [highlight, color],
+class _ClayCardState extends State<ClayCard> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final highlight = Color.lerp(widget.color, Colors.white, .24)!;
+    final shadow = Color.lerp(widget.color, Colors.black, .22)!;
+
+    return AnimatedScale(
+      scale: _pressed && widget.onTap != null ? .975 : 1,
+      duration: const Duration(milliseconds: 115),
+      curve: Curves.easeOutCubic,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [highlight, widget.color, Color.lerp(widget.color, Colors.black, .035)!],
+          ),
+          borderRadius: BorderRadius.circular(25),
+          border: Border.all(color: Colors.white.withOpacity(.88), width: 1.4),
+          boxShadow: [
+            BoxShadow(
+              color: shadow.withOpacity(_pressed ? .12 : .23),
+              blurRadius: _pressed ? 7 : 19,
+              offset: Offset(0, _pressed ? 3 : 9),
+            ),
+            BoxShadow(
+              color: Colors.white.withOpacity(.78),
+              blurRadius: 4,
+              offset: const Offset(0, -2),
+            ),
+          ],
         ),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.white.withOpacity(.78), width: 1.2),
-        boxShadow: [
-          BoxShadow(
-            color: shadow.withOpacity(.20),
-            blurRadius: 16,
-            offset: const Offset(0, 8),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(25),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(25),
+            onTap: widget.onTap,
+            onHighlightChanged: (value) {
+              if (mounted && _pressed != value) setState(() => _pressed = value);
+            },
+            child: Padding(padding: widget.padding, child: widget.child),
           ),
-          BoxShadow(
-            color: Colors.white.withOpacity(.72),
-            blurRadius: 3,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(24),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(24),
-          onTap: onTap,
-          child: Padding(padding: padding, child: child),
         ),
       ),
     );
