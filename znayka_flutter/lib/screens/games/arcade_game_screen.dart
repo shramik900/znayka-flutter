@@ -13,7 +13,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
  static const letters=['К','О','Т','М','А','С'];
  final selectedLetters=<String>[],commandsQueue=<String>[],ingredients=<String>[];
  late List<String> timeline;
- int score=0,level=1,robot=0; bool success=false;
+ int score=0,level=1,robot=0,protons=0,neutrons=0,electrons=0; bool success=false;
  @override void initState(){super.initState();timeline=List.of(shuffled);}
  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text(titles[widget.gameIndex],style:const TextStyle(fontWeight:FontWeight.w900)),actions:[Padding(padding:const EdgeInsets.only(right:14),child:Center(child:Text('⭐ '+score.toString(),style:const TextStyle(fontWeight:FontWeight.w900))))]),
  body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFFEAF5FF),Color(0xFFF9F1FF)])),child:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:Column(children:[
@@ -24,13 +24,59 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
  const SizedBox(height:12),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:_reset,icon:const Icon(Icons.refresh),label:const Text('Сначала'))),const SizedBox(width:10),Expanded(child:FilledButton.icon(onPressed:success?_next:null,icon:const Icon(Icons.arrow_forward),label:const Text('Дальше')))])
  ])))));
  Widget _playArea(){switch(widget.gameIndex){case 1:return _alchemy();case 2:return _parkour();case 3:return _timeMachine();default:return _robot();}}
- Widget _alchemy()=>Column(children:[
- const Text('Перетащи два реагента в котёл',style:TextStyle(fontSize:19,fontWeight:FontWeight.w900),textAlign:TextAlign.center),const SizedBox(height:15),
- Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[_reagent('🔴','Рубин'),_reagent('🔵','Сапфир'),_reagent('🟡','Солнце')]),const Spacer(),
- DragTarget<String>(onAcceptWithDetails:(d){setState(()=>ingredients.add(d.data));if(ingredients.length>=2){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Получилось! Ты настоящий алхимик!');}},
- builder:(ctx,candidates,rejected)=>AnimatedContainer(duration:const Duration(milliseconds:220),width:210,height:190,decoration:BoxDecoration(gradient:LinearGradient(colors:ingredients.length>=2?[const Color(0xFFB9EBD8),const Color(0xFF4BBF9A)]:[const Color(0xFFB4D9F5),const Color(0xFF397FC5)]),borderRadius:const BorderRadius.vertical(top:Radius.circular(60),bottom:Radius.circular(35)),border:Border.all(color:Colors.white,width:5),boxShadow:const[BoxShadow(color:Color(0x443B6592),blurRadius:18,offset:Offset(0,8))]),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Text(ingredients.isEmpty?'🫧':ingredients.join(' + '),style:const TextStyle(fontSize:27)),const Text('КОТЁЛ',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:20)),if(ingredients.length==1)const Text('Добавь ещё один!',style:TextStyle(color:Colors.white))]))),
- const Spacer(),const Text('Перетащи колбы в котёл 👆',style:TextStyle(fontWeight:FontWeight.w800,color:Colors.blueGrey))]);
- Widget _reagent(String emoji,String name)=>Draggable<String>(data:emoji,feedback:Material(color:Colors.transparent,child:Text(emoji,style:const TextStyle(fontSize:55))),child:Column(children:[Container(width:76,height:95,decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(22),border:Border.all(color:colors[1],width:3),boxShadow:const[BoxShadow(color:Color(0x22345A82),blurRadius:10,offset:Offset(0,5))]),child:Center(child:Text(emoji,style:const TextStyle(fontSize:42)))),Text(name,style:const TextStyle(fontWeight:FontWeight.w900))]));
+ Widget _alchemy(){
+  final targets=[
+   {'name':'Водород','symbol':'H','number':1,'p':1,'n':0,'e':1,'hint':'Самый лёгкий элемент. В ядре один протон.'},
+   {'name':'Гелий','symbol':'He','number':2,'p':2,'n':2,'e':2,'hint':'У гелия два протона и обычно два нейтрона.'},
+   {'name':'Литий','symbol':'Li','number':3,'p':3,'n':4,'e':3,'hint':'У лития три протона. Собери нейтральный атом.'},
+  ];
+  final t=targets[(level-1).clamp(0,targets.length-1)];
+  return Column(children:[
+   Text('Собери атом ${t['name']} (${t['symbol']})',style:const TextStyle(fontSize:20,fontWeight:FontWeight.w900),textAlign:TextAlign.center),
+   const SizedBox(height:5),
+   Text('Порядковый номер ${t['number']} • ${t['hint']}',style:const TextStyle(color:Colors.blueGrey,fontWeight:FontWeight.w700),textAlign:TextAlign.center),
+   const SizedBox(height:14),
+   Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[
+    _particle('＋','Протон','p',const Color(0xFFE95B68)),
+    _particle('●','Нейтрон','n',const Color(0xFF68758B)),
+    _particle('−','Электрон','e',const Color(0xFF348FE5)),
+   ]),
+   const SizedBox(height:12),
+   Expanded(child:Container(width:double.infinity,padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:Colors.white.withOpacity(.8),borderRadius:BorderRadius.circular(24),border:Border.all(color:Colors.white,width:2)),child:Column(children:[
+    const Text('МОДЕЛЬ АТОМА',style:TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF526783),letterSpacing:1)),
+    const SizedBox(height:10),
+    Expanded(child:Center(child:SizedBox(width:220,height:220,child:Stack(alignment:Alignment.center,children:[
+     Container(width:190,height:190,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:const Color(0xFF7CB9EF),width:2),boxShadow:const[BoxShadow(color:Color(0x223B8BD0),blurRadius:12)])),
+     Container(width:125,height:125,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:const Color(0xFF9BCDF2),width:2))),
+     DragTarget<String>(onAcceptWithDetails:(d){setState(()=>protons++);},builder:(ctx,candidates,rejected)=>Container(width:100,height:100,decoration:BoxDecoration(shape:BoxShape.circle,gradient:const RadialGradient(colors:[Color(0xFFFFE6B8),Color(0xFFFFC96B)]),border:Border.all(color:Colors.white,width:3),boxShadow:const[BoxShadow(color:Color(0x334D6688),blurRadius:12,offset:Offset(0,4))]),child:Center(child:Text('＋ $protons\n● $neutrons',textAlign:TextAlign.center,style:const TextStyle(fontWeight:FontWeight.w900,fontSize:17,color:Color(0xFF65451F)))))),
+     for(var i=0;i<electrons.clamp(0,8);i++)Transform.rotate(angle:(i*2*3.14159/8),child:Transform.translate(offset:const Offset(0,-95),child:Container(width:17,height:17,decoration:const BoxDecoration(color:Color(0xFF348FE5),shape:BoxShape.circle,boxShadow:[BoxShadow(color:Color(0x55348FE5),blurRadius:7)])))),
+     DragTarget<String>(onAcceptWithDetails:(d){setState(()=>electrons++);},builder:(ctx,candidates,rejected)=>const SizedBox(width:190,height:190)),
+    ])))),
+    Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[
+     _dropCounter('Ядро: протоны',protons,Color(0xFFE95B68), (v)=>setState(()=>protons=v)),
+     _dropCounter('Ядро: нейтроны',neutrons,Color(0xFF68758B), (v)=>setState(()=>neutrons=v)),
+     _dropCounter('Оболочка: e⁻',electrons,Color(0xFF348FE5), (v)=>setState(()=>electrons=v)),
+    ]),
+   ]))),
+   const SizedBox(height:12),
+   SizedBox(width:double.infinity,child:FilledButton.icon(onPressed:success?null:()=>_checkAtom(t),icon:const Icon(Icons.science),label:const Text('Проверить строение атома'))),
+   const SizedBox(height:5),
+   const Text('Подсказка: число протонов определяет химический элемент.',style:TextStyle(fontSize:12,color:Colors.blueGrey,fontWeight:FontWeight.w700),textAlign:TextAlign.center),
+  ]);
+ }
+ Widget _particle(String symbol,String name,String kind,Color color)=>Draggable<String>(
+  data:kind,feedback:Material(color:Colors.transparent,child:CircleAvatar(radius:27,backgroundColor:color,child:Text(symbol,style:const TextStyle(color:Colors.white,fontSize:24,fontWeight:FontWeight.w900)))),
+  child:Column(children:[CircleAvatar(radius:25,backgroundColor:color,child:Text(symbol,style:const TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900))),const SizedBox(height:4),Text(name,style:const TextStyle(fontSize:11,fontWeight:FontWeight.w900))]));
+ Widget _dropCounter(String label,int count,Color color,ValueChanged<int> update)=>Column(children:[
+  Text(label,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w800),textAlign:TextAlign.center),
+  const SizedBox(height:4),Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:5),decoration:BoxDecoration(color:color.withOpacity(.12),borderRadius:BorderRadius.circular(12)),child:Text(count.toString(),style:TextStyle(fontWeight:FontWeight.w900,fontSize:18,color:color))),
+  TextButton(onPressed:count==0?null:()=>update(count-1),child:const Text('− убрать',style:TextStyle(fontSize:10))),
+ ]);
+ void _checkAtom(Map<String,Object> target){
+  final ok=protons==target['p']&&neutrons==target['n']&&electrons==target['e'];
+  if(ok){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Верно! Ты собрал атом ${target['name']}!');}
+  else{ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Пока неверно. Нужно: протонов — ${target['p']}, нейтронов — ${target['n']}, электронов — ${target['e']}.')));}
+ }
  Widget _parkour()=>Column(children:[
  const Text('Собери слово «КОТ»',style:TextStyle(fontSize:20,fontWeight:FontWeight.w900)),const SizedBox(height:14),
  Container(height:130,width:double.infinity,decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF9CD9FF),Color(0xFFDBF4FF)]),borderRadius:BorderRadius.circular(25)),child:Stack(children:[Positioned(left:12,right:12,bottom:22,child:Container(height:18,decoration:BoxDecoration(color:const Color(0xFF3D9D59),borderRadius:BorderRadius.circular(12)))),Center(child:Text(selectedLetters.isEmpty?'🏃‍♂️':selectedLetters.join('  '),style:const TextStyle(fontSize:44,fontWeight:FontWeight.w900,color:Color(0xFF184D9B))))])),
@@ -46,6 +92,6 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
  Wrap(spacing:8,children:[for(final cmd in ['↑','↓','←','→'])FilledButton(onPressed:()=>setState(()=>commandsQueue.add(cmd)),child:Text(cmd,style:const TextStyle(fontSize:22)))]),
  const SizedBox(height:8),Text('Команды: '+(commandsQueue.isEmpty?'—':commandsQueue.join(' ')),style:const TextStyle(fontWeight:FontWeight.w900)),
  Row(children:[TextButton(onPressed:()=>setState(()=>commandsQueue.clear()),child:const Text('Очистить')),const Spacer(),FilledButton(onPressed:(){var pos=0;for(final cmd in commandsQueue){if(cmd=='↑')pos-=3;if(cmd=='↓')pos+=3;if(cmd=='←')pos--;if(cmd=='→')pos++;}pos=pos.clamp(0,8).toInt();setState(()=>robot=pos);if(pos==8){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Робот нашёл звезду!');}else{ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Робот не дошёл. Измени команды!')));}},child:const Text('Запустить ▶'))])]);
- void _reset(){setState((){success=false;ingredients.clear();selectedLetters.clear();commandsQueue.clear();timeline=List.of(shuffled);robot=0;});}
+ void _reset(){setState((){success=false;ingredients.clear();selectedLetters.clear();commandsQueue.clear();timeline=List.of(shuffled);robot=0;protons=0;neutrons=0;electrons=0;});}
  void _next(){setState((){success=false;level++;ingredients.clear();selectedLetters.clear();commandsQueue.clear();timeline=List.of(shuffled);robot=0;});}
 }
