@@ -128,11 +128,11 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
      )
    ]),
    const SizedBox(height:10),
-   Row(children:[
-    Expanded(child:OutlinedButton.icon(onPressed:success?null:()=>setState(()=>selectedLetters.clear()),icon:const Icon(Icons.refresh),label:const Text('Сбросить буквы'))),
-    const SizedBox(width:9),
-    Expanded(child:FilledButton.icon(onPressed:success?_next:null,icon:const Icon(Icons.flag_rounded),label:const Text('Дальше')))
-   ]),
+   Text(
+    success ? 'Слово собрано! Нажми «Дальше», чтобы продолжить.' : 'Собери слово, выбирая буквы по порядку.',
+    style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF536681)),
+    textAlign: TextAlign.center,
+   ),
   ]));
  }
  Widget _timeMachine()=>Column(children:[
