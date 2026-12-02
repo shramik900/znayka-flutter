@@ -123,7 +123,10 @@ void main() {
 
     expect(find.text('Половина пиццы — это какая дробь?'), findsOneWidget);
     await tester.tap(find.text('1/2').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Проверить ответ'), findsOneWidget);
     await tester.tap(find.text('Проверить ответ'));
+    await tester.pumpAndSettle();
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Целое разделили на 2 равные части'), findsOneWidget);
