@@ -46,6 +46,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
  static const targets=[2,3,4,6];
  int level=0,score=0,combo=0;
  final cuts=<double>[];
+ final trail=<Offset>[];
  Offset? start,last;
  bool done=false,wrong=false;
  String message='Проведи ножом через центр пиццы от края до края!';
@@ -86,7 +87,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
   setState((){done=true;score+=10+combo*5;combo++;message='Молодец! Ты собрал долю $fraction!';});
   VoiceManager.instance.speak('Молодец! Отличная работа!',character:VoiceCharacter.owl);
  }
- void reset(){cuts.clear();start=null;last=null;done=false;wrong=false;message='Проведи ножом через центр пиццы от края до края!';}
+ void reset(){cuts.clear();trail.clear();start=null;last=null;done=false;wrong=false;message='Проведи ножом через центр пиццы от края до края!';}
  void next(){
   if(level==targets.length-1){showDialog<void>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Пицца спасена! 🎉'),content:Text('Ты набрал $score очков. Отличная работа!'),actions:[
    FilledButton(onPressed:(){Navigator.pop(ctx);Navigator.pop(context);},child:const Text('В игры')),
@@ -106,8 +107,8 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
      const SizedBox(height:12),Text('Раздели пиццу на $parts равные части',textAlign:TextAlign.center,style:const TextStyle(fontSize:19,fontWeight:FontWeight.w900)),
      const SizedBox(height:5),Text(message,key:const ValueKey('fraction-game-message'),textAlign:TextAlign.center,style:TextStyle(fontSize:13,color:wrong?Colors.red:const Color(0xFF536681),fontWeight:FontWeight.w700)),
      const SizedBox(height:8),
-     Center(child:GestureDetector(key:const ValueKey('fraction-slice-surface'),onPanStart:(d){start=d.localPosition;last=d.localPosition;},onPanUpdate:(d)=>last=d.localPosition,onPanEnd:(d)=>finishCut(Size(side,side)),
-      child:SizedBox(width:side,height:side,child:CustomPaint(painter:PizzaPainter(cuts:cuts,done:done,parts:parts))))),
+     Center(child:GestureDetector(key:const ValueKey('fraction-slice-surface'),onPanStart:(d){setState((){start=d.localPosition;last=d.localPosition;trail..clear()..add(d.localPosition);});},onPanUpdate:(d){setState((){last=d.localPosition;trail.add(d.localPosition);if(trail.length>28)trail.removeAt(0);});},onPanEnd:(d){finishCut(Size(side,side));setState(()=>trail.clear());},
+      child:SizedBox(width:side,height:side,child:CustomPaint(painter:PizzaPainter(cuts:cuts,done:done,parts:parts,trail:trail))))),
      const Spacer(),
      Row(children:[
       Expanded(child:Draggable<String>(key:const ValueKey('fraction-token'),data:fraction,maxSimultaneousDrags:done||cuts.length<requiredCuts?0:1,
@@ -134,7 +135,7 @@ class FractionToken extends StatelessWidget {
 }
 
 class PizzaPainter extends CustomPainter {
- const PizzaPainter({required this.cuts,required this.done,required this.parts});final List<double> cuts;final bool done;final int parts;
+ const PizzaPainter({required this.cuts,required this.done,required this.parts,required this.trail});final List<double> cuts;final bool done;final int parts;final List<Offset> trail;
  @override void paint(Canvas canvas,Size size){
   final c=Offset(size.width/2,size.height/2),r=size.shortestSide*.43,rect=Rect.fromCircle(center:c,radius:r);
   canvas.drawCircle(c.translate(0,8),r+5,Paint()..color=const Color(0x333C4E68)..maskFilter=const MaskFilter.blur(BlurStyle.normal,12));
@@ -157,8 +158,17 @@ class PizzaPainter extends CustomPainter {
    canvas.drawLine(from,to,cutPaint);
    canvas.drawLine(from,to,Paint()..color=const Color(0xFF9A5A2D)..strokeWidth=1.5);
   }
+  if(trail.length>1){
+   final path=Path()..moveTo(trail.first.dx,trail.first.dy);
+   for(final point in trail.skip(1)){path.lineTo(point.dx,point.dy);}
+   canvas.drawPath(path,Paint()..color=const Color(0x66FF8A28)..style=PaintingStyle.stroke..strokeWidth=13..strokeCap=StrokeCap.round..maskFilter=const MaskFilter.blur(BlurStyle.normal,7));
+   canvas.drawPath(path,Paint()..color=const Color(0xFFFFF4C7)..style=PaintingStyle.stroke..strokeWidth=4..strokeCap=StrokeCap.round);
+   final tip=trail.last;
+   canvas.drawCircle(tip,7,Paint()..color=const Color(0xFFFFB33F)..maskFilter=const MaskFilter.blur(BlurStyle.normal,5));
+   canvas.drawCircle(tip,3,Paint()..color=Colors.white);
+  }
   canvas.drawCircle(c,r,Paint()..style=PaintingStyle.stroke..strokeWidth=3..color=const Color(0xFFB66D32));
  }
  void _dashed(Canvas canvas,Offset a,Offset b,Paint paint){final delta=b-a;final count=(delta.distance/10).floor();for(var i=0;i<count;i+=2){final p1=a+delta*(i/count);final p2=a+delta*(math.min(i+1,count)/count);canvas.drawLine(p1,p2,paint);}}
- @override bool shouldRepaint(covariant PizzaPainter old)=>old.cuts.length!=cuts.length||old.done!=done||old.parts!=parts;
+ @override bool shouldRepaint(covariant PizzaPainter old)=>old.cuts.length!=cuts.length||old.done!=done||old.parts!=parts||old.trail.length!=trail.length||(!trail.isEmpty&&old.trail.isNotEmpty&&old.trail.last!=trail.last);
 }
