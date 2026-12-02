@@ -16,7 +16,7 @@ class GamesScreen extends StatelessWidget {
    ('Код Робота','Программируй маршрут робота','game_robot.svg',Color(0xFF36AFC0)),
   ];
   return ListView(padding:const EdgeInsets.all(16),children:[
-   ClayCard(color:const Color(0xFF287FC4),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+   ClayCard(color:const Color(0xFF287FC4),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     SizedBox(width:58,height:58,child:SvgPicture.asset('assets/images/game_robot.svg')),SizedBox(height:8),
     Text('Большая игровая площадка',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900)),
     Text('Все пять приключений открыты! Играй, экспериментируй и собирай звёзды.',style:TextStyle(color:Colors.white)),
