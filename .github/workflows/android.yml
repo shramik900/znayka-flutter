@@ -1,8 +1,13 @@
 name: Build Znayka Android APK
+
 on:
   push:
     branches: [main, develop, 'feature/**']
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,21 +16,75 @@ jobs:
         working-directory: znayka_flutter
     steps:
       - uses: actions/checkout@v4
+
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.znaika --project-name znayka .
+
       - name: Install dependencies
         run: flutter pub get
+
       - name: Analyze
+        id: analyze
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
       - name: Test
-        run: flutter test
+        id: tests
+        continue-on-error: true
+        run: flutter test --reporter expanded
+
+      # Build even when widget tests fail, so a testable APK is still available.
       - name: Build debug APK
+        id: build_apk
         run: flutter build apk --debug
-      - uses: actions/upload-artifact@v4
+
+      - name: Upload debug APK
+        if: always() && steps.build_apk.outcome == 'success'
+        uses: actions/upload-artifact@v4
         with:
-          name: znayka-debug-apk
+          name: znayka-debug-apk-${{ steps.tests.outcome }}
           path: znayka_flutter/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Write CI report
+        if: always()
+        working-directory: .
+        env:
+          ANALYZE_RESULT: ${{ steps.analyze.outcome }}
+          TEST_RESULT: ${{ steps.tests.outcome }}
+          BUILD_RESULT: ${{ steps.build_apk.outcome }}
+        run: |
+          {
+            echo "## Знайка — результат автоматической проверки"
+            echo ""
+            echo "| Этап | Результат |"
+            echo "|---|---|"
+            echo "| Анализ Flutter | ${ANALYZE_RESULT} |"
+            echo "| Тесты | ${TEST_RESULT} |"
+            echo "| Сборка APK | ${BUILD_RESULT} |"
+            echo ""
+            if [ "${TEST_RESULT}" = "success" ] && [ "${BUILD_RESULT}" = "success" ]; then
+              echo "Все проверки и сборка прошли успешно."
+            elif [ "${BUILD_RESULT}" = "success" ]; then
+              echo "APK собран, но тесты не пройдены. Перед релизом нужно исправить ошибки."
+            else
+              echo "Сборка APK не завершилась. Смотри журнал шага Build debug APK."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail workflow when tests or build fail
+        if: always()
+        working-directory: .
+        env:
+          TEST_RESULT: ${{ steps.tests.outcome }}
+          BUILD_RESULT: ${{ steps.build_apk.outcome }}
+        run: |
+          if [ "${TEST_RESULT}" != "success" ] || [ "${BUILD_RESULT}" != "success" ]; then
+            echo "Проверки не пройдены: тесты=${TEST_RESULT}, APK=${BUILD_RESULT}"
+            exit 1
+          fi
