@@ -118,3 +118,126 @@ linter:
 
 ===== FILE: znayka_flutter/assets/images/game_time.svg =====
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#d5c7ff"/><stop offset="1" stop-color="#7860d9"/></linearGradient><filter id="s"><feGaussianBlur stdDeviation="3"/></filter></defs><ellipse cx="60" cy="105" rx="36" ry="7" fill="#382a80" opacity=".2" filter="url(#s)"/><circle cx="60" cy="60" r="43" fill="url(#g)" stroke="#fff" stroke-width="6"/><circle cx="60" cy="60" r="32" fill="#f7f5ff" stroke="#6048bd" stroke-width="3"/><path d="M60 34V61L79 72" fill="none" stroke="#5d4bc2" stroke-width="7" stroke-linecap="round"/><g fill="#ffcf4c" stroke="#d99520" stroke-width="2"><path d="m60 9 6 13-6 7-6-7Z"/><circle cx="93" cy="31" r="7"/><circle cx="27" cy="31" r="7"/></g></svg>
+
+===== FILE: znayka_flutter/assets/images/hero_mascot.svg =====
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#55baff"/><stop offset="1" stop-color="#d8efff"/></linearGradient><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#42aaff"/><stop offset="1" stop-color="#0754bf"/></linearGradient><linearGradient id="white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9ccfff"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe98b"/><stop offset="1" stop-color="#e99a16"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter></defs><rect width="760" height="360" rx="32" fill="url(#sky)"/><circle cx="95" cy="68" r="36" fill="#fff" opacity=".6"/><circle cx="420" cy="50" r="25" fill="#fff" opacity=".55"/><path d="M470 278 520 175 555 224 592 132 660 278Z" fill="#86c98b"/><g fill="#e7f2ff" stroke="#8ab5e8" stroke-width="4"><path d="M558 222V113h34V79h25v34h34v109Z"/><path d="M544 140 605 78 666 140Z"/><path d="M617 78V38h13v40Z"/></g><g fill="#5b9cdd"><rect x="574" y="150" width="17" height="29" rx="8"/><rect x="622" y="150" width="17" height="29" rx="8"/></g><ellipse cx="225" cy="323" rx="180" ry="20" fill="#3676b7" opacity=".24" filter="url(#shadow)"/><g transform="translate(95 28)"><path d="M82 150Q32 162 25 245L44 300H238L226 210Q216 160 167 148Z" fill="url(#blue)" stroke="#164f9a" stroke-width="7"/><path d="M86 154 122 199 161 154" fill="#fff" opacity=".2"/><path d="M99 201 138 201 145 289 91 289Z" fill="#fff" opacity=".93"/><text x="118" y="267" font-family="Arial" font-size="54" font-weight="900" fill="#1673d1">3</text><path d="M70 43Q82 3 140 5Q197 8 202 63L189 132Q173 166 130 164Q76 157 61 111Z" fill="#f3b17e" stroke="#9e5537" stroke-width="5"/><path d="M61 74Q28 28 82 8Q134 -24 182 9Q221 34 197 79L182 49Q143 62 100 39L79 72Z" fill="#6a351f"/><path d="M79 19Q116 -10 153 13L123 31Z" fill="#a95b31"/><ellipse cx="101" cy="88" rx="14" ry="19" fill="#fff"/><ellipse cx="158" cy="88" rx="14" ry="19" fill="#fff"/><ellipse cx="105" cy="91" rx="7" ry="11" fill="#38251f"/><ellipse cx="155" cy="91" rx="7" ry="11" fill="#38251f"/><path d="M111 126Q135 145 162 124" fill="none" stroke="#a83c36" stroke-width="6" stroke-linecap="round"/><path d="M35 173Q4 147 12 114Q17 98 32 111L65 148" fill="#f3b17e" stroke="#9e5537" stroke-width="5"/><path d="M21 112Q7 91 22 82Q38 77 44 99L55 120" fill="#f3b17e" stroke="#9e5537" stroke-width="5"/></g><g transform="translate(345 116)"><ellipse cx="83" cy="206" rx="78" ry="13" fill="#2f71ad" opacity=".25"/><path d="M28 105Q15 52 47 30Q83 5 120 31Q153 57 138 112L128 192Q81 221 36 190Z" fill="url(#white)" stroke="#4285c5" stroke-width="5"/><circle cx="82" cy="83" r="66" fill="url(#white)" stroke="#387cc1" stroke-width="6"/><rect x="33" y="45" width="98" height="77" rx="29" fill="#0c2456"/><path d="M52 78Q65 58 76 78M91 78Q104 58 116 78" fill="none" stroke="#29e6ff" stroke-width="8" stroke-linecap="round"/><path d="M65 98Q83 111 101 98" fill="none" stroke="#29e6ff" stroke-width="5" stroke-linecap="round"/><circle cx="13" cy="80" r="18" fill="#3c8ed8"/><circle cx="151" cy="80" r="18" fill="#3c8ed8"/><path d="M42 180 13 206M124 180 153 206" stroke="#3b7fc1" stroke-width="15" stroke-linecap="round"/></g><g transform="translate(20 10)"><path d="M61 20 112 4 164 20 112 39Z" fill="url(#blue)" stroke="#0a4e9e" stroke-width="4"/><path d="M79 25V55Q112 73 145 55V25" fill="#e8f4ff" stroke="#0a4e9e" stroke-width="4"/><path d="M163 20V59" stroke="#e9a323" stroke-width="5"/><circle cx="163" cy="64" r="7" fill="url(#gold)"/></g></svg>
+
+===== FILE: znayka_flutter/assets/images/owl_teacher.svg =====
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 240"><defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#a7dfff"/><stop offset="1" stop-color="#347bc8"/></linearGradient><linearGradient id="f" x2="0" y2="1"><stop stop-color="#c88a50"/><stop offset="1" stop-color="#75401f"/></linearGradient></defs><ellipse cx="110" cy="221" rx="73" ry="10" fill="#294e80" opacity=".2"/><path d="M44 89 32 18 82 48Q110 32 138 48L188 18 176 91Q203 162 155 201H65Q17 162 44 89Z" fill="url(#f)" stroke="#60391f" stroke-width="5"/><path d="M56 100Q110 55 164 100Q185 157 145 187H75Q35 157 56 100Z" fill="#f5d6a5"/><circle cx="82" cy="112" r="27" fill="#fff"/><circle cx="138" cy="112" r="27" fill="#fff"/><circle cx="86" cy="114" r="12" fill="#26324e"/><circle cx="134" cy="114" r="12" fill="#26324e"/><path d="m110 129-16 17h32Z" fill="#f0a52e"/><path d="M66 166Q110 187 154 166" fill="none" stroke="#9c6137" stroke-width="5"/><path d="M43 32 177 32 159 14 110 3 61 14Z" fill="#2675d1" stroke="#154d99" stroke-width="4"/><path d="M88 17 110 7 132 17 110 28Z" fill="#f9c84e"/><path d="M54 175 34 203 89 211 110 190 131 211 186 203 166 175Z" fill="url(#b)" stroke="#2863a0" stroke-width="4"/><path d="M64 183 110 202 156 183 151 226H69Z" fill="#275b9e"/><path d="M78 187 110 205 142 187" fill="none" stroke="#fff" stroke-width="4"/></svg>
+
+===== FILE: znayka_flutter/lib/app/znayka_app.dart =====
+import 'package:flutter/material.dart';
+import '../core/theme/app_theme.dart';
+import '../screens/home/home_screen.dart';
+
+class ZnaykaApp extends StatelessWidget {
+  const ZnaykaApp({super.key});
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    title: 'Знайка', debugShowCheckedModeBanner: false,
+    theme: AppTheme.light, home: const HomeScreen(),
+  );
+}
+
+
+===== FILE: znayka_flutter/lib/core/services/save_manager.dart =====
+import 'package:shared_preferences/shared_preferences.dart';
+
+class SaveManager {
+  SaveManager._();
+
+  static final instance = SaveManager._();
+  late SharedPreferences _prefs;
+
+  Future<void> init() async {
+    _prefs = await SharedPreferences.getInstance();
+  }
+
+  int get schoolClass => _prefs.getInt('school_class') ?? 7;
+
+  Future<void> setSchoolClass(int value) async {
+    await _prefs.setInt('school_class', value);
+  }
+
+  int get stars => _prefs.getInt('stars') ?? 0;
+
+  Future<void> addStars(int value) async {
+    await _prefs.setInt('stars', stars + value);
+  }
+
+  List<String> get mistakes => _prefs.getStringList('mistakes') ?? <String>[];
+
+  Future<void> addMistake(String value) async {
+    final items = mistakes..remove(value)..insert(0, value);
+    await _prefs.setStringList('mistakes', items.take(100).toList());
+  }
+
+  Future<void> removeMistake(String value) async {
+    final items = mistakes..remove(value);
+    await _prefs.setStringList('mistakes', items);
+  }
+
+  bool get voiceEnabled => _prefs.getBool('voice_enabled') ?? true;
+
+  Future<void> setVoiceEnabled(bool value) async {
+    await _prefs.setBool('voice_enabled', value);
+  }
+
+  String get curriculum => _prefs.getString('curriculum') ?? 'Русская программа';
+
+  Future<void> setCurriculum(String value) async {
+    await _prefs.setString('curriculum', value);
+  }
+}
+
+
+===== FILE: znayka_flutter/lib/core/services/voice_manager.dart =====
+import 'package:flutter_tts/flutter_tts.dart';
+import 'save_manager.dart';
+
+enum VoiceCharacter { helper, owl }
+
+class VoiceManager {
+  VoiceManager._();
+
+  static final instance = VoiceManager._();
+  final FlutterTts _tts = FlutterTts();
+
+  Future<void> speak(
+    String text, {
+    VoiceCharacter character = VoiceCharacter.helper,
+  }) async {
+    if (!SaveManager.instance.voiceEnabled) return;
+    await _tts.setLanguage('ru-RU');
+    await _tts.setSpeechRate(character == VoiceCharacter.owl ? 0.43 : 0.52);
+    await _tts.setPitch(character == VoiceCharacter.owl ? 0.92 : 1.12);
+    await _tts.stop();
+    await _tts.speak(text);
+  }
+
+  Future<void> stop() async {
+    await _tts.stop();
+  }
+}
+
+
+===== FILE: znayka_flutter/lib/core/theme/app_theme.dart =====
+import 'package:flutter/material.dart';
+
+class AppTheme {
+  static const navy = Color(0xFF24365B);
+  static const blue = Color(0xFF5C9EFF);
+  static const sky = Color(0xFFEAF4FF);
+  static const ink = Color(0xFF263653);
+  static ThemeData get light => ThemeData(
+    useMaterial3: true, scaffoldBackgroundColor: const Color(0xFFF5F9FF),
+    colorScheme: ColorScheme.fromSeed(seedColor: blue, brightness: Brightness.light),
+    textTheme: const TextTheme(
+      headlineMedium: TextStyle(fontWeight: FontWeight.w900, color: ink),
+      titleLarge: TextStyle(fontWeight: FontWeight.w800, color: ink),
+      bodyMedium: TextStyle(color: ink, height: 1.4),
+    ), cardTheme: CardThemeData(color: Colors.white, elevation: 3,
+      shadowColor: const Color(0x1C315B91), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24))),
+  );
+}
+
