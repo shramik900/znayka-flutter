@@ -148,7 +148,14 @@ class PizzaPainter extends CustomPainter {
    else{_dashed(canvas,c-v*r*.96,c+v*r*.96,guidePaint);}
   }
   for(var i=0;i<9;i++){final a=i*math.pi*2/9,p=c+Offset(math.cos(a),math.sin(a))*r*.56;canvas.drawCircle(p,r*.065,Paint()..color=const Color(0xFFC94F43));canvas.drawCircle(p.translate(-2,-2),r*.018,Paint()..color=const Color(0xFFFFD9A2));}
-  for(final a in cuts){final v=Offset(math.cos(a),math.sin(a));final cutPaint=Paint()..color=(done?const Color(0xFF39A96B):Colors.white)..strokeWidth=5..strokeCap=StrokeCap.round;canvas.drawLine(c-v*r,c+v*r,cutPaint);canvas.drawLine(c-v*r,c+v*r,Paint()..color=const Color(0xFF9A5A2D)..strokeWidth=1.5);}
+  for(final a in cuts){
+   final v=Offset(math.cos(a),math.sin(a));
+   final from=parts==3?c:c-v*r;
+   final to=c+v*r;
+   final cutPaint=Paint()..color=(done?const Color(0xFF39A96B):Colors.white)..strokeWidth=5..strokeCap=StrokeCap.round;
+   canvas.drawLine(from,to,cutPaint);
+   canvas.drawLine(from,to,Paint()..color=const Color(0xFF9A5A2D)..strokeWidth=1.5);
+  }
   canvas.drawCircle(c,r,Paint()..style=PaintingStyle.stroke..strokeWidth=3..color=const Color(0xFFB66D32));
  }
  void _dashed(Canvas canvas,Offset a,Offset b,Paint paint){final delta=b-a;final count=(delta.distance/10).floor();for(var i=0;i<count;i+=2){final p1=a+delta*(i/count);final p2=a+delta*(math.min(i+1,count)/count);canvas.drawLine(p1,p2,paint);}}
