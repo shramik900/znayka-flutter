@@ -2,34 +2,36 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
+import 'arcade_game_screen.dart';
 
 class GamesScreen extends StatelessWidget {
  const GamesScreen({super.key});
  @override Widget build(BuildContext context) {
-  final games=<(String,String,IconData,Color,bool)>[
-   ('Дробный Слайсер','Разрезай пиццу и собирай доли',Icons.pie_chart_rounded,Color(0xFF368EE8),true),
-   ('Алхимик Элементов','Смешивай реагенты в лаборатории',Icons.science_rounded,Color(0xFF48B98A),false),
-   ('Словесный Паркур','Беги, прыгай и собирай слова',Icons.directions_run_rounded,Color(0xFFFF9B45),false),
-   ('Машина Времени','Собирай события на шкале времени',Icons.history_edu_rounded,Color(0xFF9278DE),false),
-   ('Код Робота','Строй алгоритмы и маршруты',Icons.smart_toy_rounded,Color(0xFF36AFC0),false),
+  final games=< (String,String,IconData,Color) >[
+   ('Дробный Слайсер','Разрезай пиццу и собирай доли',Icons.pie_chart_rounded,Color(0xFF368EE8)),
+   ('Алхимик Элементов','Смешивай реагенты в лаборатории',Icons.science_rounded,Color(0xFF48B98A)),
+   ('Словесный Паркур','Беги и собирай буквы',Icons.directions_run_rounded,Color(0xFFFF9B45)),
+   ('Машина Времени','Собирай события на шкале времени',Icons.history_edu_rounded,Color(0xFF9278DE)),
+   ('Код Робота','Программируй маршрут робота',Icons.smart_toy_rounded,Color(0xFF36AFC0)),
   ];
   return ListView(padding:const EdgeInsets.all(16),children:[
    ClayCard(color:const Color(0xFF287FC4),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Icon(Icons.sports_esports_rounded,color:Colors.white,size:42),SizedBox(height:8),
     Text('Большая игровая площадка',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900)),
-    Text('Двигайся, экспериментируй и зарабатывай звёзды!',style:TextStyle(color:Colors.white)),
+    Text('Все пять приключений открыты! Играй, экспериментируй и собирай звёзды.',style:TextStyle(color:Colors.white)),
    ])),
    const SizedBox(height:18),const Text('ВЫБИРАЙ ПРИКЛЮЧЕНИЕ',style:TextStyle(fontSize:19,fontWeight:FontWeight.w900)),
    const SizedBox(height:12),
-   for(final g in games) Padding(padding:const EdgeInsets.only(bottom:13),child:ClayCard(color:g.$4,onTap:(){
-    if(g.$5){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const FractionGameScreen()));}
-    else{ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Эта аркада появится в следующем обновлении.')));}
+   for(var i=0;i<games.length;i++) Padding(padding:const EdgeInsets.only(bottom:13),child:ClayCard(color:games[i].$4,onTap:(){
+    if(i==0){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const FractionGameScreen()));}
+    else{Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>ArcadeGameScreen(gameIndex:i)));}
    },child:Row(children:[
-    Container(width:56,height:56,decoration:BoxDecoration(color:Colors.white.withOpacity(.22),borderRadius:BorderRadius.circular(18),border:Border.all(color:Colors.white70)),child:Icon(g.$3,color:Colors.white,size:32)),
+    Container(width:62,height:62,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(19),border:Border.all(color:Colors.white70,width:1.5)),child:Icon(games[i].$3,color:Colors.white,size:36)),
     const SizedBox(width:13),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-     Text(g.$1,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:17)),
-     Text(g.$2,style:const TextStyle(color:Colors.white,fontSize:12)),
-    ])),Icon(g.$5?Icons.play_circle_fill_rounded:Icons.lock_rounded,color:Colors.white,size:29),
+     Text(games[i].$1,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:17)),
+     Text(games[i].$2,style:const TextStyle(color:Colors.white,fontSize:12)),
+     const SizedBox(height:5),const Text('Карта уровней • звёзды • награды',style:TextStyle(color:Colors.white70,fontSize:10,fontWeight:FontWeight.w700)),
+    ])),const Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:32),
    ]))),
   ]);
  }
