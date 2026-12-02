@@ -227,5 +227,30 @@ void main() {
     }
     expect(find.text('Дальше'), findsOneWidget);
   });
+
+  testWidgets('olympiad subject opens interactive practice and checks answers', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Олимпиады').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Эверест'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ActionChip, 'Математика'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('учебная тренировка'), findsOneWidget);
+    expect(find.text('Найди закономерность: 2, 6, 12, 20, 30, …'), findsOneWidget);
+    await tester.tap(find.text('42'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Проверить ответ'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Верно!'), findsOneWidget);
+    expect(find.textContaining('верно: 1'), findsOneWidget);
+    await tester.tap(find.text('Следующее задание'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('периметр 30 см'), findsOneWidget);
+  });
+
 }
 
