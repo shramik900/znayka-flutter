@@ -235,10 +235,12 @@ void main() {
 
     await tester.tap(find.text('Эверест'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ActionChip, 'Математика'));
+    final mathChip = find.widgetWithText(ActionChip, 'Математика');
+    await tester.ensureVisible(mathChip);
+    await tester.tap(mathChip);
     await tester.pumpAndSettle();
 
-    expect(find.text('учебная тренировка'), findsOneWidget);
+    expect(find.textContaining('учебная тренировка'), findsOneWidget);
     expect(find.text('Найди закономерность: 2, 6, 12, 20, 30, …'), findsOneWidget);
     await tester.tap(find.text('42'));
     await tester.pumpAndSettle();
@@ -260,9 +262,12 @@ void main() {
 
     await tester.tap(find.text('Эверест'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ActionChip, 'История'));
+    final historyChip = find.widgetWithText(ActionChip, 'История');
+    await tester.ensureVisible(historyChip);
+    await tester.tap(historyChip);
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Шёлковый путь'));
     await tester.tap(find.text('Шёлковый путь'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Проверить ответ'));
@@ -270,6 +275,7 @@ void main() {
     await tester.tap(find.text('Следующее задание'));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('988'));
     await tester.tap(find.text('988'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Проверить ответ'));
@@ -278,6 +284,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('вече'), findsOneWidget);
+    await tester.ensureVisible(find.text('вече'));
     await tester.tap(find.text('вече'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Проверить ответ'));
