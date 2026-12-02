@@ -103,7 +103,7 @@ class _HomeScreenState extends State<HomeScreen>{
    const Text('Привет, друг!',style:TextStyle(fontSize:16,fontWeight:FontWeight.w900,color:Color(0xFF102E65))),
    Text('Учись, развивайся и побеждай! • '+_class.toString()+' класс',style:const TextStyle(fontWeight:FontWeight.w700,color:Color(0xFF183B70),fontSize:10))
   ]))),
-  Positioned(right:8,top:9,child:Column(children:[_stat('⭐','Твой прогресс',(SaveManager.instance.stars%100).toString()+'%'),const SizedBox(height:6),_stat('🏆','Твой рейтинг','#'+(SaveManager.instance.stars+1245).toString())])),
+  Positioned(right:8,top:9,child:Column(children:[_stat('⭐','Накоплено звёзд',SaveManager.instance.stars.toString()),const SizedBox(height:6),_stat('🎓','Твой класс','$_class класс')])),
   Positioned(left:8,bottom:5,child:IconButton(onPressed:()=>VoiceManager.instance.speak('Привет, друг! Учись, развивайся и побеждай!'),icon:const Icon(Icons.volume_up,color:Colors.white)))
  ])));
  Widget _stat(String icon,String title,String value)=>Container(width:120,padding:const EdgeInsets.all(7),decoration:BoxDecoration(color:Colors.white.withOpacity(.93),borderRadius:BorderRadius.circular(16),boxShadow:const[BoxShadow(color:Color(0x223A5F94),blurRadius:8,offset:Offset(0,3))]),child:Row(children:[Text(icon,style:const TextStyle(fontSize:19)),const SizedBox(width:4),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:9,fontWeight:FontWeight.w800)),Text(value,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w900))]))]));
