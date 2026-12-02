@@ -42,28 +42,46 @@ class FractionGameScreen extends StatefulWidget {
  @override State<FractionGameScreen> createState()=>_FractionGameScreenState();
 }
 class _FractionGameScreenState extends State<FractionGameScreen> {
- static const targets=[2,4];
+ static const targets=[2,3,4,6];
  int level=0,score=0,combo=0;
  final cuts=<double>[];
  Offset? start,last;
  bool done=false,wrong=false;
  String message='Проведи ножом через центр пиццы от края до края!';
  int get parts=>targets[level];
- String get fraction=>parts==2?'1/2':'1/4';
+ String get fraction=>'1/$parts';
+ int get requiredCuts=>parts==2?1:parts==3?3:parts~/2;
 
  void finishCut(Size size){
   if(done||start==null||last==null)return;
-  final c=Offset(size.width/2,size.height/2),r=size.shortestSide*.43;
-  final a=start!-c,b=last!-c,m=Offset((start!.dx+last!.dx)/2,(start!.dy+last!.dy)/2);
-  if((m-c).distance>r*.18||a.distance<r*.68||b.distance<r*.68){setState(()=>message='Проведи линию через самый центр пиццы.');return;}
-  final angle=math.atan2(a.dy,a.dx);
-  for(final old in cuts){final d=(angle-old).abs()%math.pi;if(math.min(d,math.pi-d)<.24){setState(()=>message='Этот разрез уже есть. Попробуй другой!');return;}}
-  if(parts==4&&cuts.isNotEmpty){final d=(angle-cuts.first).abs()%math.pi;if((d-math.pi/2).abs()>.28){setState(()=>message='Второй разрез должен пересечь первый под прямым углом.');return;}}
-  setState((){cuts.add(angle);message=cuts.length>=parts~/2?'Отлично! Перетащи долю $fraction на тарелку.':'Хороший разрез! Сделай ещё один под прямым углом.';});
-  if(cuts.length>=parts~/2)VoiceManager.instance.speak('Отлично! Пицца разрезана. Найди одну долю.',character:VoiceCharacter.owl);
+  final center=Offset(size.width/2,size.height/2),radius=size.shortestSide*.43;
+  final a=start!-center,b=last!-center,mid=Offset((start!.dx+last!.dx)/2,(start!.dy+last!.dy)/2);
+  if((mid-center).distance>radius*.2){setState(()=>message='Смотри на пунктир: веди нож через центр пиццы.');return;}
+  final radial=parts==3;
+  if(radial){
+   final endpoint=a.distance>b.distance?a:b;
+   final near=a.distance<b.distance?a:b;
+   if(endpoint.distance<radius*.68||near.distance>radius*.28){setState(()=>message='Для трёх долек веди нож от центра к краю.');return;}
+  }else if(a.distance<radius*.68||b.distance<radius*.68){
+   setState(()=>message='Проведи разрез от края до края через центр.');return;
+  }
+  var angle=math.atan2((radial?(a.distance>b.distance?a:b):a).dy,(radial?(a.distance>b.distance?a:b):a).dx);
+  if(radial){
+   angle=(angle%(math.pi*2)+math.pi*2)%(math.pi*2);
+   final expected=[0.0,math.pi*2/3,math.pi*4/3];
+   if((angle-expected[cuts.length.clamp(0,2)]).abs()>.42){setState(()=>message='Следуй следующей пунктирной линии — так дольки будут равными.');return;}
+  }else{
+   angle=(angle%math.pi+math.pi)%math.pi;
+   if(parts>2){
+    final expected=List<double>.generate(requiredCuts,(i)=>i*math.pi/parts);
+    if((angle-expected[cuts.length.clamp(0,requiredCuts-1)]).abs()>.38){setState(()=>message='Совмести нож со следующей пунктирной линией.');return;}
+   }
+  }
+  setState((){cuts.add(angle);message=cuts.length>=requiredCuts?'Готово! Перетащи долю $fraction на тарелку.':'Отлично! Повтори движение по следующей пунктирной линии.';});
+  if(cuts.length>=requiredCuts)VoiceManager.instance.speak('Отлично! Пицца разделена. Перетащи одну долю на тарелку.',character:VoiceCharacter.owl);
  }
  void drop(String value){
-  if(value!=fraction||cuts.length<parts~/2||done){setState((){wrong=true;message='Почти! Сначала сделай нужные равные части.';});Future<void>.delayed(const Duration(milliseconds:600),(){if(mounted)setState(()=>wrong=false);});return;}
+  if(value!=fraction||cuts.length<requiredCuts||done){setState((){wrong=true;message='Почти! Сначала сделай нужные равные части.';});Future<void>.delayed(const Duration(milliseconds:600),(){if(mounted)setState(()=>wrong=false);});return;}
   setState((){done=true;score+=10+combo*5;combo++;message='Молодец! Ты собрал долю $fraction!';});
   VoiceManager.instance.speak('Молодец! Отличная работа!',character:VoiceCharacter.owl);
  }
@@ -87,8 +105,8 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
      const SizedBox(height:12),Text('Раздели пиццу на $parts равные части',textAlign:TextAlign.center,style:const TextStyle(fontSize:19,fontWeight:FontWeight.w900)),
      const SizedBox(height:5),Text(message,key:const ValueKey('fraction-game-message'),textAlign:TextAlign.center,style:TextStyle(fontSize:13,color:wrong?Colors.red:const Color(0xFF536681),fontWeight:FontWeight.w700)),
      const SizedBox(height:8),
-     Center(child:GestureDetector(key:const ValueKey('fraction-slice-surface'),onPanStart:(d)=>start=d.localPosition,onPanUpdate:(d)=>last=d.localPosition,onPanEnd:(d)=>finishCut(Size(side,side)),
-      child:SizedBox(width:side,height:side,child:CustomPaint(painter:PizzaPainter(cuts:cuts,done:done))))),
+     Center(child:GestureDetector(key:const ValueKey('fraction-slice-surface'),onPanStart:(d){start=d.localPosition;last=d.localPosition;},onPanUpdate:(d)=>last=d.localPosition,onPanEnd:(d)=>finishCut(Size(side,side)),
+      child:SizedBox(width:side,height:side,child:CustomPaint(painter:PizzaPainter(cuts:cuts,done:done,parts:parts))))),
      const Spacer(),
      Row(children:[
       Expanded(child:Draggable<String>(key:const ValueKey('fraction-token'),data:fraction,maxSimultaneousDrags:done||cuts.length<parts~/2?0:1,
@@ -100,7 +118,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
      ]),
      const SizedBox(height:10),
      if(done)SizedBox(width:double.infinity,child:FilledButton.icon(key:const ValueKey('fraction-next'),onPressed:next,icon:const Icon(Icons.arrow_forward_rounded),label:Text(level==targets.length-1?'Завершить игру':'Следующий уровень')))
-     else const Text('Подсказка: разрез должен пройти через центр.',style:TextStyle(fontSize:11,color:Color(0xFF74849B))),
+     else const Text('Подсказка: веди нож по пунктирной линии. Дольки будут равными.',style:TextStyle(fontSize:11,color:Color(0xFF74849B))),
     ]));
    }))),
  );
@@ -115,15 +133,24 @@ class FractionToken extends StatelessWidget {
 }
 
 class PizzaPainter extends CustomPainter {
- const PizzaPainter({required this.cuts,required this.done});final List<double> cuts;final bool done;
+ const PizzaPainter({required this.cuts,required this.done,required this.parts});final List<double> cuts;final bool done;final int parts;
  @override void paint(Canvas canvas,Size size){
   final c=Offset(size.width/2,size.height/2),r=size.shortestSide*.43,rect=Rect.fromCircle(center:c,radius:r);
   canvas.drawCircle(c.translate(0,8),r+5,Paint()..color=const Color(0x333C4E68)..maskFilter=const MaskFilter.blur(BlurStyle.normal,12));
   canvas.drawCircle(c,r+8,Paint()..shader=const LinearGradient(colors:[Color(0xFFFFD77A),Color(0xFFB96B30)]).createShader(rect.inflate(8)));
   canvas.drawCircle(c,r,Paint()..shader=const RadialGradient(center:Alignment(-.3,-.35),colors:[Color(0xFFFFE8A6),Color(0xFFFFC45F),Color(0xFFE79A42)]).createShader(rect));
+  final guidePaint=Paint()..color=const Color(0xAAFFFFFF)..strokeWidth=2..style=PaintingStyle.stroke;
+  final guideCount=parts==2?1:parts==3?3:parts~/2;
+  for(var i=cuts.length;i<guideCount;i++){
+   final angle=parts==3?i*math.pi*2/3:i*math.pi/parts;
+   final v=Offset(math.cos(angle),math.sin(angle));
+   if(parts==3){_dashed(canvas,c,c+v*r*.96,guidePaint);}
+   else{_dashed(canvas,c-v*r*.96,c+v*r*.96,guidePaint);}
+  }
   for(var i=0;i<9;i++){final a=i*math.pi*2/9,p=c+Offset(math.cos(a),math.sin(a))*r*.56;canvas.drawCircle(p,r*.065,Paint()..color=const Color(0xFFC94F43));canvas.drawCircle(p.translate(-2,-2),r*.018,Paint()..color=const Color(0xFFFFD9A2));}
   for(final a in cuts){final v=Offset(math.cos(a),math.sin(a));final cutPaint=Paint()..color=(done?const Color(0xFF39A96B):Colors.white)..strokeWidth=5..strokeCap=StrokeCap.round;canvas.drawLine(c-v*r,c+v*r,cutPaint);canvas.drawLine(c-v*r,c+v*r,Paint()..color=const Color(0xFF9A5A2D)..strokeWidth=1.5);}
   canvas.drawCircle(c,r,Paint()..style=PaintingStyle.stroke..strokeWidth=3..color=const Color(0xFFB66D32));
  }
- @override bool shouldRepaint(covariant PizzaPainter old)=>old.cuts.length!=cuts.length||old.done!=done;
+ void _dashed(Canvas canvas,Offset a,Offset b,Paint paint){final delta=b-a;final count=(delta.distance/10).floor();for(var i=0;i<count;i+=2){final p1=a+delta*(i/count);final p2=a+delta*(math.min(i+1,count)/count);canvas.drawLine(p1,p2,paint);}}
+ @override bool shouldRepaint(covariant PizzaPainter old)=>old.cuts.length!=cuts.length||old.done!=done||old.parts!=parts;
 }
