@@ -241,3 +241,257 @@ class AppTheme {
   );
 }
 
+
+===== FILE: znayka_flutter/lib/core/widgets/clay_card.dart =====
+import 'package:flutter/material.dart';
+class ClayCard extends StatefulWidget {
+ const ClayCard({super.key,required this.child,this.color=Colors.white,this.padding=const EdgeInsets.all(16),this.onTap});
+ final Widget child; final Color color; final EdgeInsets padding; final VoidCallback? onTap;
+ @override State<ClayCard> createState()=>_ClayCardState();
+}
+class _ClayCardState extends State<ClayCard>{
+ bool _pressed=false;
+ @override Widget build(BuildContext context){
+  final hi=Color.lerp(widget.color,Colors.white,.34)!;
+  final ledge=Color.lerp(widget.color,Colors.black,.20)!;
+  return AnimatedScale(scale:(_pressed && widget.onTap != null) ? .975 : 1,duration:const Duration(milliseconds:125),curve:Curves.easeOutBack,
+   child:AnimatedContainer(duration:const Duration(milliseconds:160),decoration:BoxDecoration(borderRadius:BorderRadius.circular(26),boxShadow:[
+    BoxShadow(color:ledge.withOpacity(_pressed ? .12 : .28),blurRadius:_pressed ? 7 : 18,offset:Offset(0,_pressed ? 3 : 9)),
+    BoxShadow(color:Colors.white.withOpacity(.92),blurRadius:5,offset:const Offset(0,-2)),
+   ]),child:ClipRRect(borderRadius:BorderRadius.circular(26),child:Material(color:Colors.transparent,child:InkWell(
+    onTap:widget.onTap,onHighlightChanged:(v){if(mounted&&_pressed!=v)setState(()=>_pressed=v);},
+    child:Stack(children:[
+     Positioned.fill(child:DecoratedBox(decoration:BoxDecoration(
+      gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[hi,widget.color,Color.lerp(widget.color,Colors.black,.04)!,ledge],stops:const [0,.34,.82,1]),
+      border:Border.all(color:Colors.white.withOpacity(.92),width:1.5),borderRadius:BorderRadius.circular(26)))),
+     Positioned(left:12,right:12,top:0,height:13,child:DecoratedBox(decoration:BoxDecoration(
+      gradient:LinearGradient(colors:[Colors.white.withOpacity(.48),Colors.white.withOpacity(0)]),borderRadius:const BorderRadius.vertical(bottom:Radius.circular(20))))),
+     Padding(padding:widget.padding.copyWith(bottom:widget.padding.bottom+5),child:widget.child),
+     Positioned(left:0,right:0,bottom:0,height:6,child:DecoratedBox(decoration:BoxDecoration(
+      gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[ledge.withOpacity(.65),ledge])))),
+    ]),
+   )))));
+ }
+}
+
+===== FILE: znayka_flutter/lib/data/curriculum.dart =====
+/// Initial topic map. Topics are organized by class, not reused across grades.
+const Map<String, Map<int, List<String>>> curriculumTopics = {
+  'Математика': {
+    1: ['Числа от 1 до 10', 'Сложение и вычитание в пределах 10', 'Числа от 11 до 20', 'Длина и геометрические фигуры'],
+    2: ['Числа до 100', 'Сложение и вычитание в пределах 100', 'Табличное умножение и деление', 'Периметр многоугольника'],
+    3: ['Числа до 1000', 'Письменное сложение и вычитание', 'Умножение и деление', 'Доли и простые дроби', 'Площадь прямоугольника'],
+    4: ['Многозначные числа', 'Письменные алгоритмы вычислений', 'Величины и единицы измерения', 'Доли и дроби', 'Площадь и периметр'],
+    5: ['Натуральные числа и ноль', 'Действия с натуральными числами', 'Делимость чисел', 'Обыкновенные дроби', 'Десятичные дроби'],
+    6: ['Обыкновенные и десятичные дроби', 'Отношения и пропорции', 'Положительные и отрицательные числа', 'Рациональные числа', 'Координатная плоскость'],
+    7: ['Алгебраические выражения', 'Линейные уравнения', 'Степень с натуральным показателем', 'Одночлены и многочлены', 'Линейная функция'],
+    8: ['Квадратные корни', 'Квадратные уравнения', 'Рациональные выражения', 'Неравенства', 'Четырёхугольники'],
+    9: ['Квадратичная функция', 'Системы уравнений', 'Прогрессии', 'Элементы комбинаторики и вероятности', 'Векторы и координаты'],
+    10: ['Действительные числа', 'Степенная и показательная функции', 'Логарифмы', 'Тригонометрические функции', 'Производная и её применение'],
+    11: ['Показательные и логарифмические уравнения', 'Тригонометрические уравнения', 'Производная и исследование функций', 'Первообразная и интеграл', 'Элементы теории вероятностей'],
+  },
+  'Русский язык': {
+    1: ['Звуки и буквы', 'Гласные и согласные звуки', 'Слоги и ударение', 'Заглавная буква в именах'],
+    2: ['Звуки и буквы. Орфограммы', 'Корень слова и однокоренные слова', 'Части речи: имя существительное', 'Предложение и текст'],
+    3: ['Состав слова: приставка, корень, суффикс, окончание', 'Имя существительное', 'Имя прилагательное', 'Глагол', 'Главные члены предложения'],
+    4: ['Части речи и их грамматические признаки', 'Падежи имён существительных', 'Спряжение глаголов', 'Однородные члены предложения', 'Орфография и пунктуация'],
+    5: ['Морфемика и словообразование', 'Самостоятельные части речи', 'Имя существительное', 'Имя прилагательное', 'Глагол'],
+    6: ['Имя существительное', 'Имя прилагательное', 'Имя числительное', 'Местоимение', 'Глагол и причастие'],
+    7: ['Причастие', 'Деепричастие', 'Наречие', 'Предлог, союз и частица', 'Междометие'],
+    8: ['Словосочетание', 'Простое осложнённое предложение', 'Односоставные предложения', 'Обособленные члены предложения', 'Вводные слова и обращения'],
+    9: ['Сложносочинённое предложение', 'Сложноподчинённое предложение', 'Бессоюзное сложное предложение', 'Сложные предложения с разными видами связи', 'Синтаксический анализ'],
+    10: ['Нормы современного русского литературного языка', 'Лексика и фразеология', 'Морфемика и словообразование', 'Морфология и орфография', 'Синтаксис и пунктуация'],
+    11: ['Функциональные стили речи', 'Нормы литературного языка', 'Средства выразительности речи', 'Сложные случаи орфографии', 'Сложные случаи пунктуации'],
+  },
+};
+
+List<String> topicsFor(String subject, int schoolClass) =>
+    curriculumTopics[subject]?[schoolClass] ?? const [];
+
+
+===== FILE: znayka_flutter/lib/data/lesson_materials.dart =====
+class LessonMaterial {
+  const LessonMaterial({
+    required this.introduction,
+    required this.rule,
+    required this.example,
+    required this.practiceHint,
+  });
+
+  final String introduction;
+  final String rule;
+  final String example;
+  final String practiceHint;
+}
+
+LessonMaterial? lessonMaterialFor(String subject, String topic, int schoolClass) {
+  if (subject == 'Математика') {
+    if (topic.toLowerCase().contains('сложение и вычитание')) {
+      final example = schoolClass == 1
+          ? '4 + 3 = 7. Проверка: 7 − 3 = 4.'
+          : schoolClass == 2
+              ? '28 + 14 = 42. При сложении сначала складываем единицы, затем десятки.'
+              : '8 + 5 = 13. При вычитании можно проверить результат обратным действием.';
+      return LessonMaterial(
+        introduction: 'Сложение помогает объединять количества, а вычитание — находить разность.',
+        rule: 'При сложении числа называют слагаемыми, результат — суммой. При вычитании из уменьшаемого вычитают вычитаемое.',
+        example: example,
+        practiceHint: 'Реши пример и проверь его обратным действием.',
+      );
+    }
+    if (topic.toLowerCase().contains('умножение') || topic.toLowerCase().contains('деление')) {
+      return const LessonMaterial(
+        introduction: 'Умножение — это удобная запись сложения одинаковых слагаемых. Деление помогает разделить количество на равные части.',
+        rule: '3 × 4 означает взять число 4 три раза: 4 + 4 + 4 = 12. Деление проверяют умножением.',
+        example: '6 × 7 = 42. Значит, 42 ÷ 7 = 6.',
+        practiceHint: 'Назови произведение, а затем составь два связанных с ним примера на деление.',
+      );
+    }
+    if (topic.toLowerCase().contains('дол') || topic.toLowerCase().contains('дроб')) {
+      return const LessonMaterial(
+        introduction: 'Дробь показывает, сколько равных частей целого мы рассматриваем.',
+        rule: 'Знаменатель показывает, на сколько равных частей разделили целое, а числитель — сколько частей взяли.',
+        example: '1/4 + 1/4 = 2/4 = 1/2. При одинаковых знаменателях складываем числители.',
+        practiceHint: 'Нарисуй целое, раздели его на четыре равные части и закрась две.',
+      );
+    }
+    if (topic.toLowerCase().contains('линейные уравнения')) {
+      return const LessonMaterial(
+        introduction: 'Уравнение — равенство, содержащее неизвестное число.',
+        rule: 'Чтобы найти неизвестное слагаемое, из суммы вычитают известное слагаемое. Обе части равенства должны оставаться равными.',
+        example: 'x + 3 = 8. Тогда x = 8 − 3 = 5. Проверка: 5 + 3 = 8.',
+        practiceHint: 'Найди неизвестное число и обязательно выполни проверку.',
+      );
+    }
+    if (topic.toLowerCase().contains('квадратные уравнения')) {
+      return const LessonMaterial(
+        introduction: 'Квадратное уравнение содержит неизвестное во второй степени.',
+        rule: 'Для уравнения x² = a при a > 0 существуют два корня: √a и −√a.',
+        example: 'x² = 25. Тогда x = 5 или x = −5, потому что оба числа в квадрате дают 25.',
+        practiceHint: 'Проверь каждый найденный корень подстановкой в исходное уравнение.',
+      );
+    }
+    if (topic.toLowerCase().contains('тригонометр')) {
+      return const LessonMaterial(
+        introduction: 'Тригонометрические функции связывают угол с отношениями сторон прямоугольного треугольника.',
+        rule: 'В прямоугольном треугольнике синус острого угла равен отношению противолежащего катета к гипотенузе.',
+        example: 'Одно из основных значений: sin 30° = 1/2.',
+        practiceHint: 'Повтори значения sin и cos для углов 0°, 30°, 45°, 60° и 90°.',
+      );
+    }
+    if (topic.toLowerCase().contains('производн')) {
+      return const LessonMaterial(
+        introduction: 'Производная показывает скорость изменения функции и помогает исследовать её график.',
+        rule: 'Для степенной функции производная xⁿ равна n·xⁿ⁻¹.',
+        example: 'Если y = x², то y′ = 2x.',
+        practiceHint: 'Найди производные x³ и 5x², используя правило степени.',
+      );
+    }
+  }
+
+  if (subject == 'Русский язык') {
+    if (topic.toLowerCase().contains('части речи') ||
+        topic.toLowerCase().contains('имя существительное')) {
+      return const LessonMaterial(
+        introduction: 'Слова в русском языке распределяются по группам в зависимости от их значения и грамматических признаков.',
+        rule: 'Имя существительное называет предмет и отвечает на вопросы «кто?» или «что?». Глагол обозначает действие, имя прилагательное — признак.',
+        example: 'Книга (что?) — существительное; читать (что делать?) — глагол; интересная (какая?) — прилагательное.',
+        practiceHint: 'Найди в предложении существительное, глагол и прилагательное.',
+      );
+    }
+    if (topic.toLowerCase().contains('состав слова') ||
+        topic.toLowerCase().contains('морфем') ||
+        topic.toLowerCase().contains('корень')) {
+      return const LessonMaterial(
+        introduction: 'Слова могут состоять из значимых частей — морфем.',
+        rule: 'Корень — главная общая часть родственных слов. Приставка стоит перед корнем, суффикс — после корня, окончание изменяет форму слова.',
+        example: 'Лесной, лесник, перелесок — родственные слова с общим корнем -лес-.',
+        practiceHint: 'Подбери два однокоренных слова и выдели в них общую часть.',
+      );
+    }
+    if (topic.toLowerCase().contains('правописан') ||
+        topic.toLowerCase().contains('орфограф')) {
+      return const LessonMaterial(
+        introduction: 'Орфография изучает правила правильного написания слов.',
+        rule: 'В сочетаниях ЖИ–ШИ пишется И, а в сочетаниях ЧА–ЩА пишется А. Орфограмму нужно объяснять правилом.',
+        example: 'ЖИВОТ, МАШИНА, ЧАЩА.',
+        practiceHint: 'Найди орфограмму в слове и объясни, какое правило помогает написать его правильно.',
+      );
+    }
+    if (topic.toLowerCase().contains('предложен')) {
+      return const LessonMaterial(
+        introduction: 'Предложение выражает законченную мысль. Слова в нём связаны по смыслу и грамматически.',
+        rule: 'В конце предложения ставят точку, вопросительный или восклицательный знак. Грамматическую основу составляют главные члены предложения.',
+        example: '«Ребята читают книгу.» Основа: ребята читают.',
+        practiceHint: 'Составь предложение, подчеркни подлежащее и сказуемое.',
+      );
+    }
+  }
+  return null;
+}
+
+
+===== FILE: znayka_flutter/lib/data/subjects.dart =====
+import 'package:flutter/material.dart';
+import '../models/subject.dart';
+
+const subjects = <Subject>[
+  Subject('Математика', Icons.functions, Color(0xFF5799F5), 'Числа, дроби и задачи'),
+  Subject('Русский язык', Icons.menu_book_rounded, Color(0xFFFF827B), 'Грамматика и речь'),
+  Subject('Литературное чтение', Icons.auto_stories_rounded, Color(0xFFBA83D8), 'Читаем и обсуждаем произведения', maxClass: 4),
+  Subject('Литература', Icons.book_rounded, Color(0xFFBA83D8), 'Произведения и анализ текста', minClass: 5),
+  Subject('Окружающий мир', Icons.nature_people_rounded, Color(0xFF62B987), 'Природа, человек и общество', maxClass: 4),
+  Subject('Иностранный язык', Icons.language_rounded, Color(0xFF4AAFC4), 'Английский и другие языки', minClass: 2),
+  Subject('Татарский язык', Icons.translate_rounded, Color(0xFF55B78B), 'Тел һәм грамматика'),
+  Subject('Татарская литература', Icons.auto_stories_rounded, Color(0xFFE69A55), 'Әдәбият һәм уку'),
+  Subject('История', Icons.account_balance_rounded, Color(0xFFE9AC4C), 'События и эпохи', minClass: 5),
+  Subject('Обществознание', Icons.public_rounded, Color(0xFF777FD5), 'Общество и человек', minClass: 6),
+  Subject('География', Icons.public_rounded, Color(0xFF54A8A0), 'Страны, материки и природа', minClass: 5),
+  Subject('Биология', Icons.eco_rounded, Color(0xFF70AE65), 'Живая природа', minClass: 5),
+  Subject('Физика', Icons.bolt_rounded, Color(0xFF9B83E8), 'Законы природы', minClass: 7),
+  Subject('Геометрия', Icons.change_history_rounded, Color(0xFF57B8D9), 'Фигуры и измерения', minClass: 7),
+  Subject('Информатика', Icons.computer_rounded, Color(0xFF42B7C8), 'Алгоритмы и код', minClass: 7),
+  Subject('Химия', Icons.science_rounded, Color(0xFF43BFA0), 'Вещества и реакции', minClass: 8),
+  Subject('Труд (технология)', Icons.build_rounded, Color(0xFFB88B62), 'Технологии, материалы и практические навыки'),
+  Subject('Музыка', Icons.music_note_rounded, Color(0xFFDA8AB0), 'Музыкальные произведения и ритм', maxClass: 8),
+  Subject('Изобразительное искусство', Icons.palette_rounded, Color(0xFFE5A45E), 'Рисование, композиция и искусство', maxClass: 7),
+  Subject('Физическая культура', Icons.sports_handball_rounded, Color(0xFF61A7C9), 'Движение, упражнения и здоровье'),
+];
+
+
+===== FILE: znayka_flutter/lib/main.dart =====
+import 'package:flutter/material.dart';
+import 'app/znayka_app.dart';
+import 'core/services/save_manager.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SaveManager.instance.init();
+  runApp(const ZnaykaApp());
+}
+
+
+===== FILE: znayka_flutter/lib/models/subject.dart =====
+import 'package:flutter/material.dart';
+
+class Subject {
+  const Subject(
+    this.title,
+    this.icon,
+    this.color,
+    this.description, {
+    this.minClass = 1,
+    this.maxClass = 11,
+  });
+
+  final String title;
+  final IconData icon;
+  final Color color;
+  final String description;
+  final int minClass;
+  final int maxClass;
+
+  bool isAvailableFor(int schoolClass) =>
+      schoolClass >= minClass && schoolClass <= maxClass;
+}
+
