@@ -1080,3 +1080,1181 @@ import '../../core/services/save_manager.dart';
 class MistakesScreen extends StatefulWidget{const MistakesScreen({super.key});@override State<MistakesScreen> createState()=>_MistakesScreenState();}
 class _MistakesScreenState extends State<MistakesScreen>{@override Widget build(BuildContext context){final items=SaveManager.instance.mistakes;return items.isEmpty?const Center(child:Text('Пока нет ошибок. Так держать!')):ListView(padding:const EdgeInsets.all(16),children:[for(final item in items)Card(child:ListTile(leading:const Icon(Icons.refresh,color:Colors.orange),title:Text(item),trailing:IconButton(icon:const Icon(Icons.check_circle_outline),onPressed:()async{await SaveManager.instance.removeMistake(item);setState((){});}))) ]);}}
 
+
+===== FILE: znayka_flutter/lib/screens/olympiads/olympiads_screen.dart =====
+import 'package:flutter/material.dart';
+import '../../core/widgets/clay_card.dart';
+
+class _Olympiad {
+  const _Olympiad({
+    required this.name,
+    required this.description,
+    required this.classes,
+    required this.subjects,
+  });
+
+  final String name;
+  final String description;
+  final List<int> classes;
+  final Map<String, List<int>> subjects;
+
+  List<String> subjectsFor(int schoolClass) => subjects.entries
+      .where((entry) => entry.value.contains(schoolClass))
+      .map((entry) => entry.key)
+      .toList();
+}
+
+const _allClasses = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+const _primaryAndMiddle = [4, 5, 6, 7, 8, 9, 10, 11];
+const _middleAndHigh = [5, 6, 7, 8, 9, 10, 11];
+const _tatarLanguageGrades = [4, 5, 6, 7, 8, 9, 10, 11];
+const _tatarRegionalGrades = [8, 9, 10, 11];
+const _senior = [7, 8, 9, 10, 11];
+
+const _olympiads = <_Olympiad>[
+  _Olympiad(
+    name: 'Эверест',
+    description: 'Предметная олимпиада · 10 направлений',
+    classes: _allClasses,
+    subjects: {
+      'Математика': _allClasses,
+      'Русский язык': _allClasses,
+      'Химия': [8, 9, 10, 11],
+      'Физика': _senior,
+      'История': _middleAndHigh,
+      'Информатика': _middleAndHigh,
+      'Татарский язык': _allClasses,
+      'Татарская литература': _allClasses,
+      'Обществознание': [6, 7, 8, 9, 10, 11],
+      'Геометрия': _senior,
+    },
+  ),
+  _Olympiad(
+    name: 'Всероссийская и республиканская олимпиада школьников РТ',
+    description: 'Школьный и муниципальный этапы · Республика Татарстан',
+    classes: _primaryAndMiddle,
+    subjects: {
+      'Математика': _primaryAndMiddle,
+      'Русский язык': _middleAndHigh,
+      'Английский язык': _middleAndHigh,
+      'Астрономия': _middleAndHigh,
+      'Биология': _middleAndHigh,
+      'География': _middleAndHigh,
+      'Геология': _tatarRegionalGrades,
+      'Геометрия': _middleAndHigh,
+      'Литература': _middleAndHigh,
+      'Искусство (МХК)': _middleAndHigh,
+      'История': _middleAndHigh,
+      'История Татарстана и татарского народа': _tatarRegionalGrades,
+      'ОБЗР': _middleAndHigh,
+      'Обществознание': _middleAndHigh,
+      'Право': _middleAndHigh,
+      'Татарский язык': _tatarLanguageGrades,
+      'Татарская литература': _tatarLanguageGrades,
+      'Труд (технология)': _middleAndHigh,
+      'Физика': _senior,
+      'Физическая культура': _middleAndHigh,
+      'Химия': [8, 9, 10, 11],
+      'Экология': _middleAndHigh,
+      'Информатика': _senior,
+    },
+  ),
+  _Olympiad(
+    name: 'РОЦ Республики Татарстан',
+    description: 'Региональные предметные олимпиады',
+    classes: _tatarLanguageGrades,
+    subjects: {
+      'Татарский язык': _tatarLanguageGrades,
+      'Татарская литература': _tatarLanguageGrades,
+      'История Татарстана и татарского народа': _tatarRegionalGrades,
+      'Геология': _tatarRegionalGrades,
+    },
+  ),
+  _Olympiad(
+    name: 'ВсОШ — муниципальный этап',
+    description: 'Заинский район · Всероссийская олимпиада школьников',
+    classes: _primaryAndMiddle,
+    subjects: {
+      'Математика': _primaryAndMiddle,
+      'Русский язык': _primaryAndMiddle,
+      'Физика': _senior,
+      'Химия': [8, 9, 10, 11],
+      'Информатика': _senior,
+    },
+  ),
+  _Olympiad(
+    name: 'Олимпиады КФУ',
+    description: 'Предметные олимпиады Казанского федерального университета',
+    classes: _middleAndHigh,
+    subjects: {
+      'Математика': _middleAndHigh,
+      'Физика': _senior,
+      'Химия': [8, 9, 10, 11],
+      'Биология': _middleAndHigh,
+      'Информатика': _senior,
+      'Русский язык': _middleAndHigh,
+    },
+  ),
+  _Olympiad(
+    name: 'Олимпиада «Иннополис»',
+    description: 'Технологии, программирование и математика',
+    classes: _senior,
+    subjects: {
+      'Информатика': _senior,
+      'Математика': _senior,
+    },
+  ),
+  _Olympiad(
+    name: '«Звезда» — олимпиада КНИТУ-КАИ',
+    description: 'Инженерные и естественно-научные направления',
+    classes: _middleAndHigh,
+    subjects: {
+      'Математика': _middleAndHigh,
+      'Физика': _senior,
+      'Химия': [8, 9, 10, 11],
+      'Русский язык': _middleAndHigh,
+    },
+  ),
+  _Olympiad(
+    name: '«Будущее химии»',
+    description: 'Олимпиада «ХимТек»',
+    classes: [8, 9, 10, 11],
+    subjects: {
+      'Химия': [8, 9, 10, 11],
+    },
+  ),
+  _Olympiad(
+    name: 'Олимпиада Эйлера',
+    description: 'Математические задачи для школьников',
+    classes: [7, 8],
+    subjects: {
+      'Математика': [7, 8],
+    },
+  ),
+  _Olympiad(
+    name: 'Олимпиада Максвелла',
+    description: 'Физика для школьников 7–8 классов',
+    classes: [7, 8],
+    subjects: {
+      'Физика': [7, 8],
+    },
+  ),
+  _Olympiad(
+    name: 'Международная олимпиада по татарскому языку',
+    description: 'Язык, культура и литература татарского народа',
+    classes: [8, 9, 10, 11],
+    subjects: {
+      'Татарский язык': [8, 9, 10, 11],
+      'Татарская литература': [8, 9, 10, 11],
+    },
+  ),
+];
+
+class OlympiadsScreen extends StatefulWidget {
+  const OlympiadsScreen({super.key, this.schoolClass = 7, this.onClassChanged});
+
+  final int schoolClass;
+  final ValueChanged<int>? onClassChanged;
+
+  @override
+  State<OlympiadsScreen> createState() => _OlympiadsScreenState();
+}
+
+class _OlympiadsScreenState extends State<OlympiadsScreen> {
+  late int _schoolClass;
+
+  @override
+  void initState() {
+    super.initState();
+    _schoolClass = widget.schoolClass;
+  }
+
+  @override
+  void didUpdateWidget(covariant OlympiadsScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.schoolClass != widget.schoolClass) {
+      _schoolClass = widget.schoolClass;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final available = _olympiads
+        .where((olympiad) => olympiad.classes.contains(_schoolClass))
+        .toList();
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        ClayCard(
+          color: const Color(0xFF287FC4),
+          child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.emoji_events_rounded, size: 42, color: Colors.amber),
+              SizedBox(height: 8),
+              Text(
+                'Олимпиады России и Татарстана',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              Text(
+                'Выбери класс — увидишь только доступные олимпиады и их предметы',
+                style: TextStyle(color: Colors.white),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
+              children: [
+                const Expanded(
+                  child: Text(
+                    'Мой класс',
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                  ),
+                ),
+                DropdownButton<int>(
+                  value: _schoolClass,
+                  items: [
+                    for (final grade in _allClasses)
+                      DropdownMenuItem(
+                        value: grade,
+                        child: Text('$grade класс'),
+                      ),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() => _schoolClass = value);
+                      widget.onClassChanged?.call(value);
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Олимпиады для $_schoolClass класса',
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
+        ),
+        const SizedBox(height: 8),
+        if (available.isEmpty)
+          const Center(child: Text('Для этого класса олимпиады пока не добавлены.'))
+        else
+          for (final olympiad in available)
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: ExpansionTile(
+                leading: const Icon(
+                  Icons.workspace_premium_rounded,
+                  color: Colors.amber,
+                ),
+                title: Text(
+                  olympiad.name,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+                subtitle: Text(olympiad.description),
+                childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Предметы для $_schoolClass класса',
+                      style: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final subject in olympiad.subjectsFor(_schoolClass))
+                        Chip(
+                          avatar: const Icon(Icons.menu_book_rounded, size: 17),
+                          label: Text(subject),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Тренировочные задания для этих направлений добавляются отдельно. Официальные варианты и даты сверяются с организаторами.',
+                      style: TextStyle(fontSize: 12, color: Colors.black54),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+      ],
+    );
+  }
+}
+
+
+===== FILE: znayka_flutter/lib/screens/quiz/quiz_screen.dart =====
+import 'dart:ui' show PointMode;
+
+import 'package:flutter/material.dart';
+import '../../core/services/save_manager.dart';
+import '../../core/services/voice_manager.dart';
+import '../../core/widgets/clay_card.dart';
+
+class _Question {
+  const _Question({
+    required this.prompt,
+    required this.options,
+    required this.correctIndex,
+    required this.explanation,
+  });
+
+  final String prompt;
+  final List<String> options;
+  final int correctIndex;
+  final String explanation;
+}
+
+class _DraftStroke {
+  _DraftStroke({required this.eraser, List<Offset?>? points})
+      : points = points ?? <Offset?>[];
+
+  final bool eraser;
+  final List<Offset?> points;
+}
+
+class QuizScreen extends StatefulWidget {
+  const QuizScreen({super.key, required this.subject, required this.topic, required this.schoolClass});
+
+  final String subject;
+  final String topic;
+  final int schoolClass;
+
+  @override
+  State<QuizScreen> createState() => _QuizScreenState();
+}
+
+class _QuizScreenState extends State<QuizScreen> {
+  int _answer = -1;
+  bool _checked = false;
+  bool _savedResult = false;
+  List<_DraftStroke> _draftStrokes = <_DraftStroke>[];
+
+  _Question? get _question => _questionFor(widget.subject, widget.topic, widget.schoolClass);
+
+  @override
+  Widget build(BuildContext context) {
+    final question = _question;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Проверка знаний'),
+        actions: [
+          IconButton(
+            tooltip: 'Черновик',
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              builder: (_) => _DraftSheet(
+                initialStrokes: _draftStrokes,
+                onChanged: (strokes) => setState(() => _draftStrokes = strokes),
+              ),
+            ),
+            icon: const Icon(Icons.edit_note),
+          ),
+        ],
+      ),
+      body: question == null
+          ? _notReady()
+          : _buildQuestion(question),
+    );
+  }
+
+  Widget _notReady() => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.menu_book_rounded, size: 56, color: Colors.blueGrey),
+              const SizedBox(height: 16),
+              Text(
+                widget.topic,
+                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Для этой темы проверочное задание ещё готовится. '
+                'Я не буду подменять его вопросом по другому предмету.',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 20),
+              FilledButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Вернуться к теме'),
+              ),
+            ],
+          ),
+        ),
+      );
+
+  Widget _buildQuestion(_Question question) => SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              widget.subject,
+              style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            const LinearProgressIndicator(value: 1),
+            const SizedBox(height: 24),
+            ClayCard(
+              child: Column(
+                children: [
+                  Text(
+                    widget.topic,
+                    style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 22),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    question.prompt,
+                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                    textAlign: TextAlign.center,
+                  ),
+                  IconButton(
+                    tooltip: 'Прослушать вопрос',
+                    onPressed: () => VoiceManager.instance.speak(
+                      question.prompt,
+                      character: VoiceCharacter.owl,
+                    ),
+                    icon: const Icon(Icons.volume_up),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            for (var i = 0; i < question.options.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.all(16),
+                    backgroundColor: _checked && i == question.correctIndex
+                        ? Colors.green.shade100
+                        : _checked && i == _answer
+                            ? Colors.red.shade100
+                            : _answer == i
+                                ? const Color(0xFFEAF4FF)
+                                : null,
+                    side: BorderSide(
+                      color: _answer == i ? Colors.blue : Colors.blueGrey.shade200,
+                      width: _answer == i ? 2 : 1,
+                    ),
+                  ),
+                  onPressed: _checked ? null : () => setState(() => _answer = i),
+                  child: Text(question.options[i], style: const TextStyle(fontSize: 18)),
+                ),
+              ),
+            if (_checked) ...[
+              const SizedBox(height: 8),
+              ClayCard(
+                color: _answer == question.correctIndex
+                    ? const Color(0xFFE7F7EC)
+                    : const Color(0xFFFFF0E8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _answer == question.correctIndex
+                          ? 'Верно! Отличная работа!'
+                          : 'Пока неверно. Разберём решение.',
+                      style: const TextStyle(fontWeight: FontWeight.w900),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(question.explanation),
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: _answer < 0
+                  ? null
+                  : () async {
+                      if (!_checked) {
+                        setState(() => _checked = true);
+                        if (!_savedResult) {
+                          if (_answer == question.correctIndex) {
+                            await SaveManager.instance.addStars(5);
+                            await VoiceManager.instance.speak(
+                              'Правильно! Отличная работа! Ты зарабатываешь звёзды!',
+                              character: VoiceCharacter.owl,
+                            );
+                          } else {
+                            await SaveManager.instance.addMistake(
+                              '${widget.subject}: ${widget.topic} — ${question.prompt}',
+                            );
+                            await VoiceManager.instance.speak(
+                              'Ничего страшного, давай разберём решение.',
+                              character: VoiceCharacter.owl,
+                            );
+                          }
+                          _savedResult = true;
+                        }
+                        if (mounted) setState(() {});
+                      } else {
+                        Navigator.pop(context);
+                      }
+                    },
+              child: Text(_checked ? 'Завершить' : 'Проверить ответ'),
+            ),
+          ],
+        ),
+      );
+
+  _Question? _questionFor(String subject, String topic, int grade) {
+    final normalized = topic.toLowerCase();
+
+    if (subject == 'Математика') {
+      if (normalized.contains('сложение и вычитание')) {
+        if (grade == 1) {
+          return const _Question(
+            prompt: 'Сколько будет 4 + 3?',
+            options: ['6', '7', '8', '9'],
+            correctIndex: 1,
+            explanation: 'Если к четырём прибавить три, получится семь: 4 + 3 = 7.',
+          );
+        }
+        if (grade == 2) {
+          return const _Question(
+            prompt: 'Сколько будет 28 + 14?',
+            options: ['32', '40', '42', '44'],
+            correctIndex: 2,
+            explanation: '28 + 14 = 28 + 10 + 4 = 42.',
+          );
+        }
+        return const _Question(
+          prompt: 'Сколько будет 8 + 5?',
+          options: ['12', '13', '14', '15'],
+          correctIndex: 1,
+          explanation: 'К восьми прибавляем пять: 8 + 5 = 13.',
+        );
+      }
+      if (normalized.contains('умножение') || normalized.contains('деление')) {
+        return const _Question(
+          prompt: 'Сколько будет 6 × 7?',
+          options: ['36', '40', '42', '48'],
+          correctIndex: 2,
+          explanation: 'Шесть групп по семь: 6 × 7 = 42.',
+        );
+      }
+      if (normalized.contains('дол') || normalized.contains('дроб')) {
+        return const _Question(
+          prompt: 'Сколько будет 1/4 + 1/4?',
+          options: ['1/4', '1/2', '3/4', '1'],
+          correctIndex: 1,
+          explanation: 'Знаменатель одинаковый: складываем числители. 1/4 + 1/4 = 2/4 = 1/2.',
+        );
+      }
+      if (normalized.contains('квадратные уравнения')) {
+        return const _Question(
+          prompt: 'Какие корни уравнения x² = 25?',
+          options: ['Только 5', 'Только −5', '−5 и 5', '0 и 5'],
+          correctIndex: 2,
+          explanation: 'И 5², и (−5)² равны 25, поэтому корни: −5 и 5.',
+        );
+      }
+      if (normalized.contains('линейные уравнения')) {
+        return const _Question(
+          prompt: 'Найди x: x + 3 = 8.',
+          options: ['3', '4', '5', '6'],
+          correctIndex: 2,
+          explanation: 'Из обеих частей равенства вычитаем 3: x = 8 − 3 = 5.',
+        );
+      }
+      if (normalized.contains('тригонометр')) {
+        return const _Question(
+          prompt: 'Чему равно sin 30°?',
+          options: ['0', '1/2', '√2/2', '1'],
+          correctIndex: 1,
+          explanation: 'Это одно из основных значений тригонометрических функций: sin 30° = 1/2.',
+        );
+      }
+      if (normalized.contains('производн')) {
+        return const _Question(
+          prompt: 'Найди производную функции y = x².',
+          options: ['x', '2x', 'x³', '2'],
+          correctIndex: 1,
+          explanation: 'По правилу степени производная xⁿ равна n·xⁿ⁻¹, поэтому (x²)′ = 2x.',
+        );
+      }
+    }
+
+    if (subject == 'Русский язык') {
+      if (normalized.contains('части речи') || normalized.contains('существительное')) {
+        return const _Question(
+          prompt: 'Какое слово является именем существительным?',
+          options: ['Бежать', 'Красивый', 'Книга', 'Быстро'],
+          correctIndex: 2,
+          explanation: 'Существительное называет предмет и отвечает на вопросы «кто?» или «что?». Книга — что?',
+        );
+      }
+      if (normalized.contains('состав слова') ||
+          normalized.contains('морфем') ||
+          normalized.contains('корень')) {
+        return const _Question(
+          prompt: 'В какой паре слова являются однокоренными?',
+          options: ['Лесной и лесник', 'Лес и лестница', 'Вода и водитель', 'Гора и гореть'],
+          correctIndex: 0,
+          explanation: 'Слова «лесной» и «лесник» имеют общий корень -лес- и связаны по смыслу.',
+        );
+      }
+      if (normalized.contains('правописан') || normalized.contains('орфограф')) {
+        return const _Question(
+          prompt: 'Выбери слово, написанное правильно.',
+          options: ['Чюдо', 'Чудо', 'Чюда', 'Чюддо'],
+          correctIndex: 1,
+          explanation: 'В сочетании ЧУ пишется буква У: чудо.',
+        );
+      }
+      if (normalized.contains('предложен') || normalized.contains('синтаксис')) {
+        return const _Question(
+          prompt: 'Что обычно выражает законченную мысль?',
+          options: ['Слог', 'Звук', 'Предложение', 'Буква'],
+          correctIndex: 2,
+          explanation: 'Предложение служит для выражения законченной мысли.',
+        );
+      }
+    }
+    return null;
+  }
+}
+
+class _DraftSheet extends StatefulWidget {
+  const _DraftSheet({
+    required this.initialStrokes,
+    required this.onChanged,
+  });
+
+  final List<_DraftStroke> initialStrokes;
+  final ValueChanged<List<_DraftStroke>> onChanged;
+
+  @override
+  State<_DraftSheet> createState() => _DraftSheetState();
+}
+
+class _DraftSheetState extends State<_DraftSheet> {
+  late List<_DraftStroke> _strokes;
+  bool _eraser = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _strokes = _copyStrokes(widget.initialStrokes);
+  }
+
+  List<_DraftStroke> _copyStrokes(List<_DraftStroke> source) => source
+      .map((stroke) => _DraftStroke(
+            eraser: stroke.eraser,
+            points: List<Offset?>.of(stroke.points),
+          ))
+      .toList();
+
+  void _notifyChanged() {
+    widget.onChanged(_copyStrokes(_strokes));
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        height: MediaQuery.of(context).size.height * .72,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+              child: Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'Черновик',
+                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Карандаш',
+                    onPressed: () => setState(() => _eraser = false),
+                    color: !_eraser ? Colors.indigo : Colors.blueGrey,
+                    icon: const Icon(Icons.edit),
+                  ),
+                  IconButton(
+                    tooltip: 'Ластик',
+                    onPressed: () => setState(() => _eraser = true),
+                    color: _eraser ? Colors.indigo : Colors.blueGrey,
+                    icon: const Icon(Icons.auto_fix_high),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: GestureDetector(
+                onPanStart: (_) {
+                  setState(() => _strokes.add(_DraftStroke(eraser: _eraser)));
+                  _notifyChanged();
+                },
+                onPanUpdate: (details) {
+                  if (_strokes.isEmpty) return;
+                  setState(() => _strokes.last.points.add(details.localPosition));
+                  _notifyChanged();
+                },
+                onPanEnd: (_) {
+                  if (_strokes.isNotEmpty) {
+                    setState(() => _strokes.last.points.add(null));
+                    _notifyChanged();
+                  }
+                },
+                child: CustomPaint(
+                  painter: _DraftPainter(_strokes),
+                  size: Size.infinite,
+                ),
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                TextButton.icon(
+                  onPressed: () {
+                    setState(_strokes.clear);
+                    _notifyChanged();
+                  },
+                  icon: const Icon(Icons.delete_outline),
+                  label: const Text('Очистить'),
+                ),
+                TextButton.icon(
+                  onPressed: () {
+                    if (_strokes.isNotEmpty) {
+                      setState(_strokes.removeLast);
+                      _notifyChanged();
+                    }
+                  },
+                  icon: const Icon(Icons.undo),
+                  label: const Text('Отменить'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Готово'),
+                ),
+              ],
+            ),
+            const SafeArea(top: false, child: SizedBox(height: 4)),
+          ],
+        ),
+      );
+}
+
+class _DraftPainter extends CustomPainter {
+  const _DraftPainter(this.strokes);
+
+  final List<_DraftStroke> strokes;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(Offset.zero & size, Paint()..color = Colors.white);
+    for (final stroke in strokes) {
+      final paint = Paint()
+        ..color = stroke.eraser ? Colors.white : Colors.indigo
+        ..strokeWidth = stroke.eraser ? 22 : 3
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
+      for (var i = 0; i < stroke.points.length - 1; i++) {
+        final start = stroke.points[i];
+        final end = stroke.points[i + 1];
+        if (start != null && end != null) {
+          canvas.drawLine(start, end, paint);
+        }
+      }
+      if (stroke.points.length == 1 && stroke.points.first != null) {
+        canvas.drawPoints(PointMode.points, [stroke.points.first!], paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DraftPainter oldDelegate) => true;
+}
+
+
+===== FILE: znayka_flutter/lib/screens/settings/settings_screen.dart =====
+import 'package:flutter/material.dart';
+import '../../core/services/save_manager.dart';
+class SettingsScreen extends StatefulWidget{const SettingsScreen({super.key});@override State<SettingsScreen> createState()=>_SettingsScreenState();}
+class _SettingsScreenState extends State<SettingsScreen>{bool _voice=SaveManager.instance.voiceEnabled;String _curriculum=SaveManager.instance.curriculum;@override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(16),children:[const Text('Программа обучения',style:TextStyle(fontWeight:FontWeight.w900,fontSize:20)),RadioListTile<String>(value:'Русская программа',groupValue:_curriculum,title:const Text('Русская программа'),onChanged:(v)async{if(v!=null){await SaveManager.instance.setCurriculum(v);setState(()=>_curriculum=v);}}),RadioListTile<String>(value:'Татарская программа',groupValue:_curriculum,title:const Text('Татарская программа'),onChanged:(v)async{if(v!=null){await SaveManager.instance.setCurriculum(v);setState(()=>_curriculum=v);}}),SwitchListTile(value:_voice,title:const Text('Голосовой помощник'),secondary:const Icon(Icons.volume_up),onChanged:(v)async{await SaveManager.instance.setVoiceEnabled(v);setState(()=>_voice=v);}),const ListTile(leading:Icon(Icons.shield_outlined),title:Text('Родительский контроль'),subtitle:Text('Настройки и семейная синхронизация — следующий этап')),const ListTile(leading:Icon(Icons.info_outline),title:Text('О приложении'),subtitle:Text('Знайка • Flutter • версия 1.0.0'))]);}
+
+
+===== FILE: znayka_flutter/lib/screens/subject/subject_screen.dart =====
+import 'package:flutter/material.dart';
+import '../../models/subject.dart';
+import '../../core/widgets/clay_card.dart';
+import '../../data/curriculum.dart';
+import '../lesson/lesson_screen.dart';
+
+class SubjectScreen extends StatelessWidget {
+  const SubjectScreen({super.key, required this.subject, required this.schoolClass});
+
+  final Subject subject;
+  final int schoolClass;
+
+  @override
+  Widget build(BuildContext context) {
+    final topics = topicsFor(subject.title, schoolClass);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(subject.title)),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          ClayCard(
+            color: subject.color,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(subject.icon, color: Colors.white, size: 48),
+                Text(
+                  subject.title,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                Text(
+                  '$schoolClass класс • учебная программа',
+                  style: const TextStyle(color: Colors.white),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            'Темы для изучения',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+          ),
+          if (topics.isEmpty)
+            const Padding(
+              padding: EdgeInsets.only(top: 12),
+              child: ClayCard(
+                child: Column(
+                  children: [
+                    Icon(Icons.menu_book_outlined, size: 42, color: Colors.blueGrey),
+                    SizedBox(height: 10),
+                    Text(
+                      'Учебный план этого предмета готовится',
+                      style: TextStyle(fontWeight: FontWeight.w900),
+                      textAlign: TextAlign.center,
+                    ),
+                    SizedBox(height: 6),
+                    Text(
+                      'Материалы будут добавляться по классам и проверяться на соответствие школьной программе. Пока здесь нет непроверенных шаблонных уроков.',
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else
+            for (final topic in topics)
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.auto_awesome, color: Colors.amber),
+                  title: Text(topic),
+                  subtitle: const Text('Тема • объяснение • примеры • упражнения'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => LessonScreen(
+                        subject: subject.title,
+                        topic: topic,
+                        schoolClass: schoolClass,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+        ],
+      ),
+    );
+  }
+}
+
+
+===== FILE: znayka_flutter/pubspec.yaml =====
+name: znayka
+description: Образовательное приложение «Знайка» для школьников.
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.3.2
+  flutter_tts: ^4.2.0
+  google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10+1
+  flutter_animate: ^4.5.0
+  intl: ^0.19.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/
+    - assets/images/
+
+
+===== FILE: znayka_flutter/test/widget_test.dart =====
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:znayka/app/znayka_app.dart';
+import 'package:znayka/core/services/save_manager.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await SaveManager.instance.init();
+  });
+
+  test('app metadata is configured', () {
+    expect(SaveManager.instance, isNotNull);
+    expect(const ZnaykaApp(), isA<ZnaykaApp>());
+  });
+
+  testWidgets('home screen displays school subjects and class selector', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+
+    expect(find.text('ШКОЛА'), findsOneWidget);
+    expect(find.text('Школьные предметы'), findsOneWidget);
+    expect(find.text('Математика'), findsOneWidget);
+    expect(find.text('7 класс'), findsWidgets);
+    expect(find.byType(DropdownButton<int>), findsOneWidget);
+    expect(find.text('Накоплено звёзд'), findsOneWidget);
+    expect(find.text('Твой рейтинг'), findsNothing);
+  });
+
+  testWidgets('subject list respects the selected school class', (tester) async {
+    await SaveManager.instance.setSchoolClass(3);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    expect(find.text('Математика'), findsOneWidget);
+    expect(find.text('Русский язык'), findsOneWidget);
+    expect(find.text('Физика'), findsNothing);
+    expect(find.text('Химия'), findsNothing);
+    expect(find.text('Геометрия'), findsNothing);
+  });
+
+  testWidgets('math lesson shows a topic-specific explanation', (tester) async {
+    await SaveManager.instance.setSchoolClass(3);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Математика'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Доли и простые дроби'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Правило'), findsOneWidget);
+    expect(find.textContaining('Знаменатель показывает'), findsOneWidget);
+    expect(find.text('Перейти к упражнениям'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Перейти к упражнениям'));
+    await tester.tap(find.text('Перейти к упражнениям'));
+    await tester.pumpAndSettle();
+    expect(find.text('Сколько будет 1/4 + 1/4?'), findsOneWidget);
+    expect(find.text('Знаменатель одинаковый: складываем числители. 1/4 + 1/4 = 2/4 = 1/2.'), findsNothing);
+  });
+
+  testWidgets('olympiads show Everest and class-specific subjects', (tester) async {
+    await SaveManager.instance.setSchoolClass(7);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Олимпиады').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
+    expect(find.text('Эверест'), findsOneWidget);
+    expect(find.text('РОЦ Республики Татарстан'), findsNothing);
+
+    await tester.tap(find.text('Эверест'));
+    await tester.pumpAndSettle();
+    expect(find.text('Математика'), findsOneWidget);
+    expect(find.text('Русский язык'), findsOneWidget);
+    expect(find.text('Физика'), findsOneWidget);
+    expect(find.text('История'), findsOneWidget);
+    expect(find.text('Информатика'), findsOneWidget);
+    expect(find.text('Татарский язык'), findsOneWidget);
+    expect(find.text('Татарская литература'), findsOneWidget);
+    expect(find.text('Обществознание'), findsOneWidget);
+    expect(find.text('Геометрия'), findsOneWidget);
+
+    await tester.tap(find.text('Эверест'));
+    await tester.pumpAndSettle();
+
+    // Возвращаемся к верхней части списка, где расположен выбор класса.
+    await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
+    await tester.pumpAndSettle();
+    // Открываем выпадающий список класса и выбираем 8-й класс.
+    await tester.tap(find.byType(DropdownButton<int>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('8 класс').last);
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('РОЦ Республики Татарстан'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('РОЦ Республики Татарстан'));
+    await tester.pumpAndSettle();
+    expect(find.text('Татарский язык'), findsOneWidget);
+    expect(find.text('История Татарстана и татарского народа'), findsOneWidget);
+    expect(find.text('Геология'), findsOneWidget);
+
+    await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(DropdownButton<int>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('4 класс').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Олимпиады для 4 класса'), findsOneWidget);
+    expect(find.text('Олимпиада «Иннополис»'), findsNothing);
+  });
+
+  testWidgets('fraction slicer arcade cuts pizza and drags a fraction to the plate', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Игры').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Дробный Слайсер'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Раздели пиццу на 2 равные части'), findsOneWidget);
+    expect(find.byKey(const ValueKey('fraction-slice-surface')), findsOneWidget);
+    expect(find.byKey(const ValueKey('fraction-token')), findsOneWidget);
+    expect(find.text('Проверить ответ'), findsNothing);
+
+    final pizza = find.byKey(const ValueKey('fraction-slice-surface'));
+    final center = tester.getCenter(pizza);
+    await tester.dragFrom(center + const Offset(-95, 0), const Offset(190, 0));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Перетащи долю 1/2'), findsOneWidget);
+    final token = find.byKey(const ValueKey('fraction-token'));
+    final plate = find.byKey(const ValueKey('fraction-plate-target'));
+    final tokenCenter = tester.getCenter(token);
+    final plateCenter = tester.getCenter(plate);
+    await tester.dragFrom(tokenCenter, plateCenter - tokenCenter);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Молодец! Ты собрал долю 1/2!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('fraction-next')), findsOneWidget);
+  });
+
+  testWidgets('bottom navigation opens olympiads section', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Олимпиады').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('ОЛИМПИАДЫ'), findsOneWidget);
+    expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
+    expect(find.text('Эверест'), findsOneWidget);
+  });
+  testWidgets('all five games are available from the game hub', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Игры').last);
+    await tester.pumpAndSettle();
+
+    final scrollable = find.byType(Scrollable).first;
+    for (final title in [
+      'Дробный Слайсер',
+      'Алхимик Элементов',
+      'Словесный Паркур',
+      'Машина Времени',
+      'Код Робота',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(title),
+        260,
+        scrollable: scrollable,
+      );
+      expect(find.text(title), findsOneWidget);
+    }
+    expect(find.byIcon(Icons.lock_rounded), findsNothing);
+  });
+
+  testWidgets('element alchemist teaches atom structure with particle counters', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Игры').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Алхимик Элементов'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Собери атом Водород (H)'), findsOneWidget);
+    expect(find.text('МОДЕЛЬ АТОМА'), findsOneWidget);
+    expect(find.text('Протон'), findsOneWidget);
+    expect(find.text('Нейтрон'), findsOneWidget);
+    expect(find.text('Электрон'), findsOneWidget);
+    expect(find.text('Проверить строение атома'), findsOneWidget);
+  });
+
+  testWidgets('word parkour builds words across levels and awards progress', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Игры').last);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Словесный Паркур'),
+      260,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Словесный Паркур'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Собери слово и помоги герою добежать до финиша!'), findsOneWidget);
+    expect(find.textContaining('Домашнее животное'), findsOneWidget);
+    for (final letter in ['К', 'О', 'Т']) {
+      final letterButton = find.widgetWithText(ElevatedButton, letter).first;
+      await tester.ensureVisible(letterButton);
+      await tester.pumpAndSettle();
+      await tester.tap(letterButton);
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Дальше'), findsOneWidget);
+    expect(find.textContaining('10'), findsWidgets);
+
+    await tester.tap(find.text('Дальше'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Когда нет войны'), findsOneWidget);
+    for (final letter in ['М', 'И', 'Р']) {
+      await tester.tap(find.widgetWithText(ElevatedButton, letter).first);
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Дальше'), findsOneWidget);
+  });
+}
+
+
