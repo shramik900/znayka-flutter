@@ -144,7 +144,7 @@ class PizzaPainter extends CustomPainter {
   final guidePaint=Paint()..color=const Color(0xAAFFFFFF)..strokeWidth=2..style=PaintingStyle.stroke;
   final guideCount=parts==2?1:parts==3?3:parts~/2;
   for(var i=cuts.length;i<guideCount;i++){
-   final angle=parts==3?i*math.pi*2/3:i*math.pi/parts;
+   final angle=parts==3?i*math.pi*2/3:i*math.pi/(parts~/2);
    final v=Offset(math.cos(angle),math.sin(angle));
    if(parts==3){_dashed(canvas,c,c+v*r*.96,guidePaint);}
    else{_dashed(canvas,c-v*r*.96,c+v*r*.96,guidePaint);}
