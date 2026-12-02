@@ -23,7 +23,8 @@ void main() {
     expect(find.text('ШКОЛА'), findsOneWidget);
     expect(find.text('Школьные предметы'), findsOneWidget);
     expect(find.text('Математика'), findsOneWidget);
-    expect(find.text('7 класс'), findsOneWidget);
+    expect(find.text('7 класс'), findsWidgets);
+    expect(find.byType(DropdownButton<int>), findsOneWidget);
     expect(find.text('Накоплено звёзд'), findsOneWidget);
     expect(find.text('Твой рейтинг'), findsNothing);
   });
