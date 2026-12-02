@@ -210,12 +210,16 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
               color: _selected == _round.correctIndex ? const Color(0xFFE7F7EC) : const Color(0xFFFFF0E8),
               child: Text(_round.explanation),
             ),
-          const SizedBox(height: 10),
-          FilledButton(
-            onPressed: _selected == null ? null : (_checked ? _next : _check),
-            child: Text(_checked ? (_index == _rounds.length - 1 ? 'Завершить игру' : 'Следующий раунд') : 'Проверить ответ'),
-          ),
         ],
+      ),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        child: FilledButton(
+          onPressed: _selected == null ? null : (_checked ? _next : _check),
+          child: Text(_checked
+              ? (_index == _rounds.length - 1 ? 'Завершить игру' : 'Следующий раунд')
+              : 'Проверить ответ'),
+        ),
       ),
     );
   }
