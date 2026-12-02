@@ -1,274 +1,127 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
 
 class GamesScreen extends StatelessWidget {
-  const GamesScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final games = <(String, String, IconData, Color, bool)>[
-      ('Дробный Слайсер', 'Делай целое на равные части и находи дроби', Icons.pie_chart_rounded, Colors.blue, true),
-      ('Алхимик Элементов', 'Собирай молекулы и изучай реакции', Icons.science_rounded, Colors.green, false),
-      ('Словесный Паркур', 'Собирай слова и тренируй грамотность', Icons.spellcheck_rounded, Colors.orange, false),
-      ('Машина Времени', 'Расставляй исторические события по порядку', Icons.history_edu_rounded, Colors.deepPurple, false),
-      ('Код Робота', 'Составляй алгоритмы и прокладывай маршруты', Icons.smart_toy_rounded, Colors.teal, false),
-    ];
-
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        ClayCard(
-          color: const Color(0xFF287FC4),
-          child: const Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.sports_esports_rounded, color: Colors.white, size: 38),
-              SizedBox(height: 8),
-              Text('Учимся играя!', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900)),
-              Text('Выбирай игру, выполняй задания и набирай очки.', style: TextStyle(color: Colors.white)),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        for (final game in games)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Card(
-              clipBehavior: Clip.antiAlias,
-              child: ListTile(
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                leading: CircleAvatar(
-                  radius: 25,
-                  backgroundColor: game.$4.withOpacity(.14),
-                  child: Icon(game.$3, color: game.$4, size: 28),
-                ),
-                title: Text(game.$1, style: const TextStyle(fontWeight: FontWeight.w900)),
-                subtitle: Text(game.$2),
-                trailing: Icon(game.$5 ? Icons.play_circle_fill_rounded : Icons.lock_outline_rounded,
-                    color: game.$5 ? Colors.blue : Colors.blueGrey),
-                onTap: () {
-                  if (game.$5) {
-                    Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const FractionGameScreen()));
-                  } else {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Эта игра готовится. Сначала открыта тренировка по дробям.')),
-                    );
-                  }
-                },
-              ),
-            ),
-          ),
-      ],
-    );
-  }
+ const GamesScreen({super.key});
+ @override Widget build(BuildContext context) {
+  final games=< (String,String,IconData,Color,bool)>[
+   ('Дробный Слайсер','Разрезай пиццу и собирай доли',Icons.pie_chart_rounded,Color(0xFF368EE8),true),
+   ('Алхимик Элементов','Смешивай реагенты в лаборатории',Icons.science_rounded,Color(0xFF48B98A),false),
+   ('Словесный Паркур','Беги, прыгай и собирай слова',Icons.directions_run_rounded,Color(0xFFFF9B45),false),
+   ('Машина Времени','Собирай события на шкале времени',Icons.history_edu_rounded,Color(0xFF9278DE),false),
+   ('Код Робота','Строй алгоритмы и маршруты',Icons.smart_toy_rounded,Color(0xFF36AFC0),false),
+  ];
+  return ListView(padding:const EdgeInsets.all(16),children:[
+   ClayCard(color:const Color(0xFF287FC4),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    Icon(Icons.sports_esports_rounded,color:Colors.white,size:42),SizedBox(height:8),
+    Text('Большая игровая площадка',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900)),
+    Text('Двигайся, экспериментируй и зарабатывай звёзды!',style:TextStyle(color:Colors.white)),
+   ])),
+   const SizedBox(height:18),const Text('ВЫБИРАЙ ПРИКЛЮЧЕНИЕ',style:TextStyle(fontSize:19,fontWeight:FontWeight.w900)),
+   const SizedBox(height:12),
+   for(final g in games) Padding(padding:const EdgeInsets.only(bottom:13),child:ClayCard(color:g.$4,onTap:(){
+    if(g.$5){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const FractionGameScreen()));}
+    else{ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Эта аркада появится в следующем обновлении.')));}
+   },child:Row(children:[
+    Container(width:56,height:56,decoration:BoxDecoration(color:Colors.white.withOpacity(.22),borderRadius:BorderRadius.circular(18),border:Border.all(color:Colors.white70)),child:Icon(g.$3,color:Colors.white,size:32)),
+    const SizedBox(width:13),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+     Text(g.$1,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:17)),
+     Text(g.$2,style:const TextStyle(color:Colors.white,fontSize:12)),
+    ])),Icon(g.$5?Icons.play_circle_fill_rounded:Icons.lock_rounded,color:Colors.white,size:29),
+   ]))),
+  ]);
+ }
 }
 
 class FractionGameScreen extends StatefulWidget {
-  const FractionGameScreen({super.key});
-
-  @override
-  State<FractionGameScreen> createState() => _FractionGameScreenState();
+ const FractionGameScreen({super.key});
+ @override State<FractionGameScreen> createState()=>_FractionGameScreenState();
 }
-
 class _FractionGameScreenState extends State<FractionGameScreen> {
-  static const _rounds = <_FractionRound>[
-    _FractionRound('Половина пиццы — это какая дробь?', 2, 1, ['1/2', '1/3', '1/4', '2/2'], 0,
-        'Целое разделили на 2 равные части и взяли 1 часть. Это 1/2.'),
-    _FractionRound('Закрашено три части из четырёх. Какая это дробь?', 4, 3, ['1/4', '3/4', '2/4', '3/3'], 1,
-        'Знаменатель 4 показывает общее число равных частей, числитель 3 — сколько частей взяли.'),
-    _FractionRound('Фигура разделена на три части. Взяли две. Найди дробь.', 3, 2, ['2/3', '1/3', '2/4', '3/2'], 0,
-        'Две из трёх равных частей записывают дробью 2/3.'),
-    _FractionRound('Четыре из восьми частей составляют…', 8, 4, ['1/4', '1/2', '3/8', '3/4'], 1,
-        '4/8 сокращается на 4. Получаем 1/2 — половину целого.'),
-    _FractionRound('Взяли две части из пяти. Выбери запись.', 5, 2, ['2/5', '3/5', '1/5', '2/3'], 0,
-        'Числитель равен двум взятым частям, знаменатель — пяти всем частям.'),
-  ];
+ static const targets=[2,4];
+ int level=0,score=0,combo=0;
+ final cuts=<double>[];
+ Offset? start,last;
+ bool done=false,wrong=false;
+ String message='Проведи ножом через центр пиццы от края до края!';
+ int get parts=>targets[level];
+ String get fraction=>parts==2?'1/2':'1/4';
 
-  int _index = 0;
-  int _score = 0;
-  int? _selected;
-  bool _checked = false;
-
-  _FractionRound get _round => _rounds[_index];
-
-  void _choose(int value) {
-    if (_checked) return;
-    setState(() => _selected = value);
-  }
-
-  void _check() {
-    if (_selected == null || _checked) return;
-    setState(() {
-      _checked = true;
-      if (_selected == _round.correctIndex) _score += 10;
-    });
-  }
-
-  void _next() {
-    if (_index == _rounds.length - 1) {
-      showDialog<void>(
-        context: context,
-        barrierDismissible: false,
-        builder: (dialogContext) => AlertDialog(
-          title: const Text('Игра завершена!'),
-          content: Text('Твой результат: $_score из 50 очков. Отличная работа!'),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-                Navigator.pop(context);
-              },
-              child: const Text('В игры'),
-            ),
-            FilledButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-                setState(() {
-                  _index = 0;
-                  _score = 0;
-                  _selected = null;
-                  _checked = false;
-                });
-              },
-              child: const Text('Ещё раз'),
-            ),
-          ],
-        ),
-      );
-      return;
-    }
-    setState(() {
-      _index++;
-      _selected = null;
-      _checked = false;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Дробный Слайсер')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Row(
-            children: [
-              Expanded(child: Text('Раунд ${_index + 1} из ${_rounds.length}',
-                  style: const TextStyle(fontWeight: FontWeight.w800))),
-              Chip(avatar: const Icon(Icons.star_rounded, color: Colors.amber), label: Text('$_score очков')),
-            ],
-          ),
-          const SizedBox(height: 8),
-          LinearProgressIndicator(value: (_index + 1) / _rounds.length),
-          const SizedBox(height: 18),
-          ClayCard(
-            child: Column(
-              children: [
-                SizedBox(
-                  width: 190,
-                  height: 190,
-                  child: CustomPaint(painter: _FractionPainter(_round.parts, _round.taken)),
-                ),
-                const SizedBox(height: 18),
-                Text(_round.prompt, textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
-                IconButton(
-                  tooltip: 'Прочитать задание',
-                  onPressed: () => VoiceManager.instance.speak(
-                    _round.prompt,
-                    character: VoiceCharacter.owl,
-                  ),
-                  icon: const Icon(Icons.volume_up_rounded),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          for (var i = 0; i < _round.options.length; i++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 9),
-              child: OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 15),
-                  backgroundColor: _checked && i == _round.correctIndex
-                      ? Colors.green.shade100
-                      : _checked && i == _selected
-                          ? Colors.red.shade100
-                          : _selected == i
-                              ? const Color(0xFFEAF4FF)
-                              : null,
-                  side: BorderSide(color: _selected == i ? Colors.blue : Colors.blueGrey.shade200,
-                      width: _selected == i ? 2 : 1),
-                ),
-                onPressed: () => _choose(i),
-                child: Text(_round.options[i], style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-              ),
-            ),
-          if (_checked)
-            ClayCard(
-              color: _selected == _round.correctIndex ? const Color(0xFFE7F7EC) : const Color(0xFFFFF0E8),
-              child: Text(_round.explanation),
-            ),
-        ],
-      ),
-      bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-        child: FilledButton(
-          onPressed: _selected == null ? null : (_checked ? _next : _check),
-          child: Text(_checked
-              ? (_index == _rounds.length - 1 ? 'Завершить игру' : 'Следующий раунд')
-              : 'Проверить ответ'),
-        ),
-      ),
-    );
-  }
+ void finishCut(Size size){
+  if(done||start==null||last==null)return;
+  final c=Offset(size.width/2,size.height/2),r=size.shortestSide*.43;
+  final a=start!-c,b=last!-c,m=Offset((start!.dx+last!.dx)/2,(start!.dy+last!.dy)/2);
+  if((m-c).distance>r*.18||a.distance<r*.68||b.distance<r*.68){setState(()=>message='Проведи линию через самый центр пиццы.');return;}
+  final angle=math.atan2(a.dy,a.dx);
+  for(final old in cuts){final d=(angle-old).abs()%math.pi;if(math.min(d,math.pi-d)<.24){setState(()=>message='Этот разрез уже есть. Попробуй другой!');return;}}
+  if(parts==4&&cuts.isNotEmpty){final d=(angle-cuts.first).abs()%math.pi;if((d-math.pi/2).abs()>.28){setState(()=>message='Второй разрез должен пересечь первый под прямым углом.');return;}}
+  setState((){cuts.add(angle);message=cuts.length>=parts~/2?'Отлично! Перетащи долю $fraction на тарелку.':'Хороший разрез! Сделай ещё один под прямым углом.';});
+  if(cuts.length>=parts~/2)VoiceManager.instance.speak('Отлично! Пицца разрезана. Найди одну долю.',character:VoiceCharacter.owl);
+ }
+ void drop(String value){
+  if(value!=fraction||cuts.length<parts~/2||done){setState(()=>{wrong=true;message='Почти! Сначала сделай нужные равные части.';});Future<void>.delayed(const Duration(milliseconds:600),(){if(mounted)setState(()=>wrong=false);});return;}
+  setState(()=>{done=true;score+=10+combo*5;combo++;message='Молодец! Ты собрал долю $fraction!';});
+  VoiceManager.instance.speak('Молодец! Отличная работа!',character:VoiceCharacter.owl);
+ }
+ void reset(){cuts.clear();start=null;last=null;done=false;wrong=false;message='Проведи ножом через центр пиццы от края до края!';}
+ void next(){
+  if(level==targets.length-1){showDialog<void>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Пицца спасена! 🎉'),content:Text('Ты набрал $score очков. Отличная работа!'),actions:[
+   FilledButton(onPressed:(){Navigator.pop(ctx);Navigator.pop(context);},child:const Text('В игры')),
+   TextButton(onPressed:(){Navigator.pop(ctx);setState((){level=0;score=0;combo=0;reset();});},child:const Text('Ещё раз')),
+  ]));return;}
+  setState((){level++;reset();});
+ }
+ @override Widget build(BuildContext context)=>Scaffold(
+  appBar:AppBar(title:const Text('Дробный Слайсер',style:TextStyle(fontWeight:FontWeight.w900)),actions:[Padding(padding:const EdgeInsets.only(right:14),child:Center(child:Chip(avatar:const Icon(Icons.star_rounded,color:Colors.amber),label:Text('$score'))))]),
+  body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFFEAF5FF),Color(0xFFFFF4E9)])),
+   child:SafeArea(child:LayoutBuilder(builder:(context,c){
+    final side=math.min(c.maxWidth-56,c.maxHeight*.47).clamp(205.0,320.0);
+    return Padding(padding:const EdgeInsets.fromLTRB(18,8,18,14),child:Column(children:[
+     Row(children:[Expanded(child:Text('УРОВЕНЬ '+(level+1).toString()+' ИЗ '+targets.length.toString(),style:const TextStyle(fontWeight:FontWeight.w900))),
+      Text('Комбо x'+(combo+1).toString(),style:const TextStyle(color:Color(0xFFB36B25),fontWeight:FontWeight.w900))]),
+     const SizedBox(height:7),ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(value:(level+(done?1:0))/targets.length,minHeight:9)),
+     const SizedBox(height:12),Text('Раздели пиццу на $parts равные части',textAlign:TextAlign.center,style:const TextStyle(fontSize:19,fontWeight:FontWeight.w900)),
+     const SizedBox(height:5),Text(message,key:const ValueKey('fraction-game-message'),textAlign:TextAlign.center,style:TextStyle(fontSize:13,color:wrong?Colors.red:const Color(0xFF536681),fontWeight:FontWeight.w700)),
+     const SizedBox(height:8),
+     Center(child:GestureDetector(key:const ValueKey('fraction-slice-surface'),onPanStart:(d)=>start=d.localPosition,onPanUpdate:(d)=>last=d.localPosition,onPanEnd:(d)=>finishCut(Size(side,side)),
+      child:SizedBox(width:side,height:side,child:CustomPaint(painter:PizzaPainter(cuts:cuts,done:done))))),
+     const Spacer(),
+     Row(children:[
+      Expanded(child:Draggable<String>(key:const ValueKey('fraction-token'),data:fraction,maxSimultaneousDrags:done||cuts.length<parts~/2?0:1,
+       feedback:FractionToken(value:fraction),childWhenDragging:Opacity(opacity:.25,child:FractionToken(value:fraction)),child:FractionToken(value:fraction))),
+      const SizedBox(width:14),
+      Expanded(child:DragTarget<String>(key:const ValueKey('fraction-plate-target'),onAcceptWithDetails:(d)=>drop(d.data),builder:(context,candidates,rejected)=>AnimatedContainer(duration:const Duration(milliseconds:180),height:82,
+       decoration:BoxDecoration(color:wrong?const Color(0xFFFFE1E1):const Color(0xFFDCEBFA),borderRadius:BorderRadius.circular(24),border:Border.all(color:candidates.isNotEmpty?Colors.green:Colors.white,width:3),boxShadow:const [BoxShadow(color:Color(0x22345A82),blurRadius:12,offset:Offset(0,6))]),
+       child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(done?Icons.check_circle_rounded:Icons.restaurant_rounded,size:29,color:done?Colors.green:const Color(0xFF477EAE)),Text(done?'На тарелке!':'Тарелка',style:const TextStyle(fontWeight:FontWeight.w900))])))),
+     ]),
+     const SizedBox(height:10),
+     if(done)SizedBox(width:double.infinity,child:FilledButton.icon(key:const ValueKey('fraction-next'),onPressed:next,icon:const Icon(Icons.arrow_forward_rounded),label:Text(level==targets.length-1?'Завершить игру':'Следующий уровень')))
+     else const Text('Подсказка: разрез должен пройти через центр.',style:TextStyle(fontSize:11,color:Color(0xFF74849B))),
+    ]));
+   }))),
+ );
 }
 
-class _FractionRound {
-  const _FractionRound(this.prompt, this.parts, this.taken, this.options, this.correctIndex, this.explanation);
-
-  final String prompt;
-  final int parts;
-  final int taken;
-  final List<String> options;
-  final int correctIndex;
-  final String explanation;
+class FractionToken extends StatelessWidget {
+ const FractionToken({super.key,required this.value});final String value;
+ @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.symmetric(horizontal:14,vertical:16),decoration:BoxDecoration(
+  gradient:const LinearGradient(colors:[Color(0xFFFFC45B),Color(0xFFFF963F)]),borderRadius:BorderRadius.circular(22),border:Border.all(color:Colors.white,width:2),
+  boxShadow:const [BoxShadow(color:Color(0x55B66B2E),blurRadius:13,offset:Offset(0,7))]),
+  child:Row(mainAxisAlignment:MainAxisAlignment.center,children:[const Icon(Icons.touch_app_rounded,color:Colors.white),const SizedBox(width:6),Text(value,style:const TextStyle(fontSize:25,color:Colors.white,fontWeight:FontWeight.w900))]));
 }
 
-class _FractionPainter extends CustomPainter {
-  const _FractionPainter(this.parts, this.taken);
-
-  final int parts;
-  final int taken;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.shortestSide / 2 - 5;
-    final rect = Rect.fromCircle(center: center, radius: radius);
-    final fill = Paint()..style = PaintingStyle.fill;
-    final line = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..color = Colors.white;
-    for (var i = 0; i < parts; i++) {
-      final path = Path()
-        ..moveTo(center.dx, center.dy)
-        ..arcTo(rect, -1.57079632679 + i * 6.28318530718 / parts,
-            6.28318530718 / parts, false)
-        ..close();
-      fill.color = i < taken ? const Color(0xFF348ED0) : const Color(0xFFDCEAF5);
-      canvas.drawPath(path, fill);
-      canvas.drawPath(path, line);
-    }
-    canvas.drawCircle(center, radius, Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..color = const Color(0xFF287FC4));
-  }
-
-  @override
-  bool shouldRepaint(covariant _FractionPainter oldDelegate) =>
-      oldDelegate.parts != parts || oldDelegate.taken != taken;
+class PizzaPainter extends CustomPainter {
+ const PizzaPainter({required this.cuts,required this.done});final List<double> cuts;final bool done;
+ @override void paint(Canvas canvas,Size size){
+  final c=Offset(size.width/2,size.height/2),r=size.shortestSide*.43,rect=Rect.fromCircle(center:c,radius:r);
+  canvas.drawCircle(c.translate(0,8),r+5,Paint()..color=const Color(0x333C4E68)..maskFilter=const MaskFilter.blur(BlurStyle.normal,12));
+  canvas.drawCircle(c,r+8,Paint()..shader=const LinearGradient(colors:[Color(0xFFFFD77A),Color(0xFFB96B30)]).createShader(rect.inflate(8)));
+  canvas.drawCircle(c,r,Paint()..shader=const RadialGradient(center:Alignment(-.3,-.35),colors:[Color(0xFFFFE8A6),Color(0xFFFFC45F),Color(0xFFE79A42)]).createShader(rect));
+  for(var i=0;i<9;i++){final a=i*math.pi*2/9,p=c+Offset(math.cos(a),math.sin(a))*r*.56;canvas.drawCircle(p,r*.065,Paint()..color=const Color(0xFFC94F43));canvas.drawCircle(p.translate(-2,-2),r*.018,Paint()..color=const Color(0xFFFFD9A2));}
+  for(final a in cuts){final v=Offset(math.cos(a),math.sin(a));canvas.drawLine(c-v*r,c+v*r,Paint()..color=done?const Color(0xFF39A96B):Colors.white..strokeWidth=5..strokeCap=StrokeCap.round);canvas.drawLine(c-v*r,c+v*r,Paint()..color=const Color(0xFF9A5A2D)..strokeWidth=1.5);}
+  canvas.drawCircle(c,r,Paint()..style=PaintingStyle.stroke..strokeWidth=3..color=const Color(0xFFB66D32));
+ }
+ @override bool shouldRepaint(covariant PizzaPainter old)=>old.cuts.length!=cuts.length||old.done!=done;
 }
