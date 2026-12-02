@@ -1,0 +1,102 @@
+# ЗНАЙКА — все текстовые файлы репозитория в одном документе
+# Ветка: feature/flutter-foundation
+# Снимок исходников: 2 декабря 2026, commit 12dc52b19118f67cdd4c991b56e8b2cb0423e5fa
+# Каждый раздел начинается с ===== FILE: путь =====
+
+===== FILE: .github/workflows/android.yml =====
+name: Build Znayka Android APK
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: znayka_flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate Android platform
+        run: flutter create --platforms=android --org com.znaika --project-name znayka .
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Test
+        run: flutter test
+      - name: Build debug APK
+        run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: znayka-debug-apk
+          path: znayka_flutter/build/app/outputs/flutter-apk/app-debug.apk
+
+
+===== FILE: README.md =====
+# Знайка — Flutter
+
+Исходный проект образовательного Android-приложения «Знайка» на Flutter/Dart.
+
+- Исходники находятся в каталоге `znayka_flutter/`.
+- Основная рабочая ветка: `feature/flutter-foundation`.
+- Сборка APK выполняется GitHub Actions workflow `Build Znayka Android APK`.
+- Инструкция и честный список текущих ограничений: `znayka_flutter/README.md`.
+
+Проект пока является стартовой основой, а не готовым релизом. APK не считается собранным до успешного завершения CI workflow.
+
+
+===== FILE: znayka_flutter/README.md =====
+# Знайка — Flutter
+
+Стартовая исходная основа образовательного приложения для Android на Flutter/Dart и Material 3.
+
+## Уже реализовано в текущей ветке
+- Главный экран, боковое меню и выбор класса 1–11.
+- Фильтрация предметов по классу (например, физика и химия не показываются младшим классам).
+- Карточки предметов с мягкими градиентами и объёмными тенями.
+- Начальный поурочный план математики и русского языка отдельно для 1–11 классов.
+- Первые тематические уроки с объяснениями, правилами и разобранными примерами.
+- Первые предметные упражнения с проверкой ответа и пояснением.
+- Начисление звёзд и список ошибок с локальным сохранением.
+- Черновик в задании: рисование, ластик, отмена последнего штриха и сохранение, пока открыт билет.
+- Озвучивание через flutter_tts.
+- Разделы олимпиад, игр и настроек.
+- Диалог подтверждения выхода.
+- GitHub Actions для анализа, тестов и сборки debug APK.
+
+## Локальный запуск
+Установить Flutter stable, затем выполнить:
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+## Сборка APK
+В GitHub открыть Actions → Build Znayka Android APK. После успешного запуска скачать artifact `znayka-debug-apk`.
+
+## Что ещё предстоит
+Это всё ещё развиваемая основа, а не готовый релиз. Нужно расширить проверенный учебный план и уроки по всем предметам и классам, добавить полноценные банки билетов/тестов/олимпиад, игровые механики и настоящие 3D-сцены, улучшить профиль и прогресс, создать отдельное родительское приложение и подключить Cloudflare-синхронизацию. Татарские учебные материалы должны пройти проверку компетентным преподавателем. Неподготовленные темы показывают честный статус подготовки вместо случайного шаблонного вопроса.
+
+
+===== FILE: znayka_flutter/analysis_options.yaml =====
+include: package:flutter_lints/flutter.yaml
+linter:
+  rules:
+    prefer_const_constructors: true
+    avoid_print: true
+
+
+===== FILE: znayka_flutter/assets/data/README.md =====
+Здесь размещаются проверенные учебные материалы в JSON по классам, предметам и темам.
+Не заполнять разделы непроверенными универсальными шаблонами.
+
+
+===== FILE: znayka_flutter/assets/images/brand_cap.svg =====
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120"><defs><linearGradient id="c" x2="0" y2="1"><stop stop-color="#64c8ff"/><stop offset="1" stop-color="#0755c8"/></linearGradient></defs><path d="M18 45 90 12 162 45 90 72Z" fill="url(#c)" stroke="#064b9e" stroke-width="5"/><path d="M45 59V87Q90 112 135 87V59" fill="#f5fbff" stroke="#1b6bb5" stroke-width="5"/><path d="M161 45V91" stroke="#e5a323" stroke-width="5"/><circle cx="161" cy="98" r="9" fill="#ffb52e"/><path d="M76 65 90 72 104 65" fill="none" stroke="#fff" stroke-width="4"/></svg>
