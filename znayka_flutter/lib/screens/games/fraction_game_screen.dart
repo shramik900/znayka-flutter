@@ -6,7 +6,7 @@ import '../../core/widgets/clay_card.dart';
 class GamesScreen extends StatelessWidget {
  const GamesScreen({super.key});
  @override Widget build(BuildContext context) {
-  final games=< (String,String,IconData,Color,bool)>[
+  final games=<(String,String,IconData,Color,bool)>[
    ('Дробный Слайсер','Разрезай пиццу и собирай доли',Icons.pie_chart_rounded,Color(0xFF368EE8),true),
    ('Алхимик Элементов','Смешивай реагенты в лаборатории',Icons.science_rounded,Color(0xFF48B98A),false),
    ('Словесный Паркур','Беги, прыгай и собирай слова',Icons.directions_run_rounded,Color(0xFFFF9B45),false),
@@ -120,7 +120,7 @@ class PizzaPainter extends CustomPainter {
   canvas.drawCircle(c,r+8,Paint()..shader=const LinearGradient(colors:[Color(0xFFFFD77A),Color(0xFFB96B30)]).createShader(rect.inflate(8)));
   canvas.drawCircle(c,r,Paint()..shader=const RadialGradient(center:Alignment(-.3,-.35),colors:[Color(0xFFFFE8A6),Color(0xFFFFC45F),Color(0xFFE79A42)]).createShader(rect));
   for(var i=0;i<9;i++){final a=i*math.pi*2/9,p=c+Offset(math.cos(a),math.sin(a))*r*.56;canvas.drawCircle(p,r*.065,Paint()..color=const Color(0xFFC94F43));canvas.drawCircle(p.translate(-2,-2),r*.018,Paint()..color=const Color(0xFFFFD9A2));}
-  for(final a in cuts){final v=Offset(math.cos(a),math.sin(a));canvas.drawLine(c-v*r,c+v*r,Paint()..color=done?const Color(0xFF39A96B):Colors.white..strokeWidth=5..strokeCap=StrokeCap.round);canvas.drawLine(c-v*r,c+v*r,Paint()..color=const Color(0xFF9A5A2D)..strokeWidth=1.5);}
+  for(final a in cuts){final v=Offset(math.cos(a),math.sin(a));final cutPaint=Paint()..color=done?const Color(0xFF39A96B):Colors.white..strokeWidth=5..strokeCap=StrokeCap.round;canvas.drawLine(c-v*r,c+v*r,cutPaint);canvas.drawLine(c-v*r,c+v*r,Paint()..color=const Color(0xFF9A5A2D)..strokeWidth=1.5);}
   canvas.drawCircle(c,r,Paint()..style=PaintingStyle.stroke..strokeWidth=3..color=const Color(0xFFB66D32));
  }
  @override bool shouldRepaint(covariant PizzaPainter old)=>old.cuts.length!=cuts.length||old.done!=done;
