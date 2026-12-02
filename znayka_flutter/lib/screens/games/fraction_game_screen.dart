@@ -61,8 +61,8 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
   if(cuts.length>=parts~/2)VoiceManager.instance.speak('Отлично! Пицца разрезана. Найди одну долю.',character:VoiceCharacter.owl);
  }
  void drop(String value){
-  if(value!=fraction||cuts.length<parts~/2||done){setState(()=>{wrong=true;message='Почти! Сначала сделай нужные равные части.';});Future<void>.delayed(const Duration(milliseconds:600),(){if(mounted)setState(()=>wrong=false);});return;}
-  setState(()=>{done=true;score+=10+combo*5;combo++;message='Молодец! Ты собрал долю $fraction!';});
+  if(value!=fraction||cuts.length<parts~/2||done){setState((){wrong=true;message='Почти! Сначала сделай нужные равные части.';});Future<void>.delayed(const Duration(milliseconds:600),(){if(mounted)setState(()=>wrong=false);});return;}
+  setState((){done=true;score+=10+combo*5;combo++;message='Молодец! Ты собрал долю $fraction!';});
   VoiceManager.instance.speak('Молодец! Отличная работа!',character:VoiceCharacter.owl);
  }
  void reset(){cuts.clear();start=null;last=null;done=false;wrong=false;message='Проведи ножом через центр пиццы от края до края!';}
