@@ -293,9 +293,18 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
                     runSpacing: 8,
                     children: [
                       for (final subject in olympiad.subjectsFor(_schoolClass))
-                        Chip(
+                        ActionChip(
                           avatar: const Icon(Icons.menu_book_rounded, size: 17),
                           label: Text(subject),
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => _OlympiadPracticeScreen(
+                                olympiadName: olympiad.name,
+                                subject: subject,
+                                schoolClass: _schoolClass,
+                              ),
+                            ),
+                          ),
                         ),
                     ],
                   ),
@@ -303,7 +312,7 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
                   const Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'Тренировочные задания для этих направлений добавляются отдельно. Официальные варианты и даты сверяются с организаторами.',
+                      'Нажми на предмет, чтобы открыть тренировку. Это учебные задания для практики, не официальные варианты олимпиады.',
                       style: TextStyle(fontSize: 12, color: Colors.black54),
                     ),
                   ),
@@ -311,6 +320,227 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
               ),
             ),
       ],
+    );
+  }
+}
+
+
+class _PracticeQuestion {
+  const _PracticeQuestion(this.text, this.options, this.answer, this.explanation);
+  final String text;
+  final List<String> options;
+  final int answer;
+  final String explanation;
+}
+
+class _OlympiadPracticeScreen extends StatefulWidget {
+  const _OlympiadPracticeScreen({
+    required this.olympiadName,
+    required this.subject,
+    required this.schoolClass,
+  });
+
+  final String olympiadName;
+  final String subject;
+  final int schoolClass;
+
+  @override
+  State<_OlympiadPracticeScreen> createState() => _OlympiadPracticeScreenState();
+}
+
+class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
+  int _index = 0;
+  int? _selected;
+  bool _checked = false;
+  int _score = 0;
+
+  static const Map<String, List<_PracticeQuestion>> _tasks = {
+    'Математика': [
+      _PracticeQuestion('Найди закономерность: 2, 6, 12, 20, 30, …', ['36', '40', '42', '44'], 2, 'Разности равны 4, 6, 8, 10, затем 12. Поэтому 30 + 12 = 42.'),
+      _PracticeQuestion('У прямоугольника периметр 30 см, длина 9 см. Чему равна ширина?', ['5 см', '6 см', '7 см', '12 см'], 0, '2 × (9 + ширина) = 30, значит ширина равна 6 см.'),
+      _PracticeQuestion('Сколько существует двузначных чисел, сумма цифр которых равна 5?', ['4', '5', '6', '7'], 1, 'Это 14, 23, 32, 41 и 50 — всего 5 чисел.'),
+    ],
+    'Русский язык': [
+      _PracticeQuestion('В каком слове пишется приставка ПРИ-?', ['пр..красный', 'пр..школьный', 'пр..одолеть', 'пр..бывать (на вокзал)'], 1, 'Пришкольный означает находящийся рядом со школой.'),
+      _PracticeQuestion('Найди грамматическую основу: «Утром над рекой поднялся туман».', ['утром поднялся', 'над рекой туман', 'туман поднялся', 'поднялся над рекой'], 2, 'Подлежащее — туман, сказуемое — поднялся.'),
+      _PracticeQuestion('В каком слове все согласные звуки звонкие?', ['дуб', 'гора', 'зуб', 'снег'], 1, 'В слове «гора» согласные [г] и [р] звонкие.'),
+    ],
+    'Физика': [
+      _PracticeQuestion('Какую работу совершает сила 10 Н при перемещении тела на 3 м по направлению силы?', ['3 Дж', '13 Дж', '30 Дж', '300 Дж'], 2, 'A = F × s = 10 × 3 = 30 Дж.'),
+      _PracticeQuestion('Как называется явление сохранения скорости тела при отсутствии внешнего воздействия?', ['диффузия', 'инерция', 'конвекция', 'деформация'], 1, 'Инерция — явление сохранения скорости тела.'),
+      _PracticeQuestion('В каких единицах измеряется электрический ток?', ['вольт', 'ом', 'ампер', 'ватт'], 2, 'Силу электрического тока измеряют в амперах.'),
+    ],
+    'Химия': [
+      _PracticeQuestion('Какой заряд имеет ядро атома?', ['отрицательный', 'положительный', 'нулевой', 'может быть любым'], 1, 'Ядро содержит положительно заряженные протоны и нейтральные нейтроны.'),
+      _PracticeQuestion('Какова химическая формула воды?', ['CO₂', 'O₂', 'H₂O', 'NaCl'], 2, 'Молекула воды состоит из двух атомов водорода и одного атома кислорода.'),
+      _PracticeQuestion('Как называется переход жидкости в газ?', ['плавление', 'кристаллизация', 'испарение', 'конденсация'], 2, 'Испарение — переход вещества из жидкого состояния в газообразное.'),
+    ],
+    'Информатика': [
+      _PracticeQuestion('Сколько бит в одном байте?', ['2', '4', '8', '16'], 2, 'Один байт состоит из 8 бит.'),
+      _PracticeQuestion('Какое число в двоичной системе соответствует десятичному 5?', ['101', '110', '111', '100'], 0, '5 = 4 + 1, поэтому двоичная запись — 101.'),
+      _PracticeQuestion('Что из перечисленного является устройством ввода?', ['монитор', 'принтер', 'клавиатура', 'колонки'], 2, 'Клавиатура передаёт данные от пользователя в компьютер.'),
+    ],
+    'Татарский язык': [
+      _PracticeQuestion('Выбери татарское приветствие.', ['Сәлам!', 'Рәхмәт!', 'Сау бул!', 'Зинһар!'], 0, '«Сәлам!» — приветствие.'),
+      _PracticeQuestion('Что означает слово «рәхмәт»?', ['пожалуйста', 'спасибо', 'до свидания', 'здравствуйте'], 1, '«Рәхмәт» по-татарски означает «спасибо».'),
+      _PracticeQuestion('Выбери правильную форму множественного числа слова «китап».', ['китаплар', 'китапның', 'китапка', 'китапта'], 0, 'Суффикс -лар образует множественное число: китаплар.'),
+    ],
+  };
+
+  List<_PracticeQuestion> get _questions => _tasks[widget.subject] ?? const [];
+
+  void _check() {
+    if (_selected == null) return;
+    setState(() {
+      _checked = true;
+      if (_selected == _questions[_index].answer) _score++;
+    });
+  }
+
+  void _next() {
+    if (_index + 1 >= _questions.length) {
+      setState(() {
+        _index = 0;
+        _selected = null;
+        _checked = false;
+        _score = 0;
+      });
+      return;
+    }
+    setState(() {
+      _index++;
+      _selected = null;
+      _checked = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final questions = _questions;
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.subject, maxLines: 1, overflow: TextOverflow.ellipsis)),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFFEAF5FF), Color(0xFFF8FAFF)],
+          ),
+        ),
+        child: questions.isEmpty
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.construction_rounded, size: 48, color: Color(0xFF1689F5)),
+                      const SizedBox(height: 12),
+                      Text('Тренировка по предмету «${widget.subject}» пока готовится.',
+                          textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 8),
+                      const Text('Для этого направления задания ещё не добавлены. Мы не выдаём неподготовленные вопросы за официальные олимпиады.',
+                          textAlign: TextAlign.center),
+                    ],
+                  ),
+                ),
+              )
+            : ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(widget.olympiadName, style: const TextStyle(fontSize: 13, color: Colors.black54)),
+                        const SizedBox(height: 5),
+                        Text('${widget.schoolClass} класс · учебная тренировка',
+                            style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF1689F5))),
+                        const SizedBox(height: 12),
+                        LinearProgressIndicator(value: (_index + 1) / questions.length),
+                        const SizedBox(height: 7),
+                        Text('Задание ${_index + 1} из ${questions.length} · верно: $_score',
+                            style: const TextStyle(fontWeight: FontWeight.w700)),
+                      ]),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(questions[_index].text,
+                            style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
+                        const SizedBox(height: 14),
+                        for (var i = 0; i < questions[_index].options.length; i++)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: InkWell(
+                              onTap: _checked ? null : () => setState(() => _selected = i),
+                              borderRadius: BorderRadius.circular(14),
+                              child: Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.all(13),
+                                decoration: BoxDecoration(
+                                  color: _selected == i ? const Color(0xFFDCEEFF) : Colors.white,
+                                  borderRadius: BorderRadius.circular(14),
+                                  border: Border.all(
+                                    color: _checked && i == questions[_index].answer
+                                        ? Colors.green
+                                        : _selected == i ? const Color(0xFF1689F5) : const Color(0xFFE0E8F2),
+                                    width: 1.5,
+                                  ),
+                                ),
+                                child: Row(children: [
+                                  Icon(_checked && i == questions[_index].answer
+                                      ? Icons.check_circle : _selected == i
+                                          ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+                                      color: _checked && i == questions[_index].answer
+                                          ? Colors.green : const Color(0xFF5B779B)),
+                                  const SizedBox(width: 10),
+                                  Expanded(child: Text(questions[_index].options[i],
+                                      style: const TextStyle(fontWeight: FontWeight.w700))),
+                                ]),
+                              ),
+                            ),
+                          ),
+                        if (_checked) ...[
+                          const SizedBox(height: 10),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(13),
+                            decoration: BoxDecoration(
+                              color: _selected == questions[_index].answer
+                                  ? const Color(0xFFE5F7EB) : const Color(0xFFFFF1E5),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Text(
+                              '${_selected == questions[_index].answer ? 'Верно!' : 'Пока неверно.'} ${questions[_index].explanation}',
+                              style: const TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 14),
+                        SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                            onPressed: _checked ? _next : _selected == null ? null : _check,
+                            child: Text(_checked
+                                ? _index + 1 == questions.length ? 'Завершить тренировку' : 'Следующее задание'
+                                : 'Проверить ответ'),
+                          ),
+                        ),
+                      ]),
+                    ),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Text('Задания составлены для тренировки и не являются официальными вариантами организаторов.',
+                        textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: Colors.black54)),
+                  ),
+                ],
+              ),
+      ),
     );
   }
 }
