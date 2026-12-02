@@ -191,5 +191,31 @@ void main() {
     expect(find.text('Проверить строение атома'), findsOneWidget);
   });
 
+  testWidgets('word parkour builds words across levels and awards progress', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Игры').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Словесный Паркур'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Собери слово'), findsOneWidget);
+    expect(find.textContaining('Домашнее животное'), findsOneWidget);
+    for (final letter in ['К', 'О', 'Т']) {
+      await tester.tap(find.widgetWithText(ElevatedButton, letter).first);
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Дальше'), findsOneWidget);
+    expect(find.text('⭐ 10'), findsOneWidget);
+
+    await tester.tap(find.text('Дальше'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Когда нет войны'), findsOneWidget);
+    for (final letter in ['М', 'И', 'Р']) {
+      await tester.tap(find.widgetWithText(ElevatedButton, letter).first);
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('⭐ 20'), findsOneWidget);
+  });
+
 }
 
