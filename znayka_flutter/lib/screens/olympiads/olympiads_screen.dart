@@ -353,6 +353,7 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
   int? _selected;
   bool _checked = false;
   int _score = 0;
+  bool _completed = false;
 
   static const Map<String, List<_PracticeQuestion>> _tasks = {
     'Математика': [
@@ -361,7 +362,7 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
       _PracticeQuestion('Сколько существует двузначных чисел, сумма цифр которых равна 5?', ['4', '5', '6', '7'], 1, 'Это 14, 23, 32, 41 и 50 — всего 5 чисел.'),
     ],
     'Русский язык': [
-      _PracticeQuestion('В каком слове пишется приставка ПРИ-?', ['пр..красный', 'пр..школьный', 'пр..одолеть', 'пр..бывать (на вокзал)'], 1, 'Пришкольный означает находящийся рядом со школой.'),
+      _PracticeQuestion('В каком слове пишется приставка ПРИ-?', ['пр..красный', 'пр..школьный', 'пр..одолеть', 'пр..кратить'], 1, 'Пришкольный означает находящийся рядом со школой. В словах прекрасный, преодолеть и прекратить пишется ПРЕ-. '),
       _PracticeQuestion('Найди грамматическую основу: «Утром над рекой поднялся туман».', ['утром поднялся', 'над рекой туман', 'туман поднялся', 'поднялся над рекой'], 2, 'Подлежащее — туман, сказуемое — поднялся.'),
       _PracticeQuestion('В каком слове все согласные звуки звонкие?', ['дуб', 'гора', 'зуб', 'снег'], 1, 'В слове «гора» согласные [г] и [р] звонкие.'),
     ],
@@ -385,6 +386,36 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
       _PracticeQuestion('Что означает слово «рәхмәт»?', ['пожалуйста', 'спасибо', 'до свидания', 'здравствуйте'], 1, '«Рәхмәт» по-татарски означает «спасибо».'),
       _PracticeQuestion('Выбери правильную форму множественного числа слова «китап».', ['китаплар', 'китапның', 'китапка', 'китапта'], 0, 'Суффикс -лар образует множественное число: китаплар.'),
     ],
+    'История': [
+      _PracticeQuestion('Как назывался древний торговый путь, связывавший Восток и Запад?', ['Янтарный путь', 'Шёлковый путь', 'Соляной путь', 'Путь пряностей'], 1, 'Великий шёлковый путь связывал регионы Азии и Европы.'),
+      _PracticeQuestion('В каком году произошло Крещение Руси?', ['862', '988', '1015', '1147'], 1, 'Традиционная дата Крещения Руси — 988 год.'),
+      _PracticeQuestion('Как назывался высший орган власти в Новгородской республике?', ['вечe', 'дума', 'сенат', 'рада'], 0, 'Вече было народным собранием и высшим органом власти.'),
+    ],
+    'Геометрия': [
+      _PracticeQuestion('Сумма углов треугольника равна…', ['90°', '180°', '270°', '360°'], 1, 'Сумма внутренних углов любого евклидова треугольника равна 180°.'),
+      _PracticeQuestion('Как называется отрезок, соединяющий вершину треугольника с серединой противоположной стороны?', ['высота', 'биссектриса', 'медиана', 'перпендикуляр'], 2, 'Медиана соединяет вершину с серединой противоположной стороны.'),
+      _PracticeQuestion('Сколько диагоналей у пятиугольника?', ['3', '4', '5', '6'], 2, 'Число диагоналей n-угольника равно n(n−3)/2; для пятиугольника это 5.'),
+    ],
+    'Биология': [
+      _PracticeQuestion('Какая структура клетки содержит наследственную информацию у эукариот?', ['рибосома', 'ядро', 'вакуоль', 'клеточная стенка'], 1, 'В ядре эукариотической клетки находятся хромосомы с ДНК.'),
+      _PracticeQuestion('Какой газ поглощают растения при фотосинтезе?', ['кислород', 'азот', 'углекислый газ', 'водород'], 2, 'Для фотосинтеза растения используют углекислый газ и воду.'),
+      _PracticeQuestion('Как называется наука о грибах?', ['ботаника', 'микология', 'зоология', 'экология'], 1, 'Микология изучает грибы.'),
+    ],
+    'География': [
+      _PracticeQuestion('Какой океан самый большой по площади?', ['Атлантический', 'Индийский', 'Северный Ледовитый', 'Тихий'], 3, 'Тихий океан — крупнейший океан Земли.'),
+      _PracticeQuestion('Как называется линия, соединяющая точки с одинаковой высотой?', ['изобара', 'изотерма', 'горизонталь', 'меридиан'], 2, 'Горизонтали (изогипсы) показывают одинаковую абсолютную высоту.'),
+      _PracticeQuestion('Какой материк пересекают все меридианы?', ['Африка', 'Евразия', 'Антарктида', 'Австралия'], 2, 'Все меридианы сходятся у Северного и Южного полюсов; через Антарктиду проходят все меридианы.'),
+    ],
+    'Обществознание': [
+      _PracticeQuestion('Как называется основной закон государства?', ['кодекс', 'конституция', 'указ', 'договор'], 1, 'Конституция имеет высшую юридическую силу в государстве.'),
+      _PracticeQuestion('Что является признаком государства?', ['семья', 'общая профессия', 'территория и публичная власть', 'одинаковые увлечения'], 2, 'К признакам государства относятся территория, публичная власть, суверенитет и другие.'),
+      _PracticeQuestion('Как называется обмен товарами и услугами?', ['производство', 'потребление', 'торговля', 'налогообложение'], 2, 'Торговля — обмен товарами и услугами, обычно посредством купли-продажи.'),
+    ],
+    'Английский язык': [
+      _PracticeQuestion('Choose the correct form: She ___ to school every day.', ['go', 'goes', 'going', 'gone'], 1, 'В Present Simple с he/she/it к глаголу обычно добавляется -s.'),
+      _PracticeQuestion('What is the opposite of “ancient”?', ['old', 'modern', 'historic', 'early'], 1, 'Modern означает «современный», противоположный по смыслу ancient.'),
+      _PracticeQuestion('Choose the correct past form of “write”.', ['writed', 'written', 'wrote', 'writes'], 2, 'Past Simple глагола write — wrote.'),
+    ],
   };
 
   List<_PracticeQuestion> get _questions => _tasks[widget.subject] ?? const [];
@@ -400,10 +431,7 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
   void _next() {
     if (_index + 1 >= _questions.length) {
       setState(() {
-        _index = 0;
-        _selected = null;
-        _checked = false;
-        _score = 0;
+        _completed = true;
       });
       return;
     }
@@ -419,7 +447,42 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
     final questions = _questions;
     return Scaffold(
       appBar: AppBar(title: Text(widget.subject, maxLines: 1, overflow: TextOverflow.ellipsis)),
-      body: Container(
+      body: _completed
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.emoji_events_rounded, size: 64, color: Color(0xFFFFB300)),
+                    const SizedBox(height: 12),
+                    const Text('Тренировка завершена!',
+                        style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900)),
+                    const SizedBox(height: 8),
+                    Text('Правильных ответов: $_score из ${questions.length}',
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 18),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        onPressed: () => setState(() {
+                          _index = 0;
+                          _selected = null;
+                          _checked = false;
+                          _score = 0;
+                          _completed = false;
+                        }),
+                        icon: const Icon(Icons.refresh_rounded),
+                        label: const Text('Пройти ещё раз'),
+                      ),
+                    ),
+                    TextButton(onPressed: () => Navigator.of(context).pop(),
+                        child: const Text('К списку олимпиад')),
+                  ],
+                ),
+              ),
+            )
+          : Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
