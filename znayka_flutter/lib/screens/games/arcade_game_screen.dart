@@ -77,11 +77,64 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
   if(ok){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Верно! Ты собрал атом ${target['name']}!');}
   else{ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Пока неверно. Нужно: протонов — ${target['p']}, нейтронов — ${target['n']}, электронов — ${target['e']}.')));}
  }
- Widget _parkour()=>Column(children:[
- const Text('Собери слово «КОТ»',style:TextStyle(fontSize:20,fontWeight:FontWeight.w900)),const SizedBox(height:14),
- Container(height:130,width:double.infinity,decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF9CD9FF),Color(0xFFDBF4FF)]),borderRadius:BorderRadius.circular(25)),child:Stack(children:[Positioned(left:12,right:12,bottom:22,child:Container(height:18,decoration:BoxDecoration(color:const Color(0xFF3D9D59),borderRadius:BorderRadius.circular(12)))),Center(child:Text(selectedLetters.isEmpty?'🏃‍♂️':selectedLetters.join('  '),style:const TextStyle(fontSize:44,fontWeight:FontWeight.w900,color:Color(0xFF184D9B))))])),
- const SizedBox(height:20),Wrap(spacing:10,runSpacing:10,alignment:WrapAlignment.center,children:[for(final l in letters)if(!selectedLetters.contains(l))ElevatedButton(onPressed:(){setState(()=>selectedLetters.add(l));if(selectedLetters.length==3){if(selectedLetters.join()=='КОТ'){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Слово собрано! Молодец!');}else{setState(()=>selectedLetters.clear());}}},child:Text(l,style:const TextStyle(fontSize:24,fontWeight:FontWeight.w900)))]),
- const Spacer(),FilledButton.icon(onPressed:()=>setState(()=>selectedLetters.clear()),icon:const Icon(Icons.refresh),label:const Text('Повторить прыжок'))]);
+ Widget _parkour(){
+  final tasks=<Map<String,Object>>[
+   {'word':'КОТ','hint':'Домашнее животное, которое любит мурлыкать.','choices':['Т','К','М','О','А','С']},
+   {'word':'МИР','hint':'Когда нет войны и люди живут дружно.','choices':['Р','И','Л','М','С','А']},
+   {'word':'ЛЕС','hint':'Место, где растут высокие деревья.','choices':['С','Е','Л','О','Т','А']},
+   {'word':'ШАР','hint':'Круглый предмет, который можно надуть.','choices':['Р','А','Ш','О','М','К']},
+  ];
+  final task=tasks[(level-1).clamp(0,tasks.length-1)];
+  final word=task['word'] as String;
+  final hint=task['hint'] as String;
+  final choices=task['choices'] as List<String>;
+  return SingleChildScrollView(child:Column(children:[
+   Text('Уровень $level из ${tasks.length}',style:const TextStyle(fontWeight:FontWeight.w900,color:Color(0xFFB66B2B))),
+   const SizedBox(height:6),
+   const Text('Собери слово и помоги герою добежать до финиша!',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900),textAlign:TextAlign.center),
+   const SizedBox(height:6),
+   Container(width:double.infinity,padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:const Color(0xFFE4F4FF),borderRadius:BorderRadius.circular(18)),child:Row(children:[
+    const Text('💡',style:TextStyle(fontSize:25)),const SizedBox(width:8),Expanded(child:Text(hint,style:const TextStyle(fontWeight:FontWeight.w800,color:Color(0xFF315777))))
+   ])),
+   const SizedBox(height:14),
+   Container(height:112,width:double.infinity,decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF9CD9FF),Color(0xFFDBF4FF)]),borderRadius:BorderRadius.circular(25),border:Border.all(color:Colors.white,width:3)),child:Stack(children:[
+    Positioned(left:12,right:12,bottom:18,child:Container(height:13,decoration:BoxDecoration(color:const Color(0xFF3D9D59),borderRadius:BorderRadius.circular(12)))),
+    Center(child:Text(success?'🏁 🏃‍♂️ ⭐':'🏃‍♂️',style:const TextStyle(fontSize:42))),
+   ])),
+   const SizedBox(height:15),
+   Row(mainAxisAlignment:MainAxisAlignment.center,children:[
+    for(var i=0;i<word.length;i++)Container(width:54,height:58,margin:const EdgeInsets.symmetric(horizontal:5),decoration:BoxDecoration(color:i<selectedLetters.length?const Color(0xFFFFE0A8):Colors.white,borderRadius:BorderRadius.circular(15),border:Border.all(color:const Color(0xFFFFA64D),width:2),boxShadow:const[BoxShadow(color:Color(0x22345A82),blurRadius:6,offset:Offset(0,3))]),child:Center(child:Text(i<selectedLetters.length?selectedLetters[i]:'?',style:const TextStyle(fontSize:27,fontWeight:FontWeight.w900,color:Color(0xFF9A5724)))))
+   ]),
+   const SizedBox(height:15),
+   const Text('Выбери буквы в правильном порядке',style:TextStyle(fontWeight:FontWeight.w800,color:Color(0xFF536681))),
+   const SizedBox(height:8),
+   Wrap(spacing:9,runSpacing:9,alignment:WrapAlignment.center,children:[
+    for(final letter in choices)if(!selectedLetters.contains(letter)||choices.where((x)=>x==letter).length>1)
+     ElevatedButton(
+      onPressed:success||selectedLetters.length>=word.length||selectedLetters.contains(letter)?null:(){
+       final next=[...selectedLetters,letter];
+       if(next.length==word.length){
+        if(next.join()==word){
+         setState((){selectedLetters..clear()..addAll(next);success=true;score+=10;});
+         VoiceManager.instance.speak('Слово $word собрано! Отличная работа!');
+        }else{
+         setState(()=>selectedLetters.clear());
+         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Буквы не сложились в слово. Попробуй ещё раз!')));
+        }
+       }else{setState(()=>selectedLetters.add(letter));}
+      },
+      style:ElevatedButton.styleFrom(backgroundColor:const Color(0xFFFFA64D),foregroundColor:Colors.white,minimumSize:const Size(52,52),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(15))),
+      child:Text(letter,style:const TextStyle(fontSize:24,fontWeight:FontWeight.w900)),
+     )
+   ]),
+   const SizedBox(height:10),
+   Row(children:[
+    Expanded(child:OutlinedButton.icon(onPressed:success?null:()=>setState(()=>selectedLetters.clear()),icon:const Icon(Icons.refresh),label:const Text('Сбросить буквы'))),
+    const SizedBox(width:9),
+    Expanded(child:FilledButton.icon(onPressed:success?_next:null,icon:const Icon(Icons.flag_rounded),label:const Text('Дальше')))
+   ]),
+  ]));
+ }
  Widget _timeMachine()=>Column(children:[
  const Text('Расставь события от древнего к новому',style:TextStyle(fontSize:18,fontWeight:FontWeight.w900),textAlign:TextAlign.center),const SizedBox(height:14),
  Expanded(child:ReorderableListView(children:[for(var i=0;i<timeline.length;i++)Container(key:ValueKey(timeline[i]),margin:const EdgeInsets.only(bottom:9),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x22345A82),blurRadius:8,offset:Offset(0,4))]),child:ListTile(leading:CircleAvatar(backgroundColor:colors[3],child:Text((i+1).toString(),style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900))),title:Text(timeline[i],style:const TextStyle(fontWeight:FontWeight.w800)),trailing:const Icon(Icons.drag_handle)))],onReorder:(a,b){setState((){if(b>a)b--;final item=timeline.removeAt(a);timeline.insert(b,item);});})),
