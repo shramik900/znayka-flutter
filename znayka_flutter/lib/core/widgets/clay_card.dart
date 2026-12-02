@@ -9,9 +9,9 @@ class _ClayCardState extends State<ClayCard>{
  @override Widget build(BuildContext context){
   final hi=Color.lerp(widget.color,Colors.white,.34)!;
   final ledge=Color.lerp(widget.color,Colors.black,.20)!;
-  return AnimatedScale(scale:_pressed&&widget.onTap!=null?.975:1,duration:const Duration(milliseconds:125),curve:Curves.easeOutBack,
+  return AnimatedScale(scale:(_pressed && widget.onTap != null) ? .975 : 1,duration:const Duration(milliseconds:125),curve:Curves.easeOutBack,
    child:AnimatedContainer(duration:const Duration(milliseconds:160),decoration:BoxDecoration(borderRadius:BorderRadius.circular(26),boxShadow:[
-    BoxShadow(color:ledge.withOpacity(_pressed?.12:.28),blurRadius:_pressed?7:18,offset:Offset(0,_pressed?3:9)),
+    BoxShadow(color:ledge.withOpacity(_pressed ? .12 : .28),blurRadius:_pressed ? 7 : 18,offset:Offset(0,_pressed ? 3 : 9)),
     BoxShadow(color:Colors.white.withOpacity(.92),blurRadius:5,offset:const Offset(0,-2)),
    ]),child:ClipRRect(borderRadius:BorderRadius.circular(26),child:Material(color:Colors.transparent,child:InkWell(
     onTap:widget.onTap,onHighlightChanged:(v){if(mounted&&_pressed!=v)setState(()=>_pressed=v);},
