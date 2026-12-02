@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:znayka/app/znayka_app.dart';
 import 'package:znayka/core/services/save_manager.dart';
+import 'package:znayka/data/curriculum.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -300,6 +301,22 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Верно!'), findsOneWidget);
+  });
+
+
+  test('curriculum integrity validator detects no malformed authored topics', () {
+    expect(validateCurriculum(), isEmpty);
+  });
+
+  test('curriculum availability is explicit and never inferred for missing subjects', () {
+    for (var schoolClass = 1; schoolClass <= 11; schoolClass++) {
+      expect(hasCurriculumFor('Математика', schoolClass), isTrue);
+      expect(hasCurriculumFor('Русский язык', schoolClass), isTrue);
+      expect(hasCurriculumFor('Физика', schoolClass), isFalse);
+    }
+    expect(hasCurriculumFor('Математика', 0), isFalse);
+    expect(hasCurriculumFor('Математика', 12), isFalse);
+    expect(topicsFor('Физика', 7), isEmpty);
   });
 
 }
