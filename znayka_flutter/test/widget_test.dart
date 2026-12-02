@@ -113,7 +113,7 @@ void main() {
     expect(find.text('Олимпиада «Иннополис»'), findsNothing);
   });
 
-  testWidgets('fraction game checks answers and explains fractions', (tester) async {
+  testWidgets('fraction slicer arcade cuts pizza and drags a fraction to the plate', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
     await tester.tap(find.text('Игры').last);
@@ -121,16 +121,26 @@ void main() {
     await tester.tap(find.text('Дробный Слайсер'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Половина пиццы — это какая дробь?'), findsOneWidget);
-    await tester.tap(find.text('1/2').first);
-    await tester.pumpAndSettle();
-    expect(find.text('Проверить ответ'), findsOneWidget);
-    await tester.tap(find.text('Проверить ответ'));
-    await tester.pumpAndSettle();
+    expect(find.text('Раздели пиццу на 2 равные части'), findsOneWidget);
+    expect(find.byKey(const ValueKey('fraction-slice-surface')), findsOneWidget);
+    expect(find.byKey(const ValueKey('fraction-token')), findsOneWidget);
+    expect(find.text('Проверить ответ'), findsNothing);
+
+    final pizza = find.byKey(const ValueKey('fraction-slice-surface'));
+    final center = tester.getCenter(pizza);
+    await tester.dragFrom(center + const Offset(-95, 0), const Offset(190, 0));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Целое разделили на 2 равные части'), findsOneWidget);
-    expect(find.text('Следующий раунд'), findsOneWidget);
+    expect(find.textContaining('Перетащи долю 1/2'), findsOneWidget);
+    final token = find.byKey(const ValueKey('fraction-token'));
+    final plate = find.byKey(const ValueKey('fraction-plate-target'));
+    final tokenCenter = tester.getCenter(token);
+    final plateCenter = tester.getCenter(plate);
+    await tester.dragFrom(tokenCenter, plateCenter - tokenCenter);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Молодец! Ты собрал долю 1/2!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('fraction-next')), findsOneWidget);
   });
 
   testWidgets('bottom navigation opens olympiads section', (tester) async {
