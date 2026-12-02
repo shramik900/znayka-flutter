@@ -153,4 +153,16 @@ void main() {
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
     expect(find.text('Эверест'), findsOneWidget);
   });
+  testWidgets('all five games are available from the game hub', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Игры').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Дробный Слайсер'), findsOneWidget);
+    expect(find.text('Алхимик Элементов'), findsOneWidget);
+    expect(find.text('Словесный Паркур'), findsOneWidget);
+    expect(find.text('Машина Времени'), findsOneWidget);
+    expect(find.text('Код Робота'), findsOneWidget);
+    expect(find.byIcon(Icons.lock_rounded), findsNothing);
+  });
 }
+
