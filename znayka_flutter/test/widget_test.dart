@@ -249,8 +249,12 @@ void main() {
 
     expect(find.textContaining('Верно!'), findsOneWidget);
     expect(find.textContaining('верно: 1'), findsOneWidget);
-    await tester.tap(find.text('Следующее задание'));
+    final nextTask = find.text('Следующее задание');
+    await tester.ensureVisible(nextTask);
     await tester.pumpAndSettle();
+    await tester.tap(nextTask);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.textContaining('периметр 30 см'));
     expect(find.textContaining('периметр 30 см'), findsOneWidget);
   });
 
@@ -263,7 +267,12 @@ void main() {
     await tester.tap(find.text('Эверест'));
     await tester.pumpAndSettle();
     final historyChip = find.widgetWithText(ActionChip, 'История');
-    await tester.ensureVisible(historyChip);
+    await tester.scrollUntilVisible(
+      historyChip,
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(historyChip);
     await tester.pumpAndSettle();
 
