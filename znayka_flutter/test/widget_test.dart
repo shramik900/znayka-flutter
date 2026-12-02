@@ -252,5 +252,38 @@ void main() {
     expect(find.textContaining('периметр 30 см'), findsOneWidget);
   });
 
-}
 
+  testWidgets('history olympiad practice accepts the correctly spelled veche answer', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Олимпиады').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Эверест'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ActionChip, 'История'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Шёлковый путь'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Проверить ответ'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Следующее задание'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('988'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Проверить ответ'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Следующее задание'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('вече'), findsOneWidget);
+    await tester.tap(find.text('вече'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Проверить ответ'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Верно!'), findsOneWidget);
+  });
+
+}
