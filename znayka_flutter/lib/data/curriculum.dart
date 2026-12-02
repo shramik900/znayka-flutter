@@ -30,3 +30,42 @@ const Map<String, Map<int, List<String>>> curriculumTopics = {
 
 List<String> topicsFor(String subject, int schoolClass) =>
     curriculumTopics[subject]?[schoolClass] ?? const [];
+
+
+/// Returns data-integrity issues in the authored curriculum.
+/// A missing class is reported explicitly; it is never silently filled with
+/// a generic topic or lesson.
+List<String> validateCurriculum() {
+  final issues = <String>[];
+  for (final entry in curriculumTopics.entries) {
+    final subject = entry.key;
+    for (var schoolClass = 1; schoolClass <= 11; schoolClass++) {
+      final topics = entry.value[schoolClass];
+      if (topics == null || topics.isEmpty) {
+        issues.add('$subject: нет тем для $schoolClass класса');
+        continue;
+      }
+      final normalized = <String>{};
+      for (final topic in topics) {
+        final value = topic.trim();
+        if (value.isEmpty) {
+          issues.add('$subject, $schoolClass класс: пустое название темы');
+        } else if (!normalized.add(value.toLowerCase())) {
+          issues.add('$subject, $schoolClass класс: повтор темы "$value"');
+        }
+      }
+    }
+    for (final schoolClass in entry.value.keys) {
+      if (schoolClass < 1 || schoolClass > 11) {
+        issues.add('$subject: недопустимый класс $schoolClass');
+      }
+    }
+  }
+  return List.unmodifiable(issues);
+}
+
+/// True only when a subject has an explicitly authored curriculum for a class.
+bool hasCurriculumFor(String subject, int schoolClass) =>
+    schoolClass >= 1 &&
+    schoolClass <= 11 &&
+    (curriculumTopics[subject]?[schoolClass]?.isNotEmpty ?? false);
