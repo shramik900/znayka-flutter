@@ -203,7 +203,7 @@ void main() {
     await tester.tap(find.text('Словесный Паркур'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Собери слово'), findsOneWidget);
+    expect(find.text('Собери слово и помоги герою добежать до финиша!'), findsOneWidget);
     expect(find.textContaining('Домашнее животное'), findsOneWidget);
     for (final letter in ['К', 'О', 'Т']) {
       await tester.tap(find.widgetWithText(ElevatedButton, letter).first);
