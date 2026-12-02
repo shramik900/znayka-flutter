@@ -43,8 +43,8 @@ class _HomeScreenState extends State<HomeScreen> {
     ListTile(leading:Icon(item.$2),title:Text(item.$1),selected:_tab==item.$3,onTap:(){setState(()=>_tab=item.$3);Navigator.pop(context);}),
    const Divider(), const ListTile(title:Text('Премиум возможности'),leading:Icon(Icons.workspace_premium,color:Colors.amber)),
   ]))),
-  appBar: AppBar(title: Text(['ШКОЛА','ОЛИМПИАДЫ','ИГРЫ','РАБОТА НАД ОШИБКАМИ','НАСТРОЙКИ'][_tab]), actions:[Padding(padding:const EdgeInsets.only(right:16),child:Center(child:Text('⭐ ${SaveManager.instance.stars}',style:const TextStyle(fontWeight:FontWeight.bold))))]),
-  body: pages[_tab], bottomNavigationBar: NavigationBar(selectedIndex:_tab,onDestinationSelected:(v)=>setState(()=>_tab=v),destinations:const[
+  appBar: AppBar(title: Text(['ШКОЛА','ОЛИМПИАДЫ','ИГРЫ','РАБОТА НАД ОШИБКАМИ','НАСТРОЙКИ'][_tab], style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900, letterSpacing: .5)), actions:[Padding(padding:const EdgeInsets.only(right:16),child:Center(child:Text('⭐ ${SaveManager.instance.stars}',style:const TextStyle(fontWeight:FontWeight.bold))))]),
+  body: Container(decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFF0F7FF), Color(0xFFE7F1FF), Color(0xFFFFF5ED)])), child: pages[_tab]), bottomNavigationBar: NavigationBar(selectedIndex:_tab,onDestinationSelected:(v)=>setState(()=>_tab=v),destinations:const[
    NavigationDestination(icon:Icon(Icons.school_outlined),label:'Школа'),NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),NavigationDestination(icon:Icon(Icons.sports_esports_outlined),label:'Игры'),NavigationDestination(icon:Icon(Icons.assignment_late_outlined),label:'Ошибки'),NavigationDestination(icon:Icon(Icons.settings_outlined),label:'Настройки')]),
   ),
   );
@@ -129,7 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
                crossAxisCount: constraints.maxWidth > 650 ? 3 : 2,
                crossAxisSpacing: 12,
                mainAxisSpacing: 12,
-               childAspectRatio: 1.28,
+               childAspectRatio: constraints.maxWidth > 650 ? 1.12 : 1.02,
              ),
              itemCount: visibleSubjects.length,
              itemBuilder: (context, index) {
@@ -141,12 +141,16 @@ class _HomeScreenState extends State<HomeScreen> {
                    crossAxisAlignment: CrossAxisAlignment.start,
                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                    children: [
-                     Icon(subject.icon, color: Colors.white, size: 34),
-                     Text(
-                       subject.title,
-                       style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16),
+                     Icon(subject.icon, color: Colors.white, size: 32),
+                     Flexible(
+                       child: Align(
+                         alignment: Alignment.centerLeft,
+                         child: Text(subject.title, maxLines: 2, overflow: TextOverflow.ellipsis,
+                           style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 15, height: 1.05)),
+                       ),
                      ),
-                     Text(subject.description, style: const TextStyle(color: Colors.white70, fontSize: 11)),
+                     Text(subject.description, maxLines: 2, overflow: TextOverflow.ellipsis,
+                       style: const TextStyle(color: Colors.white70, fontSize: 10, height: 1.1)),
                    ],
                  ),
                );
