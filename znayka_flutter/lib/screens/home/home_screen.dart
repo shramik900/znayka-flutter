@@ -93,7 +93,7 @@ class _HomeScreenState extends State<HomeScreen>{
       Text(s.title,maxLines:2,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:14,height:1.05))
      ]));
    }),
-   const SizedBox(height:17),_everest(),const SizedBox(height:12),
+   const SizedBox(height:17),
    ClayCard(color:Colors.white,child:Row(children:[const Icon(Icons.insights,color:Color(0xFF2688E8),size:36),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Твой прогресс',style:TextStyle(fontWeight:FontWeight.w900,fontSize:16)),Text('⭐ '+SaveManager.instance.stars.toString()+' звёзд • '+_class.toString()+' класс')]))]))
   ]));
  });
@@ -107,11 +107,6 @@ class _HomeScreenState extends State<HomeScreen>{
   Positioned(left:8,bottom:5,child:IconButton(onPressed:()=>VoiceManager.instance.speak('Привет, друг! Учись, развивайся и побеждай!'),icon:const Icon(Icons.volume_up,color:Colors.white)))
  ])));
  Widget _stat(String icon,String title,String value)=>Container(width:120,padding:const EdgeInsets.all(7),decoration:BoxDecoration(color:Colors.white.withOpacity(.93),borderRadius:BorderRadius.circular(16),boxShadow:const[BoxShadow(color:Color(0x223A5F94),blurRadius:8,offset:Offset(0,3))]),child:Row(children:[Text(icon,style:const TextStyle(fontSize:19)),const SizedBox(width:4),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:9,fontWeight:FontWeight.w800)),Text(value,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w900))]))]));
- Widget _everest()=>Container(padding:const EdgeInsets.symmetric(horizontal:11,vertical:8),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF5931C9),Color(0xFF1659C8),Color(0xFF8C65E8)]),borderRadius:BorderRadius.circular(23),border:Border.all(color:Colors.white,width:1.5),boxShadow:const[BoxShadow(color:Color(0x553E2CA7),blurRadius:13,offset:Offset(0,6))]),child:Row(children:[
-  SizedBox(width:60,height:60,child:SvgPicture.asset('assets/images/everest_cup.svg')),const SizedBox(width:8),
-  const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('Олимпиада «Эверест»',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:15)),Text('Покажи свой максимум!',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w700,fontSize:11))])),
-  FilledButton(style:FilledButton.styleFrom(backgroundColor:const Color(0xFFFFC928),foregroundColor:const Color(0xFF49330B),padding:const EdgeInsets.symmetric(horizontal:10)),onPressed:()=>setState(()=>_tab=1),child:const Text('Участвовать ›',style:TextStyle(fontWeight:FontWeight.w900)))
- ]));
  String _emoji(String t){
   if(t.contains('Матем'))return '➗';if(t.contains('Русск'))return '📖';if(t.contains('Хими'))return '⚗️';if(t.contains('Физ'))return '⚛️';if(t.contains('Истор'))return '🌍';if(t.contains('Информ'))return '💻';if(t.contains('Татарский язык'))return '🌺';if(t.contains('Татарская литература'))return '🪶';if(t.contains('Обществ'))return '🏛️';if(t.contains('Геометр'))return '📐';if(t.contains('Окружа'))return '🌱';return '📚';
  }
