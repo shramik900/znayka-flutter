@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../data/subjects.dart';
+import '../../core/widgets/clay_card.dart';
 import '../subject/subject_screen.dart';
 import '../olympiads/olympiads_screen.dart';
 import '../games/games_screen.dart';
@@ -95,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen>{
    const SizedBox(height:17),_everest(),const SizedBox(height:12),
    ClayCard(color:Colors.white,child:Row(children:[const Icon(Icons.insights,color:Color(0xFF2688E8),size:36),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Твой прогресс',style:TextStyle(fontWeight:FontWeight.w900,fontSize:16)),Text('⭐ '+SaveManager.instance.stars.toString()+' звёзд • '+_class.toString()+' класс')]))]))
   ]));
- }
+ });
  Widget _hero(double width)=>Container(height:205,decoration:BoxDecoration(borderRadius:BorderRadius.circular(29),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x333C73B4),blurRadius:17,offset:Offset(0,8))]),child:ClipRRect(borderRadius:BorderRadius.circular(27),child:Stack(children:[
   Positioned.fill(child:SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.cover)),
   Positioned(left:width<500?8:20,top:12,child:Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:7),decoration:BoxDecoration(color:Colors.white.withOpacity(.88),borderRadius:BorderRadius.circular(17)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
