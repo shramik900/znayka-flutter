@@ -31,7 +31,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
    {'name':'Литий','symbol':'Li','number':3,'p':3,'n':4,'e':3,'hint':'У лития три протона. Собери нейтральный атом.'},
   ];
   final t=targets[(level-1).clamp(0,targets.length-1)];
-  return Column(children:[
+  return SingleChildScrollView(child:Column(children:[
    Text('Собери атом ${t['name']} (${t['symbol']})',style:const TextStyle(fontSize:20,fontWeight:FontWeight.w900),textAlign:TextAlign.center),
    const SizedBox(height:5),
    Text('Порядковый номер ${t['number']} • ${t['hint']}',style:const TextStyle(color:Colors.blueGrey,fontWeight:FontWeight.w700),textAlign:TextAlign.center),
@@ -42,7 +42,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
     _particle('−','Электрон','e',const Color(0xFF348FE5)),
    ]),
    const SizedBox(height:12),
-   Expanded(child:Container(width:double.infinity,padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:Colors.white.withOpacity(.8),borderRadius:BorderRadius.circular(24),border:Border.all(color:Colors.white,width:2)),child:Column(children:[
+   SizedBox(height:270,child:Container(width:double.infinity,padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:Colors.white.withOpacity(.8),borderRadius:BorderRadius.circular(24),border:Border.all(color:Colors.white,width:2)),child:Column(children:[
     const Text('МОДЕЛЬ АТОМА',style:TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF526783),letterSpacing:1)),
     const SizedBox(height:10),
     Expanded(child:Center(child:SizedBox(width:220,height:220,child:Stack(alignment:Alignment.center,children:[
@@ -62,7 +62,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
    SizedBox(width:double.infinity,child:FilledButton.icon(onPressed:success?null:()=>_checkAtom(t),icon:const Icon(Icons.science),label:const Text('Проверить строение атома'))),
    const SizedBox(height:5),
    const Text('Подсказка: число протонов определяет химический элемент.',style:TextStyle(fontSize:12,color:Colors.blueGrey,fontWeight:FontWeight.w700),textAlign:TextAlign.center),
-  ]);
+  ]));
  }
  Widget _particle(String symbol,String name,String kind,Color color)=>Draggable<String>(
   data:kind,feedback:Material(color:Colors.transparent,child:CircleAvatar(radius:27,backgroundColor:color,child:Text(symbol,style:const TextStyle(color:Colors.white,fontSize:24,fontWeight:FontWeight.w900)))),
