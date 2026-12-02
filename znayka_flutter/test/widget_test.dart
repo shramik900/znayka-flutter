@@ -206,7 +206,10 @@ void main() {
     expect(find.text('Собери слово и помоги герою добежать до финиша!'), findsOneWidget);
     expect(find.textContaining('Домашнее животное'), findsOneWidget);
     for (final letter in ['К', 'О', 'Т']) {
-      await tester.tap(find.widgetWithText(ElevatedButton, letter).first);
+      final letterButton = find.widgetWithText(ElevatedButton, letter).first;
+      await tester.ensureVisible(letterButton);
+      await tester.pumpAndSettle();
+      await tester.tap(letterButton);
       await tester.pumpAndSettle();
     }
     expect(find.text('Дальше'), findsOneWidget);
