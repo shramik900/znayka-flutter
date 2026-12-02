@@ -110,7 +110,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
       child:SizedBox(width:side,height:side,child:CustomPaint(painter:PizzaPainter(cuts:cuts,done:done,parts:parts))))),
      const Spacer(),
      Row(children:[
-      Expanded(child:Draggable<String>(key:const ValueKey('fraction-token'),data:fraction,maxSimultaneousDrags:done||cuts.length<parts~/2?0:1,
+      Expanded(child:Draggable<String>(key:const ValueKey('fraction-token'),data:fraction,maxSimultaneousDrags:done||cuts.length<requiredCuts?0:1,
        feedback:FractionToken(value:fraction),childWhenDragging:Opacity(opacity:.25,child:FractionToken(value:fraction)),child:FractionToken(value:fraction))),
       const SizedBox(width:14),
       Expanded(child:DragTarget<String>(key:const ValueKey('fraction-plate-target'),onAcceptWithDetails:(d)=>drop(d.data),builder:(context,candidates,rejected)=>AnimatedContainer(duration:const Duration(milliseconds:180),height:82,
