@@ -157,11 +157,22 @@ void main() {
     await tester.pumpWidget(const ZnaykaApp());
     await tester.tap(find.text('Игры').last);
     await tester.pumpAndSettle();
-    expect(find.text('Дробный Слайсер'), findsOneWidget);
-    expect(find.text('Алхимик Элементов'), findsOneWidget);
-    expect(find.text('Словесный Паркур'), findsOneWidget);
-    expect(find.text('Машина Времени'), findsOneWidget);
-    expect(find.text('Код Робота'), findsOneWidget);
+
+    final scrollable = find.byType(Scrollable).first;
+    for (final title in [
+      'Дробный Слайсер',
+      'Алхимик Элементов',
+      'Словесный Паркур',
+      'Машина Времени',
+      'Код Робота',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(title),
+        260,
+        scrollable: scrollable,
+      );
+      expect(find.text(title), findsOneWidget);
+    }
     expect(find.byIcon(Icons.lock_rounded), findsNothing);
   });
 }
