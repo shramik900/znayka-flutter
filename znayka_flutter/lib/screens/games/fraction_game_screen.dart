@@ -56,13 +56,13 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
   if(done||start==null||last==null)return;
   final center=Offset(size.width/2,size.height/2),radius=size.shortestSide*.43;
   final a=start!-center,b=last!-center,mid=Offset((start!.dx+last!.dx)/2,(start!.dy+last!.dy)/2);
-  if((mid-center).distance>radius*.2){setState(()=>message='Смотри на пунктир: веди нож через центр пиццы.');return;}
   final radial=parts==3;
   if(radial){
    final endpoint=a.distance>b.distance?a:b;
    final near=a.distance<b.distance?a:b;
    if(endpoint.distance<radius*.68||near.distance>radius*.28){setState(()=>message='Для трёх долек веди нож от центра к краю.');return;}
-  }else if(a.distance<radius*.68||b.distance<radius*.68){
+  }else if((mid-center).distance>radius*.2){setState(()=>message='Смотри на пунктир: веди нож через центр пиццы.');return;}
+  else if(a.distance<radius*.68||b.distance<radius*.68){
    setState(()=>message='Проведи разрез от края до края через центр.');return;
   }
   var angle=math.atan2((radial?(a.distance>b.distance?a:b):a).dy,(radial?(a.distance>b.distance?a:b):a).dx);
@@ -73,7 +73,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
   }else{
    angle=(angle%math.pi+math.pi)%math.pi;
    if(parts>2){
-    final expected=List<double>.generate(requiredCuts,(i)=>i*math.pi/parts);
+    final expected=List<double>.generate(requiredCuts,(i)=>i*math.pi*2/parts);
     if((angle-expected[cuts.length.clamp(0,requiredCuts-1)]).abs()>.38){setState(()=>message='Совмести нож со следующей пунктирной линией.');return;}
    }
   }
