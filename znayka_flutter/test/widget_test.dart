@@ -353,6 +353,31 @@ void main() {
     }
   });
 
+
+  test('Tatar language and literature have authored lesson materials and topic checks', () {
+    final samples = <(String, String, int)>[
+      ('Татарский язык', 'Татарский алфавит и звуки', 1),
+      ('Татарский язык', 'Гласные и согласные звуки', 1),
+      ('Татарский язык', 'Слоги и ударение', 1),
+      ('Татарский язык', 'Единственное и множественное число', 2),
+      ('Татарский язык', 'Имя существительное', 2),
+      ('Татарская литература', 'Татарские народные сказки', 1),
+      ('Татарская литература', 'Загадки и пословицы', 1),
+      ('Татарская литература', 'Стихи для детей', 1),
+      ('Татарская литература', 'Тема и основная мысль рассказа', 5),
+      ('Татарская литература', 'Образ героя и художественная деталь', 6),
+    ];
+
+    for (final sample in samples) {
+      final material = lessonMaterialFor(sample.$1, sample.$2, sample.$3);
+      expect(material, isNotNull, reason: '${sample.$1}: ${sample.$2}');
+      expect(material!.introduction.trim(), isNotEmpty);
+      expect(material.rule.trim(), isNotEmpty);
+      expect(material.example.trim(), isNotEmpty);
+      expect(material.practiceHint.trim(), isNotEmpty);
+    }
+  });
+
   test('curriculum grade ranges match when each subject is taught', () {
     for (var schoolClass = 5; schoolClass <= 11; schoolClass++) {
       expect(hasCurriculumFor('История', schoolClass), isTrue);
