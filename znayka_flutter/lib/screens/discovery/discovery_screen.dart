@@ -101,14 +101,9 @@ class _DiscoveryGameSheet extends StatefulWidget {
 }
 
 class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
-  int _step = 0;
   int? _choice;
   bool _done = false;
 
-  static const _pairs = ['🐱', '🍎', '🚗', '🐱', '🍎', '🚗'];
-  static const _counts = [2, 3, 4];
-  static const _shapes = ['🔺', '🟦', '⚪', '⭐'];
-  static const _robotSteps = ['⬆️', '➡️', '⬆️'];
 
   String get _prompt {
     switch (widget.game.kind) {
@@ -138,6 +133,10 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
 
   Future<void> _speakPrompt() async {
     try { await VoiceManager.instance.speak(_prompt); } catch (_) { /* Device TTS may be unavailable in previews. */ }
+  }
+
+  Future<void> _speakRetry() async {
+    try { await VoiceManager.instance.speak('Попробуй ещё раз. У тебя получится!'); } catch (_) { /* Device TTS may be unavailable in previews. */ }
   }
 
   Future<void> _finish() async {
@@ -197,7 +196,7 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
               if (_choice == _correct) {
                 _finish();
               } else {
-                VoiceManager.instance.speak('Попробуй ещё раз. У тебя получится!');
+                _speakRetry();
                 setState(() => _choice = null);
               }
             },
