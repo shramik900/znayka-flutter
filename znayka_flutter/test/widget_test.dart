@@ -309,6 +309,7 @@ void main() {
     await SaveManager.instance.setSchoolClass(5);
     await tester.pumpWidget(const ZnaykaApp());
 
+    await tester.ensureVisible(find.text('Биология'));
     await tester.tap(find.text('Биология'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Клеточное строение организмов'));
