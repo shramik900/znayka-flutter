@@ -10,6 +10,7 @@ import '../olympiads/olympiads_screen.dart';
 import '../games/games_screen.dart';
 import '../mistakes/mistakes_screen.dart';
 import '../settings/settings_screen.dart';
+import '../preschool/preschool_screen.dart';
 
 class HomeScreen extends StatefulWidget {
  const HomeScreen({super.key});
@@ -47,6 +48,7 @@ class _HomeScreenState extends State<HomeScreen>{
    const SizedBox(height:17),
    _drawerItem('Школа','🏠',0),
    _drawerItem('Классы','🔢',5,onTap:_chooseClass),
+   _drawerItem('Дошкольникам','🧸',7,onTap:(){Navigator.pop(context);_open(const PreschoolScreen());}),
    _drawerItem('Олимпиады','🏆',1),
    _drawerItem('Экзамены','📝',1),
    _drawerItem('Игры','🎮',2),
