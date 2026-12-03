@@ -316,8 +316,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Правило'), findsOneWidget);
-    await tester.ensureVisible(find.text('Перейти к упражнениям'));
-    await tester.tap(find.text('Перейти к упражнениям'));
+    final openExercises = find.byKey(const ValueKey('lesson-open-exercises'));
+    await tester.ensureVisible(openExercises);
+    await tester.tap(openExercises);
     await tester.pumpAndSettle();
 
     expect(
