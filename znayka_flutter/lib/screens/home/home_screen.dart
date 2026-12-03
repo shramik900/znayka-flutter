@@ -109,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen>{
    Text(_class<=4?'Учись, играй и открывай новое':_class<=7?'Исследуй сложные темы и экспериментируй':_class<=9?'Развивай навыки и готовься к экзаменам':'Планируй подготовку и отслеживай результат',style:TextStyle(fontWeight:FontWeight.w700,color:const Color(0xFF52647B),fontSize:10))
   ]))),
   Positioned(right:8,top:9,child:Column(children:[_stat('⭐','Накоплено звёзд',SaveManager.instance.stars.toString()),const SizedBox(height:6),_stat('🎓','Твой класс','$_class класс')])),
-  Positioned(left:8,bottom:5,child:IconButton(onPressed:()=>VoiceManager.instance.speak('Привет, друг! Учись, развивайся и побеждай!'),icon:Icon(Icons.volume_up,color:const Color(0xFF18345F))))
+  Positioned(left:8,bottom:5,child:IconButton(onPressed:()=>VoiceManager.instance.speak('Привет, друг! Учись, развивайся и побеждай!'),icon:Icon(Icons.volume_up,color:_class<=9?Colors.white:const Color(0xFF18345F))))
  ])));
  Widget _stat(String icon,String title,String value)=>Container(width:120,padding:const EdgeInsets.all(7),decoration:BoxDecoration(color:Colors.white.withOpacity(.93),borderRadius:BorderRadius.circular(16),boxShadow:const[BoxShadow(color:Color(0x223A5F94),blurRadius:8,offset:Offset(0,3))]),child:Row(children:[Text(icon,style:const TextStyle(fontSize:19)),const SizedBox(width:4),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:9,fontWeight:FontWeight.w800)),Text(value,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w900))]))]));
  String _emoji(String t){
