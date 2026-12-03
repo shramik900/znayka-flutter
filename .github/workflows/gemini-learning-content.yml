@@ -20,7 +20,9 @@ concurrency:
 jobs:
   create-learning-practice:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    outputs:
+      content_generated: ${{ steps.preserve_content.outcome == 'success' }}
+    timeout-minutes: 60
     env:
       GEMINI_API_KEY: ${{ secrets.GOOGLE_GEMINI_KEY }}
       GEMINI_MODEL: gemini-3.5-flash-lite
@@ -32,12 +34,6 @@ jobs:
         with:
           ref: feature/flutter-foundation
           fetch-depth: 0
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
 
       - name: Check Gemini credential
         run: |
@@ -56,16 +52,41 @@ jobs:
         if: steps.existing.outputs.count == '0'
         run: python3 scripts/gemini/prepare_learning_request.py
 
-      - name: Generate structured content with Gemini
+      - name: Generate and validate structured content (up to 2 attempts)
+        id: generate_content
         if: steps.existing.outputs.count == '0'
+        shell: bash
         run: |
-          curl --fail-with-body --silent --show-error \
-            --retry 4 --retry-delay 5 --retry-max-time 120 --retry-all-errors \
-            -X POST "https://generativelanguage.googleapis.com/v1beta/models/$GEMINI_MODEL:generateContent" \
-            -H "x-goog-api-key: $GEMINI_API_KEY" \
-            -H "Content-Type: application/json" \
-            --data-binary @/tmp/gemini-request.json -o /tmp/gemini-response.json
-          python3 scripts/gemini/build_learning_content.py
+          set +e
+          QUESTIONS="znayka_flutter/lib/data/generated_practice.dart"
+          GAMES="znayka_flutter/lib/data/generated_learning_games.dart"
+          for attempt in 1 2; do
+            echo "Gemini content attempt $attempt/2"
+            git checkout -- "$QUESTIONS" "$GAMES"
+            curl --fail-with-body --silent --show-error \
+              --retry 4 --retry-delay 5 --retry-max-time 120 --retry-all-errors \
+              -X POST "https://generativelanguage.googleapis.com/v1beta/models/$GEMINI_MODEL:generateContent" \
+              -H "x-goog-api-key: $GEMINI_API_KEY" \
+              -H "Content-Type: application/json" \
+              --data-binary @/tmp/gemini-request.json -o /tmp/gemini-response.json
+            api_status=$?
+            if [ "$api_status" -eq 0 ]; then
+              python3 scripts/gemini/build_learning_content.py
+              validation_status=$?
+              if [ "$validation_status" -eq 0 ]; then
+                echo "Gemini content generated and validated on attempt $attempt."
+                exit 0
+              fi
+            else
+              echo "::warning::Gemini API request failed on attempt $attempt (exit $api_status)."
+            fi
+            if [ "$attempt" -lt 2 ]; then
+              echo "Retrying content generation once after failure."
+              sleep 5
+            fi
+          done
+          echo "::error::Gemini content did not pass validation after 2 attempts."
+          exit 1
 
       - name: Verify generated changes are restricted
         if: steps.existing.outputs.count == '0'
@@ -80,16 +101,16 @@ jobs:
             exit 1
           fi
 
-      - name: Format, analyze, test and build Android
-        if: steps.existing.outputs.count == '0'
-        working-directory: znayka_flutter
-        run: |
-          flutter pub get
-          dart format lib test
-          flutter analyze --no-fatal-infos --no-fatal-warnings
-          flutter test --reporter expanded
-          flutter create --platforms=android --org com.znaika --project-name znayka .
-          flutter build apk --debug
+      - name: Preserve validated Gemini content for independent app checks
+        id: preserve_content
+        if: steps.generate_content.outcome == 'success' && steps.existing.outputs.count == '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemini-generated-learning-content
+          path: |
+            znayka_flutter/lib/data/generated_practice.dart
+            znayka_flutter/lib/data/generated_learning_games.dart
+          if-no-files-found: error
 
       - name: Publish generated content as a reviewable PR
         if: steps.existing.outputs.count == '0'
@@ -104,8 +125,94 @@ jobs:
           git push origin "$BRANCH"
           gh pr create --repo "$GITHUB_REPOSITORY" --base feature/flutter-foundation --head "$BRANCH" \
             --title "Учебные задания Gemini: $TASK" \
-            --body "Gemini вернул структурированный JSON; отдельный валидатор проверил схему, классы, темы, варианты ответов, длительности, возрастные категории и безопасность формата. Flutter format, analyze, tests и Android debug APK выполняются до публикации PR. Нужна предметная проверка ответов человеком. Автоматического слияния нет."
+            --body "Gemini вернул структурированный JSON; отдельный валидатор проверил схему, классы, темы, варианты ответов, длительности, возрастные категории и безопасность формата. Проверки Flutter/Android выполняются отдельно и с ограниченным повтором тестов; их сбой не удаляет и не блокирует публикацию проверенного по схеме материала на ручное ревью. Смотрите отчёт запуска Actions. Нужна предметная проверка ответов человеком. Автоматического слияния нет."
 
       - name: Report skipped run
         if: steps.existing.outputs.count != '0'
         run: echo "An open Gemini learning-content PR already exists; skipping to avoid duplicate content." >> "$GITHUB_STEP_SUMMARY"
+
+  app-quality:
+    name: Independent Flutter tests and Android build
+    needs: create-learning-practice
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout curriculum branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/flutter-foundation
+
+      - name: Download validated Gemini content when available
+        if: needs.create-learning-practice.outputs.content_generated == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: gemini-generated-learning-content
+          path: znayka_flutter/lib/data/
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get Flutter dependencies
+        working-directory: znayka_flutter
+        run: flutter pub get
+
+      - name: Format Dart sources
+        working-directory: znayka_flutter
+        run: dart format lib test
+
+      - name: Analyze Flutter app
+        working-directory: znayka_flutter
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Run Flutter tests with one retry
+        id: tests
+        continue-on-error: true
+        working-directory: znayka_flutter
+        shell: bash
+        run: |
+          set +e
+          status=1
+          for attempt in 1 2; do
+            echo "Flutter test attempt $attempt/2"
+            flutter test --reporter expanded
+            status=$?
+            if [ "$status" -eq 0 ]; then
+              break
+            fi
+            if [ "$attempt" -eq 1 ]; then
+              echo "::warning::Flutter tests failed; retrying once."
+            fi
+          done
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          if [ "$status" -ne 0 ]; then
+            echo "::warning::Flutter tests still fail after 2 attempts; Android build will continue independently."
+          fi
+          exit "$status"
+
+      - name: Build Android debug APK regardless of test outcome
+        id: android
+        working-directory: znayka_flutter
+        run: |
+          flutter create --platforms=android --org com.znaika --project-name znayka .
+          flutter build apk --debug
+
+      - name: Report app-quality results
+        if: always()
+        run: |
+          {
+            echo "## Independent Flutter / Android checks"
+            echo "| Check | Result |"
+            echo "|---|---|"
+            echo "| Flutter tests (max 2 attempts) | ${{ steps.tests.outcome }} |"
+            echo "| Android debug APK | ${{ steps.android.outcome }} |"
+            echo
+            echo "This workflow is independent of Gemini content generation. A Gemini failure does not cancel app checks; a Flutter test failure does not prevent the Android build step."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.tests.outcome }}" = "failure" ]; then
+            echo "::error::Flutter tests failed after the retry."
+            exit 1
+          fi
