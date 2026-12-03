@@ -243,6 +243,7 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                   label: question.answers[index],
                   button: true,
                   selected: _selected == index,
+                  excludeSemantics: true,
                   child: Text(
                     widget.pictureMode
                         ? _answerPicture(question.answers[index])
