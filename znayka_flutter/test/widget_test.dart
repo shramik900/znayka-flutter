@@ -22,12 +22,14 @@ void main() {
   testWidgets('home screen displays school subjects and class selector', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
-    expect(find.text('ШКОЛА'), findsOneWidget);
-    expect(find.text('Школьные предметы'), findsOneWidget);
+    expect(find.text('Знайка'), findsOneWidget);
+    expect(find.text('Открой свой предмет'), findsOneWidget);
     expect(find.text('Математика'), findsOneWidget);
     expect(find.text('7 класс'), findsWidgets);
     expect(find.byType(DropdownButton<int>), findsOneWidget);
     expect(find.text('Накоплено звёзд'), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-olympiad-banner')), findsOneWidget);
+    expect(find.text('Олимпиады и соревнования'), findsOneWidget);
     expect(find.text('Твой рейтинг'), findsNothing);
   });
 
