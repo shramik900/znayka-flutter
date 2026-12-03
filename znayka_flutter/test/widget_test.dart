@@ -606,7 +606,10 @@ void main() {
     await tester.ensureVisible(finish);
     await tester.tap(finish);
     await tester.pumpAndSettle();
-    expect(find.text('⭐ Звёзды: 1'), findsOneWidget);
+    final starsCounter = find.byKey(const ValueKey('preschool-stars'));
+    expect(starsCounter, findsOneWidget);
+    expect(tester.widget<Text>(starsCounter).data, contains('Звёзды:'));
+    expect(SaveManager.instance.stars, 1);
   });
 
   testWidgets('discovery hub offers a playable counting activity', (tester) async {
