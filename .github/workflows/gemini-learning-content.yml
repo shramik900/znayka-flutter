@@ -22,10 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      GEMINI_API_KEY: \${{ secrets.GOOGLE_GEMINI_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GOOGLE_GEMINI_KEY }}
       GEMINI_MODEL: gemini-3.5-flash-lite
-      GH_TOKEN: \${{ github.token }}
-      RUN_ID: \${{ github.run_id }}
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ github.run_id }}
     steps:
       - name: Checkout curriculum branch
         uses: actions/checkout@v4
