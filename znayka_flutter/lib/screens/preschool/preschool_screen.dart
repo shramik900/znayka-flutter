@@ -182,6 +182,48 @@ class _PreschoolActivitySheet extends StatefulWidget {
 }
 
 class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _speakQuestion());
+  }
+
+  Future<void> _speakQuestion() async {
+    if (!mounted) return;
+    try {
+      await VoiceManager.instance.speak(
+        widget.activity.questions[_questionIndex].prompt,
+      );
+    } catch (_) {
+      // Voice output is an enhancement; the activity remains usable if TTS
+      // is unavailable on the current device or in a test environment.
+    }
+  }
+
+  Future<void> _stopVoice() async {
+    try {
+      await VoiceManager.instance.stop();
+    } catch (_) {
+      // Do not block navigation when the platform voice service is unavailable.
+    }
+  }
+
+  String _questionPicture(String prompt) {
+    if (prompt.contains('Аист')) return '🦢';
+    if (prompt.contains('Мама')) return '👩‍👧';
+    if (prompt.contains('яблока')) return '🍎';
+    if (prompt.contains('число')) return '🔢';
+    if (prompt.contains('лишнее')) return '🐱 🐶 🥕';
+    if (prompt.contains('Продолжи ряд')) return '🔵 🟦 🔵 ❓';
+    if (prompt.contains('растению')) return '🌱';
+    if (prompt.contains('живёт в воде')) return '🐟';
+    if (prompt.contains('банан')) return '🍌';
+    if (prompt.contains('три угла')) return '🔺';
+    if (prompt.contains('татарски')) return '🌺';
+    if (prompt.contains('приветствие')) return '👋';
+    return '✨';
+  }
+
   String _answerPicture(String answer) {
     const pictures = <String, String>{
       'А':'🦢', 'О':'🐙', 'У':'☂️', 'С':'🐘', 'М':'🐻', 'Т':'🐯',
@@ -220,13 +262,45 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
               Text(widget.activity.emoji, style: const TextStyle(fontSize: 30)),
               const SizedBox(width: 10),
               Expanded(child: Text(widget.activity.title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900))),
-              IconButton(onPressed: () => Navigator.pop(context, _correct == widget.activity.questions.length), icon: const Icon(Icons.close)),
+              IconButton(
+                onPressed: () {
+                  _stopVoice();
+                  _stopVoice();
+                  Navigator.pop(context, _correct == widget.activity.questions.length);
+                },
+                icon: const Icon(Icons.close),
+              ),
             ]),
             Text('Задание ${_questionIndex + 1} из ${widget.activity.questions.length}', style: const TextStyle(color: Colors.blueGrey)),
             const SizedBox(height: 14),
             Row(children: [
-              Expanded(child: Text(question.prompt, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800))),
-              IconButton(tooltip: 'Послушать задание', onPressed: () => VoiceManager.instance.speak(question.prompt), icon: const Icon(Icons.volume_up_rounded, size: 30)),
+              Expanded(
+                child: widget.pictureMode
+                    ? Semantics(
+                        label: question.prompt,
+                        child: Container(
+                          key: const ValueKey('preschool-picture-prompt'),
+                          alignment: Alignment.center,
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Text(
+                            _questionPicture(question.prompt),
+                            style: const TextStyle(fontSize: 48),
+                          ),
+                        ),
+                      )
+                    : Text(
+                        question.prompt,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+              ),
+              IconButton(
+                tooltip: 'Послушать задание',
+                onPressed: _speakQuestion,
+                icon: const Icon(Icons.volume_up_rounded, size: 30),
+              ),
             ]),
             const SizedBox(height: 12),
             ...List.generate(question.answers.length, (index) => Padding(
@@ -279,6 +353,9 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                     _selected = null;
                     _checked = false;
                   });
+                  WidgetsBinding.instance.addPostFrameCallback(
+                    (_) => _speakQuestion(),
+                  );
                 }
               },
               child: Text(!_checked ? 'Проверить' : isLast ? 'Завершить' : 'Дальше'),
