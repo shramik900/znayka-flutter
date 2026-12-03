@@ -148,7 +148,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: gemini-generated-learning-content
-          path: .
+          path: znayka_flutter/lib/data/
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
