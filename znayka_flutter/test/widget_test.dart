@@ -649,6 +649,13 @@ void main() {
     expect(find.text('🦢'), findsOneWidget);
     expect(find.text('🐙'), findsOneWidget);
     expect(find.text('☂️'), findsOneWidget);
+
+    final semantics = tester.ensureSemantics();
+    expect(
+      tester.getSemantics(find.byKey(const ValueKey('preschool-answer-0'))).label,
+      'А',
+    );
+    semantics.dispose();
   });
 
 }
