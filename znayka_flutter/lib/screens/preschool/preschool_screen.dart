@@ -208,6 +208,12 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
     }
   }
 
+  @override
+  void dispose() {
+    _stopVoice();
+    super.dispose();
+  }
+
   String _questionPicture(String prompt) {
     if (prompt.contains('Аист')) return '🐦';
     if (prompt.contains('Мама')) return '👩‍👧';
@@ -264,7 +270,6 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
               Expanded(child: Text(widget.activity.title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900))),
               IconButton(
                 onPressed: () {
-                  _stopVoice();
                   Navigator.pop(context, _correct == widget.activity.questions.length);
                 },
                 icon: const Icon(Icons.close),
@@ -346,7 +351,6 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                     if (isCorrect) _correct++;
                   });
                 } else if (isLast) {
-                  _stopVoice();
                   Navigator.pop(context, _correct == widget.activity.questions.length);
                 } else {
                   setState(() {
