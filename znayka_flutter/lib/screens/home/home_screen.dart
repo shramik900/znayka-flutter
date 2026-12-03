@@ -234,7 +234,7 @@ class _HomeScreenState extends State<HomeScreen>{
      ],
      Positioned(
       left:compact?12:18,top:compact?12:17,
-      right:compact?12:(width<760?145:166),
+      right:compact?128:(width<760?145:166),
       child:Container(
        padding:EdgeInsets.symmetric(horizontal:compact?12:15,vertical:compact?10:13),
        decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(20),border:Border.all(color:Colors.white.withOpacity(.8)),boxShadow:const[BoxShadow(color:Color(0x22314E75),blurRadius:12,offset:Offset(0,4))]),
@@ -264,7 +264,6 @@ class _HomeScreenState extends State<HomeScreen>{
       const SizedBox(height:8),
       _stat('🎓','Твой класс','$_class класс',width:132),
      ])),
-     if(compact)Positioned(right:12,bottom:10,child:Container(padding:const EdgeInsets.symmetric(horizontal:11,vertical:7),decoration:BoxDecoration(color:Colors.white.withOpacity(.92),borderRadius:BorderRadius.circular(14)),child:Text('⭐ ${SaveManager.instance.stars}  •  $_class класс',style:const TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF234A78),fontSize:11)))),
     ]),
    ),
   );
@@ -287,7 +286,4 @@ class _HomeScreenState extends State<HomeScreen>{
    ])),
   ]),
  );
- String _emoji(String t){
-  if(t.contains('Матем'))return '➗';if(t.contains('Русск'))return '📖';if(t.contains('Хими'))return '⚗️';if(t.contains('Физ'))return '⚛️';if(t.contains('Истор'))return '🌍';if(t.contains('Информ'))return '💻';if(t.contains('Татарский язык'))return '🌺';if(t.contains('Татарская литература'))return '🪶';if(t.contains('Обществ'))return '🏛️';if(t.contains('Геометр'))return '📐';if(t.contains('Окружа'))return '🌱';return '📚';
- }
 }
