@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../data/generated_practice.dart';
 
 class _Question {
   const _Question({
@@ -44,7 +45,22 @@ class _QuizScreenState extends State<QuizScreen> {
   bool _savedResult = false;
   List<_DraftStroke> _draftStrokes = <_DraftStroke>[];
 
-  _Question? get _question => _questionFor(widget.subject, widget.topic, widget.schoolClass);
+  _Question? get _question {
+    final generated = generatedPracticeQuestionFor(
+      widget.subject,
+      widget.topic,
+      widget.schoolClass,
+    );
+    if (generated != null) {
+      return _Question(
+        prompt: generated.prompt,
+        options: generated.options,
+        correctIndex: generated.correctIndex,
+        explanation: generated.explanation,
+      );
+    }
+    return _questionFor(widget.subject, widget.topic, widget.schoolClass);
+  }
 
   @override
   Widget build(BuildContext context) {
