@@ -582,6 +582,7 @@ void main() {
     final firstAnswer = find.text('А');
     await tester.ensureVisible(firstAnswer);
     await tester.tap(firstAnswer);
+    await tester.pumpAndSettle();
     final checkAnswer = find.text('Проверить');
     await tester.ensureVisible(checkAnswer);
     await tester.tap(checkAnswer);
@@ -594,6 +595,7 @@ void main() {
     final secondAnswer = find.text('М');
     await tester.ensureVisible(secondAnswer);
     await tester.tap(secondAnswer);
+    await tester.pumpAndSettle();
     final secondCheck = find.text('Проверить');
     await tester.ensureVisible(secondCheck);
     await tester.tap(secondCheck);
