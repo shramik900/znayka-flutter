@@ -534,7 +534,11 @@ void main() {
 
     for (final organism in ['Трава', 'Мышь', 'Сова']) {
       final chip = find.widgetWithText(ChoiceChip, organism);
-      await tester.ensureVisible(chip);
+      await tester.scrollUntilVisible(
+        chip,
+        160,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(chip);
       await tester.pumpAndSettle();
     }
@@ -578,16 +582,28 @@ void main() {
     await tester.tap(letters);
     await tester.pumpAndSettle();
     expect(find.text('На какую букву начинается слово «Аист»?'), findsOneWidget);
-    await tester.tap(find.text('А'));
-    await tester.tap(find.text('Проверить'));
+    final firstAnswer = find.text('А');
+    await tester.ensureVisible(firstAnswer);
+    await tester.tap(firstAnswer);
+    final checkAnswer = find.text('Проверить');
+    await tester.ensureVisible(checkAnswer);
+    await tester.tap(checkAnswer);
     await tester.pumpAndSettle();
     expect(find.textContaining('Молодец! Верно!'), findsOneWidget);
-    await tester.tap(find.text('Дальше'));
+    final nextQuestion = find.text('Дальше');
+    await tester.ensureVisible(nextQuestion);
+    await tester.tap(nextQuestion);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('М'));
-    await tester.tap(find.text('Проверить'));
+    final secondAnswer = find.text('М');
+    await tester.ensureVisible(secondAnswer);
+    await tester.tap(secondAnswer);
+    final secondCheck = find.text('Проверить');
+    await tester.ensureVisible(secondCheck);
+    await tester.tap(secondCheck);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Завершить'));
+    final finish = find.text('Завершить');
+    await tester.ensureVisible(finish);
+    await tester.tap(finish);
     await tester.pumpAndSettle();
     expect(find.text('⭐ Звёзды: 1'), findsOneWidget);
   });
