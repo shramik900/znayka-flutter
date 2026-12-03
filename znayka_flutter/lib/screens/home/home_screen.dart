@@ -530,7 +530,7 @@ class _HomeScreenState extends State<HomeScreen>{
          padding:EdgeInsets.symmetric(horizontal:compact?15:22,vertical:compact?11:14),
          decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFFFC52F),Color(0xFFFF8517)]),borderRadius:BorderRadius.circular(30),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x663C4B8A),blurRadius:12,offset:Offset(0,5))]),
          child:Row(mainAxisSize:MainAxisSize.min,children:[
-          const Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:compact?22:27),
+          Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:compact?22:27),
           const SizedBox(width:8),
           Text('Начать обучение',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:compact?12:15)),
           const SizedBox(width:6),const Icon(Icons.arrow_forward_rounded,color:Colors.white,size:18),
@@ -569,4 +569,34 @@ class _HomeScreenState extends State<HomeScreen>{
    ])),
   ]),
  );
+}
+
+class _ZnaykaSkyPainter extends CustomPainter {
+ @override
+ void paint(Canvas canvas,Size size){
+  final glow=Paint()..shader=const RadialGradient(colors:[Color(0x66FFFFFF),Color(0x00FFFFFF)]).createShader(Rect.fromCircle(center:Offset(size.width*.78,size.height*.22),radius:size.width*.34));
+  canvas.drawCircle(Offset(size.width*.78,size.height*.22),size.width*.34,glow);
+  final star=Paint()..color=const Color(0xCCFFFFFF);
+  final points=<Offset>[
+   Offset(size.width*.08,size.height*.18),Offset(size.width*.42,size.height*.12),
+   Offset(size.width*.62,size.height*.30),Offset(size.width*.91,size.height*.44),
+   Offset(size.width*.52,size.height*.78),Offset(size.width*.12,size.height*.72),
+   Offset(size.width*.72,size.height*.88),Offset(size.width*.31,size.height*.42),
+  ];
+  for(var i=0;i<points.length;i++){
+   final p=points[i];final r=i.isEven?2.8:1.8;
+   canvas.drawCircle(p,r,star);
+   if(i%3==0){
+    final shine=Paint()..color=const Color(0x77FFFFFF)..strokeWidth=1.2;
+    canvas.drawLine(Offset(p.dx-r*2.2,p.dy),Offset(p.dx+r*2.2,p.dy),shine);
+    canvas.drawLine(Offset(p.dx,p.dy-r*2.2),Offset(p.dx,p.dy+r*2.2),shine);
+   }
+  }
+  final planet=Paint()..color=const Color(0x55FFC8F2);
+  canvas.drawCircle(Offset(size.width*.88,size.height*.17),size.height*.055,planet);
+  final orbit=Paint()..color=const Color(0x88FFFFFF)..style=PaintingStyle.stroke..strokeWidth=2;
+  canvas.drawOval(Rect.fromCenter(center:Offset(size.width*.88,size.height*.17),width:size.height*.20,height:size.height*.065),orbit);
+ }
+ @override
+ bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
 }
