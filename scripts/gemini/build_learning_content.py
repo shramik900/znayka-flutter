@@ -72,8 +72,15 @@ for index, item in enumerate(question_items, 1):
         fail(f"question {index} must be an object")
     subject = required_text(item, "subject", 80)
     topic = required_text(item, "topic", 160)
-    if subject != "Математика" or topic not in curriculum:
-        fail(f"question {index} must use an exact existing curriculum topic")
+    expected_topics = {
+        "Числа до 1000",
+        "Письменное сложение и вычитание",
+        "Умножение и деление",
+        "Доли и простые дроби",
+        "Площадь прямоугольника",
+    }
+    if subject != "Математика" or topic not in expected_topics or topic not in curriculum:
+        fail(f"question {index} must use one of the five exact grade-3 math topics")
     if item.get("schoolClass") != 3:
         fail(f"question {index} must target grade 3")
     if topic in seen_question_topics:
@@ -90,7 +97,7 @@ for index, item in enumerate(question_items, 1):
         f"    subject: {dart_string(subject)}, schoolClass: 3,\n"
         f"    topicContains: {dart_string(topic)},\n"
         f"    prompt: {dart_string(prompt)},\n"
-        f"    options: {dart_string(options[0])} == '' ? const [] : <String>[{', '.join(dart_string(x) for x in options)}],\n"
+        f"    options: <String>[{', '.join(dart_string(x) for x in options)}],\n"
         f"    correctIndex: {correct}, explanation: {dart_string(explanation)},\n"
         "  ),"
     )
