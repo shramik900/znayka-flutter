@@ -193,6 +193,7 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
             ...List.generate(question.answers.length, (index) => Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: OutlinedButton(
+                key: ValueKey('preschool-answer-$index'),
                 onPressed: _checked ? null : () => setState(() => _selected = index),
                 style: OutlinedButton.styleFrom(
                   backgroundColor: _selected == index ? const Color(0xFFEAF3FF) : Colors.white,
