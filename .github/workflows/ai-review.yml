@@ -63,6 +63,7 @@ jobs:
       - name: Ask Gemini for a read-only review
         run: |
           curl --fail-with-body --silent --show-error \
+            --retry 5 --retry-delay 3 --retry-max-time 90 --retry-all-errors \
             -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
