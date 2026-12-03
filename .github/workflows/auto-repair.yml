@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 90
     env:
       GEMINI_API_KEY: ${{ secrets.GOOGLE_GEMINI_KEY }}
+      GEMINI_MODEL: gemini-3.5-flash-lite
       GH_TOKEN: ${{ github.token }}
       RUN_ID: ${{ github.run_id }}
     steps:
@@ -89,7 +90,7 @@ jobs:
           PY
           curl --fail-with-body --silent --show-error \
             --retry 4 --retry-delay 5 --retry-max-time 120 --retry-all-errors \
-            -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent" \
+            -X POST "https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent" \
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             --data-binary @/tmp/fix-request.json -o /tmp/fix-response.json
