@@ -206,7 +206,7 @@ class _HomeScreenState extends State<HomeScreen>{
    ])))));
  }
  Future<void> _chooseClass()async{
-  Navigator.pop(context);
+  if(Scaffold.maybeOf(context)?.isDrawerOpen??false)Navigator.pop(context);
   final selected=await showModalBottomSheet<int>(context:context,backgroundColor:Colors.transparent,builder:(ctx)=>Container(padding:const EdgeInsets.all(20),decoration:const BoxDecoration(color:Color(0xFFF3F8FF),borderRadius:BorderRadius.vertical(top:Radius.circular(28))),
    child:Column(mainAxisSize:MainAxisSize.min,children:[const Text('Выбери класс',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900)),const SizedBox(height:14),Wrap(spacing:9,runSpacing:9,children:[for(var g=1;g<=11;g++)ChoiceChip(label:Text('$g класс'),selected:_class==g,onSelected:(_)=>Navigator.pop(ctx,g))])])));
   if(selected!=null){await SaveManager.instance.setSchoolClass(selected);if(mounted)setState(()=>_class=selected);}
@@ -316,15 +316,19 @@ class _HomeScreenState extends State<HomeScreen>{
     decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(25),border:Border.all(color:const Color(0xFFE1EAF6)),boxShadow:const[BoxShadow(color:Color(0x14345B91),blurRadius:15,offset:Offset(0,5))]),
     child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
      const Text('Твой прогресс',style:TextStyle(fontSize:16,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
-     const SizedBox(height:13),
-     Center(child:SizedBox(width:118,height:118,child:Stack(alignment:Alignment.center,children:[
-      const SizedBox.expand(child:CircularProgressIndicator(value:.78,strokeWidth:12,backgroundColor:Color(0xFFE8F0FA),valueColor:AlwaysStoppedAnimation(Color(0xFF39BE8B)))),
-      const Text('78%',style:TextStyle(fontSize:27,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
-     ]))),
      const SizedBox(height:12),
-     _progressLine('Уроки',.78),
-     _progressLine('Задания',.72),
-     _progressLine('Тесты',.85),
+     Row(children:[
+      Container(width:48,height:48,decoration:BoxDecoration(color:const Color(0xFFEAF5FF),borderRadius:BorderRadius.circular(16)),child:const Icon(Icons.auto_graph_rounded,color:Color(0xFF2787D8),size:27)),
+      const SizedBox(width:11),
+      const Expanded(child:Text('Здесь будут собираться твои завершённые уроки, задания и достижения.',style:TextStyle(fontSize:11,height:1.35,fontWeight:FontWeight.w700,color:Color(0xFF607895)))),
+     ]),
+     const SizedBox(height:12),
+     Row(children:[
+      const Icon(Icons.stars_rounded,color:Color(0xFFFFB82E),size:22),
+      const SizedBox(width:7),
+      const Expanded(child:Text('Уже заработано',style:TextStyle(fontSize:11,fontWeight:FontWeight.w700))),
+      Text('${SaveManager.instance.stars} звёзд',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w900,color:Color(0xFF315D8E))),
+     ]),
     ]),
    ),
    const SizedBox(height:13),
@@ -340,15 +344,6 @@ class _HomeScreenState extends State<HomeScreen>{
      SizedBox(width:62,height:62,child:SvgPicture.asset('assets/images/owl_teacher.svg')),
     ]),
    ),
-  ]),
- );
- Widget _progressLine(String title,double value)=>Padding(
-  padding:const EdgeInsets.only(top:8),
-  child:Row(children:[
-   Expanded(child:Text(title,style:const TextStyle(fontSize:11,fontWeight:FontWeight.w700,color:Color(0xFF526A8C)))),
-   SizedBox(width:90,child:ClipRRect(borderRadius:BorderRadius.circular(9),child:LinearProgressIndicator(value:value,minHeight:7,backgroundColor:const Color(0xFFEAF0F8),valueColor:const AlwaysStoppedAnimation(Color(0xFF38B98A))))),
-   const SizedBox(width:8),
-   Text('${(value*100).round()}%',style:const TextStyle(fontSize:10,fontWeight:FontWeight.w900,color:Color(0xFF315D8E))),
   ]),
  );
  Widget _featureCards()=>LayoutBuilder(builder:(context,c){
