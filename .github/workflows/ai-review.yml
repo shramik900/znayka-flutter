@@ -16,6 +16,8 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - name: Checkout selected branch
         uses: actions/checkout@v4
@@ -23,13 +25,12 @@ jobs:
           fetch-depth: 6
 
       - name: Check API key
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then
-            echo "::error::Add GEMINI_API_KEY in repository Actions secrets before running this workflow."
+          if [ -z "${GEMINI_API_KEY:-}" ]; then
+            echo "::error::GEMINI_API_KEY is unavailable to this workflow run."
             exit 1
           fi
+          echo "Gemini API key is available (value hidden)."
 
       - name: Prepare focused code review request
         run: |
@@ -60,8 +61,6 @@ jobs:
           PY
 
       - name: Ask Gemini for a read-only review
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           curl --fail-with-body --silent --show-error \
             -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
