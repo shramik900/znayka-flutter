@@ -104,6 +104,8 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
   int? _choice;
   bool _done = false;
 
+  static const _shapes = ['🔺', '🟦', '⚪', '⭐'];
+
 
   String get _prompt {
     switch (widget.game.kind) {
