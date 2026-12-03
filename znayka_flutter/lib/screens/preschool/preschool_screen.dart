@@ -172,9 +172,11 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
     final isLast = _questionIndex == widget.activity.questions.length - 1;
     return SafeArea(
       child: Container(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.82),
         padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
         decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-        child: Column(
+        child: SingleChildScrollView(
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -228,6 +230,7 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
               child: Text(!_checked ? 'Проверить' : isLast ? 'Завершить' : 'Дальше'),
             ),
           ],
+        ),
         ),
       ),
     );
