@@ -22,8 +22,8 @@ void main() {
   testWidgets('home screen displays school subjects and class selector', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
-    expect(find.text('ШКОЛА'), findsOneWidget);
-    expect(find.text('Школьные предметы'), findsOneWidget);
+    expect(find.text('Знайка'), findsOneWidget);
+    expect(find.text('Открой свой предмет'), findsOneWidget);
     expect(find.text('Математика'), findsOneWidget);
     expect(find.text('7 класс'), findsWidgets);
     expect(find.byType(DropdownButton<int>), findsOneWidget);
