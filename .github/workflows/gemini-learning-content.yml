@@ -20,6 +20,8 @@ concurrency:
 jobs:
   create-learning-practice:
     runs-on: ubuntu-latest
+    outputs:
+      content_generated: ${{ steps.generate_content.outcome == 'success' }}
     timeout-minutes: 60
     env:
       GEMINI_API_KEY: ${{ secrets.GOOGLE_GEMINI_KEY }}
@@ -51,6 +53,7 @@ jobs:
         run: python3 scripts/gemini/prepare_learning_request.py
 
       - name: Generate and validate structured content (up to 2 attempts)
+        id: generate_content
         if: steps.existing.outputs.count == '0'
         shell: bash
         run: |
@@ -98,6 +101,16 @@ jobs:
             exit 1
           fi
 
+      - name: Preserve validated Gemini content for independent app checks
+        if: steps.generate_content.outcome == 'success' && steps.existing.outputs.count == '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemini-generated-learning-content
+          path: |
+            znayka_flutter/lib/data/generated_practice.dart
+            znayka_flutter/lib/data/generated_learning_games.dart
+          if-no-files-found: error
+
       - name: Publish generated content as a reviewable PR
         if: steps.existing.outputs.count == '0'
         run: |
@@ -119,6 +132,8 @@ jobs:
 
   app-quality:
     name: Independent Flutter tests and Android build
+    needs: create-learning-practice
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -126,6 +141,13 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: feature/flutter-foundation
+
+      - name: Download validated Gemini content when available
+        if: needs.create-learning-practice.outputs.content_generated == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: gemini-generated-learning-content
+          path: .
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
