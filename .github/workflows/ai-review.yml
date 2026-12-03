@@ -50,10 +50,10 @@ jobs:
       - name: Prepare focused code review request
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-    git diff "origin/${{ github.base_ref }}...HEAD" -- '*.dart' '*.yaml' '*.yml' '*.gradle' '*.properties' > /tmp/znayka-diff.txt
-  else
-    git diff HEAD~5 HEAD -- '*.dart' '*.yaml' '*.yml' '*.gradle' '*.properties' > /tmp/znayka-diff.txt
-  fi
+            git diff "origin/${{ github.base_ref }}...HEAD" -- '*.dart' '*.yaml' '*.yml' '*.gradle' '*.properties' > /tmp/znayka-diff.txt
+          else
+            git diff HEAD~5 HEAD -- '*.dart' '*.yaml' '*.yml' '*.gradle' '*.properties' > /tmp/znayka-diff.txt
+          fi
           python3 - <<'PY'
           import json
           from pathlib import Path
