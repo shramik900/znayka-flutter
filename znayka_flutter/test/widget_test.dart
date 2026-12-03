@@ -502,8 +502,6 @@ void main() {
     expect(topicsFor('Татарская литература', 11), contains('Литература Татарстана современного периода'));
   });
 
-}
-
 
   testWidgets('biology food-chain lesson lets a learner assemble and check a chain', (tester) async {
     await SaveManager.instance.setSchoolClass(5);
@@ -530,3 +528,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Звено 1'), findsOneWidget);
   });
+  
+  testWidgets('preschool section is accessible and contains age-based learning games', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Дошкольникам'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Знайка Малыш'), findsOneWidget);
+    expect(find.text('3–4 года'), findsOneWidget);
+    expect(find.text('4–5 лет'), findsOneWidget);
+    expect(find.text('5–7 лет'), findsOneWidget);
+    expect(find.text('Татарский язык'), findsOneWidget);
+
+    await tester.tap(find.text('5–7 лет'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('preschool-Буквы и звуки')));
+    await tester.pumpAndSettle();
+    expect(find.text('На какую букву начинается слово «Аист»?'), findsOneWidget);
+    await tester.tap(find.text('А'));
+    await tester.tap(find.text('Проверить'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Молодец! Верно!'), findsOneWidget);
+    await tester.tap(find.text('Дальше'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('М'));
+    await tester.tap(find.text('Проверить'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Завершить'));
+    await tester.pumpAndSettle();
+    expect(find.text('⭐ Звёзды: 1'), findsOneWidget);
+  });
+}
