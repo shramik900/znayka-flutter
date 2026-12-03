@@ -651,4 +651,25 @@ void main() {
     expect(find.text('☂️'), findsOneWidget);
   });
 
+  testWidgets('preschool picture mode shows a visual prompt instead of reading text', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Дошкольникам'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Я пока не читаю'));
+    await tester.pumpAndSettle();
+
+    final letters = find.byKey(const ValueKey('preschool-Буквы и звуки'));
+    await tester.scrollUntilVisible(letters, 240, scrollable: find.byType(Scrollable).last);
+    await tester.tap(letters);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('preschool-picture-prompt')), findsOneWidget);
+    expect(find.text('🦢'), findsOneWidget);
+    expect(find.text('На какую букву начинается слово «Аист»?'), findsNothing);
+    expect(find.byTooltip('Послушать задание'), findsOneWidget);
+  });
+
 }
