@@ -425,7 +425,7 @@ class _HomeScreenState extends State<HomeScreen>{
   final compact=width<560;
   final title=_class<=4?'Привет, исследователь!':_class<=7?'Время новых открытий':_class<=9?'Твоя территория знаний':'Персональный учебный центр';
   final subtitle=_class<=4?'Учись, играй и открывай новое':_class<=7?'Исследуй темы и экспериментируй':_class<=9?'Развивай навыки и готовься к экзаменам':'Планируй подготовку и отслеживай результат';
-  final younger=_class<=7;
+  final younger=true;
   return Container(
    height:compact?194:218,
    decoration:BoxDecoration(borderRadius:BorderRadius.circular(29),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x333C73B4),blurRadius:19,offset:Offset(0,8))]),
