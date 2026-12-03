@@ -242,12 +242,13 @@ class _HomeScreenState extends State<HomeScreen>{
       SizedBox(height:3),
       Text('Учись, исследуй и собирай свои достижения',style:TextStyle(fontSize:11,color:Color(0xFF71829B),fontWeight:FontWeight.w600)),
      ])),
-     if(!compact)Container(
-      padding:const EdgeInsets.symmetric(horizontal:10,vertical:3),
+     Container(
+      padding:EdgeInsets.symmetric(horizontal:compact?5:10,vertical:compact?1:3),
       decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(16),border:Border.all(color:const Color(0xFFDCE7F5))),
       child:DropdownButton<int>(
        value:_class,underline:const SizedBox.shrink(),borderRadius:BorderRadius.circular(16),
        icon:const Icon(Icons.keyboard_arrow_down_rounded,color:Color(0xFF367EC7)),
+       style:TextStyle(fontSize:compact?12:14,fontWeight:FontWeight.w700,color:const Color(0xFF263746)),
        items:[for(int i=1;i<=11;i++)DropdownMenuItem(value:i,child:Text('$i класс'))],
        onChanged:(v)async{if(v!=null){await SaveManager.instance.setSchoolClass(v);if(mounted)setState(()=>_class=v);}},
       ),
@@ -425,7 +426,7 @@ class _HomeScreenState extends State<HomeScreen>{
   final compact=width<560;
   final title=_class<=4?'Привет, исследователь!':_class<=7?'Время новых открытий':_class<=9?'Твоя территория знаний':'Персональный учебный центр';
   final subtitle=_class<=4?'Учись, играй и открывай новое':_class<=7?'Исследуй темы и экспериментируй':_class<=9?'Развивай навыки и готовься к экзаменам':'Планируй подготовку и отслеживай результат';
-  final younger=true;
+  final younger=_class<=7;
   return Container(
    height:compact?194:218,
    decoration:BoxDecoration(borderRadius:BorderRadius.circular(29),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x333C73B4),blurRadius:19,offset:Offset(0,8))]),
