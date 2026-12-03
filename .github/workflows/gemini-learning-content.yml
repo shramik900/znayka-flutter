@@ -90,7 +90,7 @@ jobs:
         run: |
           git diff --check
           CHANGED="$(git diff --name-only | sort)"
-          EXPECTED="$(printf '%s\\n' \
+          EXPECTED="$(printf '%s\n' \
             "znayka_flutter/lib/data/generated_learning_games.dart" \
             "znayka_flutter/lib/data/generated_practice.dart" | sort)"
           if [ "$CHANGED" != "$EXPECTED" ]; then
