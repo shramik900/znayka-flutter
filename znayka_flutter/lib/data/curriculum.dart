@@ -92,10 +92,15 @@ List<String> validateCurriculum() {
   final issues = <String>[];
   for (final entry in curriculumTopics.entries) {
     final subject = entry.key;
-    for (var schoolClass = 1; schoolClass <= 11; schoolClass++) {
-      final topics = entry.value[schoolClass];
-      if (topics == null || topics.isEmpty) {
-        issues.add('$subject: нет тем для $schoolClass класса');
+    for (final classEntry in entry.value.entries) {
+      final schoolClass = classEntry.key;
+      final topics = classEntry.value;
+      if (schoolClass < 1 || schoolClass > 11) {
+        issues.add('$subject: недопустимый класс $schoolClass');
+        continue;
+      }
+      if (topics.isEmpty) {
+        issues.add('$subject, $schoolClass класс: список тем пуст');
         continue;
       }
       final normalized = <String>{};
@@ -106,11 +111,6 @@ List<String> validateCurriculum() {
         } else if (!normalized.add(value.toLowerCase())) {
           issues.add('$subject, $schoolClass класс: повтор темы "$value"');
         }
-      }
-    }
-    for (final schoolClass in entry.value.keys) {
-      if (schoolClass < 1 || schoolClass > 11) {
-        issues.add('$subject: недопустимый класс $schoolClass');
       }
     }
   }
