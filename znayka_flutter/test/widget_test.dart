@@ -320,10 +320,12 @@ void main() {
     for (var schoolClass = 1; schoolClass <= 6; schoolClass++) {
       expect(hasCurriculumFor('Физика', schoolClass), isFalse);
     }
-    for (final subject in ['История', 'География', 'Биология', 'Химия', 'Информатика']) {
+    for (final subject in ['История', 'География', 'Биология', 'Информатика']) {
       expect(hasCurriculumFor(subject, 7), isTrue, reason: subject);
       expect(topicsFor(subject, 7), isNotEmpty, reason: subject);
     }
+    expect(hasCurriculumFor('Химия', 8), isTrue);
+    expect(topicsFor('Химия', 8), isNotEmpty);
     expect(hasCurriculumFor('Математика', 0), isFalse);
     expect(hasCurriculumFor('Математика', 12), isFalse);
     expect(topicsFor('Физика', 6), isEmpty);
