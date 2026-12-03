@@ -98,79 +98,6 @@ jobs:
             exit 1
           fi
 
-      - name: Set up Flutter for independent app-quality checks
-        if: steps.existing.outputs.count == '0'
-        continue-on-error: true
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: Run app checks with bounded test retry (non-blocking for content review)
-        id: app_quality
-        if: steps.existing.outputs.count == '0'
-        continue-on-error: true
-        working-directory: znayka_flutter
-        shell: bash
-        run: |
-          set +e
-          pub_status=1
-          format_status=1
-          analyze_status=1
-          test_status=1
-          create_status=1
-          build_status=1
-
-          flutter pub get
-          pub_status=$?
-          if [ "$pub_status" -eq 0 ]; then
-            dart format lib test
-            format_status=$?
-
-            flutter analyze --no-fatal-infos --no-fatal-warnings
-            analyze_status=$?
-
-            for attempt in 1 2; do
-              echo "Flutter test attempt $attempt/2"
-              flutter test --reporter expanded
-              test_status=$?
-              if [ "$test_status" -eq 0 ]; then
-                break
-              fi
-              if [ "$attempt" -eq 1 ]; then
-                echo "::warning::Flutter tests failed; retrying once to distinguish a transient failure."
-              fi
-            done
-
-            flutter create --platforms=android --org com.znaika --project-name znayka .
-            create_status=$?
-            if [ "$create_status" -eq 0 ]; then
-              flutter build apk --debug
-              build_status=$?
-            fi
-          else
-            echo "::warning::Flutter dependencies could not be prepared; app checks are recorded as unavailable."
-          fi
-
-          {
-            echo "## Independent Flutter / Android checks"
-            echo "| Check | Result |"
-            echo "|---|---:|"
-            echo "| pub get | $pub_status |"
-            echo "| dart format | $format_status |"
-            echo "| analyze | $analyze_status |"
-            echo "| tests (max 2 attempts) | $test_status |"
-            echo "| Android project setup | $create_status |"
-            echo "| debug APK build | $build_status |"
-            echo
-            echo "A failed app check does not discard validated learning content. The content PR remains review-only; no automatic merge is performed."
-          } >> "$GITHUB_STEP_SUMMARY"
-
-          if [ "$pub_status" -ne 0 ] || [ "$format_status" -ne 0 ] || [ "$analyze_status" -ne 0 ] || [ "$test_status" -ne 0 ] || [ "$create_status" -ne 0 ] || [ "$build_status" -ne 0 ]; then
-            echo "::warning::One or more app-quality checks failed. Their details are in this run's logs and summary; validated content publication will continue for human review."
-            exit 1
-          fi
-
       - name: Publish generated content as a reviewable PR
         if: steps.existing.outputs.count == '0'
         run: |
@@ -189,3 +116,80 @@ jobs:
       - name: Report skipped run
         if: steps.existing.outputs.count != '0'
         run: echo "An open Gemini learning-content PR already exists; skipping to avoid duplicate content." >> "$GITHUB_STEP_SUMMARY"
+
+  app-quality:
+    name: Independent Flutter tests and Android build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout curriculum branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/flutter-foundation
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get Flutter dependencies
+        working-directory: znayka_flutter
+        run: flutter pub get
+
+      - name: Check Dart formatting
+        working-directory: znayka_flutter
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze Flutter app
+        working-directory: znayka_flutter
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Run Flutter tests with one retry
+        id: tests
+        continue-on-error: true
+        working-directory: znayka_flutter
+        shell: bash
+        run: |
+          set +e
+          status=1
+          for attempt in 1 2; do
+            echo "Flutter test attempt $attempt/2"
+            flutter test --reporter expanded
+            status=$?
+            if [ "$status" -eq 0 ]; then
+              break
+            fi
+            if [ "$attempt" -eq 1 ]; then
+              echo "::warning::Flutter tests failed; retrying once."
+            fi
+          done
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          if [ "$status" -ne 0 ]; then
+            echo "::warning::Flutter tests still fail after 2 attempts; Android build will continue independently."
+          fi
+          exit "$status"
+
+      - name: Build Android debug APK regardless of test outcome
+        id: android
+        working-directory: znayka_flutter
+        run: |
+          flutter create --platforms=android --org com.znaika --project-name znayka .
+          flutter build apk --debug
+
+      - name: Report app-quality results
+        if: always()
+        run: |
+          {
+            echo "## Independent Flutter / Android checks"
+            echo "| Check | Result |"
+            echo "|---|---|"
+            echo "| Flutter tests (max 2 attempts) | ${{ steps.tests.outcome }} |"
+            echo "| Android debug APK | ${{ steps.android.outcome }} |"
+            echo
+            echo "This workflow is independent of Gemini content generation. A Gemini failure does not cancel app checks; a Flutter test failure does not prevent the Android build step."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.tests.outcome }}" = "failure" ]; then
+            echo "::error::Flutter tests failed after the retry."
+            exit 1
+          fi
