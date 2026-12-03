@@ -182,6 +182,22 @@ class _PreschoolActivitySheet extends StatefulWidget {
 }
 
 class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
+  String _promptPicture(String prompt) {
+    if (prompt.contains('Аист')) return '🦢';
+    if (prompt.contains('Мама')) return '👩';
+    if (prompt.contains('яблока')) return '🍎';
+    if (prompt.contains('после 4')) return '🔢';
+    if (prompt.contains('лишнее')) return '🐱 🐶 🥕';
+    if (prompt.contains('Продолжи ряд')) return '🔵 🟦 🔵 ?';
+    if (prompt.contains('растению')) return '🌱 💧 ☀️';
+    if (prompt.contains('живёт в воде')) return '🦊 🐟 🐰';
+    if (prompt.contains('банан')) return '🍌';
+    if (prompt.contains('три угла')) return '🔺';
+    if (prompt.contains('мама')) return '👩';
+    if (prompt.contains('приветствие')) return '👋 🤝';
+    return '✨';
+  }
+
   String _answerPicture(String answer) {
     const pictures = <String, String>{
       'А':'🦢', 'О':'🐙', 'У':'☂️', 'С':'🐘', 'М':'🐻', 'Т':'🐯',
@@ -224,10 +240,30 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
             ]),
             Text('Задание ${_questionIndex + 1} из ${widget.activity.questions.length}', style: const TextStyle(color: Colors.blueGrey)),
             const SizedBox(height: 14),
-            Row(children: [
-              Expanded(child: Text(question.prompt, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800))),
-              IconButton(tooltip: 'Послушать задание', onPressed: () => VoiceManager.instance.speak(question.prompt), icon: const Icon(Icons.volume_up_rounded, size: 30)),
-            ]),
+            if (widget.pictureMode)
+              Semantics(
+                label: question.prompt,
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text(
+                      _promptPicture(question.prompt),
+                      key: const ValueKey('preschool-picture-prompt'),
+                      style: const TextStyle(fontSize: 64),
+                    ),
+                  ),
+                ),
+              )
+            else
+              Text(question.prompt, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+            Align(
+              alignment: Alignment.centerRight,
+              child: IconButton(
+                tooltip: 'Послушать задание',
+                onPressed: () => VoiceManager.instance.speak(question.prompt),
+                icon: const Icon(Icons.volume_up_rounded, size: 30),
+              ),
+            ),
             const SizedBox(height: 12),
             ...List.generate(question.answers.length, (index) => Padding(
               padding: const EdgeInsets.only(bottom: 8),
