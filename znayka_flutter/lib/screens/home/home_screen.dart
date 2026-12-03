@@ -240,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen>{
        decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(20),border:Border.all(color:Colors.white.withOpacity(.8)),boxShadow:const[BoxShadow(color:Color(0x22314E75),blurRadius:12,offset:Offset(0,4))]),
        child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Row(children:[
-         Expanded(child:Text(title,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:compact?15:17,fontWeight:FontWeight.w900,color:Color(0xFF183B70),height:1.08))),
+         Expanded(child:Text(title,maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?15:17,fontWeight:FontWeight.w900,color:Color(0xFF183B70),height:1.08))),
          IconButton(
           tooltip:'Послушать приветствие',
           visualDensity:VisualDensity.compact,
