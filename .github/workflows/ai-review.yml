@@ -5,6 +5,11 @@ on:
   push:
     branches:
       - feature/flutter-foundation
+    paths:
+      - 'znayka_flutter/**'
+      - '.github/workflows/**'
+      - '*.yaml'
+      - '*.yml'
 
 permissions:
   contents: read
@@ -16,6 +21,7 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       GEMINI_API_KEY: ${{ secrets.GOOGLE_GEMINI_KEY }}
     steps:
