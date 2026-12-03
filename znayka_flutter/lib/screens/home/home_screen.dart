@@ -11,6 +11,7 @@ import '../games/games_screen.dart';
 import '../mistakes/mistakes_screen.dart';
 import '../settings/settings_screen.dart';
 import '../preschool/preschool_screen.dart';
+import '../discovery/discovery_screen.dart';
 
 class HomeScreen extends StatefulWidget {
  const HomeScreen({super.key});
@@ -24,12 +25,12 @@ class _HomeScreenState extends State<HomeScreen>{
   final pages=<Widget>[
    _school(),
    OlympiadsScreen(schoolClass:_class,onClassChanged:(v)async{await SaveManager.instance.setSchoolClass(v);if(mounted)setState(()=>_class=v);}),
-   const GamesScreen(),const MistakesScreen(),const SettingsScreen()
+   const GamesScreen(),const MistakesScreen(),const SettingsScreen(),const DiscoveryScreen()
   ];
   return PopScope<void>(canPop:false,onPopInvokedWithResult:(didPop,result){if(!didPop)_confirmExit();},
    child:Scaffold(
     drawer:_drawer(),
-    appBar:AppBar(title:Text(['ШКОЛА','ОЛИМПИАДЫ','ИГРЫ','РАБОТА НАД ОШИБКАМИ','НАСТРОЙКИ'][_tab],style:const TextStyle(fontSize:20,fontWeight:FontWeight.w900)),
+    appBar:AppBar(title:Text(['ШКОЛА','ОЛИМПИАДЫ','ИГРЫ','РАБОТА НАД ОШИБКАМИ','НАСТРОЙКИ','МИР ОТКРЫТИЙ'][_tab],style:const TextStyle(fontSize:20,fontWeight:FontWeight.w900)),
      actions:[Padding(padding:const EdgeInsets.only(right:16),child:Center(child:Text('⭐ '+SaveManager.instance.stars.toString(),style:const TextStyle(fontWeight:FontWeight.w900))))]),
     body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFEAF5FF),Color(0xFFF3F5FF),Color(0xFFFFF3F4)])),child:pages[_tab]),
     bottomNavigationBar:NavigationBar(selectedIndex:_tab,onDestinationSelected:(v)=>setState(()=>_tab=v),destinations:const[
@@ -37,7 +38,8 @@ class _HomeScreenState extends State<HomeScreen>{
      NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),
      NavigationDestination(icon:Icon(Icons.sports_esports_outlined),label:'Игры'),
      NavigationDestination(icon:Icon(Icons.assignment_late_outlined),label:'Ошибки'),
-     NavigationDestination(icon:Icon(Icons.settings_outlined),label:'Настройки')]),
+     NavigationDestination(icon:Icon(Icons.settings_outlined),label:'Настройки'),
+     NavigationDestination(icon:Icon(Icons.explore_outlined),label:'Открытия')]),
    ));
  }
  Widget _drawer()=>Drawer(width:292,child:Container(
@@ -52,6 +54,7 @@ class _HomeScreenState extends State<HomeScreen>{
    _drawerItem('Олимпиады','🏆',1),
    _drawerItem('Экзамены','📝',1),
    _drawerItem('Игры','🎮',2),
+   _drawerItem('Мир открытий','🌈',5),
    _drawerItem('Настройки','⚙️',4),
    _drawerItem('Работа над ошибками','🎯',3),
    const SizedBox(height:10),
