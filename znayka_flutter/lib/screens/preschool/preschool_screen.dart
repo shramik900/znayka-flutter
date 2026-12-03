@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../core/services/save_manager.dart';
+import '../../core/services/voice_manager.dart';
 
 class PreschoolScreen extends StatefulWidget {
   const PreschoolScreen({super.key});
@@ -8,10 +10,17 @@ class PreschoolScreen extends StatefulWidget {
 }
 
 class _PreschoolScreenState extends State<PreschoolScreen> {
-  int _age = 0;
+  int _age = 1;
   int _stars = 0;
+  bool _pictureMode = false;
 
-  static const _ages = ['3–4 года', '4–5 лет', '5–7 лет'];
+  @override
+  void initState() {
+    super.initState();
+    _stars = SaveManager.instance.stars;
+  }
+
+  static const _ages = ['2–3 года', '3–4 года', '4–5 лет', '5–7 лет'];
   static const _activities = <_PreschoolActivity>[
     _PreschoolActivity('Буквы и звуки', '🔤', Color(0xFFFFE7A8), [
       _PreschoolQuestion('На какую букву начинается слово «Аист»?', ['А', 'О', 'У'], 0, 'Аист начинается со звука [а].'),
@@ -87,10 +96,19 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
               children: List.generate(_ages.length, (index) => ChoiceChip(
                 label: Text(_ages[index]),
                 selected: _age == index,
-                onSelected: (_) => setState(() => _age = index),
+                onSelected: (_) => setState(() { _age = index; if (index == 0) _pictureMode = true; }),
               )),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 12),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              value: _pictureMode,
+              onChanged: (value) => setState(() => _pictureMode = value),
+              title: const Text('Я пока не читаю', style: TextStyle(fontWeight: FontWeight.w900)),
+              subtitle: const Text('Картинки и голосовые подсказки вместо текста'),
+              secondary: const Text('🔊', style: TextStyle(fontSize: 28)),
+            ),
+            const SizedBox(height: 8),
             const Text('Чему будем учиться?', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
             const SizedBox(height: 10),
             ..._activities.map((activity) => Padding(
@@ -101,7 +119,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                 child: InkWell(
                   key: ValueKey('preschool-${activity.title}'),
                   borderRadius: BorderRadius.circular(22),
-                  onTap: () => _openActivity(activity),
+                  onTap: () => _openActivity(activity, pictureMode: _pictureMode),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
                     child: Row(
@@ -124,14 +142,17 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
     );
   }
 
-  Future<void> _openActivity(_PreschoolActivity activity) async {
+  Future<void> _openActivity(_PreschoolActivity activity, {required bool pictureMode}) async {
     final earned = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => _PreschoolActivitySheet(activity: activity),
+      builder: (_) => _PreschoolActivitySheet(activity: activity, pictureMode: pictureMode),
     );
-    if (earned == true && mounted) setState(() => _stars++);
+    if (earned == true && mounted) {
+      await SaveManager.instance.addStars(1);
+      if (mounted) setState(() => _stars = SaveManager.instance.stars);
+    }
   }
 }
 
@@ -152,14 +173,29 @@ class _PreschoolQuestion {
 }
 
 class _PreschoolActivitySheet extends StatefulWidget {
-  const _PreschoolActivitySheet({required this.activity});
+  const _PreschoolActivitySheet({required this.activity, required this.pictureMode});
   final _PreschoolActivity activity;
+  final bool pictureMode;
 
   @override
   State<_PreschoolActivitySheet> createState() => _PreschoolActivitySheetState();
 }
 
 class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
+  String _answerPicture(String answer) {
+    const pictures = <String, String>{
+      'А':'🦢', 'О':'🐙', 'У':'☂️', 'С':'🐘', 'М':'🐻', 'Т':'🐯',
+      '2':'🍎🍎', '3':'🍎🍎🍎', '4':'🍎🍎🍎🍎',
+      'Кошка':'🐱', 'Собака':'🐶', 'Морковь':'🥕',
+      'Круг':'🔵', 'Квадрат':'🟦', 'Треугольник':'🔺',
+      'Вода и свет':'💧☀️', 'Игрушки':'🧸', 'Телефон':'📱',
+      'Лиса':'🦊', 'Рыба':'🐟', 'Заяц':'🐰',
+      'Синий':'🔵', 'Жёлтый':'🟡', 'Фиолетовый':'🟣',
+      'әни':'👩', 'су':'💧', 'мәктәп':'🏫',
+      'Сау бул':'👋', 'Исәнмесез':'🤝', 'Рәхмәт':'❤️',
+    };
+    return pictures[answer] ?? '✨';
+  }
   int _questionIndex = 0;
   int? _selected;
   bool _checked = false;
@@ -188,7 +224,10 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
             ]),
             Text('Задание ${_questionIndex + 1} из ${widget.activity.questions.length}', style: const TextStyle(color: Colors.blueGrey)),
             const SizedBox(height: 14),
-            Text(question.prompt, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+            Row(children: [
+              Expanded(child: Text(question.prompt, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800))),
+              IconButton(tooltip: 'Послушать задание', onPressed: () => VoiceManager.instance.speak(question.prompt), icon: const Icon(Icons.volume_up_rounded, size: 30)),
+            ]),
             const SizedBox(height: 12),
             ...List.generate(question.answers.length, (index) => Padding(
               padding: const EdgeInsets.only(bottom: 8),
@@ -200,7 +239,7 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                   side: BorderSide(color: _selected == index ? const Color(0xFF2785DF) : const Color(0xFFD6E0ED), width: 1.5),
                   padding: const EdgeInsets.symmetric(vertical: 13),
                 ),
-                child: Text(question.answers[index], style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                child: Text(pictureMode ? _answerPicture(question.answers[index]) : question.answers[index], style: TextStyle(fontSize: pictureMode ? 34 : 17, fontWeight: FontWeight.w800)),
               ),
             )),
             if (_checked) Padding(
