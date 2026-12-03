@@ -32,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen>{
     drawer:_drawer(),
     appBar:AppBar(title:Text(['ШКОЛА','ОЛИМПИАДЫ','ИГРЫ','РАБОТА НАД ОШИБКАМИ','НАСТРОЙКИ','МИР ОТКРЫТИЙ'][_tab],style:const TextStyle(fontSize:20,fontWeight:FontWeight.w900)),
      actions:[Padding(padding:const EdgeInsets.only(right:16),child:Center(child:Text('⭐ '+SaveManager.instance.stars.toString(),style:const TextStyle(fontWeight:FontWeight.w900))))]),
-    body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFEAF5FF),Color(0xFFF3F5FF),Color(0xFFFFF3F4)])),child:pages[_tab]),
+    body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:_class<=4?[Color(0xFFEAF5FF),Color(0xFFF3F5FF),Color(0xFFFFF3F4)]:_class<=7?[Color(0xFFEAF2FA),Color(0xFFE9F0F8),Color(0xFFF4F6FA)]:_class<=9?[Color(0xFFE8F0FA),Color(0xFFE8ECF7),Color(0xFFF0F2F8)]:[Color(0xFFF4F6F9),Color(0xFFEEF1F5),Color(0xFFF8F9FB)])),child:pages[_tab]),
     bottomNavigationBar:NavigationBar(selectedIndex:_tab,onDestinationSelected:(v)=>setState(()=>_tab=v),destinations:const[
      NavigationDestination(icon:Icon(Icons.school_outlined),label:'Школа'),
      NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),
@@ -103,13 +103,13 @@ class _HomeScreenState extends State<HomeScreen>{
   ]));
  });
  Widget _hero(double width)=>Container(height:205,decoration:BoxDecoration(borderRadius:BorderRadius.circular(29),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x333C73B4),blurRadius:17,offset:Offset(0,8))]),child:ClipRRect(borderRadius:BorderRadius.circular(27),child:Stack(children:[
-  Positioned.fill(child:SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.cover)),
+  Positioned.fill(child:_class<=7?SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.cover):Container(decoration:BoxDecoration(gradient:LinearGradient(colors:_class<=9?[const Color(0xFF173B68),const Color(0xFF426A9B)]:[const Color(0xFFE6ECF4),const Color(0xFFD7E0EB)])))),
   Positioned(left:width<500?8:20,top:12,child:Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:7),decoration:BoxDecoration(color:Colors.white.withOpacity(.88),borderRadius:BorderRadius.circular(17)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-   const Text('Привет, друг!',style:TextStyle(fontSize:16,fontWeight:FontWeight.w900,color:Color(0xFF102E65))),
-   Text('Учись, развивайся и побеждай! • '+_class.toString()+' класс',style:const TextStyle(fontWeight:FontWeight.w700,color:Color(0xFF183B70),fontSize:10))
+   Text(_class<=4?'Привет, исследователь!':_class<=7?'Время новых открытий':_class<=9?'Твоя территория знаний':'Персональный учебный центр',style:TextStyle(fontSize:16,fontWeight:FontWeight.w900,color:_class<=9?Colors.white:const Color(0xFF18345F))),
+   Text(_class<=4?'Учись, играй и открывай новое':_class<=7?'Исследуй сложные темы и экспериментируй':_class<=9?'Развивай навыки и готовься к экзаменам':'Планируй подготовку и отслеживай результат',style:TextStyle(fontWeight:FontWeight.w700,color:_class<=9?Colors.white:const Color(0xFF52647B),fontSize:10))
   ]))),
   Positioned(right:8,top:9,child:Column(children:[_stat('⭐','Накоплено звёзд',SaveManager.instance.stars.toString()),const SizedBox(height:6),_stat('🎓','Твой класс','$_class класс')])),
-  Positioned(left:8,bottom:5,child:IconButton(onPressed:()=>VoiceManager.instance.speak('Привет, друг! Учись, развивайся и побеждай!'),icon:const Icon(Icons.volume_up,color:Colors.white)))
+  Positioned(left:8,bottom:5,child:IconButton(onPressed:()=>VoiceManager.instance.speak('Привет, друг! Учись, развивайся и побеждай!'),icon:const Icon(Icons.volume_up,color:_class<=9?Colors.white:const Color(0xFF18345F))))
  ])));
  Widget _stat(String icon,String title,String value)=>Container(width:120,padding:const EdgeInsets.all(7),decoration:BoxDecoration(color:Colors.white.withOpacity(.93),borderRadius:BorderRadius.circular(16),boxShadow:const[BoxShadow(color:Color(0x223A5F94),blurRadius:8,offset:Offset(0,3))]),child:Row(children:[Text(icon,style:const TextStyle(fontSize:19)),const SizedBox(width:4),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:9,fontWeight:FontWeight.w800)),Text(value,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w900))]))]));
  String _emoji(String t){
