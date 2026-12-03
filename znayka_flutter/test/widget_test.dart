@@ -401,4 +401,22 @@ void main() {
     expect(topicsFor('Физика', 6), isEmpty);
   });
 
+
+  test('Tatar language and literature have explicit topics in every school class', () {
+    for (var schoolClass = 1; schoolClass <= 11; schoolClass++) {
+      expect(
+        topicsFor('Татарский язык', schoolClass),
+        isNotEmpty,
+        reason: 'Татарский язык: нет тем для ${schoolClass} класса',
+      );
+      expect(
+        topicsFor('Татарская литература', schoolClass),
+        isNotEmpty,
+        reason: 'Татарская литература: нет тем для ${schoolClass} класса',
+      );
+    }
+    expect(topicsFor('Татарский язык', 1), contains('Татарский алфавит и звуки'));
+    expect(topicsFor('Татарская литература', 11), contains('Литература Татарстана современного периода'));
+  });
+
 }
