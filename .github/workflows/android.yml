@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, develop, 'feature/**']
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, 'feature/**']
   workflow_dispatch:
 
 # Cancel obsolete runs when a newer commit arrives on the same branch.
