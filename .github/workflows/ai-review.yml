@@ -2,6 +2,9 @@ name: Znayka AI code review
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/flutter-foundation
 
 permissions:
   contents: read
@@ -79,8 +82,7 @@ jobs:
                           chunks.append(part["text"])
           if not chunks:
               raise SystemExit("Gemini returned no review text; inspect API response.")
-          Path("znayka-ai-review.md").write_text("\n\n".join(chunks))
-          PY
+          Path("znayka-ai-review.md").write_text("\\n\\n".join(chunks))
 
       - name: Upload AI review report
         uses: actions/upload-artifact@v4
