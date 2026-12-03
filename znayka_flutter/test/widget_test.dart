@@ -606,4 +606,44 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('⭐ Звёзды: 1'), findsOneWidget);
   });
+
+  testWidgets('discovery hub offers a playable counting activity', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Открытия'));
+    await tester.pumpAndSettle();
+    expect(find.text('Мир открытий'), findsOneWidget);
+    expect(find.text('читать необязательно!'), findsOneWidget);
+
+    await tester.tap(find.text('Считай предметы'));
+    await tester.pumpAndSettle();
+    expect(find.text('Сколько здесь яблок?'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('discovery-choice-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Проверить'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ты молодец!'), findsOneWidget);
+    expect(SaveManager.instance.stars, 1);
+  });
+
+  testWidgets('preschool offers a no-reading picture mode', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Дошкольникам'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('2–3 года'), findsOneWidget);
+    expect(find.text('Я пока не читаю'), findsOneWidget);
+    await tester.tap(find.text('Я пока не читаю'));
+    await tester.pumpAndSettle();
+    final letters = find.byKey(const ValueKey('preschool-Буквы и звуки'));
+    await tester.scrollUntilVisible(letters, 240, scrollable: find.byType(Scrollable).last);
+    await tester.tap(letters);
+    await tester.pumpAndSettle();
+    expect(find.text('🦢'), findsOneWidget);
+    expect(find.text('🐙'), findsOneWidget);
+    expect(find.text('☂️'), findsOneWidget);
+  });
+
 }
