@@ -75,6 +75,7 @@ class LessonScreen extends StatelessWidget {
                       label: const Text('Прослушать'),
                     ),
                     FilledButton.icon(
+                      key: const ValueKey('lesson-open-exercises'),
                       onPressed: () => Navigator.push(
                         context,
                         MaterialPageRoute(
