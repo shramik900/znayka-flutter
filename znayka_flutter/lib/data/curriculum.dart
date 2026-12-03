@@ -79,7 +79,7 @@ const Map<String, Map<int, List<String>>> curriculumTopics = {
     3: ['Разнообразие природы', 'Организм человека', 'Полезные ископаемые и почва', 'Природные зоны и охрана природы'],
     4: ['Земля и человечество', 'Природные зоны России', 'Родной край и его история', 'Человек и окружающая среда'],
   },
-;
+};
 
 List<String> topicsFor(String subject, int schoolClass) =>
     curriculumTopics[subject]?[schoolClass] ?? const [];
