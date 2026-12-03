@@ -649,8 +649,18 @@ void main() {
     expect(find.text('🦢'), findsOneWidget);
     expect(find.text('🐙'), findsOneWidget);
     expect(find.text('☂️'), findsOneWidget);
+    expect(find.byKey(const ValueKey('preschool-picture-prompt')), findsOneWidget);
+    expect(
+      find.text('На какую букву начинается слово «Аист»?'),
+      findsNothing,
+      reason: 'В режиме без чтения вопрос должен быть показан наглядно.',
+    );
 
     final semantics = tester.ensureSemantics();
+    expect(
+      find.bySemanticsLabel('На какую букву начинается слово «Аист»?'),
+      findsOneWidget,
+    );
     expect(find.bySemanticsLabel('А'), findsOneWidget);
     semantics.dispose();
   });
