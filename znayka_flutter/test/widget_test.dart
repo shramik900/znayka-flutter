@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:znayka/app/znayka_app.dart';
 import 'package:znayka/core/services/save_manager.dart';
 import 'package:znayka/data/curriculum.dart';
+import 'package:znayka/data/lesson_materials.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -303,6 +304,27 @@ void main() {
     expect(find.textContaining('Верно!'), findsOneWidget);
   });
 
+
+  test('expanded core subjects have topic-specific lesson materials', () {
+    final samples = <(String, String, int)>[
+      ('Биология', 'Клеточное строение организмов', 5),
+      ('Физика', 'Движение и взаимодействие тел', 7),
+      ('Химия', 'Первоначальные химические понятия', 8),
+      ('История', 'Древняя Греция', 5),
+      ('География', 'План местности и географическая карта', 5),
+      ('Информатика', 'Основы алгоритмизации', 7),
+      ('Окружающий мир', 'Природа живая и неживая', 1),
+    ];
+
+    for (final sample in samples) {
+      final material = lessonMaterialFor(sample.$1, sample.$2, sample.$3);
+      expect(material, isNotNull, reason: sample.$1);
+      expect(material!.introduction.trim(), isNotEmpty, reason: sample.$1);
+      expect(material.rule.trim(), isNotEmpty, reason: sample.$1);
+      expect(material.example.trim(), isNotEmpty, reason: sample.$1);
+      expect(material.practiceHint.trim(), isNotEmpty, reason: sample.$1);
+    }
+  });
 
   test('curriculum integrity validator detects no malformed authored topics', () {
     expect(validateCurriculum(), isEmpty);
