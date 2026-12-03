@@ -403,6 +403,15 @@ void main() {
     expect(find.text('Пословица'), findsOneWidget);
   });
 
+
+  test('food-chain biology topic has a clear lesson and matching knowledge check', () {
+    final material = lessonMaterialFor('Биология', 'Пищевые цепи и связи в экосистеме', 5);
+    expect(material, isNotNull);
+    expect(material!.rule, contains('Стрелка направлена'));
+    expect(material.example, contains('Трава → мышь → сова'));
+    expect(topicsFor('Биология', 5), contains('Пищевые цепи и связи в экосистеме'));
+  });
+
   test('Tatar language and literature have authored lesson materials and topic checks', () {
     final samples = <(String, String, int)>[
       ('Татарский язык', 'Татарский алфавит и звуки', 1),
