@@ -534,11 +534,8 @@ void main() {
 
     for (final organism in ['Трава', 'Мышь', 'Сова']) {
       final chip = find.widgetWithText(ChoiceChip, organism);
-      await tester.scrollUntilVisible(
-        chip,
-        160,
-        scrollable: find.byType(Scrollable).first,
-      );
+      await tester.ensureVisible(chip);
+      await tester.pumpAndSettle();
       await tester.tap(chip);
       await tester.pumpAndSettle();
     }
