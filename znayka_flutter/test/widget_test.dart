@@ -305,6 +305,27 @@ void main() {
   });
 
 
+  testWidgets('biology lesson opens its own knowledge check', (tester) async {
+    await SaveManager.instance.setSchoolClass(5);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Биология'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Клеточное строение организмов'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Правило'), findsOneWidget);
+    await tester.ensureVisible(find.text('Перейти к упражнениям'));
+    await tester.tap(find.text('Перейти к упражнениям'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Какая структура клетки хранит основную наследственную информацию у большинства эукариот?'),
+      findsOneWidget,
+    );
+    expect(find.text('Ядро'), findsOneWidget);
+  });
+
   test('expanded core subjects have topic-specific lesson materials', () {
     final samples = <(String, String, int)>[
       ('Биология', 'Клеточное строение организмов', 5),
