@@ -48,9 +48,18 @@ void main() {
     await SaveManager.instance.setSchoolClass(3);
     await tester.pumpWidget(const ZnaykaApp());
 
-    await tester.tap(find.text('Математика'));
+    // The refreshed hero pushes subject tiles below the initial phone viewport.
+    // Bring the tile on-screen before tapping so the test exercises real navigation.
+    final mathSubject = find.text('Математика');
+    await tester.ensureVisible(mathSubject);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Доли и простые дроби'));
+    await tester.tap(mathSubject);
+    await tester.pumpAndSettle();
+
+    final fractionsTopic = find.text('Доли и простые дроби');
+    await tester.ensureVisible(fractionsTopic);
+    await tester.pumpAndSettle();
+    await tester.tap(fractionsTopic);
     await tester.pumpAndSettle();
 
     expect(find.text('Правило'), findsOneWidget);
@@ -156,7 +165,10 @@ void main() {
     await tester.tap(find.text('Олимпиады').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('ОЛИМПИАДЫ'), findsOneWidget);
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      1,
+    );
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
     expect(find.text('Эверест'), findsOneWidget);
   });
