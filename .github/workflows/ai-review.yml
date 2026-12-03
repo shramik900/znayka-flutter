@@ -17,7 +17,7 @@ jobs:
       - name: Checkout selected branch
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 6
 
       - name: Check API key
         env:
@@ -30,7 +30,7 @@ jobs:
 
       - name: Prepare focused code review request
         run: |
-          git diff HEAD^ HEAD -- '*.dart' '*.yaml' '*.yml' '*.gradle' '*.properties' > /tmp/znayka-diff.txt
+          git diff HEAD~5 HEAD -- '*.dart' '*.yaml' '*.yml' '*.gradle' '*.properties' > /tmp/znayka-diff.txt
           python3 - <<'PY'
           import json
           from pathlib import Path
