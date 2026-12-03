@@ -2,6 +2,14 @@ name: Znayka AI code review
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - feature/flutter-foundation
+    paths:
+      - 'znayka_flutter/**'
+      - '.github/workflows/**'
+      - '*.yaml'
+      - '*.yml'
   push:
     branches:
       - feature/flutter-foundation
@@ -24,11 +32,12 @@ jobs:
     timeout-minutes: 15
     env:
       GEMINI_API_KEY: ${{ secrets.GOOGLE_GEMINI_KEY }}
+      GEMINI_MODEL: gemini-3.5-flash-lite
     steps:
       - name: Checkout selected branch
         uses: actions/checkout@v4
         with:
-          fetch-depth: 6
+          fetch-depth: 0
 
       - name: Check API key
         run: |
@@ -40,7 +49,11 @@ jobs:
 
       - name: Prepare focused code review request
         run: |
-          git diff HEAD~5 HEAD -- '*.dart' '*.yaml' '*.yml' '*.gradle' '*.properties' > /tmp/znayka-diff.txt
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+    git diff "origin/${{ github.base_ref }}...HEAD" -- '*.dart' '*.yaml' '*.yml' '*.gradle' '*.properties' > /tmp/znayka-diff.txt
+  else
+    git diff HEAD~5 HEAD -- '*.dart' '*.yaml' '*.yml' '*.gradle' '*.properties' > /tmp/znayka-diff.txt
+  fi
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -68,7 +81,7 @@ jobs:
         run: |
           curl --fail-with-body --silent --show-error \
             --retry 4 --retry-delay 5 --retry-max-time 120 --retry-all-errors \
-            -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent" \
+            -X POST "https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent" \
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             --data-binary @/tmp/request.json -o /tmp/response.json
