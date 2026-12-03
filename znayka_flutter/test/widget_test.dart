@@ -326,6 +326,27 @@ void main() {
     }
   });
 
+  test('curriculum grade ranges match when each subject is taught', () {
+    for (var schoolClass = 5; schoolClass <= 11; schoolClass++) {
+      expect(hasCurriculumFor('История', schoolClass), isTrue);
+      expect(hasCurriculumFor('География', schoolClass), isTrue);
+      expect(hasCurriculumFor('Биология', schoolClass), isTrue);
+    }
+    for (var schoolClass = 7; schoolClass <= 11; schoolClass++) {
+      expect(hasCurriculumFor('Физика', schoolClass), isTrue);
+      expect(hasCurriculumFor('Информатика', schoolClass), isTrue);
+    }
+    for (var schoolClass = 8; schoolClass <= 11; schoolClass++) {
+      expect(hasCurriculumFor('Химия', schoolClass), isTrue);
+    }
+    for (var schoolClass = 1; schoolClass <= 4; schoolClass++) {
+      expect(hasCurriculumFor('Окружающий мир', schoolClass), isTrue);
+    }
+    expect(hasCurriculumFor('История', 4), isFalse);
+    expect(hasCurriculumFor('Физика', 6), isFalse);
+    expect(hasCurriculumFor('Химия', 7), isFalse);
+  });
+
   test('curriculum integrity validator detects no malformed authored topics', () {
     expect(validateCurriculum(), isEmpty);
   });
