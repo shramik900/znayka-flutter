@@ -107,14 +107,18 @@ class _HomeScreenState extends State<HomeScreen>{
    const SizedBox(height:18),
    _sideItem('Главная',Icons.home_rounded,0),
    _sideItem('Школа',Icons.menu_book_rounded,0),
-   _sideItem('Классы',Icons.grid_view_rounded,5,onTap:_chooseClass),
+   _sideItem('Классы',Icons.grid_view_rounded,0,onTap:_chooseClass),
    _sideItem('Олимпиады',Icons.emoji_events_rounded,1),
    _sideItem('Экзамены',Icons.assignment_rounded,1),
    _sideItem('Игры',Icons.sports_esports_rounded,2),
-   _sideItem('Достижения',Icons.workspace_premium_rounded,5),
-   _sideItem('Настройки',Icons.settings_rounded,4),
    _sideItem('Работа над ошибками',Icons.track_changes_rounded,3),
-   const Spacer(),
+   _sideItem('Открытия',Icons.explore_rounded,5),
+   _sideItem('Настройки',Icons.settings_rounded,4),
+   const SizedBox(height:8),
+   _desktopClassSelector(),
+   const SizedBox(height:9),
+   _desktopProfile(),
+   const SizedBox(height:9),
    Container(
     padding:const EdgeInsets.all(12),
     decoration:BoxDecoration(
@@ -127,6 +131,35 @@ class _HomeScreenState extends State<HomeScreen>{
      Expanded(child:Text('Каждый день — новое открытие!',style:TextStyle(color:Colors.white,fontSize:11,fontWeight:FontWeight.w900))),
     ]),
    ),
+  ]),
+ );
+ Widget _desktopClassSelector()=>Material(
+  color:const Color(0xFFEAF4FF),
+  borderRadius:BorderRadius.circular(17),
+  child:InkWell(
+   borderRadius:BorderRadius.circular(17),
+   onTap:_chooseClass,
+   child:Padding(
+    padding:const EdgeInsets.symmetric(horizontal:11,vertical:10),
+    child:Row(children:[
+     const Icon(Icons.school_rounded,color:Color(0xFF347BC0),size:21),
+     const SizedBox(width:9),
+     Expanded(child:Text('$_class класс',style:const TextStyle(color:Color(0xFF1C3D68),fontSize:12,fontWeight:FontWeight.w900))),
+     const Icon(Icons.expand_more_rounded,color:Color(0xFF347BC0)),
+    ]),
+   ),
+  ),
+ );
+ Widget _desktopProfile()=>Container(
+  padding:const EdgeInsets.symmetric(horizontal:10,vertical:9),
+  decoration:BoxDecoration(color:const Color(0xFFF4F7FC),borderRadius:BorderRadius.circular(17),border:Border.all(color:const Color(0xFFE1EAF6))),
+  child:Row(children:[
+   const CircleAvatar(radius:18,backgroundColor:Color(0xFFFFE7AE),child:Icon(Icons.face_rounded,color:Color(0xFFB97828),size:23)),
+   const SizedBox(width:9),
+   Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    const Text('Мой профиль',style:TextStyle(fontSize:11,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68))),
+    Text('⭐ ${SaveManager.instance.stars} звёзд',style:const TextStyle(fontSize:10,fontWeight:FontWeight.w700,color:Color(0xFF6D7F98))),
+   ])),
   ]),
  );
  Widget _sideItem(String title,IconData icon,int tab,{VoidCallback? onTap}){
@@ -180,8 +213,27 @@ class _HomeScreenState extends State<HomeScreen>{
   child:SafeArea(child:ListView(padding:const EdgeInsets.all(14),children:[
    Container(padding:const EdgeInsets.symmetric(vertical:13),decoration:BoxDecoration(color:Colors.white.withOpacity(.86),borderRadius:BorderRadius.circular(24),boxShadow:const[BoxShadow(color:Color(0x223A68A5),blurRadius:15,offset:Offset(0,6))]),
     child:Column(children:[SizedBox(height:72,child:SvgPicture.asset('assets/images/brand_cap.svg')),const Text('Знайка',style:TextStyle(fontSize:29,fontWeight:FontWeight.w900,color:Color(0xFF123A80))),const Text('Учиться интересно!',style:TextStyle(color:Color(0xFF60789E),fontWeight:FontWeight.w700))])),
-   const SizedBox(height:17),
-   _drawerItem('Школа','🏠',0),
+   const SizedBox(height:14),
+   Material(
+    color:Colors.white.withOpacity(.9),
+    borderRadius:BorderRadius.circular(18),
+    child:InkWell(
+     borderRadius:BorderRadius.circular(18),
+     onTap:_chooseClass,
+     child:Padding(
+      padding:const EdgeInsets.symmetric(horizontal:13,vertical:11),
+      child:Row(children:[
+       const Icon(Icons.school_rounded,color:Color(0xFF347BC0),size:23),
+       const SizedBox(width:10),
+       Expanded(child:Text('Выбранный класс: $_class',style:const TextStyle(fontSize:13,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68)))),
+       const Icon(Icons.expand_more_rounded,color:Color(0xFF347BC0)),
+      ]),
+     ),
+    ),
+   ),
+   const SizedBox(height:14),
+   _drawerItem('Главная','🏠',0),
+   _drawerItem('Школа','📚',0),
    _drawerItem('Классы','🔢',5,onTap:_chooseClass),
    _drawerItem('Дошкольникам','🧸',7,onTap:(){Navigator.pop(context);_open(const PreschoolScreen());}),
    _drawerItem('Олимпиады','🏆',1),
@@ -191,13 +243,28 @@ class _HomeScreenState extends State<HomeScreen>{
    _drawerItem('Настройки','⚙️',4),
    _drawerItem('Работа над ошибками','🎯',3),
    const SizedBox(height:10),
-   _drawerItem('Премиум возможности','👑',6),
+   _drawerItem('Избранное','💙',0),
+   _drawerItem('Быстрый доступ','⚡',5),
+   _drawerItem('Профиль и достижения','🏅',5),
+   const SizedBox(height:10),
+   Container(
+    padding:const EdgeInsets.all(12),
+    decoration:BoxDecoration(color:Colors.white.withOpacity(.86),borderRadius:BorderRadius.circular(20)),
+    child:Row(children:[
+     const CircleAvatar(radius:21,backgroundColor:Color(0xFFFFE7AE),child:Icon(Icons.face_rounded,color:Color(0xFFB97828))),
+     const SizedBox(width:10),
+     Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      const Text('Мой профиль',style:TextStyle(fontSize:13,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68))),
+      Text('⭐ ${SaveManager.instance.stars} звёзд',style:const TextStyle(fontSize:11,fontWeight:FontWeight.w700,color:Color(0xFF71829B))),
+     ])),
+    ]),
+   ),
   ]))));
  Widget _drawerItem(String title,String emoji,int tab,{VoidCallback? onTap}){
   final active=_tab==tab;
   return Padding(padding:const EdgeInsets.only(bottom:8),child:Material(color:active?const Color(0xFF1689F5):Colors.white.withOpacity(.62),borderRadius:BorderRadius.circular(21),elevation:active?7:1,
    child:InkWell(borderRadius:BorderRadius.circular(21),onTap:onTap??(){
-    if(tab==6){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Премиум-раздел готовится к запуску.')));return;}
+    if(tab<0||tab>=6)return;
     setState(()=>_tab=tab);Navigator.pop(context);
    },child:Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:10),child:Row(children:[
     Container(width:44,height:44,decoration:BoxDecoration(gradient:const LinearGradient(colors:[Colors.white,Color(0xFFE1EEFF)]),borderRadius:BorderRadius.circular(15),boxShadow:const[BoxShadow(color:Color(0x223B69A4),blurRadius:7,offset:Offset(0,3))]),child:Center(child:Text(emoji,style:const TextStyle(fontSize:26)))),
