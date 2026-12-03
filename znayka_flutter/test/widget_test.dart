@@ -354,6 +354,55 @@ void main() {
   });
 
 
+
+  testWidgets('Tatar language lesson opens its matching knowledge check', (tester) async {
+    await SaveManager.instance.setSchoolClass(1);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.ensureVisible(find.text('Татарский язык'));
+    await tester.tap(find.text('Татарский язык'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Татарский алфавит и звуки'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('особые буквы'), findsOneWidget);
+    final openExercises = find.byKey(const ValueKey('lesson-open-exercises'));
+    await tester.scrollUntilVisible(
+      openExercises,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(openExercises);
+    await tester.pumpAndSettle();
+
+    expect(find.text('В каком слове есть особая татарская буква Ә?'), findsOneWidget);
+    expect(find.text('әни'), findsOneWidget);
+  });
+
+  testWidgets('Tatar literature lesson opens its matching knowledge check', (tester) async {
+    await SaveManager.instance.setSchoolClass(1);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.ensureVisible(find.text('Татарская литература'));
+    await tester.tap(find.text('Татарская литература'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Татарские народные сказки'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('устного народного творчества'), findsOneWidget);
+    final openExercises = find.byKey(const ValueKey('lesson-open-exercises'));
+    await tester.scrollUntilVisible(
+      openExercises,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(openExercises);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Что относится к устному народному творчеству?'), findsOneWidget);
+    expect(find.text('Пословица'), findsOneWidget);
+  });
+
   test('Tatar language and literature have authored lesson materials and topic checks', () {
     final samples = <(String, String, int)>[
       ('Татарский язык', 'Татарский алфавит и звуки', 1),
