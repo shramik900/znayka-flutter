@@ -209,7 +209,7 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
   }
 
   String _questionPicture(String prompt) {
-    if (prompt.contains('Аист')) return '🦢';
+    if (prompt.contains('Аист')) return '🐦';
     if (prompt.contains('Мама')) return '👩‍👧';
     if (prompt.contains('яблока')) return '🍎';
     if (prompt.contains('число')) return '🔢';
@@ -278,6 +278,7 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                 child: widget.pictureMode
                     ? Semantics(
                         label: question.prompt,
+                        excludeSemantics: true,
                         child: Container(
                           key: const ValueKey('preschool-picture-prompt'),
                           alignment: Alignment.center,
