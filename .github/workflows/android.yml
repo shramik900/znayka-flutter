@@ -3,7 +3,14 @@ name: Build Znayka Android APK
 on:
   push:
     branches: [main, develop, 'feature/**']
+  pull_request:
+    branches: [main, develop]
   workflow_dispatch:
+
+# Stop obsolete builds when a newer commit arrives on the same branch.
+concurrency:
+  group: android-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -49,7 +56,7 @@ jobs:
           name: znayka-debug-apk-${{ steps.tests.outcome }}
           path: znayka_flutter/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 5
 
       - name: Write CI report
         if: always()
