@@ -239,7 +239,7 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                   side: BorderSide(color: _selected == index ? const Color(0xFF2785DF) : const Color(0xFFD6E0ED), width: 1.5),
                   padding: const EdgeInsets.symmetric(vertical: 13),
                 ),
-                child: Text(pictureMode ? _answerPicture(question.answers[index]) : question.answers[index], style: TextStyle(fontSize: pictureMode ? 34 : 17, fontWeight: FontWeight.w800)),
+                child: Text(widget.pictureMode ? _answerPicture(question.answers[index]) : question.answers[index], style: TextStyle(fontSize: widget.pictureMode ? 34 : 17, fontWeight: FontWeight.w800)),
               ),
             )),
             if (_checked) Padding(
