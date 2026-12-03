@@ -3,6 +3,7 @@ import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../data/lesson_materials.dart';
 import '../quiz/quiz_screen.dart';
+import 'food_chain_practice.dart';
 
 class LessonScreen extends StatelessWidget {
   const LessonScreen({
@@ -61,6 +62,10 @@ class LessonScreen extends StatelessWidget {
                 const Text('Попробуй сам', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
                 const SizedBox(height: 6),
                 Text(material.practiceHint),
+                if (subject == 'Биология' && topic.toLowerCase().contains('пищевые цепи')) ...[
+                  const SizedBox(height: 12),
+                  const FoodChainPractice(),
+                ],
                 const SizedBox(height: 20),
                 Wrap(
                   spacing: 8,
