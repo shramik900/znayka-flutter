@@ -317,7 +317,11 @@ void main() {
 
     expect(find.text('Правило'), findsOneWidget);
     final openExercises = find.byKey(const ValueKey('lesson-open-exercises'));
-    await tester.ensureVisible(openExercises);
+    await tester.scrollUntilVisible(
+      openExercises,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.tap(openExercises);
     await tester.pumpAndSettle();
 
