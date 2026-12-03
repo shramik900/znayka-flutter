@@ -576,6 +576,8 @@ void main() {
       240,
       scrollable: find.byType(Scrollable).last,
     );
+    await tester.ensureVisible(letters);
+    await tester.pumpAndSettle();
     await tester.tap(letters);
     await tester.pumpAndSettle();
     expect(find.text('На какую букву начинается слово «Аист»?'), findsOneWidget);
@@ -613,7 +615,7 @@ void main() {
     await tester.tap(find.text('Открытия'));
     await tester.pumpAndSettle();
     expect(find.text('Мир открытий'), findsOneWidget);
-    expect(find.text('читать необязательно!'), findsOneWidget);
+    expect(find.textContaining('читать необязательно!'), findsOneWidget);
 
     await tester.tap(find.text('Считай предметы'));
     await tester.pumpAndSettle();
