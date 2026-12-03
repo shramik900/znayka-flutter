@@ -503,3 +503,30 @@ void main() {
   });
 
 }
+
+
+  testWidgets('biology food-chain lesson lets a learner assemble and check a chain', (tester) async {
+    await SaveManager.instance.setSchoolClass(5);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Биология'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Пищевые цепи и связи в экосистеме'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('food-chain-practice')), findsOneWidget);
+    final check = find.byKey(const ValueKey('food-chain-check'));
+    expect(tester.widget<FilledButton>(check).onPressed, isNull);
+
+    for (final organism in ['Трава', 'Мышь', 'Сова']) {
+      await tester.tap(find.widgetWithText(ChoiceChip, organism));
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(check);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('food-chain-correct')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('food-chain-reset')));
+    await tester.pumpAndSettle();
+    expect(find.text('Звено 1'), findsOneWidget);
+  });
