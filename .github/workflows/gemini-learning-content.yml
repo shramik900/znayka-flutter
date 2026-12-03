@@ -105,7 +105,7 @@ jobs:
           }, ensure_ascii=False))
           PY
 
-      - name: Ask Gemini to author five checked questions
+      - name: Ask Gemini to author questions and learning games
         if: steps.existing.outputs.count == '0'
         run: |
           curl --fail-with-body --silent --show-error \
@@ -155,15 +155,15 @@ jobs:
           if source.count("correctIndex:") != 5 or source.count("explanation:") != 5:
               raise SystemExit("Every question must have one answer key and explanation.")
           games = Path("znayka_flutter/lib/data/generated_learning_games.dart").read_text()
-          if len(re.findall(r'GeneratedLearningGame\\(', games)) != 3:
+          if len(re.findall(r'GeneratedLearningGame\(', games)) != 3:
               raise SystemExit("Expected exactly three new game scenarios.")
           for field in ("durationMinutes:", "learningGoal:", "materials:", "rules:", "steps:", "successCriteria:", "accessibilityNotes:"):
               if games.count(field) != 3:
                   raise SystemExit(f"Every game must define {field}.")
-          durations = [int(x) for x in re.findall(r'durationMinutes:\\s*(\\d+)', games)]
+          durations = [int(x) for x in re.findall(r'durationMinutes:\s*(\d+)', games)]
           if len(durations) != 3 or any(x < 5 or x > 15 for x in durations):
               raise SystemExit("Every game duration must be between 5 and 15 minutes.")
-          classes = [int(x) for x in re.findall(r'schoolClass:\\s*(\\d+)', games)]
+          classes = [int(x) for x in re.findall(r'schoolClass:\s*(\d+)', games)]
           if len(classes) != 3 or not (classes[0] == 0 and 1 <= classes[1] <= 4 and 5 <= classes[2] <= 11):
               raise SystemExit("Games must cover preschool, grades 1-4 and grades 5-11 in order.")
           PY
@@ -187,7 +187,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$BRANCH"
-          git add znayka_flutter/lib/data/generated_practice.dart
+          git add znayka_flutter/lib/data/generated_practice.dart znayka_flutter/lib/data/generated_learning_games.dart
           git commit -m "content: add Gemini practice questions"
           git push origin "$BRANCH"
           gh pr create --repo "$GITHUB_REPOSITORY" --base feature/flutter-foundation --head "$BRANCH" \
