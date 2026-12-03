@@ -265,7 +265,6 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
               IconButton(
                 onPressed: () {
                   _stopVoice();
-                  _stopVoice();
                   Navigator.pop(context, _correct == widget.activity.questions.length);
                 },
                 icon: const Icon(Icons.close),
@@ -347,6 +346,7 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                     if (isCorrect) _correct++;
                   });
                 } else if (isLast) {
+                  _stopVoice();
                   Navigator.pop(context, _correct == widget.activity.questions.length);
                 } else {
                   setState(() {
