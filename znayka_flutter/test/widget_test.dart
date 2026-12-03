@@ -5,6 +5,7 @@ import 'package:znayka/app/znayka_app.dart';
 import 'package:znayka/core/services/save_manager.dart';
 import 'package:znayka/data/curriculum.dart';
 import 'package:znayka/data/lesson_materials.dart';
+import 'package:znayka/screens/preschool/preschool_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
