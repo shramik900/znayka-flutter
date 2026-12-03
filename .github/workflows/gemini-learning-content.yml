@@ -121,7 +121,7 @@ jobs:
           from pathlib import Path
           import re
           source = Path("znayka_flutter/lib/data/generated_practice.dart").read_text()
-          added = len(re.findall(r'GeneratedPracticeQuestion\(', source)) - 1
+          added = len(re.findall(r'GeneratedPracticeQuestion\(', source))
           if added != 5:
               raise SystemExit(f"Expected exactly five new questions, found {added}.")
           if source.count("correctIndex:") != 5 or source.count("explanation:") != 5:
