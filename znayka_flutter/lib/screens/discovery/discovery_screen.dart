@@ -133,14 +133,18 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => VoiceManager.instance.speak(_prompt));
+    WidgetsBinding.instance.addPostFrameCallback((_) => _speakPrompt());
+  }
+
+  Future<void> _speakPrompt() async {
+    try { await VoiceManager.instance.speak(_prompt); } catch (_) { /* Device TTS may be unavailable in previews. */ }
   }
 
   Future<void> _finish() async {
     await SaveManager.instance.addStars(1);
     if (!mounted) return;
     setState(() => _done = true);
-    await VoiceManager.instance.speak('Отлично! Ты справился! Получена одна звезда.');
+    try { await VoiceManager.instance.speak('Отлично! Ты справился! Получена одна звезда.'); } catch (_) { /* Device TTS may be unavailable in previews. */ }
   }
 
   @override
@@ -164,7 +168,10 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
           const SizedBox(height: 18),
           FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Продолжить')),
         ] else ...[
-          Text(_prompt, textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: Color(0xFF203B60))),
+          Row(children: [
+            Expanded(child: Text(_prompt, textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: Color(0xFF203B60)))),
+            IconButton(tooltip: 'Повторить задание голосом', onPressed: _speakPrompt, icon: const Icon(Icons.volume_up_rounded, size: 28)),
+          ]),
           const SizedBox(height: 18),
           if (widget.game.kind == 1)
             Wrap(spacing: 3, children: List.generate(3, (_) => const Text('🍎', style: TextStyle(fontSize: 42))))
