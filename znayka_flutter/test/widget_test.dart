@@ -312,11 +312,21 @@ void main() {
     for (var schoolClass = 1; schoolClass <= 11; schoolClass++) {
       expect(hasCurriculumFor('Математика', schoolClass), isTrue);
       expect(hasCurriculumFor('Русский язык', schoolClass), isTrue);
+    }
+    for (var schoolClass = 7; schoolClass <= 11; schoolClass++) {
+      expect(hasCurriculumFor('Физика', schoolClass), isTrue);
+      expect(topicsFor('Физика', schoolClass), isNotEmpty);
+    }
+    for (var schoolClass = 1; schoolClass <= 6; schoolClass++) {
       expect(hasCurriculumFor('Физика', schoolClass), isFalse);
+    }
+    for (final subject in ['История', 'География', 'Биология', 'Химия', 'Информатика']) {
+      expect(hasCurriculumFor(subject, 7), isTrue, reason: subject);
+      expect(topicsFor(subject, 7), isNotEmpty, reason: subject);
     }
     expect(hasCurriculumFor('Математика', 0), isFalse);
     expect(hasCurriculumFor('Математика', 12), isFalse);
-    expect(topicsFor('Физика', 7), isEmpty);
+    expect(topicsFor('Физика', 6), isEmpty);
   });
 
 }
