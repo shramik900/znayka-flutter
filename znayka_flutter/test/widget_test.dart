@@ -579,7 +579,7 @@ void main() {
     await tester.tap(letters);
     await tester.pumpAndSettle();
     expect(find.text('На какую букву начинается слово «Аист»?'), findsOneWidget);
-    final firstAnswer = find.text('А');
+    final firstAnswer = find.byKey(const ValueKey('preschool-answer-0'));
     await tester.ensureVisible(firstAnswer);
     await tester.tap(firstAnswer);
     await tester.pumpAndSettle();
@@ -592,7 +592,7 @@ void main() {
     await tester.ensureVisible(nextQuestion);
     await tester.tap(nextQuestion);
     await tester.pumpAndSettle();
-    final secondAnswer = find.text('М');
+    final secondAnswer = find.byKey(const ValueKey('preschool-answer-1'));
     await tester.ensureVisible(secondAnswer);
     await tester.tap(secondAnswer);
     await tester.pumpAndSettle();
