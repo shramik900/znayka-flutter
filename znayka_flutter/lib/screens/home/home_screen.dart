@@ -105,7 +105,6 @@ class _HomeScreenState extends State<HomeScreen>{
     ]),
    ),
    const SizedBox(height:18),
-   _sideItem('Главная',Icons.home_rounded,0),
    _sideItem('Школа',Icons.menu_book_rounded,0),
    _sideItem('Классы',Icons.grid_view_rounded,0,onTap:_chooseClass),
    _sideItem('Олимпиады',Icons.emoji_events_rounded,1),
@@ -163,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen>{
   ]),
  );
  Widget _sideItem(String title,IconData icon,int tab,{VoidCallback? onTap}){
-  final active=_tab==tab;
+  final active=_tab==tab && !const {'Классы','Экзамены','Избранное','Быстрый доступ','Профиль и достижения'}.contains(title);
   return Padding(
    padding:const EdgeInsets.only(bottom:7),
    child:Material(
@@ -232,7 +231,6 @@ class _HomeScreenState extends State<HomeScreen>{
     ),
    ),
    const SizedBox(height:14),
-   _drawerItem('Главная','🏠',0),
    _drawerItem('Школа','📚',0),
    _drawerItem('Классы','🔢',5,onTap:_chooseClass),
    _drawerItem('Дошкольникам','🧸',7,onTap:(){Navigator.pop(context);_open(const PreschoolScreen());}),
