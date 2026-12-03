@@ -32,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen>{
     drawer:_drawer(),
     appBar:AppBar(title:Text(['ШКОЛА','ОЛИМПИАДЫ','ИГРЫ','РАБОТА НАД ОШИБКАМИ','НАСТРОЙКИ','МИР ОТКРЫТИЙ'][_tab],style:const TextStyle(fontSize:20,fontWeight:FontWeight.w900)),
      actions:[Padding(padding:const EdgeInsets.only(right:16),child:Center(child:Text('⭐ '+SaveManager.instance.stars.toString(),style:const TextStyle(fontWeight:FontWeight.w900))))]),
-    body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:_class<=4?[Color(0xFFEAF5FF),Color(0xFFF3F5FF),Color(0xFFFFF3F4)]:_class<=7?[Color(0xFFEAF2FA),Color(0xFFE9F0F8),Color(0xFFF4F6FA)]:_class<=9?[Color(0xFFE8F0FA),Color(0xFFE8ECF7),Color(0xFFF0F2F8)]:[Color(0xFFF4F6F9),Color(0xFFEEF1F5),Color(0xFFF8F9FB)])),child:pages[_tab]),
+    body:Container(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:_class<=4?[Color(0xFFEAF5FF),Color(0xFFF3F5FF),Color(0xFFFFF3F4)]:_class<=7?[Color(0xFFEAF2FA),Color(0xFFE9F0F8),Color(0xFFF4F6FA)]:_class<=9?[Color(0xFFE8F0FA),Color(0xFFE8ECF7),Color(0xFFF0F2F8)]:[Color(0xFFF4F6F9),Color(0xFFEEF1F5),Color(0xFFF8F9FB)])),child:pages[_tab]),
     bottomNavigationBar:NavigationBar(selectedIndex:_tab,onDestinationSelected:(v)=>setState(()=>_tab=v),destinations:const[
      NavigationDestination(icon:Icon(Icons.school_outlined),label:'Школа'),
      NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),
