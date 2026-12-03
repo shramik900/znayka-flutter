@@ -522,14 +522,23 @@ void main() {
     await tester.tap(find.text('Пищевые цепи и связи в экосистеме'));
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const ValueKey('food-chain-practice')), findsOneWidget);
+    final practice = find.byKey(const ValueKey('food-chain-practice'));
+    await tester.scrollUntilVisible(
+      practice,
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(practice, findsOneWidget);
     final check = find.byKey(const ValueKey('food-chain-check'));
     expect(tester.widget<FilledButton>(check).onPressed, isNull);
 
     for (final organism in ['Трава', 'Мышь', 'Сова']) {
-      await tester.tap(find.widgetWithText(ChoiceChip, organism));
+      final chip = find.widgetWithText(ChoiceChip, organism);
+      await tester.ensureVisible(chip);
+      await tester.tap(chip);
       await tester.pumpAndSettle();
     }
+    await tester.ensureVisible(check);
     await tester.tap(check);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('food-chain-correct')), findsOneWidget);
@@ -550,6 +559,9 @@ void main() {
     expect(find.text('3–4 года'), findsOneWidget);
     expect(find.text('4–5 лет'), findsOneWidget);
     expect(find.text('5–7 лет'), findsOneWidget);
+    await tester.tap(find.text('5–7 лет'));
+    await tester.pumpAndSettle();
+
     await tester.scrollUntilVisible(
       find.text('Татарский язык'),
       240,
@@ -557,9 +569,13 @@ void main() {
     );
     expect(find.text('Татарский язык'), findsOneWidget);
 
-    await tester.tap(find.text('5–7 лет'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('preschool-Буквы и звуки')));
+    final letters = find.byKey(const ValueKey('preschool-Буквы и звуки'));
+    await tester.scrollUntilVisible(
+      letters,
+      240,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(letters);
     await tester.pumpAndSettle();
     expect(find.text('На какую букву начинается слово «Аист»?'), findsOneWidget);
     await tester.tap(find.text('А'));
