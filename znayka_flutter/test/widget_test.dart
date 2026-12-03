@@ -507,8 +507,10 @@ void main() {
     await SaveManager.instance.setSchoolClass(5);
     await tester.pumpWidget(const ZnaykaApp());
 
+    await tester.ensureVisible(find.text('Биология'));
     await tester.tap(find.text('Биология'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Пищевые цепи и связи в экосистеме'));
     await tester.tap(find.text('Пищевые цепи и связи в экосистеме'));
     await tester.pumpAndSettle();
 
@@ -531,6 +533,8 @@ void main() {
   
   testWidgets('preschool section is accessible and contains age-based learning games', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Дошкольникам'));
     await tester.pumpAndSettle();
 
