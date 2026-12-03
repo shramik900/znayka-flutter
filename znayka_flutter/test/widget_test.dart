@@ -507,10 +507,18 @@ void main() {
     await SaveManager.instance.setSchoolClass(5);
     await tester.pumpWidget(const ZnaykaApp());
 
-    await tester.ensureVisible(find.text('Биология'));
+    await tester.scrollUntilVisible(
+      find.text('Биология'),
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Биология'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Пищевые цепи и связи в экосистеме'));
+    await tester.scrollUntilVisible(
+      find.text('Пищевые цепи и связи в экосистеме'),
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Пищевые цепи и связи в экосистеме'));
     await tester.pumpAndSettle();
 
@@ -542,6 +550,11 @@ void main() {
     expect(find.text('3–4 года'), findsOneWidget);
     expect(find.text('4–5 лет'), findsOneWidget);
     expect(find.text('5–7 лет'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Татарский язык'),
+      240,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('Татарский язык'), findsOneWidget);
 
     await tester.tap(find.text('5–7 лет'));
