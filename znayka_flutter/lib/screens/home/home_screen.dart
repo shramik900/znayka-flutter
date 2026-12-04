@@ -657,10 +657,28 @@ class _ZnaykaRobotState extends State<_ZnaykaRobot>
   _floatController = AnimationController(
    vsync: this,
    duration: const Duration(milliseconds: 1900),
-  )..repeat(reverse: true);
-  _float = Tween<double>(begin: -5, end: 5).animate(
-   CurvedAnimation(parent: _floatController, curve: Curves.easeInOutSine),
-  );
+  )..forward();
+  // A finite entrance float keeps widget tests and route transitions settleable.
+  _float = TweenSequence<double>([
+   TweenSequenceItem(
+    tween: Tween<double>(begin: 0, end: -5).chain(
+     CurveTween(curve: Curves.easeInOutSine),
+    ),
+    weight: 1,
+   ),
+   TweenSequenceItem(
+    tween: Tween<double>(begin: -5, end: 4).chain(
+     CurveTween(curve: Curves.easeInOutSine),
+    ),
+    weight: 1,
+   ),
+   TweenSequenceItem(
+    tween: Tween<double>(begin: 4, end: 0).chain(
+     CurveTween(curve: Curves.easeInOutSine),
+    ),
+    weight: 1,
+   ),
+  ]).animate(_floatController);
  }
 
  @override
