@@ -639,21 +639,76 @@ class _ZnaykaSkyPainter extends CustomPainter {
 }
 
 
-class _ZnaykaRobot extends StatelessWidget {
+class _ZnaykaRobot extends StatefulWidget {
  const _ZnaykaRobot();
+
  @override
- Widget build(BuildContext context)=>Stack(alignment:Alignment.center,children:[
-  Positioned(top:0,child:Container(width:5,height:18,decoration:BoxDecoration(color:const Color(0xFFBDEBFF),borderRadius:BorderRadius.circular(4)))),
+ State<_ZnaykaRobot> createState() => _ZnaykaRobotState();
+}
+
+class _ZnaykaRobotState extends State<_ZnaykaRobot>
+    with SingleTickerProviderStateMixin {
+ late final AnimationController _floatController;
+ late final Animation<double> _float;
+
+ @override
+ void initState() {
+  super.initState();
+  _floatController = AnimationController(
+   vsync: this,
+   duration: const Duration(milliseconds: 1900),
+  )..repeat(reverse: true);
+  _float = Tween<double>(begin: -5, end: 5).animate(
+   CurvedAnimation(parent: _floatController, curve: Curves.easeInOutSine),
+  );
+ }
+
+ @override
+ void dispose() {
+  _floatController.dispose();
+  super.dispose();
+ }
+
+ @override
+ Widget build(BuildContext context) => AnimatedBuilder(
+  animation: _float,
+  builder: (context, child) => Transform.translate(
+   offset: Offset(0, _float.value),
+   child: Transform.rotate(
+    angle: _float.value * .003,
+    child: child,
+   ),
+  ),
+  child: Stack(alignment: Alignment.center, children: [
+   Positioned(
+    top: 0,
+    child: Container(
+     width: 5,
+     height: 18,
+     decoration: BoxDecoration(
+      color: const Color(0xFFBDEBFF),
+      borderRadius: BorderRadius.circular(4),
+     ),
+    ),
+   ),
    Positioned(
     top: 15,
     child: Container(
      width: 82,
      height: 68,
      decoration: BoxDecoration(
-      gradient: const LinearGradient(colors: [Color(0xFFFFFFFF), Color(0xFFB7DFFF)]),
+      gradient: const LinearGradient(
+       colors: [Color(0xFFFFFFFF), Color(0xFFB7DFFF)],
+      ),
       borderRadius: BorderRadius.circular(25),
       border: Border.all(color: const Color(0xFF67B8F4), width: 3),
-      boxShadow: const [BoxShadow(color: Color(0x55315EA0), blurRadius: 12, offset: Offset(0, 6))],
+      boxShadow: const [
+       BoxShadow(
+        color: Color(0x55315EA0),
+        blurRadius: 12,
+        offset: Offset(0, 6),
+       ),
+      ],
      ),
      child: Center(
       child: Container(
@@ -665,7 +720,14 @@ class _ZnaykaRobot extends StatelessWidget {
         boxShadow: const [BoxShadow(color: Color(0xFF20BFFF), blurRadius: 8)],
        ),
        child: const Center(
-        child: Text('⌣  ⌣', style: TextStyle(color: Color(0xFF42E7FF), fontSize: 17, fontWeight: FontWeight.w900)),
+        child: Text(
+         '⌣  ⌣',
+         style: TextStyle(
+          color: Color(0xFF42E7FF),
+          fontSize: 17,
+          fontWeight: FontWeight.w900,
+         ),
+        ),
        ),
       ),
      ),
@@ -677,20 +739,79 @@ class _ZnaykaRobot extends StatelessWidget {
      width: 68,
      height: 76,
      decoration: BoxDecoration(
-      gradient: const LinearGradient(colors: [Color(0xFFFFFFFF), Color(0xFF9CCDF6)]),
+      gradient: const LinearGradient(
+       colors: [Color(0xFFFFFFFF), Color(0xFF9CCDF6)],
+      ),
       borderRadius: BorderRadius.circular(22),
       border: Border.all(color: const Color(0xFF68B7F1), width: 2),
-      boxShadow: const [BoxShadow(color: Color(0x55315EA0), blurRadius: 10, offset: Offset(0, 5))],
+      boxShadow: const [
+       BoxShadow(
+        color: Color(0x55315EA0),
+        blurRadius: 10,
+        offset: Offset(0, 5),
+       ),
+      ],
      ),
      child: const Center(
-      child: Text('Z', style: TextStyle(color: Color(0xFF17BDEB), fontSize: 29, fontWeight: FontWeight.w900)),
+      child: Text(
+       'Z',
+       style: TextStyle(
+        color: Color(0xFF17BDEB),
+        fontSize: 29,
+        fontWeight: FontWeight.w900,
+       ),
+      ),
      ),
     ),
    ),
-  Positioned(top:77,child:Container(width:68,height:76,decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFFFFFFF),Color(0xFF9CCDF6)]),borderRadius:BorderRadius.circular(22),border:Border.all(color:const Color(0xFF68B7F1),width:2),boxShadow:const[BoxShadow(color:Color(0x55315EA0),blurRadius:10,offset:Offset(0,5))]),child:const Center(child:Text('Z',style:TextStyle(color:Color(0xFF17BDEB),fontSize:29,fontWeight:FontWeight.w900))))),
-  Positioned(left:0,top:89,child:Container(width:14,height:43,decoration:BoxDecoration(color:const Color(0xFFB8E4FF),borderRadius:BorderRadius.circular(10)))),
-  Positioned(right:0,top:89,child:Container(width:14,height:43,decoration:BoxDecoration(color:const Color(0xFFB8E4FF),borderRadius:BorderRadius.circular(10)))),
-  Positioned(bottom:0,left:24,child:Container(width:14,height:15,decoration:BoxDecoration(color:const Color(0xFF3A8DE1),borderRadius:BorderRadius.circular(7)))),
-  Positioned(bottom:0,right:24,child:Container(width:14,height:15,decoration:BoxDecoration(color:const Color(0xFF3A8DE1),borderRadius:BorderRadius.circular(7)))),
- ]);
+   Positioned(
+    left: 0,
+    top: 89,
+    child: Container(
+     width: 14,
+     height: 43,
+     decoration: BoxDecoration(
+      color: const Color(0xFFB8E4FF),
+      borderRadius: BorderRadius.circular(10),
+     ),
+    ),
+   ),
+   Positioned(
+    right: 0,
+    top: 89,
+    child: Container(
+     width: 14,
+     height: 43,
+     decoration: BoxDecoration(
+      color: const Color(0xFFB8E4FF),
+      borderRadius: BorderRadius.circular(10),
+     ),
+    ),
+   ),
+   Positioned(
+    bottom: 0,
+    left: 24,
+    child: Container(
+     width: 14,
+     height: 15,
+     decoration: BoxDecoration(
+      color: const Color(0xFF3A8DE1),
+      borderRadius: BorderRadius.circular(7),
+     ),
+    ),
+   ),
+   Positioned(
+    bottom: 0,
+    right: 24,
+    child: Container(
+     width: 14,
+     height: 15,
+     decoration: BoxDecoration(
+      color: const Color(0xFF3A8DE1),
+      borderRadius: BorderRadius.circular(7),
+     ),
+    ),
+   ),
+  ]),
+ );
 }
