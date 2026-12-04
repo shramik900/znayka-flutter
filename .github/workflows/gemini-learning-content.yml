@@ -39,7 +39,7 @@ jobs:
     timeout-minutes: 60
     env:
       GEMINI_API_KEY: ${{ secrets.GOOGLE_GEMINI_KEY }}
-      GEMINI_MODEL: gemini-2.5-flash
+      GEMINI_MODEL: gemini-3.5-flash-lite
       SUBJECT: ${{ inputs.subject || 'Математика' }}
       SCHOOL_CLASS: ${{ inputs.grade || '3' }}
       TOPIC: ${{ inputs.topic || '' }}
