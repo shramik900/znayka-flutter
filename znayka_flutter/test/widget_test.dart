@@ -88,8 +88,11 @@ void main() {
     expect(find.textContaining('Знаменатель показывает'), findsOneWidget);
     expect(find.text('Перейти к упражнениям'), findsOneWidget);
 
-    expect(find.byKey(const ValueKey('lesson-open-exercises')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('lesson-open-exercises')));
+    final exercisesButton = find.byKey(const ValueKey('lesson-open-exercises'));
+    expect(exercisesButton, findsOneWidget);
+    await tester.ensureVisible(exercisesButton);
+    await tester.pumpAndSettle();
+    await tester.tap(exercisesButton);
     await tester.pumpAndSettle();
     expect(find.text('Сколько будет 1/4 + 1/4?'), findsOneWidget);
     expect(find.text('Знаменатель одинаковый: складываем числители. 1/4 + 1/4 = 2/4 = 1/2.'), findsNothing);
