@@ -581,33 +581,3 @@ class _ArchiveCloudPainter extends CustomPainter {
  }
  @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
 }
-
-class _ZnaykaSkyPainter extends CustomPainter {
- @override
- void paint(Canvas canvas,Size size){
-  final glow=Paint()..shader=const RadialGradient(colors:[Color(0x66FFFFFF),Color(0x00FFFFFF)]).createShader(Rect.fromCircle(center:Offset(size.width*.78,size.height*.22),radius:size.width*.34));
-  canvas.drawCircle(Offset(size.width*.78,size.height*.22),size.width*.34,glow);
-  final star=Paint()..color=const Color(0xCCFFFFFF);
-  final points=<Offset>[
-   Offset(size.width*.08,size.height*.18),Offset(size.width*.42,size.height*.12),
-   Offset(size.width*.62,size.height*.30),Offset(size.width*.91,size.height*.44),
-   Offset(size.width*.52,size.height*.78),Offset(size.width*.12,size.height*.72),
-   Offset(size.width*.72,size.height*.88),Offset(size.width*.31,size.height*.42),
-  ];
-  for(var i=0;i<points.length;i++){
-   final p=points[i];final r=i.isEven?2.8:1.8;
-   canvas.drawCircle(p,r,star);
-   if(i%3==0){
-    final shine=Paint()..color=const Color(0x77FFFFFF)..strokeWidth=1.2;
-    canvas.drawLine(Offset(p.dx-r*2.2,p.dy),Offset(p.dx+r*2.2,p.dy),shine);
-    canvas.drawLine(Offset(p.dx,p.dy-r*2.2),Offset(p.dx,p.dy+r*2.2),shine);
-   }
-  }
-  final planet=Paint()..color=const Color(0x55FFC8F2);
-  canvas.drawCircle(Offset(size.width*.88,size.height*.17),size.height*.055,planet);
-  final orbit=Paint()..color=const Color(0x88FFFFFF)..style=PaintingStyle.stroke..strokeWidth=2;
-  canvas.drawOval(Rect.fromCenter(center:Offset(size.width*.88,size.height*.17),width:size.height*.20,height:size.height*.065),orbit);
- }
- @override
- bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
-}
