@@ -397,60 +397,76 @@ class _HomeScreenState extends State<HomeScreen>{
    ]),
   );
  }
- Widget _rightDashboard()=>SingleChildScrollView(
-  padding:const EdgeInsets.fromLTRB(8,14,20,24),
+ Widget _rightDashboard(){
+  final availableCount=subjects.where((s)=>s.isAvailableFor(_class)).length;
+  return SingleChildScrollView(
+   padding:const EdgeInsets.fromLTRB(8,14,20,24),
+   child:Column(children:[
+    Container(
+     width:double.infinity,padding:const EdgeInsets.all(17),
+     decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(25),border:Border.all(color:const Color(0xFFE1EAF6)),boxShadow:const[BoxShadow(color:Color(0x14345B91),blurRadius:15,offset:Offset(0,5))]),
+     child:Column(children:[
+      Container(
+       width:76,height:76,
+       decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFFFF0C8),Color(0xFFFFD98C)]),shape:BoxShape.circle,border:Border.all(color:Colors.white,width:3),boxShadow:const[BoxShadow(color:Color(0x25B87922),blurRadius:13,offset:Offset(0,5))]),
+       child:const Icon(Icons.face_rounded,color:Color(0xFFDB8B25),size:43),
+      ),
+      const SizedBox(height:8),
+      const Text('Мой профиль',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+      Text('$_class класс • Знайка',style:const TextStyle(fontSize:11,color:Color(0xFF71829B),fontWeight:FontWeight.w700)),
+      const SizedBox(height:14),
+      Container(
+       padding:const EdgeInsets.symmetric(horizontal:12,vertical:10),
+       decoration:BoxDecoration(color:const Color(0xFFFFF7E4),borderRadius:BorderRadius.circular(16)),
+       child:Row(children:[
+        const Icon(Icons.stars_rounded,color:Color(0xFFFFB82E),size:27),
+        const SizedBox(width:7),
+        const Expanded(child:Text('Мои звёзды',style:TextStyle(fontSize:12,fontWeight:FontWeight.w800,color:Color(0xFF79551D)))),
+        Text('${SaveManager.instance.stars}',style:const TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF9A6418))),
+       ]),
+      ),
+     ]),
+    ),
+    const SizedBox(height:13),
+    Container(
+     width:double.infinity,padding:const EdgeInsets.all(17),
+     decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(25),border:Border.all(color:const Color(0xFFE1EAF6)),boxShadow:const[BoxShadow(color:Color(0x14345B91),blurRadius:15,offset:Offset(0,5))]),
+     child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      const Text('Твой учебный маршрут',style:TextStyle(fontSize:16,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+      const SizedBox(height:12),
+      Row(children:[
+       Expanded(child:_routeMetric(Icons.school_rounded,'Класс','$_class')),
+       const SizedBox(width:9),
+       Expanded(child:_routeMetric(Icons.menu_book_rounded,'Предметы','$availableCount')),
+      ]),
+      const SizedBox(height:12),
+      const Text('Выбирай предмет, проходи темы и возвращайся к занятиям в удобном темпе.',style:TextStyle(fontSize:11,height:1.4,fontWeight:FontWeight.w700,color:Color(0xFF607895))),
+     ]),
+    ),
+    const SizedBox(height:13),
+    Container(
+     width:double.infinity,padding:const EdgeInsets.all(15),
+     decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFFFF2CF),Color(0xFFFFE3A0)]),borderRadius:BorderRadius.circular(24),border:Border.all(color:Colors.white,width:2)),
+     child:Row(children:[
+      Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+       const Text('Ты молодец!',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF8B5715))),
+       const SizedBox(height:4),
+       const Text('Продолжай открывать новое каждый день',style:TextStyle(fontSize:11,fontWeight:FontWeight.w700,color:Color(0xFF946B31))),
+      ])),
+      SizedBox(width:62,height:62,child:SvgPicture.asset('assets/images/owl_teacher.svg')),
+     ]),
+    ),
+   ]),
+  );
+ }
+ Widget _routeMetric(IconData icon,String label,String value)=>Container(
+  padding:const EdgeInsets.symmetric(horizontal:9,vertical:11),
+  decoration:BoxDecoration(color:const Color(0xFFF0F7FF),borderRadius:BorderRadius.circular(16),border:Border.all(color:const Color(0xFFDCEBFA))),
   child:Column(children:[
-   Container(
-    width:double.infinity,padding:const EdgeInsets.all(17),
-    decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(25),border:Border.all(color:const Color(0xFFE1EAF6)),boxShadow:const[BoxShadow(color:Color(0x14345B91),blurRadius:15,offset:Offset(0,5))]),
-    child:Column(children:[
-     CircleAvatar(radius:31,backgroundColor:const Color(0xFFFFE9B5),child:const Icon(Icons.face_rounded,color:Color(0xFFDB8B25),size:39)),
-     const SizedBox(height:8),
-     const Text('Мой профиль',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
-     Text('$_class класс • Знайка',style:const TextStyle(fontSize:11,color:Color(0xFF71829B),fontWeight:FontWeight.w700)),
-     const SizedBox(height:14),
-     Row(children:[
-      const Icon(Icons.stars_rounded,color:Color(0xFFFFB82E),size:27),
-      const SizedBox(width:7),
-      const Expanded(child:Text('Мои звёзды',style:TextStyle(fontSize:12,fontWeight:FontWeight.w800))),
-      Text('${SaveManager.instance.stars}',style:const TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF244B7D))),
-     ]),
-    ]),
-   ),
-   const SizedBox(height:13),
-   Container(
-    width:double.infinity,padding:const EdgeInsets.all(17),
-    decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(25),border:Border.all(color:const Color(0xFFE1EAF6)),boxShadow:const[BoxShadow(color:Color(0x14345B91),blurRadius:15,offset:Offset(0,5))]),
-    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-     const Text('Твой прогресс',style:TextStyle(fontSize:16,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
-     const SizedBox(height:12),
-     Row(children:[
-      Container(width:48,height:48,decoration:BoxDecoration(color:const Color(0xFFEAF5FF),borderRadius:BorderRadius.circular(16)),child:const Icon(Icons.auto_graph_rounded,color:Color(0xFF2787D8),size:27)),
-      const SizedBox(width:11),
-      const Expanded(child:Text('Здесь будут собираться твои завершённые уроки, задания и достижения.',style:TextStyle(fontSize:11,height:1.35,fontWeight:FontWeight.w700,color:Color(0xFF607895)))),
-     ]),
-     const SizedBox(height:12),
-     Row(children:[
-      const Icon(Icons.stars_rounded,color:Color(0xFFFFB82E),size:22),
-      const SizedBox(width:7),
-      const Expanded(child:Text('Уже заработано',style:TextStyle(fontSize:11,fontWeight:FontWeight.w700))),
-      Text('${SaveManager.instance.stars} звёзд',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w900,color:Color(0xFF315D8E))),
-     ]),
-    ]),
-   ),
-   const SizedBox(height:13),
-   Container(
-    width:double.infinity,padding:const EdgeInsets.all(15),
-    decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFFFF2CF),Color(0xFFFFE3A0)]),borderRadius:BorderRadius.circular(24),border:Border.all(color:Colors.white,width:2)),
-    child:Row(children:[
-     Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      const Text('Ты молодец!',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF8B5715))),
-      const SizedBox(height:4),
-      const Text('Продолжай открывать новое каждый день',style:TextStyle(fontSize:11,fontWeight:FontWeight.w700,color:Color(0xFF946B31))),
-     ])),
-     SizedBox(width:62,height:62,child:SvgPicture.asset('assets/images/owl_teacher.svg')),
-    ]),
-   ),
+   Icon(icon,color:const Color(0xFF3489D0),size:23),
+   const SizedBox(height:5),
+   Text(value,style:const TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+   Text(label,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w700,color:Color(0xFF71829B))),
   ]),
  );
  Widget _featureCards()=>LayoutBuilder(builder:(context,c){
