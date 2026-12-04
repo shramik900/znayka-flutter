@@ -598,8 +598,9 @@ class _ZnaykaSkyPainter extends CustomPainter {
   canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(cx-size.width*.085,cy-size.height*.19,size.width*.17,size.height*.22),const Radius.circular(5)),castle);
   for(var i=0;i<3;i++){
    final tx=cx-size.width*.075+i*size.width*.055;
-   canvas.drawRect(Rect.fromLTWH(tx,cy-size.height*(.30+(i==1?.10:0)),size.width*.035,size.height*(.31+(i==1?.10:0))),castle);
-   final roof=Path()..moveTo(tx-size.width*.008,cy-size.height*(.30+(i==1?.10:0)))..lineTo(tx+size.width*.0175,cy-size.height*(.39+(i==1?.10:0)))..lineTo(tx+size.width*.043,cy-size.height*(.30+(i==1?.10:0)))..close();
+    final towerExtra = i == 1 ? .10 : 0.0;
+    canvas.drawRect(Rect.fromLTWH(tx,cy-size.height*(.30+towerExtra),size.width*.035,size.height*(.31+towerExtra)),castle);
+    final roof=Path()..moveTo(tx-size.width*.008,cy-size.height*(.30+towerExtra))..lineTo(tx+size.width*.0175,cy-size.height*(.39+towerExtra))..lineTo(tx+size.width*.043,cy-size.height*(.30+towerExtra))..close();
    canvas.drawPath(roof,Paint()..color=const Color(0xFFFFD78B));
   }
   canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(cx-size.width*.012,cy-size.height*.10,size.width*.024,size.height*.13),const Radius.circular(12)),Paint()..color=const Color(0xFF7A91D8));
@@ -643,8 +644,49 @@ class _ZnaykaRobot extends StatelessWidget {
  @override
  Widget build(BuildContext context)=>Stack(alignment:Alignment.center,children:[
   Positioned(top:0,child:Container(width:5,height:18,decoration:BoxDecoration(color:const Color(0xFFBDEBFF),borderRadius:BorderRadius.circular(4)))),
-  Positioned(top:0,child:Container(width:15,height:15,decoration:const BoxDecoration(color:Color(0xFF39D9FF),shape:BoxShape.circle,boxShadow:[BoxShadow(color:Color(0xAA39D9FF),blurRadius:10)]))),
-  Positioned(top:15,child:Container(width:82,height:68,decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFFFFFFF),Color(0xFFB7DFFF)]),borderRadius:BorderRadius.circular(25),border:Border.all(color:const Color(0xFF67B8F4),width:3),boxShadow:const[BoxShadow(color:Color(0x55315EA0),blurRadius:12,offset:Offset(0,6))]),child:Center(child:Container(width:62,height:42,decoration:BoxDecoration(color:const Color(0xFF071C4A),borderRadius:BorderRadius.circular(16),boxShadow:const[BoxShadow(color:Color(0xFF20BFFF),blurRadius:8)]),child:const Center(child:Text('⌣  ⌣',style:TextStyle(color:Color(0xFF42E7FF),fontSize:17,fontWeight:FontWeight.w900)))))),
+   Positioned(
+    top: 15,
+    child: Container(
+     width: 82,
+     height: 68,
+     decoration: BoxDecoration(
+      gradient: const LinearGradient(colors: [Color(0xFFFFFFFF), Color(0xFFB7DFFF)]),
+      borderRadius: BorderRadius.circular(25),
+      border: Border.all(color: const Color(0xFF67B8F4), width: 3),
+      boxShadow: const [BoxShadow(color: Color(0x55315EA0), blurRadius: 12, offset: Offset(0, 6))],
+     ),
+     child: Center(
+      child: Container(
+       width: 62,
+       height: 42,
+       decoration: BoxDecoration(
+        color: const Color(0xFF071C4A),
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: const [BoxShadow(color: Color(0xFF20BFFF), blurRadius: 8)],
+       ),
+       child: const Center(
+        child: Text('⌣  ⌣', style: TextStyle(color: Color(0xFF42E7FF), fontSize: 17, fontWeight: FontWeight.w900)),
+       ),
+      ),
+     ),
+    ),
+   ),
+   Positioned(
+    top: 77,
+    child: Container(
+     width: 68,
+     height: 76,
+     decoration: BoxDecoration(
+      gradient: const LinearGradient(colors: [Color(0xFFFFFFFF), Color(0xFF9CCDF6)]),
+      borderRadius: BorderRadius.circular(22),
+      border: Border.all(color: const Color(0xFF68B7F1), width: 2),
+      boxShadow: const [BoxShadow(color: Color(0x55315EA0), blurRadius: 10, offset: Offset(0, 5))],
+     ),
+     child: const Center(
+      child: Text('Z', style: TextStyle(color: Color(0xFF17BDEB), fontSize: 29, fontWeight: FontWeight.w900)),
+     ),
+    ),
+   ),
   Positioned(top:77,child:Container(width:68,height:76,decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFFFFFFF),Color(0xFF9CCDF6)]),borderRadius:BorderRadius.circular(22),border:Border.all(color:const Color(0xFF68B7F1),width:2),boxShadow:const[BoxShadow(color:Color(0x55315EA0),blurRadius:10,offset:Offset(0,5))]),child:const Center(child:Text('Z',style:TextStyle(color:Color(0xFF17BDEB),fontSize:29,fontWeight:FontWeight.w900))))),
   Positioned(left:0,top:89,child:Container(width:14,height:43,decoration:BoxDecoration(color:const Color(0xFFB8E4FF),borderRadius:BorderRadius.circular(10)))),
   Positioned(right:0,top:89,child:Container(width:14,height:43,decoration:BoxDecoration(color:const Color(0xFFB8E4FF),borderRadius:BorderRadius.circular(10)))),
