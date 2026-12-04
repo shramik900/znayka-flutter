@@ -299,7 +299,6 @@ class _HomeScreenState extends State<HomeScreen>{
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     _hero(width),
     const SizedBox(height:12),
-    _archiveCta(width),
     const SizedBox(height:12),
     _heroStats(),
     const SizedBox(height:22),
@@ -536,11 +535,11 @@ class _HomeScreenState extends State<HomeScreen>{
       boxShadow:const[BoxShadow(color:Color(0x66F97316),blurRadius:17,offset:Offset(0,7))],
      ),
      child:Row(mainAxisSize:MainAxisSize.min,children:[
-      const Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:width<560?21:27),
+      Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:width<560?21:27),
       const SizedBox(width:9),
       Text('Начать обучение',style:TextStyle(color:Colors.white,fontSize:width<560?12:17,fontWeight:FontWeight.w900)),
       const SizedBox(width:8),
-      const Icon(Icons.arrow_forward_rounded,color:Colors.white,size:width<560?16:21),
+      Icon(Icons.arrow_forward_rounded,color:Colors.white,size:width<560?16:21),
      ]),
     ),
    ),
