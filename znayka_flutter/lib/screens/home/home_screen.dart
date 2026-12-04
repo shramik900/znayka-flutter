@@ -82,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen>{
   );
  }
  Widget _desktopSidebar()=>Container(
-  width:238,
+  width:260,
   margin:const EdgeInsets.fromLTRB(14,14,0,14),
   padding:const EdgeInsets.all(14),
   decoration:BoxDecoration(
@@ -297,7 +297,7 @@ class _HomeScreenState extends State<HomeScreen>{
  Widget _schoolMain(double width){
   final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
   final compact=width<560;
-  final columns=width>900?4:width>620?3:2;
+  final columns=width>780?5:width>560?3:2;
   return SingleChildScrollView(
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -327,7 +327,7 @@ class _HomeScreenState extends State<HomeScreen>{
      shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),
      gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(
       crossAxisCount:columns,crossAxisSpacing:compact?11:14,mainAxisSpacing:compact?12:14,
-      childAspectRatio:width>900?1.02:width>620?1.0:.94,
+      childAspectRatio:width>780?.88:width>560?1.0:.94,
      ),
      itemCount:available.length,
      itemBuilder:(ctx,i){
@@ -384,12 +384,19 @@ class _HomeScreenState extends State<HomeScreen>{
     width:double.infinity,padding:const EdgeInsets.all(17),
     decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(25),border:Border.all(color:const Color(0xFFE1EAF6)),boxShadow:const[BoxShadow(color:Color(0x14345B91),blurRadius:15,offset:Offset(0,5))]),
     child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-     const Text('Твой прогресс',style:TextStyle(fontSize:16,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
-     const SizedBox(height:12),
-     Row(children:[
-      Container(width:48,height:48,decoration:BoxDecoration(color:const Color(0xFFEAF5FF),borderRadius:BorderRadius.circular(16)),child:const Icon(Icons.auto_graph_rounded,color:Color(0xFF2787D8),size:27)),
-      const SizedBox(width:11),
-      const Expanded(child:Text('Здесь будут собираться твои завершённые уроки, задания и достижения.',style:TextStyle(fontSize:11,height:1.35,fontWeight:FontWeight.w700,color:Color(0xFF607895)))),
+     const Text('Твой прогресс',style:TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+     const SizedBox(height:14),
+     Center(child:SizedBox(width:118,height:118,child:Stack(alignment:Alignment.center,children:[
+      SizedBox.expand(child:CircularProgressIndicator(value:.78,strokeWidth:13,backgroundColor:Color(0xFFE5EDFA),valueColor:AlwaysStoppedAnimation(Color(0xFF19B9E8)))),
+      const Text('78%',style:TextStyle(fontSize:27,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+     ]))),
+     const SizedBox(height:14),
+     const Text('Твои достижения',style:TextStyle(fontSize:15,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+     const SizedBox(height:9),
+     const Row(mainAxisAlignment:MainAxisAlignment.spaceAround,children:[
+      Icon(Icons.workspace_premium_rounded,color:Color(0xFFFFB82E),size:34),
+      Icon(Icons.military_tech_rounded,color:Color(0xFF6EA9E8),size:34),
+      Icon(Icons.emoji_events_rounded,color:Color(0xFF9B62DB),size:34),
      ]),
      const SizedBox(height:12),
      Row(children:[
@@ -410,7 +417,7 @@ class _HomeScreenState extends State<HomeScreen>{
       const SizedBox(height:4),
       const Text('Продолжай открывать новое каждый день',style:TextStyle(fontSize:11,fontWeight:FontWeight.w700,color:Color(0xFF946B31))),
      ])),
-     SizedBox(width:62,height:62,child:SvgPicture.asset('assets/images/owl_teacher.svg')),
+     const SizedBox(width:62,height:62,child:Center(child:Text('🐱',style:TextStyle(fontSize:48)))),
     ]),
    ),
   ]),
@@ -497,7 +504,7 @@ class _HomeScreenState extends State<HomeScreen>{
   final title=younger?'Привет, Знайка!':_class<=9?'Твоя территория знаний':'Персональный учебный центр';
   final subtitle=younger?'Сегодня отличный день для новых открытий! 🚀':_class<=9?'Исследуй темы, тренируйся и достигай целей':'Планируй подготовку и отслеживай результат';
   return Container(
-   height:compact?250:300,
+   height:compact?280:350,
    decoration:BoxDecoration(
     borderRadius:BorderRadius.circular(30),
     border:Border.all(color:Colors.white,width:2),
@@ -508,16 +515,16 @@ class _HomeScreenState extends State<HomeScreen>{
     borderRadius:BorderRadius.circular(28),
     child:Stack(children:[
      Positioned.fill(child:CustomPaint(painter:_ZnaykaSkyPainter())),
-     Positioned(right:compact?-28:-2,bottom:compact?-12:-20,width:compact?190:width<800?220:290,height:compact?210:width<800?245:285,
+     Positioned(right:compact?-28:-2,bottom:compact?-12:-20,width:compact?205:width<800?250:330,height:compact?230:width<800?275:330,
       child:younger?SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.contain):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
      Positioned(left:compact?13:22,top:compact?14:20,right:compact?100:width<760?130:190,
       child:Container(
        padding:EdgeInsets.symmetric(horizontal:compact?13:18,vertical:compact?12:16),
        decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(23),border:Border.all(color:Colors.white,width:1.5),boxShadow:const[BoxShadow(color:Color(0x30304C83),blurRadius:14,offset:Offset(0,5))]),
        child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Text('⭐ $title',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?17:22,fontWeight:FontWeight.w900,color:const Color(0xFF123A80),height:1.1)),
+        Text('⭐ $title',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?18:25,fontWeight:FontWeight.w900,color:const Color(0xFF123A80),height:1.1)),
         const SizedBox(height:6),
-        Text(subtitle,maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?10:12,fontWeight:FontWeight.w700,color:const Color(0xFF405F91),height:1.25)),
+        Text(subtitle,maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?11:14,fontWeight:FontWeight.w800,color:const Color(0xFF183D7A),height:1.25)),
        ]),
       )),
      Positioned(left:compact?13:22,bottom:compact?14:22,
