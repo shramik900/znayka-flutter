@@ -66,7 +66,7 @@ jobs:
             feature/*|fix/gemini-content-validation-safety) ;;
             *) echo "::error::Run curriculum generation only from a feature/* branch, never directly from main."; exit 1 ;;
           esac
-          if [[ -z "$GEMINI_API_KEY$OPENROUTER_API_KEY$GROQ_API_KEY" || ( -z "$YANDEX_API_KEY" && -z "$OPENROUTER_API_KEY" && -z "$GROQ_API_KEY" && -z "$GEMINI_API_KEY" ) ]]; then
+          if [[ -z "$GEMINI_API_KEY" && -z "$OPENROUTER_API_KEY" && -z "$GROQ_API_KEY" && ( -z "$YANDEX_API_KEY" || -z "$YANDEX_FOLDER_ID" ) ]]; then
             echo "::error::Configure at least one provider secret: GOOGLE_GEMINI_KEY, OPENROUTER_API_KEY, GROQ_API_KEY, or YANDEX_API_KEY + YANDEX_FOLDER_ID."
             exit 1
           fi
