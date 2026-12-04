@@ -13,7 +13,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
  static const letters=['К','О','Т','М','А','С'];
  final selectedLetters=<String>[],commandsQueue=<String>[],ingredients=<String>[];
  late List<String> timeline;
- int score=0,level=1,robot=0,protons=0,neutrons=0,electrons=0; bool success=false;
+ int score=0,level=1,robot=0,protons=0,neutrons=0,electrons=0; bool success=false,_running=false;
  @override void initState(){super.initState();timeline=List.of(shuffled);}
  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text(titles[widget.gameIndex],style:const TextStyle(fontWeight:FontWeight.w900)),actions:[Padding(padding:const EdgeInsets.only(right:14),child:Center(child:Text('⭐ '+score.toString(),style:const TextStyle(fontWeight:FontWeight.w900))))]),
  body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFFEAF5FF),Color(0xFFF9F1FF)])),child:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:Column(children:[
@@ -139,12 +139,102 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
  const Text('Расставь события от древнего к новому',style:TextStyle(fontSize:18,fontWeight:FontWeight.w900),textAlign:TextAlign.center),const SizedBox(height:14),
  Expanded(child:ReorderableListView(children:[for(var i=0;i<timeline.length;i++)Container(key:ValueKey(timeline[i]),margin:const EdgeInsets.only(bottom:9),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x22345A82),blurRadius:8,offset:Offset(0,4))]),child:ListTile(leading:CircleAvatar(backgroundColor:colors[3],child:Text((i+1).toString(),style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900))),title:Text(timeline[i],style:const TextStyle(fontWeight:FontWeight.w800)),trailing:const Icon(Icons.drag_handle)))],onReorder:(a,b){setState((){if(b>a)b--;final item=timeline.removeAt(a);timeline.insert(b,item);});})),
  const SizedBox(height:12),FilledButton(onPressed:(){if(timeline.join('|')==events.join('|')){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Хронология верна!');}else{ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Попробуй ещё раз: вспомни порядок событий.')));}},child:const Text('Проверить хронологию'))]);
- Widget _robot()=>Column(children:[
- const Text('Составь программу, чтобы робот дошёл до звезды',style:TextStyle(fontSize:18,fontWeight:FontWeight.w900),textAlign:TextAlign.center),const SizedBox(height:12),
- Expanded(child:GridView.builder(itemCount:9,gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:3,crossAxisSpacing:7,mainAxisSpacing:7),itemBuilder:(ctx,i)=>Container(decoration:BoxDecoration(color:i==8?const Color(0xFFFFE58B):Colors.white,borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x22345A82),blurRadius:7,offset:Offset(0,4))]),child:Center(child:Text(i==robot?'🤖':i==8?'⭐':'',style:const TextStyle(fontSize:30)))))),
- Wrap(spacing:8,children:[for(final cmd in ['↑','↓','←','→'])FilledButton(onPressed:()=>setState(()=>commandsQueue.add(cmd)),child:Text(cmd,style:const TextStyle(fontSize:22)))]),
- const SizedBox(height:8),Text('Команды: '+(commandsQueue.isEmpty?'—':commandsQueue.join(' ')),style:const TextStyle(fontWeight:FontWeight.w900)),
- Row(children:[TextButton(onPressed:()=>setState(()=>commandsQueue.clear()),child:const Text('Очистить')),const Spacer(),FilledButton(onPressed:(){var pos=0;for(final cmd in commandsQueue){if(cmd=='↑')pos-=3;if(cmd=='↓')pos+=3;if(cmd=='←')pos--;if(cmd=='→')pos++;}pos=pos.clamp(0,8).toInt();setState(()=>robot=pos);if(pos==8){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Робот нашёл звезду!');}else{ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Робот не дошёл. Измени команды!')));}},child:const Text('Запустить ▶'))])]);
- void _reset(){setState((){success=false;ingredients.clear();selectedLetters.clear();commandsQueue.clear();timeline=List.of(shuffled);robot=0;protons=0;neutrons=0;electrons=0;});}
- void _next(){setState((){success=false;level++;ingredients.clear();selectedLetters.clear();commandsQueue.clear();timeline=List.of(shuffled);robot=0;});}
+ Widget _robot()=>Column(
+  crossAxisAlignment:CrossAxisAlignment.stretch,
+  children:[
+   Row(children:[
+    const Expanded(child:Text('Лаборатория алгоритмов',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF24466F)))),
+    Container(padding:const EdgeInsets.symmetric(horizontal:11,vertical:6),decoration:BoxDecoration(color:const Color(0xFFDDF7F2),borderRadius:BorderRadius.circular(20)),child:const Text('МИССИЯ 01',style:TextStyle(fontSize:10,fontWeight:FontWeight.w900,color:Color(0xFF168C83)))),
+   ]),
+   const SizedBox(height:5),
+   const Text('Проведи робота по клеткам к звезде. Команды выполняются по очереди.',style:TextStyle(fontSize:13,color:Color(0xFF60758D),fontWeight:FontWeight.w600)),
+   const SizedBox(height:12),
+   Expanded(child:Container(
+    padding:const EdgeInsets.all(10),
+    decoration:BoxDecoration(gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFDBF4FF),Color(0xFFE8E7FF)]),borderRadius:BorderRadius.circular(26),border:Border.all(color:Colors.white,width:3),boxShadow:const[BoxShadow(color:Color(0x223C6E9C),blurRadius:16,offset:Offset(0,7))]),
+    child:GridView.builder(
+     physics:const NeverScrollableScrollPhysics(),
+     itemCount:12,
+     gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:4,crossAxisSpacing:7,mainAxisSpacing:7),
+     itemBuilder:(ctx,i){
+      final isStart=i==0,isGoal=i==11,isRobot=i==robot;
+      final isObstacle=i==5||i==6;
+      return AnimatedContainer(
+       duration:const Duration(milliseconds:220),
+       decoration:BoxDecoration(
+        gradient:isRobot?const LinearGradient(colors:[Color(0xFF5BB6FF),Color(0xFF3979D8)]):isGoal?const LinearGradient(colors:[Color(0xFFFFE99A),Color(0xFFFFC94F)]):isObstacle?null:const LinearGradient(colors:[Colors.white,Color(0xFFF5FAFF)]),
+        color:isObstacle?const Color(0xFFB9C9D9):null,
+        borderRadius:BorderRadius.circular(15),
+        border:Border.all(color:isRobot?Colors.white:const Color(0xFFD3E4F3),width:isRobot?2.5:1),
+        boxShadow:[BoxShadow(color:(isRobot?const Color(0xFF4389DB):const Color(0xFF56799A)).withOpacity(.16),blurRadius:7,offset:const Offset(0,3))],
+       ),
+       child:Center(child:Text(isRobot?'🤖':isGoal?'⭐':isObstacle?'🪨':isStart?'🚩':'',style:TextStyle(fontSize:isRobot?29:25))),
+      );
+     },
+    ),
+   )),
+   const SizedBox(height:10),
+   Container(
+    padding:const EdgeInsets.all(12),
+    decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(20),border:Border.all(color:const Color(0xFFDCE8F5)),boxShadow:const[BoxShadow(color:Color(0x12345A82),blurRadius:8,offset:Offset(0,3))]),
+    child:Column(children:[
+     const Row(children:[Icon(Icons.code_rounded,color:Color(0xFF3979B8)),SizedBox(width:7),Text('ТВОЯ ПРОГРАММА',style:TextStyle(fontSize:11,fontWeight:FontWeight.w900,color:Color(0xFF526B87)))]),
+     const SizedBox(height:8),
+     Container(width:double.infinity, constraints:const BoxConstraints(minHeight:42),padding:const EdgeInsets.all(7),decoration:BoxDecoration(color:const Color(0xFFF2F7FC),borderRadius:BorderRadius.circular(13)),child:commandsQueue.isEmpty?const Center(child:Text('Добавь команды ниже',style:TextStyle(color:Color(0xFF91A1B4),fontWeight:FontWeight.w600))):Wrap(spacing:5,runSpacing:5,children:[for(var i=0;i<commandsQueue.length;i++)Container(width:29,height:29,decoration:BoxDecoration(color:const Color(0xFFDFECFF),borderRadius:BorderRadius.circular(9)),child:Center(child:Text(commandsQueue[i],style:const TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF315D9C)))))])),
+     const SizedBox(height:9),
+     Wrap(alignment:WrapAlignment.center,spacing:8,children:[
+      for(final cmd in ['↑','↓','←','→'])SizedBox(width:57,height:45,child:FilledButton(
+       onPressed:_running||success||commandsQueue.length>=12?null:()=>setState(()=>commandsQueue.add(cmd)),
+       style:FilledButton.styleFrom(backgroundColor:const Color(0xFF426A9D),foregroundColor:Colors.white,padding:EdgeInsets.zero,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(14))),
+       child:Text(cmd,style:const TextStyle(fontSize:23,fontWeight:FontWeight.w900)),
+      )),
+     ]),
+     const SizedBox(height:8),
+     Row(children:[
+      TextButton.icon(onPressed:_running?null:()=>setState(()=>commandsQueue.clear()),icon:const Icon(Icons.delete_outline_rounded,size:18),label:const Text('Очистить')),
+      const Spacer(),
+      FilledButton.icon(
+       onPressed:_running||success||commandsQueue.isEmpty?null:_runRobot,
+       style:FilledButton.styleFrom(backgroundColor:const Color(0xFF1C9D91),foregroundColor:Colors.white),
+       icon:Icon(_running?Icons.hourglass_top_rounded:Icons.play_arrow_rounded),
+       label:Text(_running?'Выполняю…':'Запустить'),
+      ),
+     ]),
+     Text('Робот: клетка ${robot+1} из 12',style:const TextStyle(fontSize:11,color:Color(0xFF71849A),fontWeight:FontWeight.w700)),
+    ]),
+   ),
+  ],
+ );
+ Future<void> _runRobot() async {
+  setState(()=>_running=true);
+  var position=robot;
+  for(final command in List<String>.from(commandsQueue)){
+   if(!mounted)return;
+   var next=position;
+   if(command=='↑')next-=4;
+   if(command=='↓')next+=4;
+   if(command=='←'&&position%4>0)next--;
+   if(command=='→'&&position%4<3)next++;
+   if(next<0||next>=12||next==5||next==6){
+    setState(()=>_running=false);
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Робот встретил препятствие или край поля. Измени программу!')));
+    return;
+   }
+   await Future<void>.delayed(const Duration(milliseconds:380));
+   if(!mounted)return;
+   setState(()=>robot=position=next);
+   if(position==11){
+    setState(()=>success=true);
+    score+=10;
+    VoiceManager.instance.speak('Робот нашёл звезду!');
+    break;
+   }
+  }
+  if(mounted)setState(()=>_running=false);
+  if(mounted&&!success&&robot!=11){
+   ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Робот остановился. Добавь команды, чтобы добраться до звезды.')));
+  }
+ }
+ void _reset(){setState((){success=false;_running=false;ingredients.clear();selectedLetters.clear();commandsQueue.clear();timeline=List.of(shuffled);robot=0;protons=0;neutrons=0;electrons=0;});}
+ void _next(){setState((){success=false;_running=false;level++;ingredients.clear();selectedLetters.clear();commandsQueue.clear();timeline=List.of(shuffled);robot=0;});}
 }
