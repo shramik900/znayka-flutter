@@ -43,27 +43,34 @@ class DiscoveryScreen extends StatelessWidget {
         ..._games.map((game) => Padding(
           padding: const EdgeInsets.only(bottom: 11),
           child: Material(
-            color: game.color,
-            borderRadius: BorderRadius.circular(23),
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(25),
+            elevation: 0,
             child: InkWell(
-              borderRadius: BorderRadius.circular(23),
+              borderRadius: BorderRadius.circular(25),
               onTap: () => showModalBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
                 backgroundColor: Colors.transparent,
                 builder: (_) => _DiscoveryGameSheet(game: game),
               ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 17),
+              child: Ink(
+                padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 16),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color.lerp(game.color, Colors.white, .42)!, game.color, Color.lerp(game.color, Colors.black, .12)!]),
+                  borderRadius: BorderRadius.circular(25),
+                  border: Border.all(color: Colors.white, width: 2),
+                  boxShadow: const [BoxShadow(color: Color(0x33345B91), blurRadius: 16, offset: Offset(0, 8)), BoxShadow(color: Colors.white, blurRadius: 4, offset: Offset(0, -2))],
+                ),
                 child: Row(children: [
-                  Container(width: 60, height: 60, decoration: BoxDecoration(color: Colors.white.withOpacity(.8), borderRadius: BorderRadius.circular(19)), child: Center(child: Text(game.emoji, style: const TextStyle(fontSize: 36)))),
+                  Container(width: 66, height: 66, decoration: BoxDecoration(gradient: const LinearGradient(colors: [Colors.white, Color(0xFFEAF4FF)]), borderRadius: BorderRadius.circular(20), boxShadow: const [BoxShadow(color: Color(0x44304B8A), blurRadius: 9, offset: Offset(0, 4))]), child: Center(child: Text(game.emoji, style: const TextStyle(fontSize: 39)))),
                   const SizedBox(width: 14),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(game.title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xFF203B60))),
                     const SizedBox(height: 3),
                     Text(game.subtitle, style: const TextStyle(color: Color(0xFF536B89))),
                   ])),
-                  const Icon(Icons.play_circle_fill_rounded, size: 34, color: Color(0xFF287BD0)),
+                  Container(width: 38, height: 38, decoration: const BoxDecoration(color: Color(0xFF087FF0), shape: BoxShape.circle, boxShadow: [BoxShadow(color: Color(0x44304B8A), blurRadius: 8, offset: Offset(0, 4))]), child: const Icon(Icons.play_arrow_rounded, size: 27, color: Colors.white)),
                 ]),
               ),
             ),
