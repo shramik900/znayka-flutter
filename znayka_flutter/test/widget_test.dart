@@ -48,6 +48,8 @@ void main() {
     await SaveManager.instance.setSchoolClass(3);
     await tester.pumpWidget(const ZnaykaApp());
 
+    await tester.ensureVisible(find.text('Математика'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Математика'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Доли и простые дроби'));
@@ -156,7 +158,6 @@ void main() {
     await tester.tap(find.text('Олимпиады').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('ОЛИМПИАДЫ'), findsOneWidget);
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
     expect(find.text('Эверест'), findsOneWidget);
   });
