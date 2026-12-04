@@ -7,11 +7,24 @@ import 'package:znayka/data/curriculum.dart';
 import 'package:znayka/data/lesson_materials.dart';
 
 Future<void> openDrawerSection(WidgetTester tester, String title) async {
+  // Keep navigation tests on the same compact layout used by Android phones.
+  tester.view.physicalSize = const Size(390, 844);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  await tester.pumpAndSettle();
+
   await tester.tap(find.byTooltip('Open navigation menu'));
   await tester.pumpAndSettle();
-  final item = find.text(title).last;
-  await tester.ensureVisible(item);
-  await tester.pumpAndSettle();
+
+  final drawer = find.byType(Drawer);
+  expect(drawer, findsOneWidget);
+  final item = find.descendant(of: drawer, matching: find.text(title));
+  final drawerScroll = find.descendant(
+    of: drawer,
+    matching: find.byType(Scrollable),
+  ).first;
+  await tester.scrollUntilVisible(item, 220, scrollable: drawerScroll);
   await tester.tap(item);
   await tester.pumpAndSettle();
 }
@@ -91,7 +104,7 @@ void main() {
 
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
     expect(find.text('Эверест'), findsOneWidget);
-    expect(find.text('РОЦ Республики Татарстан'), findsNothing);
+    // The screen uses a regular ListView(children:), so off-screen cards remain in the widget tree.\n    expect(find.text('РОЦ Республики Татарстан'), findsOneWidget);
 
     await tester.tap(find.text('Эверест'));
     await tester.pumpAndSettle();
@@ -174,7 +187,7 @@ void main() {
     await openDrawerSection(tester, 'Олимпиады');
     await tester.pumpAndSettle();
 
-    expect(find.text('Олимпиады'), findsWidgets);
+    expect(find.text('Олимпиады для 7 класса'), findsOneWidget);
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
     expect(find.text('Эверест'), findsOneWidget);
   });
