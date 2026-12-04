@@ -67,6 +67,22 @@ jobs:
           cache: true
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.znaika --project-name znayka .
+      - name: Set minimum Android version to 12
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          gradle_files = [Path('android/app/build.gradle.kts'), Path('android/app/build.gradle')]
+          gradle_file = next((p for p in gradle_files if p.exists()), None)
+          if gradle_file is None:
+              raise SystemExit('Android app Gradle file was not generated')
+          source = gradle_file.read_text()
+          updated, count = re.subn(r'(minSdk\\s*=\\s*)flutter\\.minSdkVersion', r'\\g<1>31', source)
+          if count != 1:
+              raise SystemExit(f'Expected one Flutter minSdk setting, found {count}')
+          gradle_file.write_text(updated)
+          print(f'Minimum Android API set to 31 in {gradle_file}')
+          PY
       - name: Install dependencies
         run: flutter pub get
       - name: Build debug APK
