@@ -679,4 +679,35 @@ void main() {
     expect(find.text('☂️'), findsOneWidget);
   });
 
+
+  testWidgets('home layout stays valid on phone and tablet in both orientations', (tester) async {
+    const viewports = <Size>[
+      Size(390, 844), // phone portrait
+      Size(844, 390), // phone landscape
+      Size(800, 1280), // tablet portrait
+      Size(1280, 800), // tablet landscape
+    ];
+
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    for (final viewport in viewports) {
+      tester.view.physicalSize = viewport;
+      await tester.pumpWidget(const ZnaykaApp());
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Школьные предметы'),
+        findsOneWidget,
+        reason: 'Главный экран должен отображаться при размере $viewport',
+      );
+      expect(
+        tester.takeException(),
+        isNull,
+        reason: 'Не должно быть ошибок компоновки при размере $viewport',
+      );
+    }
+  });
+
 }
