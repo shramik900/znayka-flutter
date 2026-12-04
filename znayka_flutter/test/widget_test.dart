@@ -27,7 +27,7 @@ void main() {
     expect(find.text('Математика'), findsOneWidget);
     expect(find.text('7 класс'), findsWidgets);
     expect(find.byType(DropdownButton<int>), findsOneWidget);
-    expect(find.text('Накоплено звёзд'), findsOneWidget);
+    expect(find.textContaining('⭐'), findsWidgets);
     expect(find.byKey(const ValueKey('home-olympiad-banner')), findsOneWidget);
     expect(find.text('Олимпиады и соревнования'), findsOneWidget);
     expect(find.text('Твой рейтинг'), findsNothing);
@@ -48,6 +48,8 @@ void main() {
     await SaveManager.instance.setSchoolClass(3);
     await tester.pumpWidget(const ZnaykaApp());
 
+    await tester.ensureVisible(find.text('Математика'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Математика'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Доли и простые дроби'));
@@ -156,7 +158,7 @@ void main() {
     await tester.tap(find.text('Олимпиады').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('ОЛИМПИАДЫ'), findsOneWidget);
+    expect(find.text('Олимпиады'), findsWidgets);
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
     expect(find.text('Эверест'), findsOneWidget);
   });
