@@ -255,7 +255,7 @@ class _HomeScreenState extends State<HomeScreen>{
       ),
      ],
     )),
-   ])),
+   ]))),
  );
  Widget _drawerItem(String title,String emoji,int tab,{VoidCallback? onTap}){
   final active=_tab==tab && title!='Классы';
