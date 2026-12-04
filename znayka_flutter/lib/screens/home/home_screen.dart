@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/save_manager.dart';
-import '../../core/services/voice_manager.dart';
 import '../../data/subjects.dart';
 import '../../core/widgets/clay_card.dart';
 import '../subject/subject_screen.dart';
@@ -561,6 +560,7 @@ class _HomeScreenState extends State<HomeScreen>{
 }
 
 class _ArchiveCloudPainter extends CustomPainter {
+ const _ArchiveCloudPainter();
  @override
  void paint(Canvas canvas,Size size){
   final paint=Paint()..color=Colors.white.withOpacity(.22);
