@@ -320,9 +320,9 @@ class _HomeScreenState extends State<HomeScreen>{
     const SizedBox(height:22),
     Row(children:[
      const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      Text('Открой свой предмет',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF17345F))),
+      Text('Школьные предметы',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF17345F))),
       SizedBox(height:3),
-      Text('Учись, исследуй и собирай свои достижения',style:TextStyle(fontSize:11,color:Color(0xFF71829B),fontWeight:FontWeight.w600)),
+      Text('Выбери направление и продолжай учиться',style:TextStyle(fontSize:11,color:Color(0xFF71829B),fontWeight:FontWeight.w600)),
      ])),
      Container(
       padding:EdgeInsets.symmetric(horizontal:compact?5:10,vertical:compact?1:3),
@@ -348,20 +348,42 @@ class _HomeScreenState extends State<HomeScreen>{
       final subject=available[i];
       return ClayCard(
        color:subject.color,
-       padding:const EdgeInsets.fromLTRB(10,12,10,11),
+       padding:const EdgeInsets.fromLTRB(10,10,10,12),
        onTap:()=>_open(SubjectScreen(subject:subject,schoolClass:_class)),
        child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
-        Expanded(child:Center(child:Padding(padding:const EdgeInsets.all(5),child:SvgPicture.asset(_subjectIllustration(subject.title),fit:BoxFit.contain)))),
+        Expanded(
+         child:Center(
+          child:Container(
+           width:compact?76:94,
+           height:compact?76:94,
+           padding:const EdgeInsets.all(11),
+           decoration:BoxDecoration(
+            color:Colors.white.withOpacity(.88),
+            shape:BoxShape.circle,
+            border:Border.all(color:Colors.white,width:2),
+            boxShadow:const[BoxShadow(color:Color(0x30304B8A),blurRadius:12,offset:Offset(0,5))],
+           ),
+           child:SvgPicture.asset(_subjectIllustration(subject.title),fit:BoxFit.contain),
+          ),
+         ),
+        ),
+        const SizedBox(height:7),
         Container(
          width:double.infinity,
-         padding:const EdgeInsets.symmetric(horizontal:6,vertical:7),
+         padding:const EdgeInsets.symmetric(horizontal:6,vertical:8),
          decoration:BoxDecoration(
           gradient:const LinearGradient(colors:[Color(0xFFFFFFFF),Color(0xFFEAF4FF)]),
           borderRadius:BorderRadius.circular(15),
           border:Border.all(color:Colors.white,width:1.5),
           boxShadow:const[BoxShadow(color:Color(0x44304B8A),blurRadius:8,offset:Offset(0,4))],
          ),
-         child:Text(subject.title,maxLines:2,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:const TextStyle(color:Color(0xFF173B70),fontWeight:FontWeight.w900,fontSize:13,height:1.05)),
+         child:Column(mainAxisSize:MainAxisSize.min,children:[
+          Text(subject.title,maxLines:2,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:const TextStyle(color:Color(0xFF173B70),fontWeight:FontWeight.w900,fontSize:12.5,height:1.05)),
+          if(!compact)...[
+           const SizedBox(height:3),
+           Text(subject.description,maxLines:1,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:const TextStyle(color:Color(0xFF71829B),fontWeight:FontWeight.w600,fontSize:9)),
+          ],
+         ]),
         ),
        ]),
       );
@@ -538,14 +560,20 @@ class _HomeScreenState extends State<HomeScreen>{
  });
  String _subjectIllustration(String title){
   if(title.contains('Математика')||title.contains('Геометрия'))return 'assets/images/subject_math.svg';
-  if(title.contains('Русский')||title.contains('Литература'))return title.contains('Татарская')?'assets/images/subject_literature.svg':'assets/images/subject_russian.svg';
+  if(title.contains('Русский'))return 'assets/images/subject_russian.svg';
+  if(title.contains('Татарская')||title.contains('Литератур'))return 'assets/images/subject_literature.svg';
+  if(title.contains('Татарский'))return 'assets/images/subject_tatar.svg';
   if(title.contains('Физика'))return 'assets/images/subject_physics.svg';
   if(title.contains('Химия'))return 'assets/images/subject_chemistry.svg';
   if(title.contains('История'))return 'assets/images/subject_history.svg';
   if(title.contains('Информатика'))return 'assets/images/subject_computer.svg';
-  if(title.contains('Татарский язык'))return 'assets/images/subject_tatar.svg';
-  if(title.contains('Татарская'))return 'assets/images/subject_literature.svg';
-  if(title.contains('Биология'))return 'assets/images/subject_physics.svg';
+  if(title.contains('Биология'))return 'assets/images/subject_chemistry.svg';
+  if(title.contains('География')||title.contains('Окружающий'))return 'assets/images/subject_history.svg';
+  if(title.contains('Иностранный'))return 'assets/images/subject_computer.svg';
+  if(title.contains('Музыка'))return 'assets/images/subject_literature.svg';
+  if(title.contains('Изобраз'))return 'assets/images/subject_literature.svg';
+  if(title.contains('Труд')||title.contains('Физическая'))return 'assets/images/subject_physics.svg';
+  if(title.contains('Обществознание'))return 'assets/images/subject_history.svg';
   return 'assets/images/subject_math.svg';
  }
  String _subjectEmoji(String title){
