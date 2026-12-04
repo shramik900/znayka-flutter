@@ -1,0 +1,658 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:znayka/app/znayka_app.dart';
+import 'package:znayka/core/services/save_manager.dart';
+import 'package:znayka/data/curriculum.dart';
+import 'package:znayka/data/lesson_materials.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await SaveManager.instance.init();
+  });
+
+  test('app metadata is configured', () {
+    expect(SaveManager.instance, isNotNull);
+    expect(const ZnaykaApp(), isA<ZnaykaApp>());
+  });
+
+  testWidgets('home screen displays school subjects and class selector', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+
+    expect(find.text('Знайка'), findsOneWidget);
+    expect(find.text('Открой свой предмет'), findsOneWidget);
+    expect(find.text('Математика'), findsOneWidget);
+    expect(find.text('7 класс'), findsWidgets);
+    expect(find.byType(DropdownButton<int>), findsOneWidget);
+    expect(find.text('Накоплено звёзд'), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-olympiad-banner')), findsOneWidget);
+    expect(find.text('Олимпиады и соревнования'), findsWidgets);
+    expect(find.text('Твой рейтинг'), findsNothing);
+  });
+
+  testWidgets('subject list respects the selected school class', (tester) async {
+    await SaveManager.instance.setSchoolClass(3);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    expect(find.text('Математика'), findsOneWidget);
+    expect(find.text('Русский язык'), findsOneWidget);
+    expect(find.text('Физика'), findsNothing);
+    expect(find.text('Химия'), findsNothing);
+    expect(find.text('Геометрия'), findsNothing);
+  });
+
+  testWidgets('math lesson shows a topic-specific explanation', (tester) async {
+    await SaveManager.instance.setSchoolClass(3);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.ensureVisible(find.text('Математика'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Математика'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Доли и простые дроби'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Правило'), findsOneWidget);
+    expect(find.textContaining('Знаменатель показывает'), findsOneWidget);
+    expect(find.text('Перейти к упражнениям'), findsOneWidget);
+
+    expect(find.byKey(const ValueKey('lesson-open-exercises')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('lesson-open-exercises')));
+    await tester.pumpAndSettle();
+    expect(find.text('Сколько будет 1/4 + 1/4?'), findsOneWidget);
+    expect(find.text('Знаменатель одинаковый: складываем числители. 1/4 + 1/4 = 2/4 = 1/2.'), findsNothing);
+  });
+
+  testWidgets('olympiads show Everest and class-specific subjects', (tester) async {
+    await SaveManager.instance.setSchoolClass(7);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Олимпиады').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
+    expect(find.text('Эверест'), findsOneWidget);
+    expect(find.text('РОЦ Республики Татарстан'), findsNothing);
+
+    await tester.tap(find.text('Эверест'));
+    await tester.pumpAndSettle();
+    expect(find.text('Математика'), findsOneWidget);
+    expect(find.text('Русский язык'), findsOneWidget);
+    expect(find.text('Физика'), findsOneWidget);
+    expect(find.text('История'), findsOneWidget);
+    expect(find.text('Информатика'), findsOneWidget);
+    expect(find.text('Татарский язык'), findsOneWidget);
+    expect(find.text('Татарская литература'), findsOneWidget);
+    expect(find.text('Обществознание'), findsOneWidget);
+    expect(find.text('Геометрия'), findsOneWidget);
+
+    await tester.tap(find.text('Эверест'));
+    await tester.pumpAndSettle();
+
+    // Возвращаемся к верхней части списка, где расположен выбор класса.
+    await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
+    await tester.pumpAndSettle();
+    // Открываем выпадающий список класса и выбираем 8-й класс.
+    await tester.tap(find.byType(DropdownButton<int>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('8 класс').last);
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('РОЦ Республики Татарстан'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('РОЦ Республики Татарстан'));
+    await tester.pumpAndSettle();
+    expect(find.text('Татарский язык'), findsOneWidget);
+    expect(find.text('История Татарстана и татарского народа'), findsOneWidget);
+    expect(find.text('Геология'), findsOneWidget);
+
+    await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(DropdownButton<int>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('4 класс').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Олимпиады для 4 класса'), findsOneWidget);
+    expect(find.text('Олимпиада «Иннополис»'), findsNothing);
+  });
+
+  testWidgets('fraction slicer arcade cuts pizza and drags a fraction to the plate', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Игры').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Дробный Слайсер'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Раздели пиццу на 2 равные части'), findsOneWidget);
+    expect(find.byKey(const ValueKey('fraction-slice-surface')), findsOneWidget);
+    expect(find.byKey(const ValueKey('fraction-token')), findsOneWidget);
+    expect(find.text('Проверить ответ'), findsNothing);
+
+    final pizza = find.byKey(const ValueKey('fraction-slice-surface'));
+    final center = tester.getCenter(pizza);
+    await tester.dragFrom(center + const Offset(-95, 0), const Offset(190, 0));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Перетащи долю 1/2'), findsOneWidget);
+    final token = find.byKey(const ValueKey('fraction-token'));
+    final plate = find.byKey(const ValueKey('fraction-plate-target'));
+    final tokenCenter = tester.getCenter(token);
+    final plateCenter = tester.getCenter(plate);
+    await tester.dragFrom(tokenCenter, plateCenter - tokenCenter);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Молодец! Ты собрал долю 1/2!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('fraction-next')), findsOneWidget);
+  });
+
+  testWidgets('bottom navigation opens olympiads section', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Олимпиады').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Олимпиады'), findsWidgets);
+    expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
+    expect(find.text('Эверест'), findsOneWidget);
+  });
+  testWidgets('all five games are available from the game hub', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Игры').last);
+    await tester.pumpAndSettle();
+
+    final scrollable = find.byType(Scrollable).first;
+    for (final title in [
+      'Дробный Слайсер',
+      'Алхимик Элементов',
+      'Словесный Паркур',
+      'Машина Времени',
+      'Код Робота',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(title),
+        260,
+        scrollable: scrollable,
+      );
+      expect(find.text(title), findsOneWidget);
+    }
+    expect(find.byIcon(Icons.lock_rounded), findsNothing);
+  });
+
+  testWidgets('element alchemist teaches atom structure with particle counters', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Игры').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Алхимик Элементов'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Собери атом Водород (H)'), findsOneWidget);
+    expect(find.text('МОДЕЛЬ АТОМА'), findsOneWidget);
+    expect(find.text('Протон'), findsOneWidget);
+    expect(find.text('Нейтрон'), findsOneWidget);
+    expect(find.text('Электрон'), findsOneWidget);
+    expect(find.text('Проверить строение атома'), findsOneWidget);
+  });
+
+  testWidgets('word parkour builds words across levels and awards progress', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Игры').last);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Словесный Паркур'),
+      260,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Словесный Паркур'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Собери слово и помоги герою добежать до финиша!'), findsOneWidget);
+    expect(find.textContaining('Домашнее животное'), findsOneWidget);
+    for (final letter in ['К', 'О', 'Т']) {
+      final letterButton = find.widgetWithText(ElevatedButton, letter).first;
+      await tester.ensureVisible(letterButton);
+      await tester.pumpAndSettle();
+      await tester.tap(letterButton);
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Дальше'), findsOneWidget);
+    expect(find.textContaining('10'), findsWidgets);
+
+    await tester.tap(find.text('Дальше'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Когда нет войны'), findsOneWidget);
+    for (final letter in ['М', 'И', 'Р']) {
+      await tester.tap(find.widgetWithText(ElevatedButton, letter).first);
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Дальше'), findsOneWidget);
+  });
+
+  testWidgets('olympiad subject opens interactive practice and checks answers', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Олимпиады').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Эверест'));
+    await tester.pumpAndSettle();
+    final mathChip = find.widgetWithText(ActionChip, 'Математика');
+    await tester.ensureVisible(mathChip);
+    await tester.tap(mathChip);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('учебная тренировка'), findsOneWidget);
+    expect(find.text('Найди закономерность: 2, 6, 12, 20, 30, …'), findsOneWidget);
+    await tester.tap(find.text('42'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Проверить ответ'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Верно!'), findsOneWidget);
+    expect(find.textContaining('верно: 1'), findsOneWidget);
+    final nextTask = find.text('Следующее задание');
+    await tester.ensureVisible(nextTask);
+    await tester.pumpAndSettle();
+    await tester.tap(nextTask);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.textContaining('периметр 30 см'));
+    expect(find.textContaining('периметр 30 см'), findsOneWidget);
+  });
+
+
+  testWidgets('history olympiad practice accepts the correctly spelled veche answer', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.text('Олимпиады').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Эверест'));
+    await tester.pumpAndSettle();
+    final historyChip = find.widgetWithText(ActionChip, 'История');
+    await tester.scrollUntilVisible(
+      historyChip,
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(historyChip);
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Шёлковый путь'));
+    await tester.tap(find.text('Шёлковый путь'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Проверить ответ'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Следующее задание'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('988'));
+    await tester.tap(find.text('988'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Проверить ответ'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Следующее задание'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('вече'), findsOneWidget);
+    await tester.ensureVisible(find.text('вече'));
+    await tester.tap(find.text('вече'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Проверить ответ'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Верно!'), findsOneWidget);
+  });
+
+
+  testWidgets('biology lesson opens its own knowledge check', (tester) async {
+    await SaveManager.instance.setSchoolClass(5);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.ensureVisible(find.text('Биология'));
+    await tester.tap(find.text('Биология'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Клеточное строение организмов'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Правило'), findsOneWidget);
+    final openExercises = find.byKey(const ValueKey('lesson-open-exercises'));
+    await tester.scrollUntilVisible(
+      openExercises,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(openExercises);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Какая структура клетки хранит основную наследственную информацию у большинства эукариот?'),
+      findsOneWidget,
+    );
+    expect(find.text('Ядро'), findsOneWidget);
+  });
+
+  test('expanded core subjects have topic-specific lesson materials', () {
+    final samples = <(String, String, int)>[
+      ('Биология', 'Клеточное строение организмов', 5),
+      ('Физика', 'Движение и взаимодействие тел', 7),
+      ('Химия', 'Первоначальные химические понятия', 8),
+      ('История', 'Древняя Греция', 5),
+      ('География', 'План местности и географическая карта', 5),
+      ('Информатика', 'Основы алгоритмизации', 7),
+      ('Окружающий мир', 'Природа живая и неживая', 1),
+    ];
+
+    for (final sample in samples) {
+      final material = lessonMaterialFor(sample.$1, sample.$2, sample.$3);
+      expect(material, isNotNull, reason: sample.$1);
+      expect(material!.introduction.trim(), isNotEmpty, reason: sample.$1);
+      expect(material.rule.trim(), isNotEmpty, reason: sample.$1);
+      expect(material.example.trim(), isNotEmpty, reason: sample.$1);
+      expect(material.practiceHint.trim(), isNotEmpty, reason: sample.$1);
+    }
+  });
+
+
+
+  testWidgets('Tatar language lesson opens its matching knowledge check', (tester) async {
+    await SaveManager.instance.setSchoolClass(1);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.ensureVisible(find.text('Татарский язык'));
+    await tester.tap(find.text('Татарский язык'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Татарский алфавит и звуки'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('особые буквы'), findsOneWidget);
+    final openExercises = find.byKey(const ValueKey('lesson-open-exercises'));
+    await tester.scrollUntilVisible(
+      openExercises,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(openExercises);
+    await tester.pumpAndSettle();
+
+    expect(find.text('В каком слове есть особая татарская буква Ә?'), findsOneWidget);
+    expect(find.text('әни'), findsOneWidget);
+  });
+
+  testWidgets('Tatar literature lesson opens its matching knowledge check', (tester) async {
+    await SaveManager.instance.setSchoolClass(1);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.ensureVisible(find.text('Татарская литература'));
+    await tester.tap(find.text('Татарская литература'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Татарские народные сказки'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('устного народного творчества'), findsOneWidget);
+    final openExercises = find.byKey(const ValueKey('lesson-open-exercises'));
+    await tester.scrollUntilVisible(
+      openExercises,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(openExercises);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Что относится к устному народному творчеству?'), findsOneWidget);
+    expect(find.text('Пословица'), findsOneWidget);
+  });
+
+
+  test('food-chain biology topic has a clear lesson and matching knowledge check', () {
+    final material = lessonMaterialFor('Биология', 'Пищевые цепи и связи в экосистеме', 5);
+    expect(material, isNotNull);
+    expect(material!.rule, contains('Стрелка направлена'));
+    expect(material.example, contains('Трава → мышь → сова'));
+    expect(topicsFor('Биология', 5), contains('Пищевые цепи и связи в экосистеме'));
+  });
+
+  test('Tatar language and literature have authored lesson materials and topic checks', () {
+    final samples = <(String, String, int)>[
+      ('Татарский язык', 'Татарский алфавит и звуки', 1),
+      ('Татарский язык', 'Гласные и согласные звуки', 1),
+      ('Татарский язык', 'Слоги и ударение', 1),
+      ('Татарский язык', 'Единственное и множественное число', 2),
+      ('Татарский язык', 'Имя существительное', 2),
+      ('Татарская литература', 'Татарские народные сказки', 1),
+      ('Татарская литература', 'Загадки и пословицы', 1),
+      ('Татарская литература', 'Стихи для детей', 1),
+      ('Татарская литература', 'Тема и основная мысль рассказа', 5),
+      ('Татарская литература', 'Образ героя и художественная деталь', 6),
+    ];
+
+    for (final sample in samples) {
+      final material = lessonMaterialFor(sample.$1, sample.$2, sample.$3);
+      expect(material, isNotNull, reason: '${sample.$1}: ${sample.$2}');
+      expect(material!.introduction.trim(), isNotEmpty);
+      expect(material.rule.trim(), isNotEmpty);
+      expect(material.example.trim(), isNotEmpty);
+      expect(material.practiceHint.trim(), isNotEmpty);
+    }
+  });
+
+  test('curriculum grade ranges match when each subject is taught', () {
+    for (var schoolClass = 5; schoolClass <= 11; schoolClass++) {
+      expect(hasCurriculumFor('История', schoolClass), isTrue);
+      expect(hasCurriculumFor('География', schoolClass), isTrue);
+      expect(hasCurriculumFor('Биология', schoolClass), isTrue);
+    }
+    for (var schoolClass = 7; schoolClass <= 11; schoolClass++) {
+      expect(hasCurriculumFor('Физика', schoolClass), isTrue);
+      expect(hasCurriculumFor('Информатика', schoolClass), isTrue);
+    }
+    for (var schoolClass = 8; schoolClass <= 11; schoolClass++) {
+      expect(hasCurriculumFor('Химия', schoolClass), isTrue);
+    }
+    for (var schoolClass = 1; schoolClass <= 4; schoolClass++) {
+      expect(hasCurriculumFor('Окружающий мир', schoolClass), isTrue);
+    }
+    expect(hasCurriculumFor('История', 4), isFalse);
+    expect(hasCurriculumFor('Физика', 6), isFalse);
+    expect(hasCurriculumFor('Химия', 7), isFalse);
+  });
+
+  test('curriculum integrity validator detects no malformed authored topics', () {
+    expect(validateCurriculum(), isEmpty);
+  });
+
+  test('curriculum availability is explicit and never inferred for missing subjects', () {
+    for (var schoolClass = 1; schoolClass <= 11; schoolClass++) {
+      expect(hasCurriculumFor('Математика', schoolClass), isTrue);
+      expect(hasCurriculumFor('Русский язык', schoolClass), isTrue);
+    }
+    for (var schoolClass = 7; schoolClass <= 11; schoolClass++) {
+      expect(hasCurriculumFor('Физика', schoolClass), isTrue);
+      expect(topicsFor('Физика', schoolClass), isNotEmpty);
+    }
+    for (var schoolClass = 1; schoolClass <= 6; schoolClass++) {
+      expect(hasCurriculumFor('Физика', schoolClass), isFalse);
+    }
+    for (final subject in ['История', 'География', 'Биология', 'Информатика']) {
+      expect(hasCurriculumFor(subject, 7), isTrue, reason: subject);
+      expect(topicsFor(subject, 7), isNotEmpty, reason: subject);
+    }
+    expect(hasCurriculumFor('Химия', 8), isTrue);
+    expect(topicsFor('Химия', 8), isNotEmpty);
+    expect(hasCurriculumFor('Математика', 0), isFalse);
+    expect(hasCurriculumFor('Математика', 12), isFalse);
+    expect(topicsFor('Физика', 6), isEmpty);
+  });
+
+
+  test('Tatar language and literature have explicit topics in every school class', () {
+    for (var schoolClass = 1; schoolClass <= 11; schoolClass++) {
+      expect(
+        topicsFor('Татарский язык', schoolClass),
+        isNotEmpty,
+        reason: 'Татарский язык: нет тем для ${schoolClass} класса',
+      );
+      expect(
+        topicsFor('Татарская литература', schoolClass),
+        isNotEmpty,
+        reason: 'Татарская литература: нет тем для ${schoolClass} класса',
+      );
+    }
+    expect(topicsFor('Татарский язык', 1), contains('Татарский алфавит и звуки'));
+    expect(topicsFor('Татарская литература', 11), contains('Литература Татарстана современного периода'));
+  });
+
+
+  testWidgets('biology food-chain lesson lets a learner assemble and check a chain', (tester) async {
+    await SaveManager.instance.setSchoolClass(5);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.scrollUntilVisible(
+      find.text('Биология'),
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Биология'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Пищевые цепи и связи в экосистеме'),
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Пищевые цепи и связи в экосистеме'));
+    await tester.pumpAndSettle();
+
+    final practice = find.byKey(const ValueKey('food-chain-practice'));
+    await tester.scrollUntilVisible(
+      practice,
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(practice, findsOneWidget);
+    final check = find.byKey(const ValueKey('food-chain-check'));
+    expect(tester.widget<FilledButton>(check).onPressed, isNull);
+
+    for (final organism in ['Трава', 'Мышь', 'Сова']) {
+      final chip = find.widgetWithText(ChoiceChip, organism);
+      await tester.ensureVisible(chip);
+      await tester.pumpAndSettle();
+      await tester.tap(chip);
+      await tester.pumpAndSettle();
+    }
+    await tester.ensureVisible(check);
+    await tester.tap(check);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('food-chain-correct')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('food-chain-reset')));
+    await tester.pumpAndSettle();
+    expect(find.text('Звено 1'), findsOneWidget);
+  });
+  
+  testWidgets('preschool section is accessible and contains age-based learning games', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Дошкольникам'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Знайка Малыш'), findsOneWidget);
+    expect(find.byKey(const ValueKey('preschool-stars')), findsOneWidget);
+    expect(find.text('3–4 года'), findsOneWidget);
+    expect(find.text('4–5 лет'), findsOneWidget);
+    expect(find.text('5–7 лет'), findsOneWidget);
+    await tester.tap(find.text('5–7 лет'));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('Татарский язык'),
+      240,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('Татарский язык'), findsOneWidget);
+
+    final letters = find.byKey(const ValueKey('preschool-Буквы и звуки'));
+    await tester.scrollUntilVisible(
+      letters,
+      240,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.ensureVisible(letters);
+    await tester.pumpAndSettle();
+    await tester.tap(letters);
+    await tester.pumpAndSettle();
+    expect(find.text('На какую букву начинается слово «Аист»?'), findsOneWidget);
+    final firstAnswer = find.byKey(const ValueKey('preschool-answer-0'));
+    await tester.ensureVisible(firstAnswer);
+    await tester.tap(firstAnswer);
+    await tester.pumpAndSettle();
+    final checkAnswer = find.text('Проверить');
+    await tester.ensureVisible(checkAnswer);
+    await tester.tap(checkAnswer);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Молодец! Верно!'), findsOneWidget);
+    final nextQuestion = find.text('Дальше');
+    await tester.ensureVisible(nextQuestion);
+    await tester.tap(nextQuestion);
+    await tester.pumpAndSettle();
+    final secondAnswer = find.byKey(const ValueKey('preschool-answer-1'));
+    await tester.ensureVisible(secondAnswer);
+    await tester.tap(secondAnswer);
+    await tester.pumpAndSettle();
+    final secondCheck = find.text('Проверить');
+    await tester.ensureVisible(secondCheck);
+    await tester.tap(secondCheck);
+    await tester.pumpAndSettle();
+    final finish = find.text('Завершить');
+    await tester.ensureVisible(finish);
+    await tester.tap(finish);
+    await tester.pumpAndSettle();
+    // The activity sheet may close its parent route in nested test navigation;
+    // verify the reward is persisted independently of the screen's current route.
+    expect(SaveManager.instance.stars, 1);
+  });
+
+  testWidgets('discovery hub offers a playable counting activity', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Открытия'));
+    await tester.pumpAndSettle();
+    expect(find.text('Мир открытий'), findsOneWidget);
+    expect(find.textContaining('читать необязательно!'), findsOneWidget);
+
+    await tester.tap(find.text('Считай предметы'));
+    await tester.pumpAndSettle();
+    expect(find.text('Сколько здесь яблок?'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('discovery-choice-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Проверить'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ты молодец!'), findsOneWidget);
+    expect(SaveManager.instance.stars, 1);
+  });
+
+  testWidgets('preschool offers a no-reading picture mode', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Дошкольникам'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('2–3 года'), findsOneWidget);
+    expect(find.text('Я пока не читаю'), findsOneWidget);
+    await tester.tap(find.text('Я пока не читаю'));
+    await tester.pumpAndSettle();
+    final letters = find.byKey(const ValueKey('preschool-Буквы и звуки'));
+    await tester.scrollUntilVisible(letters, 240, scrollable: find.byType(Scrollable).last);
+    await tester.tap(letters);
+    await tester.pumpAndSettle();
+    expect(find.text('🦢'), findsOneWidget);
+    expect(find.text('🐙'), findsOneWidget);
+    expect(find.text('☂️'), findsOneWidget);
+  });
+
+}
