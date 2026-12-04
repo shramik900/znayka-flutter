@@ -79,6 +79,16 @@ class BatchPreparationTests(unittest.TestCase):
         return {"candidates": [{"finishReason": "STOP", "content": {
             "parts": [{"text": json.dumps({"lessons": [lesson]}, ensure_ascii=False)}]}}]}
 
+    def test_real_smoke_generated_lesson_passes_current_validator(self):
+        package_path = ROOT / "content/generated/curriculum/subject-a5cd0f3dd5-grade-3.json"
+        self.assertTrue(package_path.is_file(), "real Gemini smoke-test package must be committed")
+        package = json.loads(package_path.read_text(encoding="utf-8"))
+        self.assertEqual(package["subject"], "Математика")
+        self.assertEqual(package["grade"], 3)
+        self.assertEqual(len(package["lessons"]), 1)
+        lesson = json.loads(json.dumps(package["lessons"][0], ensure_ascii=False))
+        builder.validate_lesson(lesson, {"subject": "Математика", "grade": 3}, set(), set(), 1)
+
     def test_valid_batch_is_saved_and_reloaded(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "curriculum.json"
