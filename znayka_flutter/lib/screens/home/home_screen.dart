@@ -504,7 +504,7 @@ class _HomeScreenState extends State<HomeScreen>{
     boxShadow:const[BoxShadow(color:Color(0x55306AC2),blurRadius:24,offset:Offset(0,11))],
    ),
    child:Stack(children:[
-    Positioned.fill(child:CustomPaint(painter:_HeroSparklePainter())),
+    Positioned.fill(child:CustomPaint(painter:_ArchiveCloudPainter())),
     Row(crossAxisAlignment:CrossAxisAlignment.center,children:[
      Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.center,children:[
       Container(
@@ -529,18 +529,18 @@ class _HomeScreenState extends State<HomeScreen>{
     borderRadius:BorderRadius.circular(30),
     onTap:()=>_open(SubjectScreen(subject:subjects.firstWhere((s)=>s.isAvailableFor(_class)),schoolClass:_class)),
     child:Ink(
-     padding:EdgeInsets.symmetric(horizontal:width<560?24:32,vertical:width<560?13:16),
+     padding:EdgeInsets.symmetric(horizontal:width<560?12:32,vertical:width<560?10:16),
      decoration:BoxDecoration(
       gradient:const LinearGradient(colors:[Color(0xFFFFB021),Color(0xFFF97316)]),
       borderRadius:BorderRadius.circular(30),
       boxShadow:const[BoxShadow(color:Color(0x66F97316),blurRadius:17,offset:Offset(0,7))],
      ),
      child:Row(mainAxisSize:MainAxisSize.min,children:[
-      const Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:27),
+      const Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:width<560?21:27),
       const SizedBox(width:9),
-      Text('Начать обучение',style:TextStyle(color:Colors.white,fontSize:width<560?15:17,fontWeight:FontWeight.w900)),
+      Text('Начать обучение',style:TextStyle(color:Colors.white,fontSize:width<560?12:17,fontWeight:FontWeight.w900)),
       const SizedBox(width:8),
-      const Icon(Icons.arrow_forward_rounded,color:Colors.white,size:21),
+      const Icon(Icons.arrow_forward_rounded,color:Colors.white,size:width<560?16:21),
      ]),
     ),
    ),
