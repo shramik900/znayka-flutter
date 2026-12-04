@@ -141,7 +141,7 @@ class _HomeScreenState extends State<HomeScreen>{
   padding:const EdgeInsets.symmetric(horizontal:10,vertical:9),
   decoration:BoxDecoration(color:const Color(0xFFF4F7FC),borderRadius:BorderRadius.circular(17),border:Border.all(color:const Color(0xFFE1EAF6))),
   child:Row(children:[
-   const CircleAvatar(radius:18,backgroundColor:Color(0xFFFFE7AE),child:Icon(Icons.face_rounded,color:Color(0xFFB97828),size:23)),
+   SizedBox(width:38,height:38,child:SvgPicture.asset('assets/images/profile_child.svg')),
    const SizedBox(width:9),
    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     const Text('Мой профиль',style:TextStyle(fontSize:11,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68))),
@@ -407,7 +407,7 @@ class _HomeScreenState extends State<HomeScreen>{
       Container(
        width:76,height:76,
        decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFFFF0C8),Color(0xFFFFD98C)]),shape:BoxShape.circle,border:Border.all(color:Colors.white,width:3),boxShadow:const[BoxShadow(color:Color(0x25B87922),blurRadius:13,offset:Offset(0,5))]),
-       child:const Icon(Icons.face_rounded,color:Color(0xFFDB8B25),size:43),
+       child:Padding(padding:const EdgeInsets.all(5),child:SvgPicture.asset('assets/images/profile_child.svg')),
       ),
       const SizedBox(height:8),
       const Text('Мой профиль',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
@@ -638,7 +638,7 @@ class _HomeScreenState extends State<HomeScreen>{
     boxShadow:const[BoxShadow(color:Color(0x22345B91),blurRadius:13,offset:Offset(0,5))],
    ),
    child:Row(children:[
-    const Text('🐱',style:TextStyle(fontSize:47)),
+    SizedBox(width:68,height:68,child:SvgPicture.asset('assets/images/kitten_companion.svg')),
     const SizedBox(width:12),
     const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
      Text('Твой помощник Знайки',style:TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
