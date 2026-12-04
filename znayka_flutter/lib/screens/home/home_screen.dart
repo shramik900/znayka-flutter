@@ -76,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen>{
    border:Border.all(color:const Color(0xFFE5EFFB),width:1.4),
    boxShadow:const[BoxShadow(color:Color(0x18345D91),blurRadius:24,offset:Offset(0,9))],
   ),
-  child:Column(children:[
+  child:SingleChildScrollView(child:Column(children:[
    Container(
     width:double.infinity,
     padding:const EdgeInsets.fromLTRB(12,15,12,14),
@@ -112,13 +112,13 @@ class _HomeScreenState extends State<HomeScreen>{
    _sideItem('Быстрый доступ',Icons.flash_on_rounded,5),
    _sideItem('Достижения',Icons.workspace_premium_rounded,5),
    _sideItem('Открытия',Icons.explore_rounded,5),
-   const Spacer(),
+   const SizedBox(height:10),
    _desktopClassSelector(),
    const SizedBox(height:9),
    _desktopProfile(),
    const SizedBox(height:8),
    _sideItem('Настройки',Icons.settings_rounded,4),
-  ]),
+  ])),
  );
  Widget _menuSection(String title)=>Padding(
   padding:const EdgeInsets.fromLTRB(10,7,8,8),
