@@ -521,30 +521,38 @@ class _HomeScreenState extends State<HomeScreen>{
    ]),
   );
  }
- Widget _archiveCta(double width)=>Center(
-  child:Material(
-   color:Colors.transparent,
-   child:InkWell(
-    borderRadius:BorderRadius.circular(30),
-    onTap:()=>_open(SubjectScreen(subject:subjects.firstWhere((s)=>s.isAvailableFor(_class)),schoolClass:_class)),
-    child:Ink(
-     padding:EdgeInsets.symmetric(horizontal:width<560?12:32,vertical:width<560?10:16),
-     decoration:BoxDecoration(
-      gradient:const LinearGradient(colors:[Color(0xFFFFB021),Color(0xFFF97316)]),
-      borderRadius:BorderRadius.circular(30),
-      boxShadow:const[BoxShadow(color:Color(0x66F97316),blurRadius:17,offset:Offset(0,7))],
+ Widget _archiveCta(double width)=>LayoutBuilder(builder:(context,constraints){
+  final tight=constraints.maxWidth<220;
+  final compact=constraints.maxWidth<320;
+  return Align(
+   alignment:Alignment.centerLeft,
+   child:Material(
+    color:Colors.transparent,
+    child:InkWell(
+     borderRadius:BorderRadius.circular(30),
+     onTap:()=>_open(SubjectScreen(subject:subjects.firstWhere((s)=>s.isAvailableFor(_class)),schoolClass:_class)),
+     child:Ink(
+      padding:EdgeInsets.symmetric(horizontal:tight?12:compact?15:32,vertical:compact?10:16),
+      decoration:BoxDecoration(
+       gradient:const LinearGradient(colors:[Color(0xFFFFB021),Color(0xFFF97316)]),
+       borderRadius:BorderRadius.circular(30),
+       boxShadow:const[BoxShadow(color:Color(0x66F97316),blurRadius:17,offset:Offset(0,7))],
+      ),
+      child:Row(mainAxisSize:MainAxisSize.min,children:[
+       Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:compact?20:27),
+       const SizedBox(width:7),
+       Text(tight?'Начать': 'Начать обучение',maxLines:1,overflow:TextOverflow.ellipsis,
+        style:TextStyle(color:Colors.white,fontSize:compact?12:17,fontWeight:FontWeight.w900)),
+       if(!tight)...[
+        const SizedBox(width:8),
+        Icon(Icons.arrow_forward_rounded,color:Colors.white,size:compact?16:21),
+       ],
+      ]),
      ),
-     child:Row(mainAxisSize:MainAxisSize.min,children:[
-      Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:width<560?21:27),
-      const SizedBox(width:9),
-      Text('Начать обучение',style:TextStyle(color:Colors.white,fontSize:width<560?12:17,fontWeight:FontWeight.w900)),
-      const SizedBox(width:8),
-      Icon(Icons.arrow_forward_rounded,color:Colors.white,size:width<560?16:21),
-     ]),
     ),
    ),
-  ),
- );
+  );
+ });
  String _subjectEmoji(String title){
   if(title.contains('Математика')||title.contains('Геометрия'))return '📐';
   if(title.contains('Русский')||title.contains('Литература'))return '📚';
