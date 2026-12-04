@@ -610,8 +610,9 @@ class _HomeScreenState extends State<HomeScreen>{
   if(title.contains('Химия'))return 'assets/images/subject_chemistry.svg';
   if(title.contains('История'))return 'assets/images/subject_history.svg';
   if(title.contains('Информатика'))return 'assets/images/subject_computer.svg';
-  if(title.contains('Биология'))return 'assets/images/subject_chemistry.svg';
-  if(title.contains('География')||title.contains('Окружающий'))return 'assets/images/subject_history.svg';
+  if(title.contains('Биология'))return 'assets/images/subject_biology.svg';
+  if(title.contains('География'))return 'assets/images/subject_geography.svg';
+  if(title.contains('Окружающий'))return 'assets/images/subject_geography.svg';
   if(title.contains('Иностранный'))return 'assets/images/subject_computer.svg';
   if(title.contains('Музыка'))return 'assets/images/subject_literature.svg';
   if(title.contains('Изобраз'))return 'assets/images/subject_literature.svg';
