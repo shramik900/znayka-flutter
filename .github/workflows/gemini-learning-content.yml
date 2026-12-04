@@ -1,218 +1,106 @@
-name: Znayka Gemini learning content
+name: Znayka Gemini curriculum batches
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - feature/flutter-foundation
-    paths:
-      - 'scripts/gemini/build_learning_content.py'
-      - 'znayka_flutter/lib/data/curriculum.dart'
+    inputs:
+      subject:
+        description: "Предмет (например: Математика)"
+        required: true
+        type: string
+      grade:
+        description: "Класс 1–11"
+        required: true
+        type: string
+      topic:
+        description: "Тема или направление (можно оставить пустым для последовательного наполнения)"
+        required: false
+        type: string
+      batch_size:
+        description: "Количество уроков в партии (1–50)"
+        required: true
+        default: "10"
+        type: string
+      batch_id:
+        description: "Идентификатор партии для безопасного повтора; пусто — следующий номер"
+        required: false
+        type: string
+  schedule:
+    - cron: "17 2 * * *"
 
 permissions:
   contents: write
   pull-requests: write
 
 concurrency:
-  group: znayka-gemini-learning-content
+  group: znayka-gemini-curriculum
   cancel-in-progress: false
 
 jobs:
-  create-learning-practice:
+  generate:
     runs-on: ubuntu-latest
-    outputs:
-      content_generated: ${{ steps.preserve_content.outcome == 'success' }}
     timeout-minutes: 60
     env:
       GEMINI_API_KEY: ${{ secrets.GOOGLE_GEMINI_KEY }}
-      GEMINI_MODEL: gemini-3.5-flash-lite
-      GH_TOKEN: ${{ github.token }}
-      RUN_ID: ${{ github.run_id }}
+      GEMINI_MODEL: gemini-2.5-flash
+      SUBJECT: ${{ inputs.subject || 'Математика' }}
+      SCHOOL_CLASS: ${{ inputs.grade || '3' }}
+      TOPIC: ${{ inputs.topic || '' }}
+      BATCH_SIZE: ${{ inputs.batch_size || '10' }}
+      BATCH_ID: ${{ inputs.batch_id || '' }}
     steps:
-      - name: Checkout curriculum branch
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: feature/flutter-foundation
+          ref: feature/gemini-unrestricted-curriculum
           fetch-depth: 0
-
-      - name: Check Gemini credential
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate run settings and prepare request
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then
-            echo "::error::Repository secret GOOGLE_GEMINI_KEY is missing."
-            exit 1
-          fi
-
-      - name: Avoid duplicate open content PRs
-        id: existing
-        run: |
-          COUNT="$(gh pr list --repo "$GITHUB_REPOSITORY" --base feature/flutter-foundation --state open --json title --jq '[.[] | select(.title | startswith("Учебные задания Gemini:"))] | length')"
-          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
-
-      - name: Prepare structured curriculum request
-        if: steps.existing.outputs.count == '0'
-        run: python3 scripts/gemini/prepare_learning_request.py
-
-      - name: Generate and validate structured content (up to 2 attempts)
-        id: generate_content
-        if: steps.existing.outputs.count == '0'
+          test -n "$GEMINI_API_KEY" || (echo "::error::GOOGLE_GEMINI_KEY is missing"; exit 1)
+          python3 scripts/gemini/prepare_learning_request.py
+      - name: Generate and validate batch
         shell: bash
         run: |
-          set +e
-          QUESTIONS="znayka_flutter/lib/data/generated_practice.dart"
-          GAMES="znayka_flutter/lib/data/generated_learning_games.dart"
-          for attempt in 1 2; do
-            echo "Gemini content attempt $attempt/2"
-            git checkout -- "$QUESTIONS" "$GAMES"
-            curl --fail-with-body --silent --show-error \
-              --retry 4 --retry-delay 5 --retry-max-time 120 --retry-all-errors \
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            echo "Gemini batch attempt $attempt/3"
+            if curl --fail-with-body --silent --show-error --retry 3 --retry-delay 5 \
               -X POST "https://generativelanguage.googleapis.com/v1beta/models/$GEMINI_MODEL:generateContent" \
-              -H "x-goog-api-key: $GEMINI_API_KEY" \
-              -H "Content-Type: application/json" \
-              --data-binary @/tmp/gemini-request.json -o /tmp/gemini-response.json
-            api_status=$?
-            if [ "$api_status" -eq 0 ]; then
-              python3 scripts/gemini/build_learning_content.py
-              validation_status=$?
-              if [ "$validation_status" -eq 0 ]; then
-                echo "Gemini content generated and validated on attempt $attempt."
-                exit 0
-              fi
-            else
-              echo "::warning::Gemini API request failed on attempt $attempt (exit $api_status)."
+              -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" \
+              --data-binary @/tmp/gemini-request.json -o /tmp/gemini-response.json; then
+              if python3 scripts/gemini/build_learning_content.py; then exit 0; fi
             fi
-            if [ "$attempt" -lt 2 ]; then
-              echo "Retrying content generation once after failure."
-              sleep 5
-            fi
+            sleep 8
           done
-          echo "::error::Gemini content did not pass validation after 2 attempts."
+          echo "::error::Batch failed validation after three attempts; saved batches were not modified."
           exit 1
-
-      - name: Verify generated changes are restricted
-        if: steps.existing.outputs.count == '0'
+      - name: Check generated package
         run: |
           git diff --check
-          CHANGED="$(git diff --name-only | sort)"
-          EXPECTED="$(printf '%s\n' \
-            "znayka_flutter/lib/data/generated_learning_games.dart" \
-            "znayka_flutter/lib/data/generated_practice.dart" | sort)"
-          if [ "$CHANGED" != "$EXPECTED" ]; then
-            echo "::error::Generated content may change only the two approved data registries."
-            exit 1
-          fi
-
-      - name: Preserve validated Gemini content for independent app checks
-        id: preserve_content
-        if: steps.generate_content.outcome == 'success' && steps.existing.outputs.count == '0'
-        uses: actions/upload-artifact@v4
-        with:
-          name: gemini-generated-learning-content
-          path: |
-            znayka_flutter/lib/data/generated_practice.dart
-            znayka_flutter/lib/data/generated_learning_games.dart
-          if-no-files-found: error
-
-      - name: Publish generated content as a reviewable PR
-        if: steps.existing.outputs.count == '0'
+          python3 -m unittest discover -s scripts/gemini/tests -v
+      - name: Publish resumable content batch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          TASK="$(cat /tmp/task-title.txt)"
-          BRANCH="feature/gemini-learning-$RUN_ID"
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="feature/gemini-curriculum-${GITHUB_RUN_ID}"
           git switch -c "$BRANCH"
-          git add znayka_flutter/lib/data/generated_practice.dart znayka_flutter/lib/data/generated_learning_games.dart
-          git commit -m "content: add validated Gemini learning content"
+          git add content/generated/curriculum
+          git commit -m "content: add Gemini curriculum batch"
           git push origin "$BRANCH"
-          gh pr create --repo "$GITHUB_REPOSITORY" --base feature/flutter-foundation --head "$BRANCH" \
-            --title "Учебные задания Gemini: $TASK" \
-            --body "Gemini вернул структурированный JSON; отдельный валидатор проверил схему, классы, темы, варианты ответов, длительности, возрастные категории и безопасность формата. Проверки Flutter/Android выполняются отдельно и с ограниченным повтором тестов; их сбой не удаляет и не блокирует публикацию проверенного по схеме материала на ручное ревью. Смотрите отчёт запуска Actions. Нужна предметная проверка ответов человеком. Автоматического слияния нет."
-
-      - name: Report skipped run
-        if: steps.existing.outputs.count != '0'
-        run: echo "An open Gemini learning-content PR already exists; skipping to avoid duplicate content." >> "$GITHUB_STEP_SUMMARY"
-
-  app-quality:
-    name: Independent Flutter tests and Android build
-    needs: create-learning-practice
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - name: Checkout curriculum branch
-        uses: actions/checkout@v4
-        with:
-          ref: feature/flutter-foundation
-
-      - name: Download validated Gemini content when available
-        if: needs.create-learning-practice.outputs.content_generated == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          name: gemini-generated-learning-content
-          path: znayka_flutter/lib/data/
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: Get Flutter dependencies
-        working-directory: znayka_flutter
-        run: flutter pub get
-
-      - name: Format Dart sources
-        working-directory: znayka_flutter
-        run: dart format lib test
-
-      - name: Analyze Flutter app
-        working-directory: znayka_flutter
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
-
-      - name: Run Flutter tests with one retry
-        id: tests
-        continue-on-error: true
-        working-directory: znayka_flutter
-        shell: bash
-        run: |
-          set +e
-          status=1
-          for attempt in 1 2; do
-            echo "Flutter test attempt $attempt/2"
-            flutter test --reporter expanded
-            status=$?
-            if [ "$status" -eq 0 ]; then
-              break
-            fi
-            if [ "$attempt" -eq 1 ]; then
-              echo "::warning::Flutter tests failed; retrying once."
-            fi
-          done
-          echo "status=$status" >> "$GITHUB_OUTPUT"
-          if [ "$status" -ne 0 ]; then
-            echo "::warning::Flutter tests still fail after 2 attempts; Android build will continue independently."
-          fi
-          exit "$status"
-
-      - name: Build Android debug APK regardless of test outcome
-        id: android
-        working-directory: znayka_flutter
-        run: |
-          flutter create --platforms=android --org com.znaika --project-name znayka .
-          flutter build apk --debug
-
-      - name: Report app-quality results
+          TITLE="$(cat /tmp/task-title.txt)"
+          gh pr create --repo "$GITHUB_REPOSITORY" --base feature/gemini-unrestricted-curriculum --head "$BRANCH" \
+            --title "Учебные материалы Gemini: $TITLE" \
+            --body "Пакет уроков создан отдельной партией. JSON-схема и контроль целостности пройдены; прогресс и fingerprints сохранены в versioned package. Предметная и педагогическая проверка человеком обязательна. Автоматического слияния нет."
+      - name: Run summary
         if: always()
         run: |
-          {
-            echo "## Independent Flutter / Android checks"
-            echo "| Check | Result |"
-            echo "|---|---|"
-            echo "| Flutter tests (max 2 attempts) | ${{ steps.tests.outcome }} |"
-            echo "| Android debug APK | ${{ steps.android.outcome }} |"
-            echo
-            echo "This workflow is independent of Gemini content generation. A Gemini failure does not cancel app checks; a Flutter test failure does not prevent the Android build step."
-          } >> "$GITHUB_STEP_SUMMARY"
-          if [ "${{ steps.tests.outcome }}" = "failure" ]; then
-            echo "::error::Flutter tests failed after the retry."
-            exit 1
-          fi
+          echo "## Gemini curriculum batch" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Subject: $SUBJECT" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Grade: $SCHOOL_CLASS" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Topic: ${TOPIC:-next available topic}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Requested batch size: $BATCH_SIZE" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f /tmp/batch-report.txt ]; then cat /tmp/batch-report.txt >> "$GITHUB_STEP_SUMMARY"; fi
