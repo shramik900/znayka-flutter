@@ -586,8 +586,11 @@ class _HomeScreenState extends State<HomeScreen>{
       child:Row(mainAxisSize:MainAxisSize.min,children:[
        Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:compact?20:27),
        const SizedBox(width:7),
-       Text(tight?'Начать': 'Начать обучение',maxLines:1,overflow:TextOverflow.ellipsis,
-        style:TextStyle(color:Colors.white,fontSize:compact?12:17,fontWeight:FontWeight.w900)),
+       Flexible(
+        fit:FlexFit.loose,
+        child:Text(tight?'Начать': 'Начать обучение',maxLines:1,softWrap:false,overflow:TextOverflow.ellipsis,
+         style:TextStyle(color:Colors.white,fontSize:compact?12:17,fontWeight:FontWeight.w900)),
+       ),
        if(!tight)...[
         const SizedBox(width:8),
         Icon(Icons.arrow_forward_rounded,color:Colors.white,size:compact?16:21),
