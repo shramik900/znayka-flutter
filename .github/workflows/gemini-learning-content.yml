@@ -39,7 +39,7 @@ jobs:
     timeout-minutes: 60
     env:
       GEMINI_API_KEY: ${{ secrets.GOOGLE_GEMINI_KEY }}
-      GEMINI_MODEL: gemini-2.5-flash
+      GEMINI_MODEL: gemini-3.5-flash-lite
       SUBJECT: ${{ inputs.subject || 'Математика' }}
       SCHOOL_CLASS: ${{ inputs.grade || '3' }}
       TOPIC: ${{ inputs.topic || '' }}
@@ -56,7 +56,7 @@ jobs:
       - name: Validate run settings and prepare request
         run: |
           case "$GITHUB_REF_NAME" in
-            feature/*) ;;
+            feature/*|fix/gemini-content-validation-safety) ;;
             *) echo "::error::Run curriculum generation only from a feature/* branch, never directly from main."; exit 1 ;;
           esac
           test -n "$GEMINI_API_KEY" || (echo "::error::GOOGLE_GEMINI_KEY is missing"; exit 1)
@@ -67,15 +67,32 @@ jobs:
           set -euo pipefail
           for attempt in 1 2 3; do
             echo "Gemini batch attempt $attempt/3"
-            if curl --fail-with-body --silent --show-error --retry 3 --retry-delay 5 \
+            http_status=$(curl --silent --show-error --retry 2 --retry-delay 5 \
               -X POST "https://generativelanguage.googleapis.com/v1beta/models/$GEMINI_MODEL:generateContent" \
               -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" \
-              --data-binary @/tmp/gemini-request.json -o /tmp/gemini-response.json; then
+              --data-binary @/tmp/gemini-request.json -o /tmp/gemini-response.json -w "%{http_code}")
+            if [[ "$http_status" =~ ^2 ]]; then
               if python3 scripts/gemini/build_learning_content.py; then exit 0; fi
+            else
+              python3 - "$http_status" <<'PY'
+          import json, sys
+          from pathlib import Path
+          status = sys.argv[1]
+          try:
+              body = json.loads(Path("/tmp/gemini-response.json").read_text(encoding="utf-8"))
+              error = body.get("error", {})
+              print(f"Gemini API HTTP {status}: code={error.get('code', 'unknown')} status={error.get('status', 'unknown')} message={error.get('message', 'No error message returned')}")
+          except Exception:
+              print(f"Gemini API HTTP {status}: response body was not valid JSON")
+          PY
+              if [[ "$http_status" =~ ^4 ]]; then
+                echo "::error::Gemini rejected the request (HTTP $http_status); not retrying a permanent client error."
+                exit 1
+              fi
             fi
             sleep 8
           done
-          echo "::error::Batch failed validation after three attempts; saved batches were not modified."
+          echo "::error::Batch failed after three attempts; saved batches were not modified."
           exit 1
       - name: Check generated package
         run: |
