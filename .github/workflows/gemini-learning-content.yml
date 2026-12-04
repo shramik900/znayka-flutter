@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       grade:
-        description: "Класс 1–11"
+        description: "0 — дошкольники (3–6 лет), 1–11 — школьные классы"
         required: true
         type: string
       topic:
