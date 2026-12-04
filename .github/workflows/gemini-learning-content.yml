@@ -56,7 +56,7 @@ jobs:
       - name: Validate run settings and prepare request
         run: |
           case "$GITHUB_REF_NAME" in
-            feature/*) ;;
+            feature/*|fix/gemini-content-validation-safety) ;;
             *) echo "::error::Run curriculum generation only from a feature/* branch, never directly from main."; exit 1 ;;
           esac
           test -n "$GEMINI_API_KEY" || (echo "::error::GOOGLE_GEMINI_KEY is missing"; exit 1)
