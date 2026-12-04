@@ -299,10 +299,16 @@ class _HomeScreenState extends State<HomeScreen>{
   if(exit==true)await SystemNavigator.pop();
  }
  Widget _school()=>LayoutBuilder(builder:(context,c){
-  if(c.maxWidth>=1050){
+  final orientation=MediaQuery.of(context).orientation;
+  // On landscape phones/tablets, use the extra horizontal space instead of
+  // stacking the profile below the lesson catalogue.
+  final showDashboard=c.maxWidth>=760 &&
+   (orientation==Orientation.landscape || c.maxWidth>=1050);
+  if(showDashboard){
+   final dashboardWidth=c.maxWidth<900?250.0:286.0;
    return Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Expanded(child:_schoolMain(c.maxWidth-310)),
-    SizedBox(width:286,child:_rightDashboard()),
+    Expanded(child:_schoolMain(c.maxWidth-dashboardWidth-12)),
+    SizedBox(width:dashboardWidth,child:_rightDashboard()),
    ]);
   }
   return _schoolMain(c.maxWidth);
