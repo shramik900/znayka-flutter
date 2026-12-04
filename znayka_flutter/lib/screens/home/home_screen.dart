@@ -515,7 +515,16 @@ class _HomeScreenState extends State<HomeScreen>{
     child:Stack(children:[
      Positioned.fill(child:CustomPaint(painter:_ZnaykaSkyPainter())),
      Positioned(right:compact?-28:-2,bottom:compact?-12:-20,width:compact?205:width<800?250:330,height:compact?230:width<800?275:330,
-      child:younger?SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.contain):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
+      child:younger
+       ?TweenAnimationBuilder<double>(
+        tween:Tween(begin:0,end:1),duration:const Duration(milliseconds:950),curve:Curves.elasticOut,
+        builder:(context,value,child)=>Transform.translate(
+         offset:Offset(0,-14*(1-value)),
+         child:Transform.scale(scale:.88+.12*value,child:child),
+        ),
+        child:SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.contain),
+       )
+       :const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
      if(younger)Positioned(right:compact?78:width<800?155:205,bottom:compact?13:20,width:compact?76:width<800?94:112,height:compact?116:width<800?142:166,child:const _ZnaykaRobot()),
      Positioned(left:compact?13:22,top:compact?14:20,right:compact?100:width<760?130:190,
       child:Container(
