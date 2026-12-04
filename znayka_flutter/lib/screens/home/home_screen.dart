@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen>{
     final background=BoxDecoration(
      gradient:LinearGradient(
       begin:Alignment.topLeft,end:Alignment.bottomRight,
-      colors:const [Color(0xFF4A9DF8),Color(0xFF82C5FA),Color(0xFFB8E4FF)],
+      colors:const [Color(0xFFF8FCFF),Color(0xFFEAF5FF),Color(0xFFDCEEFF)],
      ),
     );
     return Scaffold(
@@ -351,7 +351,7 @@ class _HomeScreenState extends State<HomeScreen>{
        padding:const EdgeInsets.fromLTRB(10,12,10,11),
        onTap:()=>_open(SubjectScreen(subject:subject,schoolClass:_class)),
        child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
-        Expanded(child:Center(child:Text(_subjectEmoji(subject.title),style:TextStyle(fontSize:width<560?43:54,shadows:const[Shadow(color:Color(0x55304B8A),blurRadius:8,offset:Offset(0,5))])))),
+        Expanded(child:Center(child:Padding(padding:const EdgeInsets.all(5),child:SvgPicture.asset(_subjectIllustration(subject.title),fit:BoxFit.contain)))),
         Container(
          width:double.infinity,
          padding:const EdgeInsets.symmetric(horizontal:6,vertical:7),
@@ -480,7 +480,7 @@ class _HomeScreenState extends State<HomeScreen>{
    constraints:BoxConstraints(minHeight:compact?218:250),
    padding:EdgeInsets.fromLTRB(compact?18:26,compact?20:24,compact?8:18,compact?18:22),
    decoration:BoxDecoration(
-    gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFF167FEA),Color(0xFF405FE0),Color(0xFF7954D9)]),
+    gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFF4FBFF),Color(0xFFDCEFFF),Color(0xFFEAE6FF)]),
     borderRadius:BorderRadius.circular(compact?30:34),
     border:Border.all(color:Colors.white.withOpacity(.72),width:2),
     boxShadow:const[BoxShadow(color:Color(0x55306AC2),blurRadius:24,offset:Offset(0,11))],
@@ -492,10 +492,10 @@ class _HomeScreenState extends State<HomeScreen>{
       Container(
        padding:const EdgeInsets.symmetric(horizontal:12,vertical:8),
        decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x22303A88),blurRadius:9,offset:Offset(0,4))]),
-       child:Text('⭐ $title',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?17:23,fontWeight:FontWeight.w900,color:const Color(0xFF123A80),height:1.1)),
+       child:Text('⭐ $title',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?17:23,fontWeight:FontWeight.w900,color:const Color(0xFF173B70),height:1.1)),
       ),
       const SizedBox(height:10),
-      Text(subtitle,maxLines:3,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?11:14,fontWeight:FontWeight.w800,color:Colors.white,height:1.3)),
+      Text(subtitle,maxLines:3,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?11:14,fontWeight:FontWeight.w800,color:const Color(0xFF547397),height:1.3)),
       const SizedBox(height:14),
       _archiveCta(width),
      ])),
@@ -536,6 +536,18 @@ class _HomeScreenState extends State<HomeScreen>{
    ),
   );
  });
+ String _subjectIllustration(String title){
+  if(title.contains('Математика')||title.contains('Геометрия'))return 'assets/images/subject_math.svg';
+  if(title.contains('Русский')||title.contains('Литература'))return title.contains('Татарская')?'assets/images/subject_literature.svg':'assets/images/subject_russian.svg';
+  if(title.contains('Физика'))return 'assets/images/subject_physics.svg';
+  if(title.contains('Химия'))return 'assets/images/subject_chemistry.svg';
+  if(title.contains('История'))return 'assets/images/subject_history.svg';
+  if(title.contains('Информатика'))return 'assets/images/subject_computer.svg';
+  if(title.contains('Татарский язык'))return 'assets/images/subject_tatar.svg';
+  if(title.contains('Татарская'))return 'assets/images/subject_literature.svg';
+  if(title.contains('Биология'))return 'assets/images/subject_physics.svg';
+  return 'assets/images/subject_math.svg';
+ }
  String _subjectEmoji(String title){
   if(title.contains('Математика')||title.contains('Геометрия'))return '📐';
   if(title.contains('Русский')||title.contains('Литература'))return '📚';
