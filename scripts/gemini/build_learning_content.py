@@ -48,8 +48,8 @@ for n, item in enumerate(lessons, 1):
             fail(f"lesson {n}: {key} must be non-empty text")
     if item["subject"] != ctx["subject"] or item["schoolClass"] != ctx["grade"]:
         fail(f"lesson {n}: subject/grade mismatch")
-    if len(item["explanation"]) < 120 or len(item["rule"]) < 15:
-        fail(f"lesson {n}: explanation/rule too short")
+    if len(item["explanation"]) < (35 if ctx["grade"] == 0 else 120) or len(item["rule"]) < 8:
+        fail(f"lesson {n}: explanation/rule too short for age group")
     if not isinstance(item["examples"], list) or not 2 <= len(item["examples"]) <= 5:
         fail(f"lesson {n}: examples must contain 2..5 items")
     if not isinstance(item["practice"], list) or not 3 <= len(item["practice"]) <= 8:
@@ -58,8 +58,9 @@ for n, item in enumerate(lessons, 1):
         fail(f"lesson {n}: answerKey must match practice count")
     if not isinstance(item["masteryCheck"], list) or not 2 <= len(item["masteryCheck"]) <= 4:
         fail(f"lesson {n}: masteryCheck must contain 2..4 items")
-    if not isinstance(item["estimatedMinutes"], int) or not 5 <= item["estimatedMinutes"] <= 45:
-        fail(f"lesson {n}: estimatedMinutes must be 5..45")
+    duration_min, duration_max = (3, 10) if ctx["grade"] == 0 else (5, 45)
+    if not isinstance(item["estimatedMinutes"], int) or not duration_min <= item["estimatedMinutes"] <= duration_max:
+        fail(f"lesson {n}: estimatedMinutes must be {duration_min}..{duration_max}")
     if not isinstance(item["requiresTeacherReview"], bool):
         fail(f"lesson {n}: requiresTeacherReview must be boolean")
     if ctx["subject"] in ("Татарский язык","Татарская литература") and item["requiresTeacherReview"] is not True:
