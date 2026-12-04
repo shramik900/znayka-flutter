@@ -20,6 +20,12 @@ void main() {
   });
 
   testWidgets('home screen displays school subjects and class selector', (tester) async {
+    // The stars summary is part of the compact phone layout; use a phone viewport
+    // so this assertion tests the intended responsive variant.
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(const ZnaykaApp());
 
     expect(find.text('Знайка'), findsOneWidget);
@@ -29,7 +35,7 @@ void main() {
     expect(find.byType(DropdownButton<int>), findsOneWidget);
     expect(find.text('Накоплено звёзд'), findsOneWidget);
     expect(find.byKey(const ValueKey('home-olympiad-banner')), findsOneWidget);
-    expect(find.text('Олимпиады и соревнования'), findsOneWidget);
+    expect(find.text('Олимпиады и соревнования'), findsNWidgets(2));
     expect(find.text('Твой рейтинг'), findsNothing);
   });
 
