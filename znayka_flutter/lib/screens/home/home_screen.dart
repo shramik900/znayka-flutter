@@ -304,6 +304,7 @@ class _HomeScreenState extends State<HomeScreen>{
      ],
     )),
    ])),
+  ),
  );
  Widget _drawerSection(String title)=>Padding(
   padding:const EdgeInsets.fromLTRB(9,8,8,7),
