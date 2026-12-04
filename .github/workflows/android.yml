@@ -67,7 +67,7 @@ jobs:
           cache: true
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.znaika --project-name znayka .
-      - name: Set minimum Android version to 12
+      - name: Set minimum Android version to 10
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -77,11 +77,21 @@ jobs:
           if gradle_file is None:
               raise SystemExit('Android app Gradle file was not generated')
           source = gradle_file.read_text()
-          updated, count = re.subn(r'(minSdk\s*=\s*)flutter\.minSdkVersion', r'\g<1>29', source)
-          if count != 1:
-              raise SystemExit(f'Expected one Flutter minSdk setting, found {count}')
+          patterns = (
+              (r'(minSdk\s*=\s*)flutter\.minSdkVersion', r'\g<1>29'),
+              (r'(minSdkVersion\s+)flutter\.minSdkVersion', r'\g<1>29'),
+          )
+          updated = source
+          total = 0
+          for pattern, replacement in patterns:
+              updated, count = re.subn(pattern, replacement, updated)
+              total += count
+          if total != 1:
+              raise SystemExit(f'Expected exactly one Flutter minSdk setting, found {total}')
           gradle_file.write_text(updated)
-          print(f'Minimum Android API set to 31 in {gradle_file}')
+          print(f'Minimum Android API set to 29 (Android 10) in {gradle_file}')
+          if not re.search(r'(?:minSdk\s*=\s*|minSdkVersion\s+)29\b', updated):
+              raise SystemExit('Failed to verify minSdk 29')
           PY
       - name: Install dependencies
         run: flutter pub get
