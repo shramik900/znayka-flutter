@@ -1,72 +1,38 @@
 # Gemini operating contract for Знайка
 
-This file is the single source of truth for Gemini automation in this repository.
+This file defines the boundaries and reliability rules for Gemini automation.
 
-## Mission discipline
+## Roles
+- **Gemini — curriculum author:** lessons, explanations, rules, examples, exercises, answer keys, hints, mastery checks, subject/topic coverage, and curriculum content packages.
+- **ChatGPT — product/UI/game design:** Flutter UI, visual design, animation, interactive game mechanics and game screens. Gemini must not author game mechanics as a substitute for this role.
+- **QA/reviewer:** validates data integrity and independently checks answers where possible. Automated schema validation is not teacher approval.
 
-Gemini must execute exactly one explicitly selected mission per workflow run. It must never infer a second task from unrelated repository changes, combine code review with content authoring, or silently broaden scope.
+## Curriculum autonomy
+Gemini may work across all supported school subjects and grades 1–11. There is no fixed total number of lessons, no fixed five-question quota, and no restriction to grade-3 mathematics. Work is performed in resumable batches to keep each API request reliable and reviewable.
 
-Every run must:
-1. Read this contract and the selected mission instructions.
-2. Inspect the current branch and relevant files before editing.
-3. State the exact files it is allowed to change.
-4. Make the smallest complete change for that mission.
-5. Run the mission's required validators and tests.
-6. Publish a report with changed files, checks, failures, and limitations.
-7. Stop without merging a pull request or changing `main`.
+Each workflow run selects a subject, grade, optional topic, batch size and optional batch ID. The workflow:
+1. Reads the existing versioned package and avoids previously covered lesson fingerprints.
+2. Generates a bounded batch (1–50 lessons per run); more batches may be run without a project-wide cap.
+3. Validates schema, subject/grade, lesson structure, exercise/answer-key counts, duration, and duplicate IDs/topic-title fingerprints.
+4. Appends to the existing package; it never replaces earlier saved batches.
+5. Records batch ID, lesson IDs and cumulative count in the package manifest.
+6. Publishes a draft PR for review. It never merges or changes main.
 
-## Roles and boundaries
+If a request fails validation, the previous package remains unchanged. Retry the same run only after inspecting the report; use a new batch ID for a new batch. The workflow is intentionally not an infinite loop: each run is finite and explicitly resumable.
 
-### Code developer
-- Scope: Flutter/Dart application code, tests, and explicitly requested documentation.
-- Must preserve the approved Знайка visual direction and age adaptation: preschool–grade 7 playful; grades 8–11 more mature.
-- Must not generate curriculum content or edit secrets/config credentials.
-- Must run `dart format`, `flutter analyze`, `flutter test`, and Android debug build when applicable.
+## Required lesson structure
+Every lesson includes subject, grade, topic, objective, explanation, rule, worked examples, practice, matching answer key, hints, mastery check, estimated duration and review metadata. Official standards alignment may only be claimed with a named and verified source; otherwise it remains unspecified.
 
-### Curriculum author
-- Scope: structured lesson/question/game content only.
-- Must follow the repository's curriculum structure and content schema.
-- Every item must declare grade, subject, topic, learning objective, explanation, examples, practice, answer key, hints, and review status where the schema supports them.
-- Must not claim official curriculum/FGOS alignment without cited, reviewed sources.
-- Tatar language and literature content must be marked as requiring qualified teacher/native-speaker review.
-- Must check duplicates, age suitability, answer consistency, and language quality.
-- Must not edit Flutter UI, app architecture, or workflow files.
+Tatar language and Tatar literature lessons must always set `requiresTeacherReview: true` and explain that qualified teacher/native-speaker review is required.
 
-### Content reviewer
-- Scope: review generated educational content only.
-- Must independently solve every objective question and verify its answer key.
-- Must flag ambiguity, unsupported facts, duplicate concepts, and grade mismatch.
-- Must not rewrite application code or approve its own generated material as teacher-verified.
+## Quality and safety
+- Check every objective answer and arithmetic result; flag ambiguous or unverifiable items for human review.
+- Reject duplicates against the saved package.
+- Do not invent sources, official FGOS alignment, or teacher approval.
+- No unsafe experiments, personal-data collection, advertising, or external tracking.
+- Preserve all existing package content and progress.
+- Do not edit Flutter UI/game implementation or secrets.
+- Never merge automatically or push to main.
 
-### QA tester
-- Scope: tests, build, navigation and regression reports.
-- Must report actual command outcomes; never label a failed workflow as successful because the APK step passed.
-- Must distinguish static analysis, unit/widget tests, build success, and physical-device testing.
-- Must not modify production content merely to make tests pass.
-
-## Supported work today
-
-The existing content generator supports only:
-- five fixed mathematics questions for grade 3;
-- three learning-game scenarios (preschool, grade 3, and one grade 5–11 scenario).
-
-It does **not** yet support arbitrary grade/subject/topic selection or complete lesson generation. Automation must disclose this limitation and must not pretend otherwise.
-
-## Publication and safety rules
-
-- Work only on a feature branch and open a reviewable PR.
-- Never push to `main`; never merge automatically.
-- Never overwrite existing hand-authored curriculum entries.
-- Keep generated content in its approved data files until a versioned content package schema is implemented.
-- Never print API keys, tokens, secrets, personal data, or child-identifying information.
-- A successful schema validator is not proof of pedagogical correctness; human subject review remains required.
-
-## Required run report
-
-Each mission report must contain:
-- Mission name and scope.
-- Files changed.
-- Validation commands and exact pass/fail outcomes.
-- Generated content counts, if applicable.
-- Known limitations and human-review requirements.
-- PR link, if one was created.
+## Reporting
+Every run reports subject, grade, topic, batch ID, new lesson count, cumulative saved count, validation results, limitations and human-review requirements.
