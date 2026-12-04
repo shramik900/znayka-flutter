@@ -582,6 +582,35 @@ class _HomeScreenState extends State<HomeScreen>{
 class _ZnaykaSkyPainter extends CustomPainter {
  @override
  void paint(Canvas canvas,Size size){
+  // Floating islands and a distant fairytale castle echo the approved Znayka world.
+  final islandTop=Paint()..color=const Color(0xFF83DDAA);
+  final islandSide=Paint()..shader=const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFF65A9E8),Color(0xFF4569B9)]).createShader(Rect.fromLTWH(0,0,size.width,size.height));
+  void island(double x,double y,double w,double h){
+   final top=Path()..moveTo(x-w*.5,y)..quadraticBezierTo(x,y-h*.34,x+w*.5,y)..lineTo(x+w*.31,y+h*.18)..lineTo(x,y+h)..lineTo(x-w*.31,y+h*.18)..close();
+   canvas.drawPath(top,islandSide);
+   canvas.drawOval(Rect.fromCenter(center:Offset(x,y),width:w,height:h*.35),islandTop);
+   canvas.drawCircle(Offset(x-w*.22,y-h*.04),h*.07,Paint()..color=const Color(0xFFFFE08A));
+  }
+  island(size.width*.17,size.height*.60,size.width*.20,size.height*.20);
+  island(size.width*.83,size.height*.64,size.width*.17,size.height*.18);
+  final castle=Paint()..color=const Color(0x99FFF0D5);
+  final castleEdge=Paint()..color=const Color(0x88FFFFFF)..style=PaintingStyle.stroke..strokeWidth=1.4;
+  final cx=size.width*.69, cy=size.height*.36;
+  canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(cx-size.width*.085,cy-size.height*.19,size.width*.17,size.height*.22),const Radius.circular(5)),castle);
+  for(var i=0;i<3;i++){
+   final tx=cx-size.width*.075+i*size.width*.055;
+   canvas.drawRect(Rect.fromLTWH(tx,cy-size.height*(.30+(i==1?.10:0)),size.width*.035,size.height*(.31+(i==1?.10:0))),castle);
+   final roof=Path()..moveTo(tx-size.width*.008,cy-size.height*(.30+(i==1?.10:0)))..lineTo(tx+size.width*.0175,cy-size.height*(.39+(i==1?.10:0)))..lineTo(tx+size.width*.043,cy-size.height*(.30+(i==1?.10:0)))..close();
+   canvas.drawPath(roof,Paint()..color=const Color(0xFFFFD78B));
+  }
+  canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(cx-size.width*.012,cy-size.height*.10,size.width*.024,size.height*.13),const Radius.circular(12)),Paint()..color=const Color(0xFF7A91D8));
+  canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(cx-size.width*.085,cy-size.height*.19,size.width*.17,size.height*.22),const Radius.circular(5)),castleEdge);
+  final cloud=Paint()..color=const Color(0x55FFFFFF);
+  for(final p in <Offset>[Offset(size.width*.12,size.height*.83),Offset(size.width*.43,size.height*.90),Offset(size.width*.88,size.height*.86)]){
+   canvas.drawCircle(p, size.width*.045, cloud);
+   canvas.drawCircle(p+Offset(size.width*.035,-size.width*.012),size.width*.052,cloud);
+   canvas.drawCircle(p+Offset(size.width*.075,0),size.width*.04,cloud);
+  }
   final glow=Paint()..shader=const RadialGradient(colors:[Color(0x66FFFFFF),Color(0x00FFFFFF)]).createShader(Rect.fromCircle(center:Offset(size.width*.78,size.height*.22),radius:size.width*.34));
   canvas.drawCircle(Offset(size.width*.78,size.height*.22),size.width*.34,glow);
   final star=Paint()..color=const Color(0xCCFFFFFF);
