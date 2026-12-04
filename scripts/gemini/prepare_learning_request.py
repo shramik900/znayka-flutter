@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Prepare one resumable Gemini lesson batch from workflow inputs."""
+import hashlib
 import json
 import os
 import re
@@ -26,7 +27,9 @@ if len(subject) > 100 or len(topic) > 200 or len(batch_id) > 100:
     raise SystemExit("subject, topic or batch_id is too long")
 
 slug = re.sub(r"[^a-z0-9]+", "-", subject.lower()).strip("-") or "subject"
-package = Path("content/generated/curriculum") / f"{slug}-grade-{grade}.json"
+subject_key = hashlib.sha256(subject.encode("utf-8")).hexdigest()[:10]
+package_root = Path(os.environ.get("CURRICULUM_OUTPUT_DIR", "content/generated/curriculum"))
+package = package_root / f"{slug}-{subject_key}-grade-{grade}.json"
 existing = json.loads(package.read_text(encoding="utf-8")) if package.exists() else {"subject": subject, "grade": grade, "lessons": [], "batches": []}
 if existing.get("subject") != subject or existing.get("grade") != grade:
     raise SystemExit("Existing package identity mismatch")
@@ -72,6 +75,6 @@ request = {
  "generationConfig":{"temperature":0.2,"maxOutputTokens":30000,"responseMimeType":"application/json",
   "responseSchema":{"type":"OBJECT","properties":{"lessons":{"type":"ARRAY","items":lesson}},"required":["lessons"]}}
 }
-Path("/tmp/gemini-request.json").write_text(json.dumps(request,ensure_ascii=False),encoding="utf-8")
-Path("/tmp/batch-context.json").write_text(json.dumps({"subject":subject,"grade":grade,"topic":topic,"batch_size":batch_size,"batch_id":batch_id,"package":str(package)},ensure_ascii=False),encoding="utf-8")
+Path(os.environ.get("GEMINI_REQUEST_PATH", "/tmp/gemini-request.json")).write_text(json.dumps(request,ensure_ascii=False),encoding="utf-8")
+Path(os.environ.get("BATCH_CONTEXT_PATH", "/tmp/batch-context.json")).write_text(json.dumps({"subject":subject,"grade":grade,"topic":topic,"batch_size":batch_size,"batch_id":batch_id,"package":str(package)},ensure_ascii=False),encoding="utf-8")
 print(f"Prepared {batch_size} lesson(s): {subject}, grade {grade}; existing lessons: {len(existing.get('lessons', []))}")
