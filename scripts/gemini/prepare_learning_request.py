@@ -18,8 +18,8 @@ try:
     batch_size = int(size_raw)
 except ValueError as exc:
     raise SystemExit("grade and batch_size must be integers") from exc
-if not 1 <= grade <= 11:
-    raise SystemExit("grade must be 1..11")
+if not 0 <= grade <= 11:
+    raise SystemExit("grade must be 0 (preschool) or 1..11")
 if not 1 <= batch_size <= 50:
     raise SystemExit("batch_size must be 1..50 per run; run as many batches as needed")
 if len(subject) > 100 or len(topic) > 200 or len(batch_id) > 100:
@@ -33,17 +33,19 @@ if existing.get("subject") != subject or existing.get("grade") != grade:
 
 used_topics = [item.get("topic", "") for item in existing.get("lessons", [])]
 used_titles = [item.get("title", "") for item in existing.get("lessons", [])]
-instructions = f"""Ты — автор школьной учебной программы приложения «Знайка».
-Создай ровно {batch_size} НОВЫХ полноценных уроков для предмета «{subject}», {grade} класс.
+stage = "дошкольники (примерно 3–6 лет, подготовка к школе)" if grade == 0 else f"{grade} класс"
+instructions = f"""Ты — автор учебной программы приложения «Знайка».
+Создай ровно {batch_size} НОВЫХ полноценных занятий для направления «{subject}», возрастная группа: {stage}.
 Направление/тема запроса: «{topic or 'выбери следующие ещё не покрытые темы из учебной программы'}».
 Не повторяй существующие темы и названия: {json.dumps(list(zip(used_topics, used_titles)), ensure_ascii=False)}.
 Каждый урок должен иметь: id (уникальная строка), title, subject, schoolClass, topic,
-learningObjective, explanation (связный учебный текст), rule (правило/ключевая идея),
-examples (2–5 примеров с разбором), practice (3–8 упражнений),
+learningObjective, explanation (для дошкольников — короткое простое объяснение с обращением к ребёнку), rule (ключевая идея),
+examples (2–5 наглядных примеров), practice (3–8 коротких упражнений),
 answerKey (ответы ко всем упражнениям), hints (подсказки),
-masteryCheck (2–4 контрольных задания с ответами), estimatedMinutes (5–45),
+masteryCheck (2–4 задания с ответами), estimatedMinutes (для дошкольников 3–10 минут, для школы 5–45),
 sourceAlignment (укажи конкретную программу/источник только если уверен; иначе null),
 requiresTeacherReview (boolean), reviewReason (строка или null).
+Для grade=0 используй дошкольный формат без школьной терминологии, короткие игровые по форме (но не программные игровые механики) задания, крупные понятные шаги, задания на речь, счёт, цвета, формы, логику, память, внимание, моторику и окружающий мир. Не требуй чтения, письма или абстрактных вычислений, если это не соответствует возрасту. Учитывай возраст 3–6 лет.
 Уроки должны соответствовать возрасту и предмету. Не выдумывай официальное соответствие ФГОС.
 Для татарского языка и татарской литературы всегда requiresTeacherReview=true и reviewReason
 объясняет необходимость проверки учителем-носителем. Не создавай игры и игровые механики.
