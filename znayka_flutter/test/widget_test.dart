@@ -9,7 +9,10 @@ import 'package:znayka/data/lesson_materials.dart';
 Future<void> openDrawerSection(WidgetTester tester, String title) async {
   await tester.tap(find.byTooltip('Open navigation menu'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text(title).last);
+  final item = find.text(title).last;
+  await tester.ensureVisible(item);
+  await tester.pumpAndSettle();
+  await tester.tap(item);
   await tester.pumpAndSettle();
 }
 
@@ -568,8 +571,6 @@ void main() {
   
   testWidgets('preschool section is accessible and contains age-based learning games', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await tester.tap(find.byTooltip('Open navigation menu'));
-    await tester.pumpAndSettle();
     await openDrawerSection(tester, 'Дошкольникам');
     await tester.pumpAndSettle();
 
@@ -650,10 +651,7 @@ void main() {
 
   testWidgets('preschool offers a no-reading picture mode', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await tester.tap(find.byTooltip('Open navigation menu'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Дошкольникам'));
-    await tester.pumpAndSettle();
+    await openDrawerSection(tester, 'Дошкольникам');
 
     expect(find.text('2–3 года'), findsOneWidget);
     expect(find.text('Я пока не читаю'), findsOneWidget);
