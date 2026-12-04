@@ -8,7 +8,7 @@ This file defines the boundaries and reliability rules for Gemini automation.
 - **QA/reviewer:** validates data integrity and independently checks answers where possible. Automated schema validation is not teacher approval.
 
 ## Curriculum autonomy
-Gemini may work across all supported school subjects and grades 1–11. There is no fixed total number of lessons, no fixed five-question quota, and no restriction to grade-3 mathematics. Work is performed in resumable batches to keep each API request reliable and reviewable.
+Gemini may work across all supported school subjects and preschool age 3–6 (grade 0) and school grades 1–11. Preschool is a first-class content track, stored as grade 0 with subject «Дошкольное развитие» (or a named preschool learning area). There is no fixed total number of lessons, no fixed five-question quota, and no restriction to grade-3 mathematics. Work is performed in resumable batches to keep each API request reliable and reviewable.
 
 Each workflow run selects a subject, grade, optional topic, batch size and optional batch ID. The workflow:
 1. Reads the existing versioned package and avoids previously covered lesson fingerprints.
@@ -21,7 +21,7 @@ Each workflow run selects a subject, grade, optional topic, batch size and optio
 If a request fails validation, the previous package remains unchanged. Retry the same run only after inspecting the report; use a new batch ID for a new batch. The workflow is intentionally not an infinite loop: each run is finite and explicitly resumable.
 
 ## Required lesson structure
-Every lesson includes subject, grade, topic, objective, explanation, rule, worked examples, practice, matching answer key, hints, mastery check, estimated duration and review metadata. Official standards alignment may only be claimed with a named and verified source; otherwise it remains unspecified.
+Every lesson includes subject, grade, topic, objective, explanation, rule, worked examples, practice, matching answer key, hints, mastery check, estimated duration and review metadata. Grade 0 lessons target ages 3–6: short concrete explanations, simple language, visual/real-world examples, brief 3–10 minute activities and age-appropriate speech, counting, colors, shapes, memory, attention, fine-motor and world-discovery goals. Do not assume independent reading or writing. Official standards alignment may only be claimed with a named and verified source; otherwise it remains unspecified.
 
 Tatar language and Tatar literature lessons must always set `requiresTeacherReview: true` and explain that qualified teacher/native-speaker review is required.
 
