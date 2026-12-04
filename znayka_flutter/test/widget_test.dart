@@ -104,7 +104,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('РОЦ Республики Татарстан'),
       300,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.ancestor(of: openExercises, matching: find.byType(Scrollable)).first,
     );
     await tester.tap(find.text('РОЦ Республики Татарстан'));
     await tester.pumpAndSettle();
@@ -207,7 +207,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Словесный Паркур'),
       260,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.ancestor(of: openExercises, matching: find.byType(Scrollable)).first,
     );
     await tester.ensureVisible(find.text('Словесный Паркур'));
     await tester.pumpAndSettle();
@@ -278,7 +278,7 @@ void main() {
     await tester.scrollUntilVisible(
       historyChip,
       240,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.ancestor(of: openExercises, matching: find.byType(Scrollable)).first,
     );
     await tester.pumpAndSettle();
     await tester.tap(historyChip);
@@ -326,8 +326,10 @@ void main() {
     await tester.scrollUntilVisible(
       openExercises,
       300,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.ancestor(of: openExercises, matching: find.byType(Scrollable)).first,
     );
+    await tester.ensureVisible(openExercises);
+    await tester.pumpAndSettle();
     await tester.tap(openExercises);
     await tester.pumpAndSettle();
 
@@ -376,8 +378,10 @@ void main() {
     await tester.scrollUntilVisible(
       openExercises,
       300,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.ancestor(of: openExercises, matching: find.byType(Scrollable)).first,
     );
+    await tester.ensureVisible(openExercises);
+    await tester.pumpAndSettle();
     await tester.tap(openExercises);
     await tester.pumpAndSettle();
 
@@ -400,8 +404,10 @@ void main() {
     await tester.scrollUntilVisible(
       openExercises,
       300,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.ancestor(of: openExercises, matching: find.byType(Scrollable)).first,
     );
+    await tester.ensureVisible(openExercises);
+    await tester.pumpAndSettle();
     await tester.tap(openExercises);
     await tester.pumpAndSettle();
 
@@ -516,14 +522,14 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Биология'),
       240,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.ancestor(of: openExercises, matching: find.byType(Scrollable)).first,
     );
     await tester.tap(find.text('Биология'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Пищевые цепи и связи в экосистеме'),
       240,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.ancestor(of: openExercises, matching: find.byType(Scrollable)).first,
     );
     await tester.tap(find.text('Пищевые цепи и связи в экосистеме'));
     await tester.pumpAndSettle();
@@ -532,7 +538,7 @@ void main() {
     await tester.scrollUntilVisible(
       practice,
       240,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.ancestor(of: openExercises, matching: find.byType(Scrollable)).first,
     );
     expect(practice, findsOneWidget);
     final check = find.byKey(const ValueKey('food-chain-check'));
@@ -573,7 +579,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Татарский язык'),
       240,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.ancestor(of: openExercises, matching: find.byType(Scrollable)).first,
     );
     expect(find.text('Татарский язык'), findsOneWidget);
 
@@ -581,7 +587,7 @@ void main() {
     await tester.scrollUntilVisible(
       letters,
       240,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.ancestor(of: openExercises, matching: find.byType(Scrollable)).first,
     );
     await tester.ensureVisible(letters);
     await tester.pumpAndSettle();
@@ -596,7 +602,7 @@ void main() {
     await tester.ensureVisible(checkAnswer);
     await tester.tap(checkAnswer);
     await tester.pumpAndSettle();
-    expect(find.textContaining('Молодец! Верно!'), findsOneWidget);
+    expect(find.textContaining('Ура! Правильно!'), findsOneWidget);
     final nextQuestion = find.text('Следующее задание');
     await tester.ensureVisible(nextQuestion);
     await tester.tap(nextQuestion);
@@ -605,7 +611,7 @@ void main() {
     await tester.ensureVisible(secondAnswer);
     await tester.tap(secondAnswer);
     await tester.pumpAndSettle();
-    final secondCheck = find.text('Проверить');
+    final secondCheck = find.text('Проверить ответ');
     await tester.ensureVisible(secondCheck);
     await tester.tap(secondCheck);
     await tester.pumpAndSettle();
