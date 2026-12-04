@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feature/gemini-unrestricted-curriculum
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -90,7 +90,7 @@ jobs:
             exit 0
           fi
           git commit -m "content: add Gemini curriculum batch"
-          git push origin HEAD:feature/gemini-unrestricted-curriculum
+          git push origin "HEAD:${GITHUB_REF_NAME}"
       - name: Run summary
         if: always()
         run: |
