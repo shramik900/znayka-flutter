@@ -36,10 +36,10 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
    const SizedBox(height:5),
    Text('Порядковый номер ${t['number']} • ${t['hint']}',style:const TextStyle(color:Colors.blueGrey,fontWeight:FontWeight.w700),textAlign:TextAlign.center),
    const SizedBox(height:14),
-   Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[
-    _particle('＋','Протон','p',const Color(0xFFE95B68)),
-    _particle('●','Нейтрон','n',const Color(0xFF68758B)),
-    _particle('−','Электрон','e',const Color(0xFF348FE5)),
+   Row(children:[
+    Expanded(child:_particle('＋','Протон','p',const Color(0xFFE95B68))),
+    Expanded(child:_particle('●','Нейтрон','n',const Color(0xFF68758B))),
+    Expanded(child:_particle('−','Электрон','e',const Color(0xFF348FE5))),
    ]),
    const SizedBox(height:12),
    SizedBox(height:270,child:Container(width:double.infinity,padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:Colors.white.withOpacity(.8),borderRadius:BorderRadius.circular(24),border:Border.all(color:Colors.white,width:2)),child:Column(children:[
@@ -52,10 +52,10 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
      for(var i=0;i<electrons.clamp(0,8);i++)Transform.rotate(angle:(i*2*3.14159/8),child:Transform.translate(offset:const Offset(0,-95),child:Container(width:17,height:17,decoration:const BoxDecoration(color:Color(0xFF348FE5),shape:BoxShape.circle,boxShadow:[BoxShadow(color:Color(0x55348FE5),blurRadius:7)])))),
      DragTarget<String>(onWillAcceptWithDetails:(d)=>d.data=='e',onAcceptWithDetails:(d){setState(()=>electrons++);},builder:(ctx,candidates,rejected)=>const SizedBox(width:190,height:190)),
     ])))),
-    Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[
-     _dropCounter('Ядро: протоны',protons,Color(0xFFE95B68), (v)=>setState(()=>protons=v)),
-     _dropCounter('Ядро: нейтроны',neutrons,Color(0xFF68758B), (v)=>setState(()=>neutrons=v)),
-     _dropCounter('Оболочка: e⁻',electrons,Color(0xFF348FE5), (v)=>setState(()=>electrons=v)),
+    Row(children:[
+     Expanded(child:_dropCounter('Ядро: протоны',protons,Color(0xFFE95B68), (v)=>setState(()=>protons=v))),
+     Expanded(child:_dropCounter('Ядро: нейтроны',neutrons,Color(0xFF68758B), (v)=>setState(()=>neutrons=v))),
+     Expanded(child:_dropCounter('Оболочка: e⁻',electrons,Color(0xFF348FE5), (v)=>setState(()=>electrons=v))),
     ]),
    ]))),
    const SizedBox(height:12),
