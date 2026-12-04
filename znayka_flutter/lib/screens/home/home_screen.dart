@@ -239,6 +239,7 @@ class _HomeScreenState extends State<HomeScreen>{
       _drawerItem('Олимпиады','🏆',1),
       _drawerItem('Экзамены','📝',1),
       _drawerItem('Игры','🎮',2),
+      _drawerItem('Дошкольникам','🧸',0,onTap:(){Navigator.pop(context);_open(const PreschoolScreen());}),
       _drawerItem('Мир открытий','🌍',5),
       _drawerItem('Настройки','⚙️',4),
       _drawerItem('Помощь','🛟',4),
