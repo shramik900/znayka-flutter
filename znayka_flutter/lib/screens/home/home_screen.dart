@@ -76,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen>{
    border:Border.all(color:Colors.white,width:2),
    boxShadow:const[BoxShadow(color:Color(0x18345D91),blurRadius:22,offset:Offset(0,8))],
   ),
-  child:Column(children:[
+  child:SingleChildScrollView(child:Column(children:[
    Container(
     padding:const EdgeInsets.symmetric(vertical:14),
     decoration:BoxDecoration(
@@ -118,7 +118,7 @@ class _HomeScreenState extends State<HomeScreen>{
      Expanded(child:Text('Каждый день — новое открытие!',style:TextStyle(color:Colors.white,fontSize:11,fontWeight:FontWeight.w900))),
     ]),
    ),
-  ]),
+  ])),
  );
  Widget _desktopClassSelector()=>Material(
   color:const Color(0xFFEAF4FF),
