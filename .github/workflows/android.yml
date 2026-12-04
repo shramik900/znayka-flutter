@@ -77,7 +77,7 @@ jobs:
           if gradle_file is None:
               raise SystemExit('Android app Gradle file was not generated')
           source = gradle_file.read_text()
-          updated, count = re.subn(r'(minSdk\\s*=\\s*)flutter\\.minSdkVersion', r'\\g<1>31', source)
+          updated, count = re.subn(r'(minSdk\s*=\s*)flutter\.minSdkVersion', r'\g<1>31', source)
           if count != 1:
               raise SystemExit(f'Expected one Flutter minSdk setting, found {count}')
           gradle_file.write_text(updated)
