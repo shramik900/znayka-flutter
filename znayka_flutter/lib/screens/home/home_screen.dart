@@ -315,8 +315,6 @@ class _HomeScreenState extends State<HomeScreen>{
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     _hero(width),
-    const SizedBox(height:12),
-    const SizedBox(height:12),
     const SizedBox(height:22),
     Row(children:[
      const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -536,8 +534,28 @@ class _HomeScreenState extends State<HomeScreen>{
       Text(subtitle,maxLines:3,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?11:14,fontWeight:FontWeight.w800,color:const Color(0xFF547397),height:1.3)),
       const SizedBox(height:14),
       _archiveCta(width),
+      if(!compact)...[
+       const SizedBox(height:12),
+       _heroStats(),
+      ],
      ])),
-     SizedBox(width:compact?126:width<800?190:250,height:compact?166:width<800?205:235,child:SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.contain)),
+     SizedBox(
+      width:compact?126:width<800?190:250,
+      height:compact?166:width<800?205:235,
+      child:Stack(alignment:Alignment.center,children:[
+       Container(
+        width:compact?112:width<800?166:210,
+        height:compact?112:width<800?166:210,
+        decoration:BoxDecoration(
+         shape:BoxShape.circle,
+         gradient:const RadialGradient(colors:[Color(0xBFFFFFFF),Color(0x33FFFFFF)]),
+         border:Border.all(color:Colors.white.withOpacity(.55),width:2),
+         boxShadow:const[BoxShadow(color:Color(0x223C75B5),blurRadius:18,offset:Offset(0,8))],
+        ),
+       ),
+       SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.contain),
+      ]),
+     ),
     ]),
    ]),
   );
