@@ -683,6 +683,25 @@ void main() {
   });
 
 
+
+  testWidgets('home hero CTA fits a narrow phone viewport', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Начать'), findsOneWidget);
+    expect(
+      tester.takeException(),
+      isNull,
+      reason: 'Кнопка главного экрана не должна переполнять узкий экран телефона',
+    );
+  });
+
+
   testWidgets('home layout stays valid on phone and tablet in both orientations', (tester) async {
     const viewports = <Size>[
       Size(390, 844), // phone portrait
