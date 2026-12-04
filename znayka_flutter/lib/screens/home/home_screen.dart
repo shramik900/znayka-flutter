@@ -339,7 +339,7 @@ class _HomeScreenState extends State<HomeScreen>{
         Container(
          width:58,height:58,
          decoration:BoxDecoration(color:Colors.white.withOpacity(.96),shape:BoxShape.circle,boxShadow:const[BoxShadow(color:Color(0x44000000),blurRadius:7,offset:Offset(0,3))]),
-         child:Icon(subject.icon,color:subject.color,size:30),
+         child:Text(_subjectEmoji(subject.title),style:const TextStyle(fontSize:38)),
         ),
         const SizedBox(height:9),
         Text(subject.title,maxLines:2,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:14,height:1.08)),
@@ -351,6 +351,8 @@ class _HomeScreenState extends State<HomeScreen>{
     _olympiadBanner(),
     const SizedBox(height:13),
     _featureCards(),
+    const SizedBox(height:13),
+    _catCompanion(),
     if(compact)...[const SizedBox(height:13),_progressCard()],
    ]),
   );
@@ -493,21 +495,30 @@ class _HomeScreenState extends State<HomeScreen>{
   final title=younger?'Привет, Знайка!':_class<=9?'Твоя территория знаний':'Персональный учебный центр';
   final subtitle=younger?'Сегодня отличный день для новых открытий! 🚀':_class<=9?'Исследуй темы, тренируйся и достигай целей':'Планируй подготовку и отслеживай результат';
   return Container(
-   constraints:BoxConstraints(minHeight:compact?142:166),
-   padding:EdgeInsets.fromLTRB(compact?16:22,compact?17:21,compact?8:16,compact?17:21),
+   constraints:BoxConstraints(minHeight:compact?218:250),
+   padding:EdgeInsets.fromLTRB(compact?18:26,compact?20:24,compact?8:18,compact?18:22),
    decoration:BoxDecoration(
-    color:Colors.white.withOpacity(.96),
-    borderRadius:BorderRadius.circular(27),
-    border:Border.all(color:Colors.white,width:2),
-    boxShadow:const[BoxShadow(color:Color(0x33306AC2),blurRadius:17,offset:Offset(0,7))],
+    gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFF167FEA),Color(0xFF405FE0),Color(0xFF7954D9)]),
+    borderRadius:BorderRadius.circular(compact?30:34),
+    border:Border.all(color:Colors.white.withOpacity(.72),width:2),
+    boxShadow:const[BoxShadow(color:Color(0x55306AC2),blurRadius:24,offset:Offset(0,11))],
    ),
-   child:Row(children:[
-    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.center,children:[
-     Text('⭐ $title',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?19:24,fontWeight:FontWeight.w900,color:const Color(0xFF1A2B5C),height:1.1)),
-     const SizedBox(height:7),
-     Text(subtitle,maxLines:3,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?11:13,fontWeight:FontWeight.w700,color:const Color(0xFF49658A),height:1.3)),
-    ])),
-    SizedBox(width:compact?116:170,height:compact?116:150,child:SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.contain)),
+   child:Stack(children:[
+    Positioned.fill(child:CustomPaint(painter:_HeroSparklePainter())),
+    Row(crossAxisAlignment:CrossAxisAlignment.center,children:[
+     Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.center,children:[
+      Container(
+       padding:const EdgeInsets.symmetric(horizontal:12,vertical:8),
+       decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x22303A88),blurRadius:9,offset:Offset(0,4))]),
+       child:Text('⭐ $title',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?17:23,fontWeight:FontWeight.w900,color:const Color(0xFF123A80),height:1.1)),
+      ),
+      const SizedBox(height:10),
+      Text(subtitle,maxLines:3,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?11:14,fontWeight:FontWeight.w800,color:Colors.white,height:1.3)),
+      const SizedBox(height:14),
+      _archiveCta(width),
+     ])),
+     SizedBox(width:compact?126:width<800?190:250,height:compact?166:width<800?205:235,child:SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.contain)),
+    ]),
    ]),
   );
  }
@@ -533,6 +544,45 @@ class _HomeScreenState extends State<HomeScreen>{
      ]),
     ),
    ),
+  ),
+ );
+ String _subjectEmoji(String title){
+  if(title.contains('Математика')||title.contains('Геометрия'))return '📐';
+  if(title.contains('Русский')||title.contains('Литература'))return '📚';
+  if(title.contains('Физика'))return '⚛️';
+  if(title.contains('Химия'))return '🧪';
+  if(title.contains('Биология'))return '🔬';
+  if(title.contains('История'))return '🏛️';
+  if(title.contains('География')||title.contains('Окружающий'))return '🌍';
+  if(title.contains('Информатика'))return '💻';
+  if(title.contains('Татарский язык'))return '📖';
+  if(title.contains('Татарская'))return '🪶';
+  if(title.contains('Иностранный'))return '🌐';
+  if(title.contains('Музыка'))return '🎵';
+  if(title.contains('Изобраз'))return '🎨';
+  if(title.contains('Физическая'))return '⚽';
+  return '✨';
+ }
+ Widget _catCompanion()=>Material(
+  color:Colors.transparent,
+  child:Container(
+   padding:const EdgeInsets.symmetric(horizontal:17,vertical:13),
+   decoration:BoxDecoration(
+    gradient:const LinearGradient(colors:[Color(0xFFEAF4FF),Color(0xFFF4E8FF)]),
+    borderRadius:BorderRadius.circular(25),
+    border:Border.all(color:Colors.white,width:2),
+    boxShadow:const[BoxShadow(color:Color(0x22345B91),blurRadius:13,offset:Offset(0,5))],
+   ),
+   child:Row(children:[
+    const Text('🐱',style:TextStyle(fontSize:47)),
+    const SizedBox(width:12),
+    const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+     Text('Твой помощник Знайки',style:TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+     SizedBox(height:3),
+     Text('Ты можешь больше! Продолжай открывать новое 💜',style:TextStyle(fontSize:11,fontWeight:FontWeight.w700,color:Color(0xFF607895))),
+    ])),
+    const Icon(Icons.favorite_rounded,color:Color(0xFFB45DE5),size:25),
+   ]),
   ),
  );
  Widget _heroStats()=>Row(children:[
