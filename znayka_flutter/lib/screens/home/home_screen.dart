@@ -327,7 +327,7 @@ class _HomeScreenState extends State<HomeScreen>{
      shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),
      gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(
       crossAxisCount:columns,crossAxisSpacing:compact?11:14,mainAxisSpacing:compact?12:14,
-      childAspectRatio:width>780?.88:width>560?1.0:.94,
+      childAspectRatio:width>780 ? .88 : width>560 ? 1.0 : .94,
      ),
      itemCount:available.length,
      itemBuilder:(ctx,i){
