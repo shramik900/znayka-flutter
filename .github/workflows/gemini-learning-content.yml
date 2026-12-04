@@ -24,8 +24,6 @@ on:
         description: "Идентификатор партии для безопасного повтора; пусто — следующий номер"
         required: false
         type: string
-  schedule:
-    - cron: "17 2 * * *"
 
 permissions:
   contents: write
@@ -86,15 +84,13 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          BRANCH="feature/gemini-curriculum-${GITHUB_RUN_ID}"
-          git switch -c "$BRANCH"
           git add content/generated/curriculum
+          if git diff --cached --quiet; then
+            echo "No new curriculum content to publish."
+            exit 0
+          fi
           git commit -m "content: add Gemini curriculum batch"
-          git push origin "$BRANCH"
-          TITLE="$(cat /tmp/task-title.txt)"
-          gh pr create --repo "$GITHUB_REPOSITORY" --base feature/gemini-unrestricted-curriculum --head "$BRANCH" \
-            --title "Учебные материалы Gemini: $TITLE" \
-            --body "Пакет уроков создан отдельной партией. JSON-схема и контроль целостности пройдены; прогресс и fingerprints сохранены в versioned package. Предметная и педагогическая проверка человеком обязательна. Автоматического слияния нет."
+          git push origin HEAD:feature/gemini-unrestricted-curriculum
       - name: Run summary
         if: always()
         run: |
