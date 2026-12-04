@@ -88,6 +88,19 @@ class BatchPreparationTests(unittest.TestCase):
             self.assertEqual(len(saved["lessons"]), 1)
             self.assertEqual(saved["batches"][0]["batchId"], "batch-001")
 
+    def test_arithmetic_is_extracted_from_russian_prompts(self):
+        self.assertEqual(builder.safe_arithmetic("Вычисли: 31 + 25"), 56)
+        self.assertEqual(builder.safe_arithmetic("Найди сумму чисел 34 и 23"), 57)
+
+    def test_wrong_example_solution_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "curriculum.json"
+            lesson = self.valid_lesson()
+            lesson["examples"][0]["solution"] = "2 + 3 = 6"
+            with self.assertRaisesRegex(ValueError, "example solution mismatch"):
+                builder.build(self.context(path), self.response(lesson))
+            self.assertFalse(path.exists())
+
     def test_wrong_arithmetic_answer_is_rejected_without_writing(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "curriculum.json"
