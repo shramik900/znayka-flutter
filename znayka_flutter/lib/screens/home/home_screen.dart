@@ -381,54 +381,63 @@ class _HomeScreenState extends State<HomeScreen>{
   final compact=width<560;
   final columns=width>1100?5:width>900?4:width>620?3:2;
   return SingleChildScrollView(
-   padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
+   padding:EdgeInsets.fromLTRB(compact?14:24,compact?12:20,compact?14:24,30),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     _hero(width),
-    const SizedBox(height:22),
-    Row(children:[
-     const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      Text('Школьные предметы',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF17345F))),
-      SizedBox(height:3),
-      Text('Выбери направление и продолжай учиться',style:TextStyle(fontSize:11,color:Color(0xFF71829B),fontWeight:FontWeight.w600)),
+    if(compact)...[
+     const SizedBox(height:13),
+     _heroStats(),
+    ],
+    SizedBox(height:compact?23:28),
+    Row(crossAxisAlignment:CrossAxisAlignment.center,children:[
+     Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      const Text('ТВОЁ ОБУЧЕНИЕ',style:TextStyle(fontSize:9,letterSpacing:1.45,fontWeight:FontWeight.w900,color:Color(0xFF7C96B5))),
+      const SizedBox(height:4),
+      Text('Школьные предметы',style:TextStyle(fontSize:compact?20:25,fontWeight:FontWeight.w900,color:const Color(0xFF17345F),letterSpacing:-.4)),
+      const SizedBox(height:3),
+      Text('Выбери предмет и продолжай открывать новое',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?10:12,color:const Color(0xFF71829B),fontWeight:FontWeight.w600)),
      ])),
+     const SizedBox(width:8),
      Container(
-      padding:EdgeInsets.symmetric(horizontal:compact?5:10,vertical:compact?1:3),
-      decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(16),border:Border.all(color:const Color(0xFFDCE7F5))),
+      padding:EdgeInsets.symmetric(horizontal:compact?7:11,vertical:compact?2:4),
+      decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(16),border:Border.all(color:const Color(0xFFDCE7F5)),boxShadow:const[BoxShadow(color:Color(0x10345B91),blurRadius:8,offset:Offset(0,3))]),
       child:DropdownButton<int>(
        value:_class,underline:const SizedBox.shrink(),borderRadius:BorderRadius.circular(16),
        icon:const Icon(Icons.keyboard_arrow_down_rounded,color:Color(0xFF367EC7)),
-       style:TextStyle(fontSize:compact?12:14,fontWeight:FontWeight.w700,color:const Color(0xFF263746)),
+       style:TextStyle(fontSize:compact?11:13,fontWeight:FontWeight.w800,color:const Color(0xFF263746)),
        items:[for(int i=1;i<=11;i++)DropdownMenuItem(value:i,child:Text('$i класс'))],
        onChanged:(v)async{if(v!=null){await SaveManager.instance.setSchoolClass(v);if(mounted)setState(()=>_class=v);}},
       ),
      ),
     ]),
-    const SizedBox(height:14),
+    const SizedBox(height:13),
     GridView.builder(
      shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),
      gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(
-      crossAxisCount:columns,crossAxisSpacing:compact?11:14,mainAxisSpacing:compact?12:14,
-      childAspectRatio:width>900?1.16:width>620?1.12:1.12,
+      crossAxisCount:columns,
+      crossAxisSpacing:compact?11:15,
+      mainAxisSpacing:compact?12:15,
+      childAspectRatio:width>1100?1.12:width>620?1.08:1.04,
      ),
      itemCount:available.length,
      itemBuilder:(ctx,i){
       final subject=available[i];
       return ClayCard(
        color:subject.color,
-       padding:const EdgeInsets.fromLTRB(10,10,10,12),
+       padding:EdgeInsets.fromLTRB(compact?9:12,compact?9:12,compact?9:12,compact?10:13),
        onTap:()=>_open(SubjectScreen(subject:subject,schoolClass:_class)),
        child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
         Expanded(
          child:Center(
           child:Container(
-           width:compact?76:94,
-           height:compact?76:94,
-           padding:const EdgeInsets.all(11),
+           width:compact?78:100,
+           height:compact?78:100,
+           padding:const EdgeInsets.all(10),
            decoration:BoxDecoration(
-            color:Colors.white.withOpacity(.88),
+            color:Colors.white.withOpacity(.93),
             shape:BoxShape.circle,
-            border:Border.all(color:Colors.white,width:2),
-            boxShadow:const[BoxShadow(color:Color(0x30304B8A),blurRadius:12,offset:Offset(0,5))],
+            border:Border.all(color:Colors.white,width:2.5),
+            boxShadow:const[BoxShadow(color:Color(0x30304B8A),blurRadius:14,offset:Offset(0,6))],
            ),
            child:SvgPicture.asset(_subjectIllustration(subject.title),fit:BoxFit.contain),
           ),
@@ -437,17 +446,17 @@ class _HomeScreenState extends State<HomeScreen>{
         const SizedBox(height:7),
         Container(
          width:double.infinity,
-         padding:const EdgeInsets.symmetric(horizontal:6,vertical:8),
+         padding:EdgeInsets.symmetric(horizontal:6,vertical:compact?8:9),
          decoration:BoxDecoration(
-          gradient:const LinearGradient(colors:[Color(0xFFFFFFFF),Color(0xFFEAF4FF)]),
+          gradient:const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFFFFFFFF),Color(0xFFEAF4FF)]),
           borderRadius:BorderRadius.circular(15),
           border:Border.all(color:Colors.white,width:1.5),
-          boxShadow:const[BoxShadow(color:Color(0x44304B8A),blurRadius:8,offset:Offset(0,4))],
+          boxShadow:const[BoxShadow(color:Color(0x33304B8A),blurRadius:8,offset:Offset(0,4))],
          ),
          child:Column(mainAxisSize:MainAxisSize.min,children:[
-          Text(subject.title,maxLines:2,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:const TextStyle(color:Color(0xFF173B70),fontWeight:FontWeight.w900,fontSize:12.5,height:1.05)),
+          Text(subject.title,maxLines:2,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:TextStyle(color:const Color(0xFF173B70),fontWeight:FontWeight.w900,fontSize:compact?11.5:13,height:1.08)),
           if(!compact)...[
-           const SizedBox(height:3),
+           const SizedBox(height:4),
            Text(subject.description,maxLines:1,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:const TextStyle(color:Color(0xFF71829B),fontWeight:FontWeight.w600,fontSize:9)),
           ],
          ]),
@@ -456,7 +465,7 @@ class _HomeScreenState extends State<HomeScreen>{
       );
      },
     ),
-    const SizedBox(height:18),
+    const SizedBox(height:20),
     _featureCards(),
     const SizedBox(height:13),
     _catCompanion(),
@@ -464,6 +473,7 @@ class _HomeScreenState extends State<HomeScreen>{
    ]),
   );
  }
+
  Widget _rightDashboard(){
   final availableCount=subjects.where((s)=>s.isAvailableFor(_class)).length;
   return SingleChildScrollView(
@@ -580,45 +590,48 @@ class _HomeScreenState extends State<HomeScreen>{
   final compact=width<560;
   final younger=_class<=7;
   final title=younger?'Привет, Знайка!':_class<=9?'Твоя территория знаний':'Персональный учебный центр';
-  final subtitle=younger?'Сегодня отличный день для новых открытий! 🚀':_class<=9?'Исследуй темы, тренируйся и достигай целей':'Планируй подготовку и отслеживай результат';
+  final subtitle=younger?'Сегодня отличный день для новых открытий!':_class<=9?'Исследуй темы, тренируйся и достигай целей':'Планируй подготовку и отслеживай результат';
   return Container(
-   constraints:BoxConstraints(minHeight:compact?218:250),
-   padding:EdgeInsets.fromLTRB(compact?18:26,compact?20:24,compact?8:18,compact?18:22),
+   constraints:BoxConstraints(minHeight:compact?220:260),
+   padding:EdgeInsets.fromLTRB(compact?17:27,compact?19:25,compact?7:18,compact?17:22),
    decoration:BoxDecoration(
-    gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFF4FBFF),Color(0xFFDCEFFF),Color(0xFFEAE6FF)]),
-    borderRadius:BorderRadius.circular(compact?30:34),
-    border:Border.all(color:Colors.white.withOpacity(.72),width:2),
-    boxShadow:const[BoxShadow(color:Color(0x55306AC2),blurRadius:24,offset:Offset(0,11))],
+    gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFF5FBFF),Color(0xFFDCEEFF),Color(0xFFE9E5FF)]),
+    borderRadius:BorderRadius.circular(compact?28:34),
+    border:Border.all(color:Colors.white.withOpacity(.88),width:2),
+    boxShadow:const[BoxShadow(color:Color(0x44306AC2),blurRadius:25,offset:Offset(0,11))],
    ),
    child:Stack(children:[
     Positioned.fill(child:CustomPaint(painter:_ArchiveCloudPainter())),
+    Positioned(right:compact?82:140,top:8,child:Container(width:8,height:8,decoration:const BoxDecoration(color:Color(0xFFFFD36A),shape:BoxShape.circle))),
     Row(crossAxisAlignment:CrossAxisAlignment.center,children:[
      Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.center,children:[
       Container(
-       padding:const EdgeInsets.symmetric(horizontal:12,vertical:8),
-       decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x22303A88),blurRadius:9,offset:Offset(0,4))]),
-       child:Text('⭐ $title',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?17:23,fontWeight:FontWeight.w900,color:const Color(0xFF173B70),height:1.1)),
+       padding:const EdgeInsets.symmetric(horizontal:10,vertical:6),
+       decoration:BoxDecoration(color:const Color(0xFFE4F2FF),borderRadius:BorderRadius.circular(20),border:Border.all(color:Colors.white,width:1)),
+       child:const Text('ТВОЯ УЧЕБНАЯ ВСЕЛЕННАЯ',style:TextStyle(fontSize:8,letterSpacing:1.05,fontWeight:FontWeight.w900,color:Color(0xFF4778AD))),
       ),
       const SizedBox(height:10),
-      Text(subtitle,maxLines:3,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?11:14,fontWeight:FontWeight.w800,color:const Color(0xFF547397),height:1.3)),
+      Text(title, maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?21:29,fontWeight:FontWeight.w900,color:const Color(0xFF173B70),height:1.04,letterSpacing:-.5)),
+      const SizedBox(height:8),
+      Text(subtitle,maxLines:3,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?10.5:13,fontWeight:FontWeight.w700,color:const Color(0xFF547397),height:1.35)),
       const SizedBox(height:14),
       _archiveCta(width),
       if(!compact)...[
-       const SizedBox(height:12),
+       const SizedBox(height:14),
        _heroStats(),
       ],
      ])),
      SizedBox(
-      width:compact?126:width<800?190:250,
-      height:compact?166:width<800?205:235,
+      width:compact?119:width<800?190:250,
+      height:compact?166:width<800?210:240,
       child:Stack(alignment:Alignment.center,children:[
        Container(
-        width:compact?112:width<800?166:210,
-        height:compact?112:width<800?166:210,
+        width:compact?108:width<800?166:210,
+        height:compact?108:width<800?166:210,
         decoration:BoxDecoration(
          shape:BoxShape.circle,
-         gradient:const RadialGradient(colors:[Color(0xBFFFFFFF),Color(0x33FFFFFF)]),
-         border:Border.all(color:Colors.white.withOpacity(.55),width:2),
+         gradient:const RadialGradient(colors:[Color(0xDFFFFFFF),Color(0x22FFFFFF)]),
+         border:Border.all(color:Colors.white.withOpacity(.72),width:2),
          boxShadow:const[BoxShadow(color:Color(0x223C75B5),blurRadius:18,offset:Offset(0,8))],
         ),
        ),
@@ -629,6 +642,7 @@ class _HomeScreenState extends State<HomeScreen>{
    ]),
   );
  }
+
  Widget _archiveCta(double width)=>LayoutBuilder(builder:(context,constraints){
   final tight=constraints.maxWidth<220;
   final compact=constraints.maxWidth<320;
