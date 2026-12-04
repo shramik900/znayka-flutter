@@ -560,6 +560,28 @@ class _HomeScreenState extends State<HomeScreen>{
  );
 }
 
+class _ArchiveCloudPainter extends CustomPainter {
+ @override
+ void paint(Canvas canvas,Size size){
+  final paint=Paint()..color=Colors.white.withOpacity(.22);
+  void cloud(double x,double y,double scale){
+   final r=RRect.fromRectAndRadius(Rect.fromLTWH(x,y,110*scale,34*scale),Radius.circular(22*scale));
+   canvas.drawRRect(r,paint);
+   canvas.drawCircle(Offset(x+29*scale,y+3*scale),22*scale,paint);
+   canvas.drawCircle(Offset(x+58*scale,y-8*scale),29*scale,paint);
+   canvas.drawCircle(Offset(x+86*scale,y+3*scale),20*scale,paint);
+  }
+  cloud(size.width-105,-6,.9);
+  cloud(-48,size.height*.28,1.0);
+  cloud(size.width-76,size.height*.68,.72);
+  final sparkle=Paint()..color=Colors.white.withOpacity(.45);
+  for(final p in <Offset>[Offset(size.width*.19,size.height*.12),Offset(size.width*.82,size.height*.42),Offset(size.width*.34,size.height*.79),Offset(size.width*.91,size.height*.88)]){
+   canvas.drawCircle(p,2.2,sparkle);
+  }
+ }
+ @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
+}
+
 class _ZnaykaSkyPainter extends CustomPainter {
  @override
  void paint(Canvas canvas,Size size){
