@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/save_manager.dart';
-import '../../core/services/voice_manager.dart';
 import '../../data/subjects.dart';
 import '../../core/widgets/clay_card.dart';
 import '../subject/subject_screen.dart';
@@ -35,19 +34,13 @@ class _HomeScreenState extends State<HomeScreen>{
     final background=BoxDecoration(
      gradient:LinearGradient(
       begin:Alignment.topLeft,end:Alignment.bottomRight,
-      colors:_class<=4
-       ?[const Color(0xFFEAF5FF),const Color(0xFFF3F5FF),const Color(0xFFFFF3F4)]
-       :[const Color(0xFFEAF2FA),const Color(0xFFE9F0F8),const Color(0xFFF4F6FA)],
+      colors:const [Color(0xFF4A9DF8),Color(0xFF82C5FA),Color(0xFFB8E4FF)],
      ),
     );
     return Scaffold(
      drawer:wide?null:_drawer(),
      appBar:wide?null:AppBar(
-      title:Row(children:[
-       const Text('Знайка',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF153E80))),
-       const SizedBox(width:9),
-       Container(padding:const EdgeInsets.symmetric(horizontal:9,vertical:4),decoration:BoxDecoration(color:const Color(0xFFE8F3FF),borderRadius:BorderRadius.circular(20)),child:Text(['Школа','Олимпиады','Игры','Мои ошибки','Настройки','Открытия'][_tab],style:const TextStyle(fontSize:11,fontWeight:FontWeight.w800,color:Color(0xFF347BC0)))),
-      ]),
+      title:const Text('Знайка',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF153E80))),
       actions:[
        IconButton(tooltip:'Уведомления',onPressed:()=>ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Новых уведомлений пока нет'))),icon:const Icon(Icons.notifications_none_rounded,color:Color(0xFF24558D))),
        Padding(padding:const EdgeInsets.only(right:14),child:Center(child:Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:8),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x14335D91),blurRadius:9,offset:Offset(0,3))]),child:Text('⭐ ${SaveManager.instance.stars}',style:const TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF244B7D)))))),
@@ -55,28 +48,20 @@ class _HomeScreenState extends State<HomeScreen>{
      ),
      body:Container(
       decoration:background,
-      child:wide
-       ?Row(children:[
-         _desktopSidebar(),
-         Expanded(child:Column(children:[
-          _wideTopBar(),
-          Expanded(child:pages[_tab]),
-         ])),
-        ])
-       :pages[_tab],
+      child:Stack(children:[
+       const Positioned.fill(child:CustomPaint(painter:_ArchiveCloudPainter())),
+       wide
+        ?Row(children:[
+          _desktopSidebar(),
+          Expanded(child:Column(children:[
+           _wideTopBar(),
+           Expanded(child:pages[_tab]),
+          ])),
+         ])
+        :pages[_tab],
+      ]),
      ),
-     bottomNavigationBar:wide?null:NavigationBar(
-      selectedIndex:_tab,
-      onDestinationSelected:(v)=>setState(()=>_tab=v),
-      destinations:const[
-       NavigationDestination(icon:Icon(Icons.school_outlined),label:'Школа'),
-       NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),
-       NavigationDestination(icon:Icon(Icons.sports_esports_outlined),label:'Игры'),
-       NavigationDestination(icon:Icon(Icons.assignment_late_outlined),label:'Ошибки'),
-       NavigationDestination(icon:Icon(Icons.settings_outlined),label:'Настройки'),
-       NavigationDestination(icon:Icon(Icons.explore_outlined),label:'Открытия'),
-      ],
-     ),
+
     );
    }),
   );
@@ -210,68 +195,95 @@ class _HomeScreenState extends State<HomeScreen>{
    Text('${SaveManager.instance.stars}',style:const TextStyle(fontSize:15,fontWeight:FontWeight.w900,color:Color(0xFF244B7D))),
   ]),
  );
- Widget _drawer()=>Drawer(width:292,child:Container(
-  decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFF9FCFF),Color(0xFFE1EDFF),Color(0xFFF0E8FF)])),
-  child:SafeArea(child:ListView(padding:const EdgeInsets.all(14),children:[
-   Container(padding:const EdgeInsets.symmetric(vertical:13),decoration:BoxDecoration(color:Colors.white.withOpacity(.86),borderRadius:BorderRadius.circular(24),boxShadow:const[BoxShadow(color:Color(0x223A68A5),blurRadius:15,offset:Offset(0,6))]),
-    child:Column(children:[SizedBox(height:72,child:SvgPicture.asset('assets/images/brand_cap.svg')),const Text('Знайка',style:TextStyle(fontSize:29,fontWeight:FontWeight.w900,color:Color(0xFF123A80))),const Text('Учиться интересно!',style:TextStyle(color:Color(0xFF60789E),fontWeight:FontWeight.w700))])),
-   const SizedBox(height:14),
-   Material(
-    color:Colors.white.withOpacity(.9),
-    borderRadius:BorderRadius.circular(18),
+ Widget _drawer()=>Drawer(
+  width:278,
+  child:Container(
+   decoration:const BoxDecoration(
+    gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFEAF6FF),Color(0xFFD7ECFF),Color(0xFFE9E4FF)]),
+   ),
+   child:SafeArea(child:Column(children:[
+    Padding(
+     padding:const EdgeInsets.fromLTRB(14,12,14,14),
+     child:Container(
+      width:double.infinity,padding:const EdgeInsets.symmetric(vertical:13),
+      decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(22),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x22345B91),blurRadius:14,offset:Offset(0,5))]),
+      child:Column(children:[
+       SizedBox(height:62,child:SvgPicture.asset('assets/images/brand_cap.svg')),
+       const Text('Знайка',style:TextStyle(fontSize:29,fontWeight:FontWeight.w900,color:Color(0xFF123A80))),
+       const Text('Учись. Играй. Развивайся!',style:TextStyle(fontSize:11,color:Color(0xFF60789E),fontWeight:FontWeight.w800)),
+      ]),
+     ),
+    ),
+    Padding(
+     padding:const EdgeInsets.symmetric(horizontal:14),
+     child:Material(
+      color:Colors.white.withOpacity(.92),borderRadius:BorderRadius.circular(15),
+      child:InkWell(
+       borderRadius:BorderRadius.circular(15),onTap:_chooseClass,
+       child:Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:11),child:Row(children:[
+        const Icon(Icons.school_rounded,color:Color(0xFF287BC7),size:22),
+        const SizedBox(width:10),
+        Expanded(child:Text('$_class класс',style:const TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:Color(0xFF173B70)))),
+        const Icon(Icons.expand_more_rounded,color:Color(0xFF287BC7)),
+       ])),
+      ),
+     ),
+    ),
+    const SizedBox(height:10),
+    Expanded(child:ListView(
+     padding:const EdgeInsets.fromLTRB(14,0,14,10),
+     children:[
+      _drawerItem('Главная','🏠',0),
+      _drawerItem('Школа','🎓',0),
+      _drawerItem('Классы','🔢',0,onTap:_chooseClass),
+      _drawerItem('Олимпиады','🏆',1),
+      _drawerItem('Экзамены','📝',1),
+      _drawerItem('Игры','🎮',2),
+      _drawerItem('Мир открытий','🌍',5),
+      _drawerItem('Настройки','⚙️',4),
+      _drawerItem('Помощь','🛟',4),
+      const SizedBox(height:8),
+      Container(
+       padding:const EdgeInsets.all(13),
+       decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF8A35E9),Color(0xFF4C36C9)]),borderRadius:BorderRadius.circular(19),boxShadow:const[BoxShadow(color:Color(0x443D2DA0),blurRadius:12,offset:Offset(0,5))]),
+       child:const Row(children:[
+        Text('🎁',style:TextStyle(fontSize:29)),
+        SizedBox(width:10),
+        Expanded(child:Text('Бонусы и награды!',style:TextStyle(color:Colors.white,fontSize:14,fontWeight:FontWeight.w900))),
+        Icon(Icons.chevron_right_rounded,color:Colors.white,size:24),
+       ]),
+      ),
+     ],
+    )),
+   ]))),
+ );
+ Widget _drawerItem(String title,String emoji,int tab,{VoidCallback? onTap}){
+  final active=_tab==tab && title!='Классы';
+  return Padding(
+   padding:const EdgeInsets.only(bottom:5),
+   child:Material(
+    color:active?const Color(0xFF087FF0):Colors.white.withOpacity(.64),
+    borderRadius:BorderRadius.circular(15),
+    elevation:active?5:0,
     child:InkWell(
-     borderRadius:BorderRadius.circular(18),
-     onTap:_chooseClass,
+     borderRadius:BorderRadius.circular(15),
+     onTap:onTap??(){
+      if(tab<0||tab>=6)return;
+      setState(()=>_tab=tab);
+      Navigator.pop(context);
+     },
      child:Padding(
-      padding:const EdgeInsets.symmetric(horizontal:13,vertical:11),
+      padding:const EdgeInsets.symmetric(horizontal:12,vertical:9),
       child:Row(children:[
-       const Icon(Icons.school_rounded,color:Color(0xFF347BC0),size:23),
-       const SizedBox(width:10),
-       Expanded(child:Text('Выбранный класс: $_class',style:const TextStyle(fontSize:13,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68)))),
-       const Icon(Icons.expand_more_rounded,color:Color(0xFF347BC0)),
+       SizedBox(width:35,child:Text(emoji,textAlign:TextAlign.center,style:const TextStyle(fontSize:24))),
+       const SizedBox(width:9),
+       Expanded(child:Text(title,style:TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:active?Colors.white:const Color(0xFF173B70)))),
+       if(active)const Icon(Icons.chevron_right_rounded,color:Colors.white,size:21),
       ]),
      ),
     ),
    ),
-   const SizedBox(height:14),
-   _drawerItem('Школа','📚',0),
-   _drawerItem('Классы','🔢',5,onTap:_chooseClass),
-   _drawerItem('Дошкольникам','🧸',7,onTap:(){Navigator.pop(context);_open(const PreschoolScreen());}),
-   _drawerItem('Олимпиады','🏆',1),
-   _drawerItem('Экзамены','📝',1),
-   _drawerItem('Игры','🎮',2),
-   _drawerItem('Мир открытий','🌈',5),
-   _drawerItem('Настройки','⚙️',4),
-   _drawerItem('Работа над ошибками','🎯',3),
-   const SizedBox(height:10),
-   _drawerItem('Избранное','💙',0),
-   _drawerItem('Быстрый доступ','⚡',5),
-   _drawerItem('Профиль и достижения','🏅',5),
-   const SizedBox(height:10),
-   Container(
-    padding:const EdgeInsets.all(12),
-    decoration:BoxDecoration(color:Colors.white.withOpacity(.86),borderRadius:BorderRadius.circular(20)),
-    child:Row(children:[
-     const CircleAvatar(radius:21,backgroundColor:Color(0xFFFFE7AE),child:Icon(Icons.face_rounded,color:Color(0xFFB97828))),
-     const SizedBox(width:10),
-     Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      const Text('Мой профиль',style:TextStyle(fontSize:13,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68))),
-      Text('⭐ ${SaveManager.instance.stars} звёзд',style:const TextStyle(fontSize:11,fontWeight:FontWeight.w700,color:Color(0xFF71829B))),
-     ])),
-    ]),
-   ),
-  ]))));
- Widget _drawerItem(String title,String emoji,int tab,{VoidCallback? onTap}){
-  final active=_tab==tab;
-  return Padding(padding:const EdgeInsets.only(bottom:8),child:Material(color:active?const Color(0xFF1689F5):Colors.white.withOpacity(.62),borderRadius:BorderRadius.circular(21),elevation:active?7:1,
-   child:InkWell(borderRadius:BorderRadius.circular(21),onTap:onTap??(){
-    if(tab<0||tab>=6)return;
-    setState(()=>_tab=tab);Navigator.pop(context);
-   },child:Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:10),child:Row(children:[
-    Container(width:44,height:44,decoration:BoxDecoration(gradient:const LinearGradient(colors:[Colors.white,Color(0xFFE1EEFF)]),borderRadius:BorderRadius.circular(15),boxShadow:const[BoxShadow(color:Color(0x223B69A4),blurRadius:7,offset:Offset(0,3))]),child:Center(child:Text(emoji,style:const TextStyle(fontSize:26)))),
-    const SizedBox(width:12),Expanded(child:Text(title,style:TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:active?Colors.white:const Color(0xFF18345F)))),
-    if(active)const Icon(Icons.chevron_right,color:Colors.white),
-   ])))));
+  );
  }
  Future<void> _chooseClass()async{
   if(Scaffold.maybeOf(context)?.isDrawerOpen??false)Navigator.pop(context);
@@ -302,8 +314,10 @@ class _HomeScreenState extends State<HomeScreen>{
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     _hero(width),
-    if(compact)...[const SizedBox(height:12),_heroStats()],
-    const SizedBox(height:20),
+    const SizedBox(height:12),
+    const SizedBox(height:12),
+    _heroStats(),
+    const SizedBox(height:22),
     Row(children:[
      const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       Text('Открой свой предмет',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF17345F))),
@@ -327,26 +341,28 @@ class _HomeScreenState extends State<HomeScreen>{
      shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),
      gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(
       crossAxisCount:columns,crossAxisSpacing:compact?11:14,mainAxisSpacing:compact?12:14,
-      childAspectRatio:width>900?1.02:width>620?1.0:.94,
+      childAspectRatio:width>900?1.16:width>620?1.12:1.12,
      ),
      itemCount:available.length,
      itemBuilder:(ctx,i){
       final subject=available[i];
       return ClayCard(
        color:subject.color,
-       padding:const EdgeInsets.fromLTRB(12,13,12,11),
+       padding:const EdgeInsets.fromLTRB(10,12,10,11),
        onTap:()=>_open(SubjectScreen(subject:subject,schoolClass:_class)),
-       child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
-        Row(children:[
-         Container(width:47,height:47,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(16),border:Border.all(color:Colors.white.withOpacity(.4))),child:Icon(subject.icon,color:Colors.white,size:27)),
-         const Spacer(),
-         Icon(Icons.arrow_outward_rounded,color:Colors.white.withOpacity(.9),size:18),
-        ]),
-        Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-         Text(subject.title,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:14,height:1.08)),
-         const SizedBox(height:4),
-         Text(subject.description,maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(color:Colors.white.withOpacity(.94),fontWeight:FontWeight.w600,fontSize:10,height:1.15)),
-        ]),
+       child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
+        Expanded(child:Center(child:Text(_subjectEmoji(subject.title),style:TextStyle(fontSize:width<560?43:54,shadows:const[Shadow(color:Color(0x55304B8A),blurRadius:8,offset:Offset(0,5))])))),
+        Container(
+         width:double.infinity,
+         padding:const EdgeInsets.symmetric(horizontal:6,vertical:7),
+         decoration:BoxDecoration(
+          gradient:const LinearGradient(colors:[Color(0xFFFFFFFF),Color(0xFFEAF4FF)]),
+          borderRadius:BorderRadius.circular(15),
+          border:Border.all(color:Colors.white,width:1.5),
+          boxShadow:const[BoxShadow(color:Color(0x44304B8A),blurRadius:8,offset:Offset(0,4))],
+         ),
+         child:Text(subject.title,maxLines:2,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:const TextStyle(color:Color(0xFF173B70),fontWeight:FontWeight.w900,fontSize:13,height:1.05)),
+        ),
        ]),
       );
      },
@@ -355,6 +371,8 @@ class _HomeScreenState extends State<HomeScreen>{
     _olympiadBanner(),
     const SizedBox(height:13),
     _featureCards(),
+    const SizedBox(height:13),
+    _catCompanion(),
     if(compact)...[const SizedBox(height:13),_progressCard()],
    ]),
   );
@@ -497,60 +515,104 @@ class _HomeScreenState extends State<HomeScreen>{
   final title=younger?'Привет, Знайка!':_class<=9?'Твоя территория знаний':'Персональный учебный центр';
   final subtitle=younger?'Сегодня отличный день для новых открытий! 🚀':_class<=9?'Исследуй темы, тренируйся и достигай целей':'Планируй подготовку и отслеживай результат';
   return Container(
-   height:compact?250:300,
+   constraints:BoxConstraints(minHeight:compact?218:250),
+   padding:EdgeInsets.fromLTRB(compact?18:26,compact?20:24,compact?8:18,compact?18:22),
    decoration:BoxDecoration(
-    borderRadius:BorderRadius.circular(30),
-    border:Border.all(color:Colors.white,width:2),
-    boxShadow:const[BoxShadow(color:Color(0x44306AC2),blurRadius:24,offset:Offset(0,10))],
-    gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFF1688F4),Color(0xFF376EEB),Color(0xFF7A5BE8)]),
+    gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFF167FEA),Color(0xFF405FE0),Color(0xFF7954D9)]),
+    borderRadius:BorderRadius.circular(compact?30:34),
+    border:Border.all(color:Colors.white.withOpacity(.72),width:2),
+    boxShadow:const[BoxShadow(color:Color(0x55306AC2),blurRadius:24,offset:Offset(0,11))],
    ),
-   child:ClipRRect(
-    borderRadius:BorderRadius.circular(28),
-    child:Stack(children:[
-     Positioned.fill(child:CustomPaint(painter:_ZnaykaSkyPainter())),
-     Positioned(right:compact?-28:-2,bottom:compact?-12:-20,width:compact?190:width<800?220:290,height:compact?210:width<800?245:285,
-      child:younger?SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.contain):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
-     Positioned(left:compact?13:22,top:compact?14:20,right:compact?100:width<760?130:190,
-      child:Container(
-       padding:EdgeInsets.symmetric(horizontal:compact?13:18,vertical:compact?12:16),
-       decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(23),border:Border.all(color:Colors.white,width:1.5),boxShadow:const[BoxShadow(color:Color(0x30304C83),blurRadius:14,offset:Offset(0,5))]),
-       child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Text('⭐ $title',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?17:22,fontWeight:FontWeight.w900,color:const Color(0xFF123A80),height:1.1)),
-        const SizedBox(height:6),
-        Text(subtitle,maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?10:12,fontWeight:FontWeight.w700,color:const Color(0xFF405F91),height:1.25)),
-       ]),
-      )),
-     Positioned(left:compact?13:22,bottom:compact?14:22,
-      child:Material(
-       color:Colors.transparent,
-       child:InkWell(
-        borderRadius:BorderRadius.circular(30),
-        onTap:()=>_open(SubjectScreen(subject:subjects.firstWhere((s)=>s.isAvailableFor(_class)),schoolClass:_class)),
-        child:Ink(
-         padding:EdgeInsets.symmetric(horizontal:compact?15:22,vertical:compact?11:14),
-         decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFFFC52F),Color(0xFFFF8517)]),borderRadius:BorderRadius.circular(30),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x663C4B8A),blurRadius:12,offset:Offset(0,5))]),
-         child:Row(mainAxisSize:MainAxisSize.min,children:[
-          Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:compact?22:27),
-          const SizedBox(width:8),
-          Text('Начать обучение',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:compact?12:15)),
-          const SizedBox(width:6),const Icon(Icons.arrow_forward_rounded,color:Colors.white,size:18),
-         ]),
-        ),
-       ),
-      )),
-     if(!compact)Positioned(right:16,top:15,child:Container(
-      padding:const EdgeInsets.symmetric(horizontal:12,vertical:9),
-      decoration:BoxDecoration(color:Colors.white.withOpacity(.9),borderRadius:BorderRadius.circular(17)),
-      child:Column(children:[
-       Text('$_class',style:const TextStyle(fontSize:24,fontWeight:FontWeight.w900,color:Color(0xFF164B9A))),
-       const Text('КЛАСС',style:TextStyle(fontSize:8,fontWeight:FontWeight.w900,color:Color(0xFF5476A8),letterSpacing:1)),
-      ]),
-     )),
-     Positioned(right:compact?9:18,bottom:compact?8:13,child:Icon(Icons.auto_awesome_rounded,color:Colors.white.withOpacity(.8),size:compact?22:32)),
+   child:Stack(children:[
+    Positioned.fill(child:CustomPaint(painter:_ArchiveCloudPainter())),
+    Row(crossAxisAlignment:CrossAxisAlignment.center,children:[
+     Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.center,children:[
+      Container(
+       padding:const EdgeInsets.symmetric(horizontal:12,vertical:8),
+       decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x22303A88),blurRadius:9,offset:Offset(0,4))]),
+       child:Text('⭐ $title',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?17:23,fontWeight:FontWeight.w900,color:const Color(0xFF123A80),height:1.1)),
+      ),
+      const SizedBox(height:10),
+      Text(subtitle,maxLines:3,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?11:14,fontWeight:FontWeight.w800,color:Colors.white,height:1.3)),
+      const SizedBox(height:14),
+      _archiveCta(width),
+     ])),
+     SizedBox(width:compact?126:width<800?190:250,height:compact?166:width<800?205:235,child:SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.contain)),
     ]),
-   ),
+   ]),
   );
  }
+ Widget _archiveCta(double width)=>LayoutBuilder(builder:(context,constraints){
+  final tight=constraints.maxWidth<220;
+  final compact=constraints.maxWidth<320;
+  return Align(
+   alignment:Alignment.centerLeft,
+   child:Material(
+    color:Colors.transparent,
+    child:InkWell(
+     borderRadius:BorderRadius.circular(30),
+     onTap:()=>_open(SubjectScreen(subject:subjects.firstWhere((s)=>s.isAvailableFor(_class)),schoolClass:_class)),
+     child:Ink(
+      padding:EdgeInsets.symmetric(horizontal:tight?12:compact?15:32,vertical:compact?10:16),
+      decoration:BoxDecoration(
+       gradient:const LinearGradient(colors:[Color(0xFFFFB021),Color(0xFFF97316)]),
+       borderRadius:BorderRadius.circular(30),
+       boxShadow:const[BoxShadow(color:Color(0x66F97316),blurRadius:17,offset:Offset(0,7))],
+      ),
+      child:Row(mainAxisSize:MainAxisSize.min,children:[
+       Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:compact?20:27),
+       const SizedBox(width:7),
+       Text(tight?'Начать': 'Начать обучение',maxLines:1,overflow:TextOverflow.ellipsis,
+        style:TextStyle(color:Colors.white,fontSize:compact?12:17,fontWeight:FontWeight.w900)),
+       if(!tight)...[
+        const SizedBox(width:8),
+        Icon(Icons.arrow_forward_rounded,color:Colors.white,size:compact?16:21),
+       ],
+      ]),
+     ),
+    ),
+   ),
+  );
+ });
+ String _subjectEmoji(String title){
+  if(title.contains('Математика')||title.contains('Геометрия'))return '📐';
+  if(title.contains('Русский')||title.contains('Литература'))return '📚';
+  if(title.contains('Физика'))return '⚛️';
+  if(title.contains('Химия'))return '🧪';
+  if(title.contains('Биология'))return '🔬';
+  if(title.contains('История'))return '🏛️';
+  if(title.contains('География')||title.contains('Окружающий'))return '🌍';
+  if(title.contains('Информатика'))return '💻';
+  if(title.contains('Татарский язык'))return '📖';
+  if(title.contains('Татарская'))return '🪶';
+  if(title.contains('Иностранный'))return '🌐';
+  if(title.contains('Музыка'))return '🎵';
+  if(title.contains('Изобраз'))return '🎨';
+  if(title.contains('Физическая'))return '⚽';
+  return '✨';
+ }
+ Widget _catCompanion()=>Material(
+  color:Colors.transparent,
+  child:Container(
+   padding:const EdgeInsets.symmetric(horizontal:17,vertical:13),
+   decoration:BoxDecoration(
+    gradient:const LinearGradient(colors:[Color(0xFFEAF4FF),Color(0xFFF4E8FF)]),
+    borderRadius:BorderRadius.circular(25),
+    border:Border.all(color:Colors.white,width:2),
+    boxShadow:const[BoxShadow(color:Color(0x22345B91),blurRadius:13,offset:Offset(0,5))],
+   ),
+   child:Row(children:[
+    const Text('🐱',style:TextStyle(fontSize:47)),
+    const SizedBox(width:12),
+    const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+     Text('Твой помощник Знайки',style:TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+     SizedBox(height:3),
+     Text('Ты можешь больше! Продолжай открывать новое 💜',style:TextStyle(fontSize:11,fontWeight:FontWeight.w700,color:Color(0xFF607895))),
+    ])),
+    const Icon(Icons.favorite_rounded,color:Color(0xFFB45DE5),size:25),
+   ]),
+  ),
+ );
  Widget _heroStats()=>Row(children:[
   Expanded(child:_stat('⭐','Накоплено звёзд',SaveManager.instance.stars.toString())),
   const SizedBox(width:10),
@@ -571,32 +633,25 @@ class _HomeScreenState extends State<HomeScreen>{
  );
 }
 
-class _ZnaykaSkyPainter extends CustomPainter {
+class _ArchiveCloudPainter extends CustomPainter {
+ const _ArchiveCloudPainter();
  @override
  void paint(Canvas canvas,Size size){
-  final glow=Paint()..shader=const RadialGradient(colors:[Color(0x66FFFFFF),Color(0x00FFFFFF)]).createShader(Rect.fromCircle(center:Offset(size.width*.78,size.height*.22),radius:size.width*.34));
-  canvas.drawCircle(Offset(size.width*.78,size.height*.22),size.width*.34,glow);
-  final star=Paint()..color=const Color(0xCCFFFFFF);
-  final points=<Offset>[
-   Offset(size.width*.08,size.height*.18),Offset(size.width*.42,size.height*.12),
-   Offset(size.width*.62,size.height*.30),Offset(size.width*.91,size.height*.44),
-   Offset(size.width*.52,size.height*.78),Offset(size.width*.12,size.height*.72),
-   Offset(size.width*.72,size.height*.88),Offset(size.width*.31,size.height*.42),
-  ];
-  for(var i=0;i<points.length;i++){
-   final p=points[i];final r=i.isEven?2.8:1.8;
-   canvas.drawCircle(p,r,star);
-   if(i%3==0){
-    final shine=Paint()..color=const Color(0x77FFFFFF)..strokeWidth=1.2;
-    canvas.drawLine(Offset(p.dx-r*2.2,p.dy),Offset(p.dx+r*2.2,p.dy),shine);
-    canvas.drawLine(Offset(p.dx,p.dy-r*2.2),Offset(p.dx,p.dy+r*2.2),shine);
-   }
+  final paint=Paint()..color=Colors.white.withOpacity(.22);
+  void cloud(double x,double y,double scale){
+   final r=RRect.fromRectAndRadius(Rect.fromLTWH(x,y,110*scale,34*scale),Radius.circular(22*scale));
+   canvas.drawRRect(r,paint);
+   canvas.drawCircle(Offset(x+29*scale,y+3*scale),22*scale,paint);
+   canvas.drawCircle(Offset(x+58*scale,y-8*scale),29*scale,paint);
+   canvas.drawCircle(Offset(x+86*scale,y+3*scale),20*scale,paint);
   }
-  final planet=Paint()..color=const Color(0x55FFC8F2);
-  canvas.drawCircle(Offset(size.width*.88,size.height*.17),size.height*.055,planet);
-  final orbit=Paint()..color=const Color(0x88FFFFFF)..style=PaintingStyle.stroke..strokeWidth=2;
-  canvas.drawOval(Rect.fromCenter(center:Offset(size.width*.88,size.height*.17),width:size.height*.20,height:size.height*.065),orbit);
+  cloud(size.width-105,-6,.9);
+  cloud(-48,size.height*.28,1.0);
+  cloud(size.width-76,size.height*.68,.72);
+  final sparkle=Paint()..color=Colors.white.withOpacity(.45);
+  for(final p in <Offset>[Offset(size.width*.19,size.height*.12),Offset(size.width*.82,size.height*.42),Offset(size.width*.34,size.height*.79),Offset(size.width*.91,size.height*.88)]){
+   canvas.drawCircle(p,2.2,sparkle);
+  }
  }
- @override
- bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
+ @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
 }
