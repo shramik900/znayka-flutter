@@ -28,7 +28,7 @@ class _ClayCardState extends State<ClayCard> {
    child:AnimatedContainer(
     duration:const Duration(milliseconds:180),
     decoration:BoxDecoration(borderRadius:BorderRadius.circular(widget.radius),boxShadow:[
-     BoxShadow(color:ledge.withOpacity(_pressed?.10:.25),blurRadius:_pressed?6:widget.depth*2,offset:Offset(0,_pressed?2:widget.depth)),
+     BoxShadow(color:ledge.withOpacity((_pressed ? .10 : .25)),blurRadius:_pressed?6:widget.depth*2,offset:Offset(0,_pressed?2:widget.depth)),
      BoxShadow(color:Colors.white.withOpacity(.94),blurRadius:7,offset:const Offset(0,-2)),
      BoxShadow(color:widget.color.withOpacity(.12),blurRadius:2,spreadRadius:1),
     ]),
