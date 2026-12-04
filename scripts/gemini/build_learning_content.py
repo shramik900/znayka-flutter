@@ -36,12 +36,32 @@ def text_field(value, name, minimum=1, maximum=5000):
     return value
 
 
+def extract_arithmetic_expression(text):
+    """Extract a simple arithmetic expression from a Russian exercise prompt."""
+    normalized = text.replace(",", ".").replace("×", "*").replace("÷", "/")
+    match = re.search(
+        r"(?<!\d)\d+(?:\.\d+)?(?:\s*[+\-*/%]\s*\d+(?:\.\d+)?)+(?!\d)",
+        normalized,
+    )
+    if match:
+        return match.group(0)
+    numbers = re.findall(r"(?<!\w)\d+(?:\.\d+)?", normalized)
+    lowered = normalized.casefold()
+    if len(numbers) >= 2 and any(word in lowered for word in ("сумм", "сложи", "прибав", "плюс")):
+        return f"{numbers[0]}+{numbers[1]}"
+    if len(numbers) >= 2 and any(word in lowered for word in ("разност", "вычти", "отним", "минус")):
+        return f"{numbers[0]}-{numbers[1]}"
+    return None
+
+
 def safe_arithmetic(expression):
     """Evaluate only a plain arithmetic expression; never eval model-provided code."""
     expression = expression.strip().replace("×", "*").replace("÷", "/").replace(",", ".")
     expression = re.sub(r"=\s*\?$", "", expression).strip()
     if not re.fullmatch(r"[\d\s()+\-*/%.]+", expression):
-        return None
+        expression = extract_arithmetic_expression(expression)
+        if expression is None:
+            return None
     try:
         tree = ast.parse(expression, mode="eval")
     except SyntaxError:
@@ -83,6 +103,18 @@ def check_arithmetic_answer(question, answer, where):
             fail(f"{where}: arithmetic answer mismatch; expected {expected}, got {answer}")
 
 
+def check_example_solution(task, solution, where):
+    expected = safe_arithmetic(task)
+    if expected is None:
+        return
+    values = re.findall(r"(?<!\w)[-+]?\d+(?:[.,]\d+)?", solution)
+    if not values:
+        fail(f"{where}: solution does not show a numeric result")
+    actual = float(values[-1].replace(",", "."))
+    if abs(float(expected) - actual) > 1e-9:
+        fail(f"{where}: example solution mismatch; expected {expected}, got {values[-1]}")
+
+
 def lesson_fingerprint(item):
     fingerprint_source = "|".join((norm(item.get("subject", "")), str(item.get("schoolClass", "")),
                                    norm(item.get("topic", "")), norm(item.get("title", ""))))
@@ -116,6 +148,7 @@ def validate_lesson(item, ctx, seen_ids, seen_fingerprints, index):
             fail(f"lesson {index}.examples[{n}]: expected task and solution")
         example["task"] = text_field(example["task"], f"lesson {index}.examples[{n}].task", 3)
         example["solution"] = text_field(example["solution"], f"lesson {index}.examples[{n}].solution", 2)
+        check_example_solution(example["task"], example["solution"], f"lesson {index}.examples[{n}]")
 
     practice = item["practice"]
     answers = item["answerKey"]
