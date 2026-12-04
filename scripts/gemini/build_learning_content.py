@@ -83,6 +83,12 @@ def check_arithmetic_answer(question, answer, where):
             fail(f"{where}: arithmetic answer mismatch; expected {expected}, got {answer}")
 
 
+def lesson_fingerprint(item):
+    fingerprint_source = "|".join((norm(item.get("subject", "")), str(item.get("schoolClass", "")),
+                                   norm(item.get("topic", "")), norm(item.get("title", ""))))
+    return hashlib.sha256(fingerprint_source.encode("utf-8")).hexdigest()
+
+
 def validate_lesson(item, ctx, seen_ids, seen_fingerprints, index):
     if not isinstance(item, dict):
         fail(f"lesson {index}: must be an object")
@@ -158,9 +164,7 @@ def validate_lesson(item, ctx, seen_ids, seen_fingerprints, index):
     if alignment is not None:
         item["sourceAlignment"] = text_field(alignment, f"lesson {index}.sourceAlignment", 3, 1000)
 
-    fingerprint_source = "|".join((norm(item["subject"]), str(item["schoolClass"]),
-                                   norm(item["topic"]), norm(item["title"])))
-    fingerprint = hashlib.sha256(fingerprint_source.encode("utf-8")).hexdigest()
+    fingerprint = lesson_fingerprint(item)
     lesson_id = norm(item["id"])
     if lesson_id in seen_ids:
         fail(f"lesson {index}: duplicate lesson id")
@@ -225,7 +229,10 @@ def build(context, response):
 
     lessons = extract_lessons(response, context["batch_size"])
     package_path = Path(context["package"])
-    lock_path = package_path.with_suffix(package_path.suffix + ".lock")
+    lock_root = Path(tempfile.gettempdir()) / "znayka-curriculum-locks"
+    lock_root.mkdir(parents=True, exist_ok=True)
+    lock_name = hashlib.sha256(str(package_path.resolve()).encode("utf-8")).hexdigest() + ".lock"
+    lock_path = lock_root / lock_name
     package_path.parent.mkdir(parents=True, exist_ok=True)
     with lock_path.open("a+", encoding="utf-8") as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
@@ -246,8 +253,8 @@ def build(context, response):
             fail(f"batch {batch_key} already exists; refusing duplicate append")
 
         seen_ids = {norm(x.get("id", "")) for x in package["lessons"] if isinstance(x, dict)}
-        seen_fingerprints = {x.get("fingerprint") for x in package["lessons"]
-                             if isinstance(x, dict) and x.get("fingerprint")}
+        seen_fingerprints = {x.get("fingerprint") or lesson_fingerprint(x) for x in package["lessons"]
+                             if isinstance(x, dict)}
         for n, item in enumerate(lessons, 1):
             validate_lesson(item, context, seen_ids, seen_fingerprints, n)
 
