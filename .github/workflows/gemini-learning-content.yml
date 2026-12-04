@@ -55,6 +55,10 @@ jobs:
           python-version: "3.12"
       - name: Validate run settings and prepare request
         run: |
+          case "$GITHUB_REF_NAME" in
+            feature/*) ;;
+            *) echo "::error::Run curriculum generation only from a feature/* branch, never directly from main."; exit 1 ;;
+          esac
           test -n "$GEMINI_API_KEY" || (echo "::error::GOOGLE_GEMINI_KEY is missing"; exit 1)
           python3 scripts/gemini/prepare_learning_request.py
       - name: Generate and validate batch
