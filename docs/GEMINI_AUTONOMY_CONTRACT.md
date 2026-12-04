@@ -15,17 +15,25 @@ Every run must:
 6. Publish a report with changed files, checks, failures, and limitations.
 7. Stop without merging a pull request or changing `main`.
 
+## Project ownership split (user-approved)
+
+- ChatGPT owns the product design and all educational game design/implementation: visual system, screens, navigation, animations, game mechanics, interactive simulations, and game UI/code.
+- Gemini owns educational learning materials only: lessons, explanations, rules, examples, exercises, questions, tests, tickets, answer keys, and content quality checks.
+- These workstreams must not overlap. Gemini must not redesign screens, change Flutter UI/game code, invent or implement game mechanics, or edit game scenarios/assets. ChatGPT must not silently rewrite Gemini-authored curriculum materials; report content defects and let the curriculum workflow address them.
+- Keep changes on separate feature branches/PRs where practical. Never merge without the user's explicit instruction.
+
 ## Roles and boundaries
 
 ### Code developer
 - Scope: Flutter/Dart application code, tests, and explicitly requested documentation.
 - Must preserve the approved Знайка visual direction and age adaptation: preschool–grade 7 playful; grades 8–11 more mature.
-- Must not generate curriculum content or edit secrets/config credentials.
+- Must not generate curriculum content or edit secrets/config credentials. Game mechanics and game UI/code remain in the ChatGPT-owned design/game workstream.
 - Must run `dart format`, `flutter analyze`, `flutter test`, and Android debug build when applicable.
 
 ### Curriculum author
-- Scope: structured lesson/question/game content only.
+- Scope: structured educational learning materials only (lessons, explanations, rules, examples, exercises, questions, tests, tickets, and answer keys). Game scenarios, game mechanics, and game UI are explicitly out of scope.
 - Must follow the repository's curriculum structure and content schema.
+- Must not create or modify game scenarios, game mechanics, game assets, or Flutter game/UI code.
 - Every item must declare grade, subject, topic, learning objective, explanation, examples, practice, answer key, hints, and review status where the schema supports them.
 - Must not claim official curriculum/FGOS alignment without cited, reviewed sources.
 - Tatar language and literature content must be marked as requiring qualified teacher/native-speaker review.
@@ -47,8 +55,9 @@ Every run must:
 ## Supported work today
 
 The existing content generator supports only:
-- five fixed mathematics questions for grade 3;
-- three learning-game scenarios (preschool, grade 3, and one grade 5–11 scenario).
+- five fixed mathematics questions for grade 3.
+
+The repository also contains three older learning-game scenarios (preschool, grade 3, and one grade 5–11 scenario). They are legacy game content, not permission for Gemini to expand the game workstream.
 
 It does **not** yet support arbitrary grade/subject/topic selection or complete lesson generation. Automation must disclose this limitation and must not pretend otherwise.
 
