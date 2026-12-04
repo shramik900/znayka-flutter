@@ -6,6 +6,13 @@ import 'package:znayka/core/services/save_manager.dart';
 import 'package:znayka/data/curriculum.dart';
 import 'package:znayka/data/lesson_materials.dart';
 
+Future<void> openDrawerSection(WidgetTester tester, String title) async {
+  await tester.tap(find.byTooltip('Open navigation menu'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(title).last);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -76,7 +83,7 @@ void main() {
     await SaveManager.instance.setSchoolClass(7);
     await tester.pumpWidget(const ZnaykaApp());
 
-    await tester.tap(find.text('Олимпиады').last);
+    await openDrawerSection(tester, 'Олимпиады');
     await tester.pumpAndSettle();
 
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
@@ -131,7 +138,7 @@ void main() {
   testWidgets('fraction slicer arcade cuts pizza and drags a fraction to the plate', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
-    await tester.tap(find.text('Игры').last);
+    await openDrawerSection(tester, 'Игры');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Дробный Слайсер'));
     await tester.pumpAndSettle();
@@ -158,10 +165,10 @@ void main() {
     expect(find.byKey(const ValueKey('fraction-next')), findsOneWidget);
   });
 
-  testWidgets('bottom navigation opens olympiads section', (tester) async {
+  testWidgets('drawer navigation opens olympiads section', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
-    await tester.tap(find.text('Олимпиады').last);
+    await openDrawerSection(tester, 'Олимпиады');
     await tester.pumpAndSettle();
 
     expect(find.text('Олимпиады'), findsWidgets);
@@ -170,7 +177,7 @@ void main() {
   });
   testWidgets('all five games are available from the game hub', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await tester.tap(find.text('Игры').last);
+    await openDrawerSection(tester, 'Игры');
     await tester.pumpAndSettle();
 
     final scrollable = find.byType(Scrollable).first;
@@ -193,7 +200,7 @@ void main() {
 
   testWidgets('element alchemist teaches atom structure with particle counters', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await tester.tap(find.text('Игры').last);
+    await openDrawerSection(tester, 'Игры');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Алхимик Элементов'));
     await tester.pumpAndSettle();
@@ -208,7 +215,7 @@ void main() {
 
   testWidgets('word parkour builds words across levels and awards progress', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await tester.tap(find.text('Игры').last);
+    await openDrawerSection(tester, 'Игры');
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Словесный Паркур'),
@@ -242,7 +249,7 @@ void main() {
 
   testWidgets('olympiad subject opens interactive practice and checks answers', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await tester.tap(find.text('Олимпиады').last);
+    await openDrawerSection(tester, 'Олимпиады');
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Эверест'));
@@ -273,7 +280,7 @@ void main() {
 
   testWidgets('history olympiad practice accepts the correctly spelled veche answer', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await tester.tap(find.text('Олимпиады').last);
+    await openDrawerSection(tester, 'Олимпиады');
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Эверест'));
@@ -563,7 +570,7 @@ void main() {
     await tester.pumpWidget(const ZnaykaApp());
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Дошкольникам'));
+    await openDrawerSection(tester, 'Дошкольникам');
     await tester.pumpAndSettle();
 
     expect(find.text('Знайка Малыш'), findsOneWidget);
@@ -625,7 +632,7 @@ void main() {
   testWidgets('discovery hub offers a playable counting activity', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
-    await tester.tap(find.text('Открытия'));
+    await openDrawerSection(tester, 'Мир открытий');
     await tester.pumpAndSettle();
     expect(find.text('Мир открытий'), findsOneWidget);
     expect(find.textContaining('читать необязательно!'), findsOneWidget);
