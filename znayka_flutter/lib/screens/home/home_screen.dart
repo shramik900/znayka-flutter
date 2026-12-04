@@ -54,7 +54,7 @@ class _HomeScreenState extends State<HomeScreen>{
         ?Row(children:[
           _desktopSidebar(),
           Expanded(child:Column(children:[
-           _wideTopBar(),
+           if(_tab!=0) _wideTopBar(),
            Expanded(child:pages[_tab]),
           ])),
          ])
@@ -310,14 +310,13 @@ class _HomeScreenState extends State<HomeScreen>{
  Widget _schoolMain(double width){
   final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
   final compact=width<560;
-  final columns=width>900?4:width>620?3:2;
+  final columns=width>1100?5:width>900?4:width>620?3:2;
   return SingleChildScrollView(
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     _hero(width),
     const SizedBox(height:12),
     const SizedBox(height:12),
-    _heroStats(),
     const SizedBox(height:22),
     Row(children:[
      const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -369,8 +368,6 @@ class _HomeScreenState extends State<HomeScreen>{
      },
     ),
     const SizedBox(height:18),
-    _olympiadBanner(),
-    const SizedBox(height:13),
     _featureCards(),
     const SizedBox(height:13),
     _catCompanion(),
@@ -459,42 +456,6 @@ class _HomeScreenState extends State<HomeScreen>{
     const Icon(Icons.arrow_forward_rounded,color:Colors.white,size:19),
    ]),
   )),
- );
- Widget _olympiadBanner()=>Material(
-  color:Colors.transparent,
-  child:InkWell(
-   key:const ValueKey('home-olympiad-banner'),
-   borderRadius:BorderRadius.circular(26),
-   onTap:()=>setState(()=>_tab=1),
-   child:Ink(
-    decoration:BoxDecoration(
-     gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFF173C78),Color(0xFF286CC0),Color(0xFF684DC4)]),
-     borderRadius:BorderRadius.circular(26),
-     boxShadow:const[BoxShadow(color:Color(0x332D5CA4),blurRadius:17,offset:Offset(0,8))],
-    ),
-    child:Stack(children:[
-     Positioned(right:-12,top:-28,child:Icon(Icons.emoji_events_rounded,size:150,color:Colors.white.withOpacity(.10))),
-     Padding(
-      padding:const EdgeInsets.all(19),
-      child:Row(children:[
-       Container(
-        width:58,height:58,
-        decoration:BoxDecoration(color:Colors.white.withOpacity(.16),borderRadius:BorderRadius.circular(19),border:Border.all(color:Colors.white.withOpacity(.22))),
-        child:const Icon(Icons.emoji_events_rounded,color:Color(0xFFFFD76A),size:34),
-       ),
-       const SizedBox(width:14),
-       const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Text('Олимпиады и соревнования',style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w900)),
-        SizedBox(height:5),
-        Text('Проверь свои знания и попробуй решить задачи повышенной сложности',style:TextStyle(color:Color(0xFFE4EDFF),fontSize:11.5,fontWeight:FontWeight.w600,height:1.25)),
-       ])),
-       const SizedBox(width:8),
-       const Icon(Icons.arrow_forward_rounded,color:Colors.white,size:23),
-      ]),
-     ),
-    ]),
-   ),
-  ),
  );
  Widget _progressCard()=>Container(
   padding:const EdgeInsets.all(17),
