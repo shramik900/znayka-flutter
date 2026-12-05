@@ -21,7 +21,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
     _stars = SaveManager.instance.stars;
   }
 
-  static const _ages = ['3–4 года', '4–5 лет', '5–6 лет'];
+  static const _ages = ['2–3 года', '3–4 года', '4–5 лет', '5–7 лет'];
   static const _activities = <_PreschoolActivity>[
     _PreschoolActivity('Буквы и звуки', '🔤', Color(0xFFFFE7A8), [
       _PreschoolQuestion('На какую букву начинается слово «Аист»?', ['А', 'О', 'У'], 0, 'Аист начинается со звука [а].'),
