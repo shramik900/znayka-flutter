@@ -41,7 +41,7 @@ class _PhysicsArcadeScreenState extends State<PhysicsArcadeScreen>{
 }
 class _ZnaykaPhysicsGame extends Forge2DGame{
  _ZnaykaPhysicsGame(this.mode):super(gravity:Vector2(0,10),zoom:10);
- @override void onGameResize(Vector2 size){super.onGameResize(size);if(size.x>0&&size.y>0){camera.zoom=math.min(size.x/16,size.y/12).toDouble();}}
+ @override void onGameResize(Vector2 size){super.onGameResize(size);if(size.x>0&&size.y>0){camera.viewfinder.zoom=math.min(size.x/16,size.y/12).toDouble();}}
  final PhysicsGameMode mode; final List<_GlossyBody> objects=[]; int _added=0;
  @override Future<void> onLoad() async{
   await super.onLoad(); await world.addAll([_GlossyBody.wall(Vector2(-8,5),Vector2(8,5)),_GlossyBody.wall(Vector2(-8,-7),Vector2(-8,5)),_GlossyBody.wall(Vector2(8,-7),Vector2(8,5))]);
@@ -61,7 +61,7 @@ class _ZnaykaPhysicsGame extends Forge2DGame{
  void endDrag(){_dragged=null;}
  void kickActive(double x,double y){if(objects.isNotEmpty) objects[(_added+objects.length-1)%objects.length].body.applyLinearImpulse(Vector2(x,y));}
  void addWeight(){final x=-2+(_added%5)*.8; final item=_GlossyBody.circle(Vector2(x,-5),Color.fromARGB(255,80+(_added*27)%150,140,225),mode == PhysicsGameMode.water ? .18 : .32);world.add(item);objects.add(item);_added++;}
- @override void update(double dt){super.update(dt);if(mode==PhysicsGameMode.magnets){for(final item in objects){final d=Vector2.zero()-item.body.position;if(d.length2>.02){d.scale(.12);item.body.applyForceToCenter(d);}}}}
+ @override void update(double dt){super.update(dt);if(mode==PhysicsGameMode.magnets){for(final item in objects){final d=Vector2.zero()-item.body.position;if(d.length2>.02){d.scale(.12*dt);item.body.applyLinearImpulse(d);}}}}
 }
 class _GlossyBody extends BodyComponent{
  _GlossyBody.circle(Vector2 p,Color c,double r,{double bounce=.65}):draggable=true,_radius=r,_color=c,super(bodyDef:BodyDef(type:BodyType.dynamic,position:p,angularDamping:.35),fixtureDefs:[FixtureDef(CircleShape()..radius=r,restitution:bounce,friction:.32,density:1)],renderBody:false);
