@@ -18,7 +18,7 @@ class _AtomLabScreenState extends State<AtomLabScreen>{
    child:SafeArea(child:LayoutBuilder(builder:(context,c){
     final availableWidth = (c.maxWidth - 32).clamp(100.0, 380.0).toDouble();
     final availableHeight = (c.maxHeight * .42).clamp(100.0, 380.0).toDouble();
-    final side = math.min(availableWidth, availableHeight);
+    final side = math.min(availableWidth, availableHeight).toDouble();
     return ListView(padding:const EdgeInsets.all(16),children:[
      Container(padding:const EdgeInsets.all(15),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(20)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       Text(element,style:const TextStyle(fontSize:24,fontWeight:FontWeight.w900,color:Color(0xFF1B477A))),
