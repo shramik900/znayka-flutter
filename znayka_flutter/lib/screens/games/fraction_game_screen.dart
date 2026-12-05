@@ -104,7 +104,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
    child:SafeArea(child:LayoutBuilder(builder:(context,c){
     final availableWidth = (c.maxWidth - 36).clamp(100.0, 320.0).toDouble();
     final availableHeight = (c.maxHeight * .43).clamp(100.0, 320.0).toDouble();
-    final side = math.min(availableWidth, availableHeight);
+    final side = math.min(availableWidth, availableHeight).toDouble();
     return Padding(padding:const EdgeInsets.fromLTRB(18,8,18,14),child:Column(children:[
      Row(children:[Expanded(child:Text('УРОВЕНЬ '+(level+1).toString()+' ИЗ '+targets.length.toString(),style:const TextStyle(fontWeight:FontWeight.w900))),
       Text('Комбо x'+(combo+1).toString(),style:const TextStyle(color:Color(0xFFB36B25),fontWeight:FontWeight.w900))]),
