@@ -101,65 +101,49 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
 
   Widget _mainColumn(List<Subject> list, bool wide) {
     final compact = !wide;
-    final screenWidth = MediaQuery.sizeOf(context).width;
-    final columns = wide ? (screenWidth >= 1120 ? 5 : 3) : 2;
+    final columns = wide ? 5 : 2;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (!wide) ...[_portraitStatusStrip(), const SizedBox(height: 12)],
       _hero(compact),
-      const SizedBox(height: 22),
-      Row(children: [
-        const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('ТВОЁ ОБУЧЕНИЕ', style: TextStyle(fontSize: 10, letterSpacing: 1.5, fontWeight: FontWeight.w900, color: Color(0xFF6480A4))),
-          SizedBox(height: 4),
-          Text('Школьные предметы', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900, color: _navy)),
-        ])),
-        _gradePicker(),
-      ]),
-      const SizedBox(height: 14),
+      const SizedBox(height: 12),
+      Row(mainAxisAlignment: MainAxisAlignment.end, children: [_gradePicker()]),
+      const SizedBox(height: 10),
       GridView.builder(
         shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
-        itemCount: list.length,
+        itemCount: 10,
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: columns, crossAxisSpacing: 13, mainAxisSpacing: 15,
-          childAspectRatio: wide ? 1.05 : 1.12,
+          crossAxisCount: columns, crossAxisSpacing: 11, mainAxisSpacing: 12,
+          childAspectRatio: wide ? 1.05 : 1.18,
         ),
         itemBuilder: (context, index) {
           final subject = list[index];
+          final tile = _subjectTile(subject.title);
           return _PixarSubjectCard(
-            title: subject.title,
-            image: 'assets/images/icon_${(index + 7).toString().padLeft(2, '0')}.png',
+            title: subject.title, image: 'assets/images/${tile.$1}', colors: tile.$2,
             onTap: () => _open(SubjectScreen(subject: subject, schoolClass: _grade)),
           );
         },
       ),
-      const SizedBox(height: 18),
+      const SizedBox(height: 16),
       _featureBanners(false),
-      if (!wide) ...[
-        const SizedBox(height: 16),
-        _progressPanel(),
-      ],
+      if (!wide) ...[const SizedBox(height: 14), _progressPanel()],
     ]);
   }
 
-  List<Subject> _featuredSubjects() {
-    const wanted = ['Математика', 'Русский язык', 'Физика', 'Химия', 'География',
-      'История', 'Информатика', 'Татарский язык', 'Татарская литература', 'Биология'];
-    final result = <Subject>[];
-    for (final name in wanted) {
-      for (final subject in subjects) {
-        if (subject.title == name && subject.isAvailableFor(_grade)) {
-          result.add(subject);
-          break;
-        }
-      }
-    }
-    // For grades where a subject is not in the curriculum, fill the grid with
-    // other currently available subjects instead of showing dead tiles.
-    for (final subject in subjects.where((s) => s.isAvailableFor(_grade))) {
-      if (result.length >= 10) break;
-      if (!result.any((s) => s.title == subject.title)) result.add(subject);
-    }
-    return result.take(10).toList();
+  (String, List<Color>) _subjectTile(String title) {
+    const tiles = <String, (String, List<Color>)>{
+      'Математика': ('subject_math.svg', [Color(0xFF4A9BFA), Color(0xFF1768D8)]),
+      'Русский язык': ('subject_russian.svg', [Color(0xFF9B75D7), Color(0xFF6943B9)]),
+      'Физика': ('subject_physics.svg', [Color(0xFF65C98C), Color(0xFF258A56)]),
+      'Химия': ('subject_chemistry.svg', [Color(0xFFFFB45D), Color(0xFFE97825)]),
+      'Биология': ('subject_biology.svg', [Color(0xFF50CDBB), Color(0xFF168D83)]),
+      'История': ('subject_history.svg', [Color(0xFFFFCB63), Color(0xFFE98B27)]),
+      'География': ('subject_geography.svg', [Color(0xFFB8DB65), Color(0xFF6DAD38)]),
+      'Информатика': ('subject_computer.svg', [Color(0xFF579EF5), Color(0xFF245FCB)]),
+      'Татарский язык': ('subject_tatar.svg', [Color(0xFFE45A91), Color(0xFFB92F70)]),
+      'Татарская литература': ('subject_literature.svg', [Color(0xFFA982E2), Color(0xFF7650BE)]),
+    };
+    return tiles[title]!;
   }
 
   Widget _hero(bool compact) => Container(
@@ -501,10 +485,11 @@ class _SkyPainter extends CustomPainter {
 
 
 class _PixarSubjectCard extends StatefulWidget {
-  const _PixarSubjectCard({required this.title, required this.image, required this.onTap});
+  const _PixarSubjectCard({required this.title, required this.image, required this.colors, required this.onTap});
 
   final String title;
   final String image;
+  final List<Color> colors;
   final VoidCallback onTap;
 
   @override
@@ -528,11 +513,7 @@ class _PixarSubjectCardState extends State<_PixarSubjectCard> {
         padding: const EdgeInsets.fromLTRB(9, 10, 9, 9),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(23),
-          gradient: const RadialGradient(
-            center: Alignment(-.45, -.65),
-            radius: 1.15,
-            colors: [Color(0xFFFFFFFF), Color(0xFFEAF4FF), Color(0xFFD3E6FF)],
-          ),
+          gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: widget.colors),
           border: Border.all(color: Colors.white, width: 2),
           boxShadow: const [
             BoxShadow(color: Color(0x33456D9C), blurRadius: 0, offset: Offset(0, 6)),
@@ -542,7 +523,7 @@ class _PixarSubjectCardState extends State<_PixarSubjectCard> {
         child: Column(children: [
           Expanded(child: Padding(
             padding: const EdgeInsets.all(3),
-            child: Image.asset(widget.image, fit: BoxFit.contain,
+            child: SvgPicture.asset(widget.image, fit: BoxFit.contain,
               errorBuilder: (_, __, ___) => const Icon(Icons.auto_awesome_rounded,
                 size: 48, color: Color(0xFF5795D5)),
             ),
