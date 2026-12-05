@@ -385,11 +385,11 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
 
   Widget _featureBanners(bool wide) {
     final cards = [
-      _banner('Олимпиады и соревнования', 'Покажи свои знания!', Icons.emoji_events_rounded,
+      _banner('Олимпиады и соревнования', 'Покажи свои знания!', 'assets/images/banner_olympiad.svg',
         const [Color(0xFF6514D7), Color(0xFFB33BFF)], () => setState(() => _tab = 1)),
-      _banner('Игровые задания', 'Учись играя!', Icons.sports_esports_rounded,
-        const [Color(0xFF00A64B), Color(0xFF58E52C)], () => setState(() => _tab = 2)),
-      _banner('Развивающие игры', 'Весело и полезно!', Icons.card_giftcard_rounded,
+      _banner('Игровые задания', 'Учись играя!', 'assets/images/banner_game_tasks.svg',
+        const [Color(0xFF00A64B), Color(0xFF58E52E)], () => setState(() => _tab = 2)),
+      _banner('Развивающие игры', 'Весело и полезно!', 'assets/images/banner_development_games.svg',
         const [Color(0xFFF47B00), Color(0xFFFFC52A)], () => setState(() => _tab = 2)),
     ];
     return wide ? Row(children: [for (int i = 0; i < cards.length; i++) Expanded(child: Padding(
@@ -398,15 +398,15 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         padding: EdgeInsets.only(bottom: i == 2 ? 0 : 10), child: cards[i])]);
   }
 
-  Widget _banner(String title, String subtitle, IconData icon, List<Color> colors, VoidCallback onTap) => Material(
+  Widget _banner(String title, String subtitle, String illustration, List<Color> colors, VoidCallback onTap) => Material(
     color: Colors.transparent, child: InkWell(onTap: onTap, borderRadius: BorderRadius.circular(23),
       child: Ink(padding: const EdgeInsets.all(14), decoration: BoxDecoration(
         gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors),
         borderRadius: BorderRadius.circular(23), border: Border.all(color: Colors.white.withOpacity(.65), width: 1.5),
         boxShadow: const [BoxShadow(color: Color(0x283D4D9A), blurRadius: 13, offset: Offset(0, 6))]),
         child: Row(children: [
-          Container(width: 48, height: 48, decoration: BoxDecoration(color: Colors.white.withOpacity(.2), borderRadius: BorderRadius.circular(15)),
-            child: Icon(icon, color: Colors.white, size: 28)),
+          Container(width: 58, height: 58, padding: const EdgeInsets.all(2), decoration: BoxDecoration(color: Colors.white.withOpacity(.16), borderRadius: BorderRadius.circular(17)),
+            child: SvgPicture.asset(illustration, fit: BoxFit.contain)),
           const SizedBox(width: 10), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(title, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900)),
             const SizedBox(height: 3), Text(subtitle, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700)),
