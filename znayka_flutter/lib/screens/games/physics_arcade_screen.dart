@@ -41,7 +41,7 @@ class _PhysicsArcadeScreenState extends State<PhysicsArcadeScreen>{
 }
 class _ZnaykaPhysicsGame extends Forge2DGame{
  _ZnaykaPhysicsGame(this.mode):super(gravity:Vector2(0,10),zoom:10);
- @override void onGameResize(Vector2 size){super.onGameResize(size);if(size.x>0&&size.y>0){camera.zoom=math.min(size.x/16,size.y/12);}}
+ @override void onGameResize(Vector2 size){super.onGameResize(size);if(size.x>0&&size.y>0){camera.zoom=math.min(size.x/16,size.y/12).toDouble();}}
  final PhysicsGameMode mode; final List<_GlossyBody> objects=[]; int _added=0;
  @override Future<void> onLoad() async{
   await super.onLoad(); await world.addAll([_GlossyBody.wall(Vector2(-8,5),Vector2(8,5)),_GlossyBody.wall(Vector2(-8,-7),Vector2(-8,5)),_GlossyBody.wall(Vector2(8,-7),Vector2(8,5))]);
