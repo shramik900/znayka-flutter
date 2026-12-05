@@ -103,6 +103,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     final columns = wide ? 5 : 2;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       _hero(compact),
+      if (!wide) ...[const SizedBox(height: 12), _mobileProfileSummary()],
       const SizedBox(height: 22),
       Row(children: [
         const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -220,7 +221,8 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         child: const Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: 25),
           SizedBox(width: 9),
-          Text('Начать обучение →', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w900)),
+          Text('Начать', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w900)),
+          Text(' обучение →', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w900)),
         ]),
       ),
     ),
@@ -299,61 +301,87 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     _kittenCard(),
   ]));
 
-  Widget _profileCard() => _glassPanel(child: Column(children: [
-    Container(width: 76, height: 76, padding: const EdgeInsets.all(5),
-      decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFFFFE4A3)),
-      child: SvgPicture.asset('assets/images/profile_child.svg')),
-    const SizedBox(height: 8),
-    const Text('Мой профиль', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: _navy)),
-    const SizedBox(height: 3),
-    const Text('Накоплено звёзд', style: TextStyle(fontSize: 10, color: Color(0xFF71829B), fontWeight: FontWeight.w700)),
-    Text('$_grade класс • Знайка', style: const TextStyle(fontSize: 11, color: Color(0xFF71829B), fontWeight: FontWeight.w700)),
-    const SizedBox(height: 12),
-    Row(children: [
-      const Icon(Icons.workspace_premium_rounded, color: Color(0xFFFFB800), size: 27),
-      const SizedBox(width: 8),
-      const Expanded(child: Text('Мои звёзды', style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF79551D)))),
-      Text('${SaveManager.instance.stars}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF9A6418))),
-    ]),
-    const SizedBox(height: 12),
-    ClipRRect(borderRadius: BorderRadius.circular(20), child: const LinearProgressIndicator(value: .68, minHeight: 11,
-      backgroundColor: Color(0xFFBBD5F7), valueColor: AlwaysStoppedAnimation(Color(0xFFFFB000)))),
-    const SizedBox(height: 5),
-    const Align(alignment: Alignment.centerRight, child: Text('68% опыта', style: TextStyle(color: _navy, fontWeight: FontWeight.w800, fontSize: 10))),
+  Widget _mobileProfileSummary() => _glassPanel(child: Row(children: [
+    SizedBox(width: 46, height: 46, child: SvgPicture.asset('assets/images/profile_child.svg')),
+    const SizedBox(width: 10),
+    const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text('Мой профиль', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: _navy)),
+      SizedBox(height: 2),
+      Text('Накоплено звёзд', style: TextStyle(fontSize: 10, color: Color(0xFF71829B), fontWeight: FontWeight.w700)),
+    ])),
+    Text('⭐ ${SaveManager.instance.stars}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF9A6418))),
   ]));
 
-  Widget _progressPanel() => _glassPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    const Text('Твой прогресс', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: _navy)),
-    const SizedBox(height: 13),
-    Row(children: [
-      SizedBox(width: 82, height: 82, child: Stack(alignment: Alignment.center, children: [
-        const CircularProgressIndicator(value: .72, strokeWidth: 10, backgroundColor: Color(0xFFE5EFFB), valueColor: AlwaysStoppedAnimation(Color(0xFF09A9F5))),
-        const Text('72%', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: _navy)),
-      ])),
-      const SizedBox(width: 12),
-      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _legend(const Color(0xFFF04438), 'Задания'),
-        _legend(const Color(0xFF20C55A), 'Уроки'),
-        _legend(const Color(0xFFFFC21C), 'Награды'),
-      ])),
-    ]),
-    const SizedBox(height: 12),
-    Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
-      _medal(const Color(0xFFFFC21B), Icons.star_rounded),
-      _medal(const Color(0xFF2379EF), Icons.workspace_premium_rounded),
-      _medal(const Color(0xFFA51CE8), Icons.emoji_events_rounded),
-    ]),
-  ]));
+  Widget _profileCard() {
+    final saves = SaveManager.instance;
+    final progress = saves.learningAccuracyForGrade(_grade);
+    final percent = (progress * 100).round();
+    return _glassPanel(child: Column(children: [
+      Container(width: 76, height: 76, padding: const EdgeInsets.all(5),
+        decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFFFFE4A3)),
+        child: SvgPicture.asset('assets/images/profile_child.svg')),
+      const SizedBox(height: 8),
+      const Text('Мой профиль', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: _navy)),
+      const SizedBox(height: 3),
+      const Text('Накоплено звёзд', style: TextStyle(fontSize: 10, color: Color(0xFF71829B), fontWeight: FontWeight.w700)),
+      Text('$_grade класс • Знайка', style: const TextStyle(fontSize: 11, color: Color(0xFF71829B), fontWeight: FontWeight.w700)),
+      const SizedBox(height: 12),
+      Row(children: [
+        const Icon(Icons.workspace_premium_rounded, color: Color(0xFFFFB800), size: 27),
+        const SizedBox(width: 8),
+        const Expanded(child: Text('Мои звёзды', style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF79551D)))),
+        Text('${saves.stars}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF9A6418))),
+      ]),
+      const SizedBox(height: 12),
+      ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(value: progress, minHeight: 11,
+        backgroundColor: const Color(0xFFBBD5F7), valueColor: const AlwaysStoppedAnimation(Color(0xFFFFB000)))),
+      const SizedBox(height: 5),
+      Align(alignment: Alignment.centerRight, child: Text('$percent% точность ответов',
+        style: const TextStyle(color: _navy, fontWeight: FontWeight.w800, fontSize: 10))),
+    ]));
+  }
+
+  Widget _progressPanel() {
+    final saves = SaveManager.instance;
+    final accuracy = saves.learningAccuracyForGrade(_grade);
+    final percent = (accuracy * 100).round();
+    final answered = saves.answeredQuestionsForGrade(_grade);
+    final mastered = saves.masteredTopicsForGrade(_grade);
+    final topics = saves.topicsInProgressForGrade(_grade);
+    return _glassPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const Text('Твой прогресс', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: _navy)),
+      const SizedBox(height: 13),
+      Row(children: [
+        SizedBox(width: 82, height: 82, child: Stack(alignment: Alignment.center, children: [
+          CircularProgressIndicator(value: accuracy, strokeWidth: 10,
+            backgroundColor: const Color(0xFFE5EFFB), valueColor: const AlwaysStoppedAnimation(Color(0xFF09A9F5))),
+          Text('$percent%', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: _navy)),
+        ])),
+        const SizedBox(width: 12),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _legend(const Color(0xFFF04438), 'Ответов: $answered'),
+          _legend(const Color(0xFF20C55A), 'Освоено тем: $mastered'),
+          _legend(const Color(0xFFFFC21C), 'Тем начато: $topics'),
+        ])),
+      ]),
+      const SizedBox(height: 12),
+      Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
+        _medal(const Color(0xFFFFC21B), Icons.star_rounded, unlocked: saves.stars >= 10),
+        _medal(const Color(0xFF2379EF), Icons.workspace_premium_rounded, unlocked: mastered >= 1),
+        _medal(const Color(0xFFA51CE8), Icons.emoji_events_rounded, unlocked: mastered >= 5),
+      ]),
+    ]));
+  }
 
   Widget _legend(Color color, String label) => Padding(padding: const EdgeInsets.only(bottom: 5), child: Row(children: [
     Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
     const SizedBox(width: 6), Expanded(child: Text(label, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF607895)))),
   ]));
 
-  Widget _medal(Color color, IconData icon) => Container(width: 48, height: 48,
-    decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: [Colors.white, color]), border: Border.all(color: color, width: 2),
-      boxShadow: [BoxShadow(color: color.withOpacity(.25), blurRadius: 8, offset: const Offset(0, 3))]),
-    child: Icon(icon, color: Colors.white, size: 27));
+  Widget _medal(Color color, IconData icon, {required bool unlocked}) => Container(width: 48, height: 48,
+    decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: [Colors.white, unlocked ? color : const Color(0xFFD9E2EF)]), border: Border.all(color: unlocked ? color : const Color(0xFFB7C5D8), width: 2),
+      boxShadow: unlocked ? [BoxShadow(color: color.withOpacity(.25), blurRadius: 8, offset: const Offset(0, 3))] : const []),
+    child: Icon(icon, color: unlocked ? Colors.white : const Color(0xFF8A9AAF), size: 27));
 
   Widget _featureBanners(bool wide) {
     final cards = [

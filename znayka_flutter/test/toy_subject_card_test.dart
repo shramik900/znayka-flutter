@@ -38,6 +38,7 @@ void main() {
 
     expect(find.text('Труд (технология)'), findsOneWidget);
     expect(find.bySemanticsLabel('Труд (технология)'), findsOneWidget);
+    semantics.dispose();
     await tester.tap(find.byType(ToySubjectCard));
     await tester.pumpAndSettle();
     expect(taps, 1);

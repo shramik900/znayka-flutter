@@ -98,6 +98,38 @@ class SaveManager {
     );
   }
 
+  /// Number of distinct questions answered in the selected grade.
+  int answeredQuestionsForGrade(int grade) {
+    final prefix = 'questions_${grade}_';
+    return _prefs.getKeys()
+        .where((key) => key.startsWith(prefix))
+        .fold<int>(0, (total, key) => total + (_prefs.getStringList(key)?.length ?? 0));
+  }
+
+  /// Number of distinct questions currently marked correct in the selected grade.
+  int correctAnswersForGrade(int grade) {
+    final prefix = 'correct_questions_${grade}_';
+    return _prefs.getKeys()
+        .where((key) => key.startsWith(prefix))
+        .fold<int>(0, (total, key) => total + (_prefs.getStringList(key)?.length ?? 0));
+  }
+
+  int masteredTopicsForGrade(int grade) => masteredTopics
+      .where((key) => key.startsWith('${grade}_'))
+      .length;
+
+  int topicsInProgressForGrade(int grade) => _prefs.getKeys()
+      .where((key) => key.startsWith('questions_${grade}_'))
+      .where((key) => (_prefs.getStringList(key) ?? <String>[]).isNotEmpty)
+      .length;
+
+  /// Correct-answer rate; zero means no questions have been answered yet.
+  double learningAccuracyForGrade(int grade) {
+    final answered = answeredQuestionsForGrade(grade);
+    if (answered == 0) return 0;
+    return (correctAnswersForGrade(grade) / answered).clamp(0.0, 1.0);
+  }
+
   List<String> get topicsDueForReview {
     final now = DateTime.now().millisecondsSinceEpoch;
     return _prefs.getKeys()
