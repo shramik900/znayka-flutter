@@ -57,6 +57,8 @@ class _Pixar3DButtonState extends State<Pixar3DButton> {
                     shadows: [Shadow(color: Color(0x66304A83), blurRadius: 3, offset: Offset(0, 1))]))),
               ]),
             ])),
-      ));
+        ),
+      ),
+    );
   }
 }
