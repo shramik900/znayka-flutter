@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_3d_controller/flutter_3d_controller.dart';
+import '../../core/app_assets.dart';
 
 class ZnaykaModelCatalogScreen extends StatefulWidget {
   const ZnaykaModelCatalogScreen({super.key});
@@ -25,7 +26,7 @@ class _ZnaykaModelCatalogScreenState extends State<ZnaykaModelCatalogScreen> {
         Expanded(flex:6,child:Padding(padding:const EdgeInsets.all(14),child:ClipRRect(borderRadius:BorderRadius.circular(26),
           child:Container(decoration:const BoxDecoration(gradient:RadialGradient(colors:[Color(0xFF315F9A),Color(0xFF142B55),Color(0xFF09172F)])),
             child:Flutter3DViewer(key:ValueKey(_models[_selected].$3),controller:_controller,
-              src:'assets/models/'+_models[_selected].$3,activeGestureInterceptor:true,enableTouch:true,
+              src:AppAssets.modelRoot+_models[_selected].$3,activeGestureInterceptor:true,enableTouch:true,
               progressBarColor:Colors.amber,onLoad:(_){if(mounted)setState(()=>_loaded=true);},
               onError:(e){debugPrint('3D model load error: $e');}))))),
         Padding(padding:const EdgeInsets.symmetric(horizontal:18),child:Column(children:[
