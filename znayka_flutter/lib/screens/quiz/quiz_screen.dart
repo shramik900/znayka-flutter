@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:ui' show PointMode;
 
 import 'package:flutter/material.dart';
@@ -45,6 +46,44 @@ class _QuizScreenState extends State<QuizScreen> {
   bool _savedResult = false;
   List<_DraftStroke> _draftStrokes = <_DraftStroke>[];
 
+  String get _draftKey =>
+      'quiz_draft_${widget.schoolClass}_${widget.subject}_${widget.topic}';
+
+  @override
+  void initState() {
+    super.initState();
+    _restoreDraft();
+  }
+
+  Future<void> _restoreDraft() async {
+    final saved = SaveManager.instance.getDraft(_draftKey);
+    if (saved == null || saved.isEmpty) return;
+    try {
+      final decoded = jsonDecode(saved) as List<dynamic>;
+      final restored = decoded.map((item) {
+        final stroke = item as Map<String, dynamic>;
+        final points = (stroke['points'] as List<dynamic>).map<Offset?>((point) {
+          if (point == null) return null;
+          final pair = point as List<dynamic>;
+          return Offset((pair[0] as num).toDouble(), (pair[1] as num).toDouble());
+        }).toList();
+        return _DraftStroke(eraser: stroke['eraser'] == true, points: points);
+      }).toList();
+      if (mounted) setState(() => _draftStrokes = restored);
+    } catch (_) {
+      await SaveManager.instance.setDraft(_draftKey, '');
+    }
+  }
+
+  Future<void> _persistDraft(List<_DraftStroke> strokes) async {
+    final encoded = jsonEncode(strokes.map((stroke) => {
+      'eraser': stroke.eraser,
+      'points': stroke.points.map((point) =>
+        point == null ? null : <double>[point.dx, point.dy]).toList(),
+    }).toList());
+    await SaveManager.instance.setDraft(_draftKey, encoded);
+  }
+
   _Question? get _question {
     final generated = generatedPracticeQuestionFor(
       widget.subject,
@@ -83,7 +122,10 @@ class _QuizScreenState extends State<QuizScreen> {
               isScrollControlled: true,
               builder: (_) => _DraftSheet(
                 initialStrokes: _draftStrokes,
-                onChanged: (strokes) => setState(() => _draftStrokes = strokes),
+                onChanged: (strokes) {
+                  setState(() => _draftStrokes = strokes);
+                  _persistDraft(strokes);
+                },
               ),
             ),
             icon: const Icon(Icons.edit_note),
