@@ -67,7 +67,13 @@ class _QuizScreenState extends State<QuizScreen> {
     final question = _question;
 
     return Scaffold(
+      backgroundColor: const Color(0xFFF5F8FD),
       appBar: AppBar(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        toolbarHeight: 68,
         title: const Text('Проверка знаний'),
         actions: [
           IconButton(
@@ -124,13 +130,48 @@ class _QuizScreenState extends State<QuizScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              widget.subject,
-              style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    widget.subject.toUpperCase(),
+                    style: const TextStyle(
+                      color: Color(0xFF397BD2),
+                      fontWeight: FontWeight.w900,
+                      fontSize: 12,
+                      letterSpacing: 1.1,
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: const Color(0xFFE1EAF5)),
+                  ),
+                  child: Text(
+                    '${widget.schoolClass} класс',
+                    style: const TextStyle(
+                      color: Color(0xFF536A86),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 8),
-            const LinearProgressIndicator(value: 1),
-            const SizedBox(height: 24),
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: const LinearProgressIndicator(
+                value: 1,
+                minHeight: 7,
+                backgroundColor: Color(0xFFE5EDF7),
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF3988E8)),
+              ),
+            ),
+            const SizedBox(height: 20),
             ClayCard(
               child: Column(
                 children: [
