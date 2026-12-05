@@ -81,6 +81,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Математика'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Доли и простые дроби'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Доли и простые дроби'));
     await tester.pumpAndSettle();
 
@@ -348,6 +350,8 @@ void main() {
     await tester.ensureVisible(find.text('Биология'));
     await tester.tap(find.text('Биология'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Клеточное строение организмов'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Клеточное строение организмов'));
     await tester.pumpAndSettle();
 
@@ -398,6 +402,8 @@ void main() {
     await tester.ensureVisible(find.text('Татарский язык'));
     await tester.tap(find.text('Татарский язык'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Татарский алфавит и звуки'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Татарский алфавит и звуки'));
     await tester.pumpAndSettle();
 
@@ -421,6 +427,8 @@ void main() {
 
     await tester.ensureVisible(find.text('Татарская литература'));
     await tester.tap(find.text('Татарская литература'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Татарские народные сказки'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Татарские народные сказки'));
     await tester.pumpAndSettle();
