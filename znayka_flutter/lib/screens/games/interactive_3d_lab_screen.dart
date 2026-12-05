@@ -121,7 +121,7 @@ class _Model3DPainter extends CustomPainter {
     }
     if (model != 2) {
       final bonds = model == 0
-        ? <(int,int)>[(for (var i=0;i<16;i++) (i,(i+1)%16)]
+        ? <(int,int)>[for (var i=0;i<16;i++) (i,(i+1)%16)]
         : <(int,int)>[(0,1),(0,2)];
       for (final bond in bonds) {
         canvas.drawLine(_project(dots[bond.$1].p, c, scale), _project(dots[bond.$2].p, c, scale),
