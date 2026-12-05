@@ -35,4 +35,21 @@ void main() {
       isNull,
     );
   });
+
+  test('first-grade Russian sounds and letters ticket has 20 distinct tasks', () {
+    final ticket = learningTicketFor(
+      'Русский язык',
+      'Звуки и буквы',
+      1,
+    );
+
+    expect(ticket, isNotNull);
+    expect(ticket!.isComplete, isTrue);
+    expect(ticket.tasks, hasLength(20));
+    expect(ticket.stages.map((stage) => stage.tasks.length), [5, 5, 5, 5]);
+    expect(ticket.tasks.map((task) => task.prompt).toSet(), hasLength(20));
+    expect(ticket.tasks.map((task) => task.kind).toSet().length, greaterThan(3));
+    expect(ticket.tasks.every((task) => task.hint.isNotEmpty), isTrue);
+    expect(ticket.tasks.every((task) => task.explanation.isNotEmpty), isTrue);
+  });
 }
