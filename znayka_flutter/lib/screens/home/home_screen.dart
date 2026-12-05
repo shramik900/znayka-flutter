@@ -523,11 +523,11 @@ class _AnimatedSubjectTileState extends State<_AnimatedSubjectTile> {
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.all(2),
-                      child: SvgPicture.asset(
+                      child: Image.asset(
                         'assets/images/' + widget.data.image,
                         fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) => const Icon(
-                          Icons.auto_awesome_rounded, color: Colors.white, size: 28),
+                        filterQuality: FilterQuality.high,
+                        errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
                       ),
                     ),
                   ),
