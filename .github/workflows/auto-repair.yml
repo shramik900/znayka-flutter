@@ -59,32 +59,70 @@ jobs:
         shell: bash
         run: |
           set +e
+          flutter create --platforms=android --org com.znaika --project-name znayka . > /tmp/platform.log 2>&1
+          C=$?
+          if [ "$C" -eq 0 ]; then
+            python3 - <<'PY' > /tmp/min-sdk.log 2>&1
+          from pathlib import Path
+          import re
+          candidates = [Path("android/app/build.gradle.kts"), Path("android/app/build.gradle")]
+          gradle = next((p for p in candidates if p.exists()), None)
+          if gradle is None:
+              raise SystemExit("Generated Android Gradle file not found")
+          source = gradle.read_text()
+          patterns = [
+              (r"(minSdk\\s*=\\s*)flutter\\.minSdkVersion", r"\\g<1>29"),
+              (r"(minSdkVersion\\s+)flutter\\.minSdkVersion", r"\\g<1>29"),
+          ]
+          updated = source
+          matches = 0
+          for pattern, replacement in patterns:
+              updated, count = re.subn(pattern, replacement, updated)
+              matches += count
+          if matches != 1:
+              raise SystemExit(f"Expected one minSdk setting, found {matches}")
+          gradle.write_text(updated)
+          if not re.search(r"(?:minSdk\\s*=\\s*|minSdkVersion\\s+)29\\b", updated):
+              raise SystemExit("Could not verify minSdk 29")
+          print("Android minimum SDK set to 29 (Android 10)")
+          PY
+            C=$?
+          fi
           flutter pub get > /tmp/pub-get.log 2>&1
           P=$?
           flutter analyze --no-fatal-infos --no-fatal-warnings > /tmp/analyze.log 2>&1
           A=$?
           flutter test --reporter expanded > /tmp/tests.log 2>&1
           T=$?
-          flutter build apk --debug > /tmp/build.log 2>&1
-          B=$?
+          if [ "$C" -eq 0 ]; then
+            flutter build apk --debug > /tmp/build.log 2>&1
+            B=$?
+          else
+            B=1
+            echo "Skipped APK build: Android platform preparation failed." > /tmp/build.log
+          fi
           {
+            echo "platform=$C"
             echo "pub_get=$P"
             echo "analyze=$A"
             echo "tests=$T"
             echo "build=$B"
           } >> "$GITHUB_OUTPUT"
-          cat /tmp/pub-get.log /tmp/analyze.log /tmp/tests.log /tmp/build.log > /tmp/diagnostics.txt
+          cat /tmp/platform.log /tmp/min-sdk.log /tmp/pub-get.log /tmp/analyze.log /tmp/tests.log /tmp/build.log > /tmp/diagnostics.txt
           {
             echo "### Baseline checks"
+            echo "- Android platform preparation: $C"
             echo "- flutter pub get: $P"
             echo "- flutter analyze: $A"
             echo "- flutter test: $T"
             echo "- Android debug APK: $B"
             echo "- Source: ${{ steps.source.outputs.branch }} @ ${{ steps.source.outputs.sha }}"
-            for file in /tmp/pub-get.log /tmp/analyze.log /tmp/tests.log /tmp/build.log; do
-              echo
-              echo "#### $(basename "$file") (last 35 lines)"
-              tail -n 35 "$file"
+            for file in /tmp/platform.log /tmp/min-sdk.log /tmp/pub-get.log /tmp/analyze.log /tmp/tests.log /tmp/build.log; do
+              if [ -f "$file" ]; then
+                echo
+                echo "#### $(basename "$file") (last 35 lines)"
+                tail -n 35 "$file"
+              fi
             done
           } >> "$GITHUB_STEP_SUMMARY"
           exit 0
@@ -103,12 +141,12 @@ jobs:
           retention-days: 7
 
       - name: Stop when the current branch is already healthy
-        if: steps.checks.outputs.pub_get == '0' && steps.checks.outputs.analyze == '0' && steps.checks.outputs.tests == '0' && steps.checks.outputs.build == '0'
+        if: steps.checks.outputs.platform == '0' && steps.checks.outputs.pub_get == '0' && steps.checks.outputs.analyze == '0' && steps.checks.outputs.tests == '0' && steps.checks.outputs.build == '0'
         run: |
           echo "All checks pass on the latest working-branch commit. No repair patch is necessary; Gemini will not be asked to invent changes." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Ask Gemini for a minimal repair patch
-        if: steps.checks.outputs.pub_get != '0' || steps.checks.outputs.analyze != '0' || steps.checks.outputs.tests != '0' || steps.checks.outputs.build != '0'
+        if: steps.checks.outputs.platform != '0' || steps.checks.outputs.pub_get != '0' || steps.checks.outputs.analyze != '0' || steps.checks.outputs.tests != '0' || steps.checks.outputs.build != '0'
         run: |
           set -euo pipefail
           if [ -z "${GEMINI_API_KEY:-}" ]; then
@@ -134,7 +172,19 @@ jobs:
               "generationConfig": {"temperature": 0.1, "maxOutputTokens": 12000}
           }, ensure_ascii=False))
           PY
-          curl --fail-with-body --silent --show-error             --retry 4 --retry-delay 5 --retry-max-time 120 --retry-all-errors             -X POST "https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent"             -H "x-goog-api-key: $GEMINI_API_KEY"             -H "Content-Type: application/json"             --data-binary @/tmp/fix-request.json -o /tmp/fix-response.json
+          if ! curl --fail-with-body --silent --show-error \
+            --retry 6 --retry-delay 10 --retry-max-time 300 --retry-all-errors \
+            -X POST "https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent" \
+            -H "x-goog-api-key: $GEMINI_API_KEY" \
+            -H "Content-Type: application/json" \
+            --data-binary @/tmp/fix-request.json -o /tmp/fix-response.json 2>/tmp/gemini-curl.log; then
+            {
+              echo "### Gemini API request failed after retries"
+              cat /tmp/gemini-curl.log
+              if [ -f /tmp/fix-response.json ]; then head -c 4000 /tmp/fix-response.json; fi
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -169,10 +219,29 @@ jobs:
           PY
 
       - name: Apply and validate restricted patch
-        if: steps.checks.outputs.pub_get != '0' || steps.checks.outputs.analyze != '0' || steps.checks.outputs.tests != '0' || steps.checks.outputs.build != '0'
+        if: steps.checks.outputs.platform != '0' || steps.checks.outputs.pub_get != '0' || steps.checks.outputs.analyze != '0' || steps.checks.outputs.tests != '0' || steps.checks.outputs.build != '0'
         shell: bash
         run: |
           set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          patch = Path("/tmp/repair.patch").read_text()
+          files = re.findall(r"^diff --git a/(.*?) b/(.*?)$", patch, re.M)
+          if not files:
+              raise SystemExit("Patch contains no file changes")
+          for old_path, new_path in files:
+              for item in (old_path, new_path):
+                  p = Path(item)
+                  if p.is_absolute() or ".." in p.parts:
+                      raise SystemExit(f"Unsafe patch path: {item}")
+                  if not (item.startswith("znayka_flutter/lib/") or item.startswith("znayka_flutter/test/")):
+                      raise SystemExit(f"Forbidden patch path: {item}")
+              if old_path != new_path:
+                  raise SystemExit("Renames are not permitted")
+          if re.search(r"^deleted file mode ", patch, re.M):
+              raise SystemExit("File deletion is not permitted")
+          PY
           git apply --check /tmp/repair.patch
           git apply /tmp/repair.patch
           CHANGED="$(git diff --name-only)"
@@ -195,7 +264,7 @@ jobs:
           git diff --stat >> "$GITHUB_STEP_SUMMARY"
 
       - name: Re-run analysis, tests and APK build
-        if: steps.checks.outputs.pub_get != '0' || steps.checks.outputs.analyze != '0' || steps.checks.outputs.tests != '0' || steps.checks.outputs.build != '0'
+        if: steps.checks.outputs.platform != '0' || steps.checks.outputs.pub_get != '0' || steps.checks.outputs.analyze != '0' || steps.checks.outputs.tests != '0' || steps.checks.outputs.build != '0'
         working-directory: znayka_flutter
         run: |
           flutter pub get
@@ -205,7 +274,7 @@ jobs:
           flutter build apk --debug
 
       - name: Publish verified repair as pull request
-        if: steps.checks.outputs.pub_get != '0' || steps.checks.outputs.analyze != '0' || steps.checks.outputs.tests != '0' || steps.checks.outputs.build != '0'
+        if: steps.checks.outputs.platform != '0' || steps.checks.outputs.pub_get != '0' || steps.checks.outputs.analyze != '0' || steps.checks.outputs.tests != '0' || steps.checks.outputs.build != '0'
         shell: bash
         run: |
           set -euo pipefail
