@@ -59,7 +59,7 @@ void main() {
     expect(find.byType(DropdownButton<int>), findsOneWidget);
     expect(find.textContaining('⭐'), findsOneWidget);
     expect(find.byKey(const ValueKey('home-olympiad-banner')), findsNothing);
-    expect(find.text('Олимпиады и соревнования'), findsOneWidget);
+    expect(find.bySemanticsLabel('Олимпиады и соревнования. Покажи свои знания!'), findsOneWidget);
     expect(find.text('Твой рейтинг'), findsNothing);
   });
 
