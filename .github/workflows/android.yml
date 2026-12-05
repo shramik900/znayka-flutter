@@ -142,6 +142,8 @@ jobs:
             DEVICE_ID=""
             dump_diagnostics() {
               status=$?
+              trap - EXIT
+              if [ "$status" -eq 0 ]; then return 0; fi
               echo "=== FAILURE DIAGNOSTICS (exit=$status) ==="
               adb devices -l || true
               if [ -n "$DEVICE_ID" ]; then
@@ -157,7 +159,7 @@ jobs:
               fi
               exit "$status"
             }
-            trap dump_diagnostics ERR
+            trap dump_diagnostics EXIT
             echo "=== TEST STAGE 1: ADB device discovery ==="
             adb version
             adb devices -l
