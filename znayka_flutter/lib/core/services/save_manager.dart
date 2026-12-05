@@ -34,6 +34,16 @@ class SaveManager {
     await _prefs.setStringList('mistakes', items);
   }
 
+  String? getDraft(String key) => _prefs.getString(key);
+
+  Future<void> setDraft(String key, String value) async {
+    if (value.isEmpty) {
+      await _prefs.remove(key);
+    } else {
+      await _prefs.setString(key, value);
+    }
+  }
+
   bool get voiceEnabled => _prefs.getBool('voice_enabled') ?? true;
 
   Future<void> setVoiceEnabled(bool value) async {
