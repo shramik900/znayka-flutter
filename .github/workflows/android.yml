@@ -27,7 +27,7 @@ jobs:
       - name: Install GLB generator
         run: python -m pip install 'trimesh>=4.5,<5' numpy
       - name: Generate the eleven teaching models
-        run: python scripts/models/generate_glb_models.py
+        run: python znayka_flutter/scripts/models/generate_glb_models.py
       - name: Verify all GLB files
         run: |
           python - <<'PY'
