@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
+import 'preschool_games_screen.dart';
 
 class PreschoolScreen extends StatefulWidget {
   const PreschoolScreen({super.key});
@@ -86,6 +87,35 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                     ),
                   ),
                 ],
+              ),
+            ),
+            const SizedBox(height: 18),
+            Material(
+              color: Colors.transparent,
+              child: InkWell(
+                key: const ValueKey('preschool-games-entry'),
+                borderRadius: BorderRadius.circular(22),
+                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => const PreschoolGamesScreen(),
+                )),
+                child: Ink(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(colors: [Color(0xFF387FE6), Color(0xFF7355D8)]),
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(color: Colors.white, width: 2),
+                    boxShadow: const [BoxShadow(color: Color(0x33345B91), blurRadius: 13, offset: Offset(0, 5))],
+                  ),
+                  child: const Row(children: [
+                    Text('🎮', style: TextStyle(fontSize: 38)),
+                    SizedBox(width: 12),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('4 развивающие игры', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900)),
+                      Text('Сортер, кормление зверят, пары и пузыри', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
+                    ])),
+                    Icon(Icons.arrow_forward_ios_rounded, color: Colors.white),
+                  ]),
+                ),
               ),
             ),
             const SizedBox(height: 18),
