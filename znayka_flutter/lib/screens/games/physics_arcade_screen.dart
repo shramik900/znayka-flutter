@@ -75,3 +75,42 @@ class _GlossyBody extends BodyComponent{
   canvas.drawCircle(Offset(-_radius*.28,-_radius*.32),_radius*.17,Paint()..color=Colors.white.withOpacity(.72));
  }
 }
+
+
+class PhysicsArcadeMenuScreen extends StatelessWidget {
+  const PhysicsArcadeMenuScreen({super.key, this.preschoolMode = false});
+  final bool preschoolMode;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Физические 3D-игры', style: TextStyle(fontWeight: FontWeight.w900))),
+    body: Container(
+      decoration: const BoxDecoration(gradient: LinearGradient(
+        colors: [Color(0xFFEAF5FF), Color(0xFFF3EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight)),
+      child: ListView(padding: const EdgeInsets.all(16), children: [
+        const Text('Выбери эксперимент', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, color: Color(0xFF173B70))),
+        const SizedBox(height: 12),
+        for (final mode in PhysicsGameMode.values)
+          Padding(padding: const EdgeInsets.only(bottom: 10), child: Material(
+            color: Colors.white, borderRadius: BorderRadius.circular(20),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(20),
+              onTap: () {
+                if (preschoolMode) VoiceManager.instance.speak(mode.hint, character: VoiceCharacter.owl);
+                Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => PhysicsArcadeScreen(mode: mode, preschoolMode: preschoolMode)));
+              },
+              child: Padding(padding: const EdgeInsets.all(15), child: Row(children: [
+                Text(mode.emoji, style: const TextStyle(fontSize: 34)),
+                const SizedBox(width: 12),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(mode.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF24446D))),
+                  Text(mode.hint, style: const TextStyle(fontSize: 12, color: Color(0xFF60758F))),
+                ])),
+                const Icon(Icons.play_circle_fill_rounded, color: Color(0xFF287ED6), size: 30),
+              ])),
+            ),
+          )),
+      ]),
+    ),
+  );
+}
