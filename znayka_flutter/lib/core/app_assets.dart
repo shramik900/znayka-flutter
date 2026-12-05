@@ -3,6 +3,18 @@ class AppAssets {
   AppAssets._();
 
   static const images = 'assets/images/';
+  static const modelRoot = 'assets/models/';
+  static const heroModel = 'assets/models/heroes.glb';
+  static const chestModel = 'assets/models/chest.glb';
+  static const flaskModel = 'assets/models/flask.glb';
+  static const atomModel = 'assets/models/atom.glb';
+  static const planetModel = 'assets/models/planet.glb';
+  static const shapesModel = 'assets/models/shapes.glb';
+  static const dnaModel = 'assets/models/dna.glb';
+  static const castleModel = 'assets/models/castle.glb';
+  static const bookModel = 'assets/models/book.glb';
+  static const laptopModel = 'assets/models/laptop.glb';
+  static const trophyModel = 'assets/models/trophy.glb';
   static const background = 'assets/images/bg.png';
   static const heroesImage = 'assets/images/heroes.png';
 
