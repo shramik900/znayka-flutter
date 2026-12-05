@@ -42,58 +42,110 @@ func _build_shell() -> void:
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 18)
-	margin.add_theme_constant_override("margin_right", 18)
-	margin.add_theme_constant_override("margin_top", 16)
-	margin.add_theme_constant_override("margin_bottom", 12)
-	add_child(margin)
+	var layout := HBoxContainer.new()
+	layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layout.add_theme_constant_override("separation", 0)
+	add_child(layout)
 
-	root_column = VBoxContainer.new()
-	root_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	root_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root_column.add_theme_constant_override("separation", 12)
-	margin.add_child(root_column)
+	# Левая боковая панель — как в прежнем дизайне Знайки.
+	var sidebar := PanelContainer.new()
+	sidebar.custom_minimum_size.x = 174
+	sidebar.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var side_style := StyleBoxFlat.new()
+	side_style.bg_color = Color("#FFFFFF")
+	side_style.corner_radius_top_right = 24
+	side_style.corner_radius_bottom_right = 24
+	sidebar.add_theme_stylebox_override("panel", side_style)
+	layout.add_child(sidebar)
 
-	var header := HBoxContainer.new()
-	header.add_theme_constant_override("separation", 10)
-	root_column.add_child(header)
+	var side_margin := MarginContainer.new()
+	side_margin.add_theme_constant_override("margin_left", 12)
+	side_margin.add_theme_constant_override("margin_right", 12)
+	side_margin.add_theme_constant_override("margin_top", 18)
+	side_margin.add_theme_constant_override("margin_bottom", 14)
+	sidebar.add_child(side_margin)
+	var side_column := VBoxContainer.new()
+	side_column.add_theme_constant_override("separation", 9)
+	side_margin.add_child(side_column)
 
 	var brand := Label.new()
-	brand.text = "Знайка"
-	brand.add_theme_font_size_override("font_size", 28)
+	brand.text = "✦ Знайка"
+	brand.add_theme_font_size_override("font_size", 25)
 	brand.add_theme_color_override("font_color", Color("#173B68"))
-	brand.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(brand)
+	side_column.add_child(brand)
+	var tagline := Label.new()
+	tagline.text = "Учиться интересно!"
+	tagline.add_theme_font_size_override("font_size", 11)
+	tagline.add_theme_color_override("font_color", Color("#7190B2"))
+	side_column.add_child(tagline)
 
-	var class_button := _make_button("Класс: %d" % selected_class, Color("#FFFFFF"), Color("#24558B"))
+	var class_button := _make_button("🎒  %d класс" % selected_class, Color("#EAF4FF"), Color("#24558B"))
+	class_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	class_button.pressed.connect(_show_class_picker)
-	header.add_child(class_button)
+	side_column.add_child(class_button)
 
-	var nav := HBoxContainer.new()
-	nav.add_theme_constant_override("separation", 6)
-	root_column.add_child(nav)
+	var separator := HSeparator.new()
+	side_column.add_child(separator)
 	for item in [
-		{"label":"Школа", "page":"home"},
-		{"label":"Олимпиады", "page":"olympiads"},
-		{"label":"Игры", "page":"games"},
-		{"label":"Ошибки", "page":"mistakes"},
-		{"label":"Профиль", "page":"profile"}
+		{"label":"⌂  Школа", "page":"home"},
+		{"label":"▦  Классы", "page":"classes"},
+		{"label":"🏆  Олимпиады", "page":"olympiads"},
+		{"label":"🎮  Игры", "page":"games"},
+		{"label":"📝  Работа над ошибками", "page":"mistakes"},
+		{"label":"⚙  Настройки", "page":"settings"}
 	]:
-		var button := _make_button(item.label, Color("#D7E9FF"), Color("#24558B"))
+		var button := _make_button(item.label, Color("#FFFFFF"), Color("#31577E"))
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size.y = 43
 		button.pressed.connect(_open_section.bind(item.page))
-		nav.add_child(button)
+		side_column.add_child(button)
+
+	var side_spacer := Control.new()
+	side_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	side_column.add_child(side_spacer)
+	var profile_button := _make_button("👤  Профиль", Color("#EAF4FF"), Color("#24558B"))
+	profile_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	profile_button.pressed.connect(_open_section.bind("profile"))
+	side_column.add_child(profile_button)
+
+	var main_column := VBoxContainer.new()
+	main_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	main_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	main_column.add_theme_constant_override("separation", 10)
+	layout.add_child(main_column)
+	root_column = main_column
+
+	var header_margin := MarginContainer.new()
+	header_margin.add_theme_constant_override("margin_left", 18)
+	header_margin.add_theme_constant_override("margin_right", 18)
+	header_margin.add_theme_constant_override("margin_top", 14)
+	header_margin.add_theme_constant_override("margin_bottom", 2)
+	main_column.add_child(header_margin)
+	var header := HBoxContainer.new()
+	header_margin.add_child(header)
+	var header_title := Label.new()
+	header_title.text = "Моя школа"
+	header_title.add_theme_font_size_override("font_size", 23)
+	header_title.add_theme_color_override("font_color", Color("#173B68"))
+	header_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(header_title)
+	var top_class := _make_button("%d класс  ▾" % selected_class, Color("#FFFFFF"), Color("#24558B"))
+	top_class.pressed.connect(_show_class_picker)
+	header.add_child(top_class)
 
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	root_column.add_child(scroll)
+	main_column.add_child(scroll)
+	var inner_margin := MarginContainer.new()
+	inner_margin.add_theme_constant_override("margin_left", 18)
+	inner_margin.add_theme_constant_override("margin_right", 18)
+	inner_margin.add_theme_constant_override("margin_bottom", 18)
+	scroll.add_child(inner_margin)
 	content = VBoxContainer.new()
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation", 14)
-	scroll.add_child(content)
+	inner_margin.add_child(content)
 
 func _clear_content() -> void:
 	for child in content.get_children():
@@ -115,7 +167,72 @@ func _heading(text: String, subtitle: String = "") -> void:
 func _show_home() -> void:
 	current_page = "home"
 	_clear_content()
-	_heading("Учёба начинается здесь", "Выбери предмет для %d класса" % selected_class)
+
+	var welcome := PanelContainer.new()
+	var welcome_style := StyleBoxFlat.new()
+	welcome_style.bg_color = Color("#D8EBFF")
+	welcome_style.corner_radius_top_left = 24
+	welcome_style.corner_radius_top_right = 24
+	welcome_style.corner_radius_bottom_left = 24
+	welcome_style.corner_radius_bottom_right = 24
+	welcome.add_theme_stylebox_override("panel", welcome_style)
+	content.add_child(welcome)
+	var welcome_margin := MarginContainer.new()
+	welcome_margin.add_theme_constant_override("margin_left", 18)
+	welcome_margin.add_theme_constant_override("margin_right", 18)
+	welcome_margin.add_theme_constant_override("margin_top", 16)
+	welcome_margin.add_theme_constant_override("margin_bottom", 16)
+	welcome.add_child(welcome_margin)
+	var welcome_column := VBoxContainer.new()
+	welcome_column.add_theme_constant_override("separation", 5)
+	welcome_margin.add_child(welcome_column)
+	var greeting := Label.new()
+	greeting.text = "Привет, будущий чемпион! 👋"
+	greeting.add_theme_font_size_override("font_size", 22)
+	greeting.add_theme_color_override("font_color", Color("#173B68"))
+	welcome_column.add_child(greeting)
+	var welcome_text := Label.new()
+	welcome_text.text = "Сегодня учимся, играем и открываем новое. Выбери предмет для %d класса." % selected_class
+	welcome_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	welcome_text.add_theme_color_override("font_color", Color("#41658C"))
+	welcome_column.add_child(welcome_text)
+
+	var stats := GridContainer.new()
+	stats.columns = 3
+	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stats.add_theme_constant_override("h_separation", 8)
+	stats.add_theme_constant_override("v_separation", 8)
+	content.add_child(stats)
+	for item in [
+		{"title":"Мой прогресс", "value":"Начни учиться", "color":"#E5F3FF"},
+		{"title":"Достижения", "value":"Новые победы впереди", "color":"#FFF1D8"},
+		{"title":"Рейтинг", "value":"Твой путь к вершине", "color":"#E6F7EE"}
+	]:
+		var card := PanelContainer.new()
+		var card_style := StyleBoxFlat.new()
+		card_style.bg_color = Color(item.color)
+		card_style.corner_radius_top_left = 16
+		card_style.corner_radius_top_right = 16
+		card_style.corner_radius_bottom_left = 16
+		card_style.corner_radius_bottom_right = 16
+		card.add_theme_stylebox_override("panel", card_style)
+		stats.add_child(card)
+		var card_box := VBoxContainer.new()
+		card_box.add_theme_constant_override("separation", 4)
+		card.add_child(card_box)
+		var card_title := Label.new()
+		card_title.text = item.title
+		card_title.add_theme_font_size_override("font_size", 12)
+		card_title.add_theme_color_override("font_color", Color("#54708F"))
+		card_box.add_child(card_title)
+		var card_value := Label.new()
+		card_value.text = item.value
+		card_value.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		card_value.add_theme_font_size_override("font_size", 13)
+		card_value.add_theme_color_override("font_color", Color("#173B68"))
+		card_box.add_child(card_value)
+
+	_heading("Школьные предметы", "Выбери предмет — и продолжай обучение")
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -125,8 +242,13 @@ func _show_home() -> void:
 	for subject in SUBJECTS:
 		if selected_class < subject.min or selected_class > subject.max:
 			continue
-		var tile := _make_subject_tile(subject)
-		grid.add_child(tile)
+		grid.add_child(_make_subject_tile(subject))
+
+	var olympiad := _make_button("🏆  ОЛИМПИАДА «ЭВЕРЕСТ»   ·   Тренируйся и поднимайся в рейтинге", Color("#FFE6B8"), Color("#815018"))
+	olympiad.custom_minimum_size.y = 62
+	olympiad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	olympiad.pressed.connect(_open_section.bind("olympiads"))
+	content.add_child(olympiad)
 
 func _make_subject_tile(subject: Dictionary) -> Button:
 	var button := Button.new()
