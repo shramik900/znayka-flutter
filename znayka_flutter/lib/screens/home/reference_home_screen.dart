@@ -3,7 +3,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/save_manager.dart';
 import '../../data/subjects.dart';
 import '../../models/subject.dart';
-import '../../core/widgets/toy_subject_card.dart';
 import '../subject/subject_screen.dart';
 import '../olympiads/olympiads_screen.dart';
 import '../games/games_screen.dart';
@@ -431,15 +430,6 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         ]),
       )),
   );
-
-  Widget _kittenCard() => _glassPanel(child: Row(children: [
-    SizedBox(width: 68, height: 68, child: SvgPicture.asset('assets/images/kitten_companion.svg')),
-    const SizedBox(width: 10), const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('Ты можешь больше!', style: TextStyle(fontWeight: FontWeight.w900, color: _navy, fontSize: 14)),
-      SizedBox(height: 4), Text('Твой помощник всегда рядом 💜', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF607895), fontSize: 10)),
-    ])),
-    const Icon(Icons.favorite_rounded, color: Color(0xFFB45DE5), size: 23),
-  ]));
 
   Widget _glassPanel({required Widget child}) => Container(width: double.infinity, padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(color: const Color(0xF5FFFFFF), borderRadius: BorderRadius.circular(24),
