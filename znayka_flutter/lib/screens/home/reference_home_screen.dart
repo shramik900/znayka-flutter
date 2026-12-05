@@ -100,10 +100,11 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
 
   Widget _mainColumn(List<Subject> list, bool wide) {
     final compact = !wide;
-    final columns = wide ? 5 : 2;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final columns = wide ? (screenWidth >= 1120 ? 5 : 3) : 2;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       _hero(compact),
-      if (!wide) ...[const SizedBox(height: 12), _mobileProfileSummary()],
+      if (!wide) ...[const SizedBox(height: 12), _portraitStatusStrip()],
       const SizedBox(height: 22),
       Row(children: [
         const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -135,8 +136,6 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       if (!wide) ...[
         const SizedBox(height: 16),
         _progressPanel(),
-        const SizedBox(height: 14),
-        _kittenCard(),
       ],
     ]);
   }
@@ -195,7 +194,8 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
               decoration: BoxDecoration(shape: BoxShape.circle,
                 gradient: const RadialGradient(colors: [Colors.white, Color(0x22FFFFFF)]),
                 boxShadow: const [BoxShadow(color: Color(0x223C75B5), blurRadius: 18, offset: Offset(0, 7))])),
-            SvgPicture.asset('assets/images/hero_mascot.svg', fit: BoxFit.contain),
+            Image.asset('assets/images/heroes.png', fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => SvgPicture.asset('assets/images/hero_mascot.svg', fit: BoxFit.contain)),
           ]),
         ),
       ]),
@@ -298,19 +298,32 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     const SizedBox(height: 12),
     _progressPanel(),
     const SizedBox(height: 12),
-    _kittenCard(),
   ]));
 
-  Widget _mobileProfileSummary() => _glassPanel(child: Row(children: [
-    SizedBox(width: 46, height: 46, child: SvgPicture.asset('assets/images/profile_child.svg')),
+  Widget _portraitStatusStrip() => Row(children: [
+    Expanded(child: _imageStatusCard('r2_clean.png', 'Профиль')),
     const SizedBox(width: 10),
-    const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('Мой профиль', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: _navy)),
-      SizedBox(height: 2),
-      Text('Накоплено звёзд', style: TextStyle(fontSize: 10, color: Color(0xFF71829B), fontWeight: FontWeight.w700)),
-    ])),
-    Text('⭐ ${SaveManager.instance.stars}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF9A6418))),
-  ]));
+    Expanded(child: _imageStatusCard('r3_clean.png', 'Прогресс и достижения')),
+  ]);
+
+  Widget _imageStatusCard(String asset, String label) => Container(
+    height: 82,
+    padding: const EdgeInsets.all(5),
+    decoration: BoxDecoration(
+      color: Colors.white.withOpacity(.88),
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: Colors.white, width: 1.5),
+      boxShadow: const [BoxShadow(color: Color(0x22345B91), blurRadius: 10, offset: Offset(0, 4))],
+    ),
+    child: Semantics(
+      label: label,
+      image: true,
+      child: Image.asset(asset, fit: BoxFit.contain,
+        errorBuilder: (_, __, ___) => Center(child: Text(label,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontWeight: FontWeight.w900, color: _navy)))),
+    ),
+  );
 
   Widget _profileCard() {
     final saves = SaveManager.instance;
@@ -385,11 +398,11 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
 
   Widget _featureBanners(bool wide) {
     final cards = [
-      _banner('Олимпиады и соревнования', 'Покажи свои знания!', 'assets/images/banner_olympiad.svg',
+      _banner('Олимпиады и соревнования', 'Покажи свои знания!', 'assets/images/F3_clean.png',
         const [Color(0xFF6514D7), Color(0xFFB33BFF)], () => setState(() => _tab = 1)),
-      _banner('Игровые задания', 'Учись играя!', 'assets/images/banner_game_tasks.svg',
+      _banner('Игровые задания', 'Учись играя!', 'assets/images/F2_clean.png',
         const [Color(0xFF00A64B), Color(0xFF58E52E)], () => setState(() => _tab = 2)),
-      _banner('Развивающие игры', 'Весело и полезно!', 'assets/images/banner_development_games.svg',
+      _banner('Развивающие игры', 'Весело и полезно!', 'assets/images/F1_clean.png',
         const [Color(0xFFF47B00), Color(0xFFFFC52A)], () => setState(() => _tab = 2)),
     ];
     return wide ? Row(children: [for (int i = 0; i < cards.length; i++) Expanded(child: Padding(
@@ -406,7 +419,8 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         boxShadow: const [BoxShadow(color: Color(0x283D4D9A), blurRadius: 13, offset: Offset(0, 6))]),
         child: Row(children: [
           Container(width: 58, height: 58, padding: const EdgeInsets.all(2), decoration: BoxDecoration(color: Colors.white.withOpacity(.16), borderRadius: BorderRadius.circular(17)),
-            child: SvgPicture.asset(illustration, fit: BoxFit.contain)),
+            child: Image.asset(illustration, fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 34))),
           const SizedBox(width: 10), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(title, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900)),
             const SizedBox(height: 3), Text(subtitle, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700)),
