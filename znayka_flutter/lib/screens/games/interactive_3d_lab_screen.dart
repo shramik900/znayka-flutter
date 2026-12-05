@@ -40,7 +40,7 @@ class _Interactive3DLabScreenState extends State<Interactive3DLabScreen>
           key: const ValueKey('interactive-3d-model'),
           onPanUpdate: (d) => setState(() {
             _yaw += d.delta.dx * .012;
-            _pitch = (_pitch + d.delta.dy * .012).clamp(-1.35, 1.35);
+            _pitch = (_pitch + d.delta.dy * .012).clamp(-1.35, 1.35).toDouble();
           }),
           child: Container(height: 330,
             decoration: BoxDecoration(
@@ -131,7 +131,7 @@ class _Model3DPainter extends CustomPainter {
     final sorted = [...dots]..sort((a,b) => _rotate(a.p).z.compareTo(_rotate(b.p).z));
     for (final dot in sorted) {
       final q = _rotate(dot.p), pos = _project(dot.p, c, scale);
-      final depth = ((q.z + 1.5) / 3).clamp(.45, 1.0), r = dot.radius * depth;
+      final depth = ((q.z + 1.5) / 3).clamp(.45, 1.0).toDouble(), r = dot.radius * depth;
       canvas.drawCircle(pos.translate(1.5, 2.5), r, Paint()..color = const Color(0x66000000)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4));
       canvas.drawCircle(pos, r, Paint()..shader = RadialGradient(
         center: const Alignment(-.38, -.42),
