@@ -54,6 +54,30 @@ jobs:
       - name: Test full Flutter suite
         run: flutter test --reporter expanded
 
+  device-integration:
+    name: Android emulator navigation smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: znayka_flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Run app navigation on Android 10 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          script: flutter test integration_test/app_navigation_test.dart -d emulator-5554 --reporter expanded
+
   build:
     name: Build Android debug APK
     runs-on: ubuntu-latest
@@ -172,13 +196,14 @@ jobs:
     name: CI result summary
     runs-on: ubuntu-latest
     if: always()
-    needs: [analyze, tests, build, release, curriculum]
+    needs: [analyze, tests, device-integration, build, release, curriculum]
     timeout-minutes: 5
     steps:
       - name: Write CI report
         env:
           ANALYZE_RESULT: ${{ needs.analyze.result }}
           TEST_RESULT: ${{ needs.tests.result }}
+          DEVICE_RESULT: ${{ needs.device-integration.result }}
           BUILD_RESULT: ${{ needs.build.result }}
           RELEASE_RESULT: ${{ needs.release.result }}
           CURRICULUM_RESULT: ${{ needs.curriculum.result }}
@@ -190,20 +215,21 @@ jobs:
             echo "|---|---|"
             echo "| Анализ Flutter | ${ANALYZE_RESULT} |"
             echo "| Тесты | ${TEST_RESULT} |"
+            echo "| Android-эмулятор: переходы экранов | ${DEVICE_RESULT} |"
             echo "| Debug APK | ${BUILD_RESULT} |"
             echo "| Release APK (по архитектурам) | ${RELEASE_RESULT} |"
             echo "| Python-проверки генератора | ${CURRICULUM_RESULT} |"
             echo ""
-            if [ "${ANALYZE_RESULT}" = "success" ] && [ "${TEST_RESULT}" = "success" ] && [ "${BUILD_RESULT}" = "success" ] && [ "${CURRICULUM_RESULT}" = "success" ]; then
+            if [ "${ANALYZE_RESULT}" = "success" ] && [ "${TEST_RESULT}" = "success" ] && [ "${DEVICE_RESULT}" = "success" ] && [ "${BUILD_RESULT}" = "success" ] && [ "${CURRICULUM_RESULT}" = "success" ]; then
               echo "Все проверки и сборка прошли успешно."
             else
               echo "Есть этапы с ошибками или отменой. Повтори только неудачные jobs после исправления причины."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Fail workflow when any required job fails
-        if: ${{ needs.analyze.result != 'success' || needs.tests.result != 'success' || needs.build.result != 'success' || needs.release.result != 'success' || needs.curriculum.result != 'success' }}
+        if: ${{ needs.analyze.result != 'success' || needs.tests.result != 'success' || needs.device-integration.result != 'success' || needs.build.result != 'success' || needs.release.result != 'success' || needs.curriculum.result != 'success' }}
         run: |
-          echo "CI failed: analyze=${ANALYZE_RESULT}, tests=${TEST_RESULT}, build=${BUILD_RESULT}, curriculum=${CURRICULUM_RESULT}"
+          echo "CI failed: analyze=${ANALYZE_RESULT}, tests=${TEST_RESULT}, device=${DEVICE_RESULT}, build=${BUILD_RESULT}, curriculum=${CURRICULUM_RESULT}"
           exit 1
 
   curriculum:
