@@ -64,8 +64,8 @@ class _HomeScreenState extends State<HomeScreen> {
       body: LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;
-          final leftWidth = (width * .20).clamp(126.0, 250.0);
-          final rightWidth = (width * .22).clamp(150.0, 280.0);
+          final leftWidth = (width * .20).clamp(126.0, 250.0).toDouble();
+          final rightWidth = (width * .22).clamp(150.0, 280.0).toDouble();
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -210,8 +210,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _mainContent() {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final heroHeight = (constraints.maxHeight * .27).clamp(88.0, 178.0);
-        final bannerHeight = (constraints.maxHeight * .17).clamp(52.0, 112.0);
+        final heroHeight = (constraints.maxHeight * .27).clamp(88.0, 178.0).toDouble();
+        final bannerHeight = (constraints.maxHeight * .17).clamp(52.0, 112.0).toDouble();
         return Column(
           children: [
             SizedBox(height: heroHeight, child: _hero()),
@@ -314,7 +314,7 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (context, constraints) {
         final tileWidth = (constraints.maxWidth - 4 * 7) / 5;
         final tileHeight = (constraints.maxHeight - 7) / 2;
-        final ratio = (tileWidth / tileHeight).clamp(.78, 1.38);
+        final ratio = (tileWidth / tileHeight).clamp(.78, 1.38).toDouble();
         return GridView.builder(
           padding: const EdgeInsets.only(bottom: 5, left: 2, right: 2),
           physics: const NeverScrollableScrollPhysics(),
