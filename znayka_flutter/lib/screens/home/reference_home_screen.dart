@@ -220,8 +220,17 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       border: Border.all(color: const Color(0xFFBDE5FF)), boxShadow: const [BoxShadow(color: Color(0x10345B91), blurRadius: 8, offset: Offset(0, 3))]),
     child: DropdownButton<int>(
       value: _grade, underline: const SizedBox.shrink(), borderRadius: BorderRadius.circular(14),
-      items: [for (var g = 1; g <= 11; g++) DropdownMenuItem(value: g, child: Text('$g класс'))],
-      onChanged: _setGrade,
+      items: [
+        const DropdownMenuItem(value: 0, child: Text('Дошкольники 3–6 лет')),
+        for (var g = 1; g <= 11; g++) DropdownMenuItem(value: g, child: Text('$g класс')),
+      ],
+      onChanged: (value) {
+        if (value == 0) {
+          setState(() => _tab = 7);
+        } else {
+          _setGrade(value);
+        }
+      },
     ),
   );
 
@@ -529,8 +538,14 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
 
   Future<void> _chooseGrade() async {
     final selected = await showModalBottomSheet<int>(context: context, builder: (ctx) => SafeArea(
-      child: Wrap(children: [const Padding(padding: EdgeInsets.all(16), child: Text('Выбери класс', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900))),
-        for (var g = 1; g <= 11; g++) ListTile(title: Text('$g класс'), onTap: () => Navigator.pop(ctx, g))])));
+      child: Wrap(children: [
+        const Padding(padding: EdgeInsets.all(16), child: Text('Выбери уровень обучения', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900))),
+        ListTile(leading: const Icon(Icons.child_friendly_rounded, color: _blue), title: const Text('Дошкольники (3–6 лет)'), onTap: () {
+          Navigator.pop(ctx);
+          setState(() => _tab = 7);
+        }),
+        for (var g = 1; g <= 11; g++) ListTile(title: Text('$g класс'), onTap: () => Navigator.pop(ctx, g))
+      ])));
     await _setGrade(selected);
   }
 
