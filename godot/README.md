@@ -27,3 +27,5 @@
 
 ## Android export
 Для тестирования настроен отдельный debug APK preset: `ru.znayka.app`, ARM64. CI собирает APK только из Godot-каталога; Flutter-сборка остаётся независимой. SDK setup pinned to explicit packages.
+
+SDK export workflow uses the current Android setup action and space-separated SDK package names.
