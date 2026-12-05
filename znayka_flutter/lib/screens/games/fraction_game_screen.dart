@@ -102,7 +102,9 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
   appBar:AppBar(title:const Text('Дробный Слайсер',style:TextStyle(fontWeight:FontWeight.w900)),actions:[Padding(padding:const EdgeInsets.only(right:14),child:Center(child:Chip(avatar:const Icon(Icons.star_rounded,color:Colors.amber),label:Text('$score'))))]),
   body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFFEAF5FF),Color(0xFFFFF4E9)])),
    child:SafeArea(child:LayoutBuilder(builder:(context,c){
-    final side=math.min(c.maxWidth-56,c.maxHeight*.47).clamp(205.0,320.0).toDouble();
+    final availableWidth = (c.maxWidth - 36).clamp(150.0, 320.0).toDouble();
+    final availableHeight = (c.maxHeight * .43).clamp(150.0, 320.0).toDouble();
+    final side = math.min(availableWidth, availableHeight);
     return Padding(padding:const EdgeInsets.fromLTRB(18,8,18,14),child:Column(children:[
      Row(children:[Expanded(child:Text('УРОВЕНЬ '+(level+1).toString()+' ИЗ '+targets.length.toString(),style:const TextStyle(fontWeight:FontWeight.w900))),
       Text('Комбо x'+(combo+1).toString(),style:const TextStyle(color:Color(0xFFB36B25),fontWeight:FontWeight.w900))]),
