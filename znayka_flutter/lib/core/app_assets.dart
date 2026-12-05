@@ -30,7 +30,7 @@ class AppAssets {
   static const chemistryIcon = 'assets/images/icon_10.png';
   static const biologyIcon = 'assets/images/icon_11.png';
   static const historyIcon = 'assets/images/icon_12.png';
-  static const geographyIcon = 'assets/images/icon_13.png';
+  static const geographyIcon = 'assets/images/globe.svg';
   static const informaticsIcon = 'assets/images/icon_14.png';
   static const tatarLanguageIcon = 'assets/images/icon_15.png';
   static const tatarLiteratureIcon = 'assets/images/icon_16.png';
