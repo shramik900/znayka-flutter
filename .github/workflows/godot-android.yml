@@ -37,6 +37,7 @@ jobs:
           mkdir -p "$TEMPLATE_DIR"
           unzip -q Godot_v4.7.2-stable_export_templates.tpz -d "$RUNNER_TEMP/godot-templates"
           find "$RUNNER_TEMP/godot-templates" -type f -exec cp {} "$TEMPLATE_DIR/" \;
+          mkdir -p "$HOME/.config/godot"
           printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$ANDROID_HOME" "$JAVA_HOME" > "$HOME/.config/godot/editor_settings-4.tres"
       - name: Import project
         run: ./Godot_v4.7.2-stable_linux.x86_64 --headless --path godot --editor --quit
@@ -48,7 +49,7 @@ jobs:
         run: |
           test -s godot/build/znayka-godot-debug.apk
           ls -lh godot/build/znayka-godot-debug.apk
-          aapt dump badging godot/build/znayka-godot-debug.apk | head -n 8
+          $ANDROID_HOME/build-tools/36.0.0/aapt dump badging godot/build/znayka-godot-debug.apk | head -n 8
       - uses: actions/upload-artifact@v4
         with:
           name: znayka-godot-debug-apk
