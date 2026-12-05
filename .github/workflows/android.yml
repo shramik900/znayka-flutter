@@ -48,10 +48,72 @@ jobs:
       - run: flutter test test/save_manager_test.dart --reporter expanded
       - run: flutter test --reporter expanded
 
-  device-integration:
-    name: Android emulator navigation smoke test
+  emulator-startup:
+    name: Android emulator startup diagnostics
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: znayka_flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Verify emulator boot and collect startup diagnostics
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          cores: 2
+          ram-size: 2048M
+          heap-size: 512M
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            set -Eeuo pipefail
+            echo "=== STAGE 1: emulator process started; checking ADB transport ==="
+            adb version
+            adb devices -l
+            DEVICE_ID="$(adb devices | awk '$2 == "device" && $1 ~ /^emulator-/ {print $1; exit}')"
+            if [ -z "$DEVICE_ID" ]; then
+              echo "::error::No ready emulator listed by adb"
+              adb devices -l || true
+              exit 20
+            fi
+            echo "Selected emulator: $DEVICE_ID"
+            echo "=== STAGE 2: wait for Android boot_completed (max 180 seconds) ==="
+            deadline=$((SECONDS + 180))
+            booted=""
+            while [ "$SECONDS" -lt "$deadline" ]; do
+              booted="$(adb -s "$DEVICE_ID" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
+              echo "sys.boot_completed=${booted:-<empty>}"
+              if [ "$booted" = "1" ]; then break; fi
+              sleep 5
+            done
+            if [ "$booted" != "1" ]; then
+              echo "::error::Emulator transport exists but Android did not finish booting within 180 seconds"
+              adb -s "$DEVICE_ID" shell getprop || true
+              adb -s "$DEVICE_ID" logcat -d -t 1500 -v time || true
+              exit 21
+            fi
+            echo "=== STAGE 3: emulator readiness details ==="
+            adb devices -l
+            adb -s "$DEVICE_ID" shell getprop ro.build.version.release
+            adb -s "$DEVICE_ID" shell getprop ro.build.version.sdk
+            adb -s "$DEVICE_ID" shell getprop dev.bootcomplete
+            adb -s "$DEVICE_ID" shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -20 || true
+            echo "EMULATOR_STARTUP_DIAGNOSTICS=PASS"
+
+  device-integration:
+    name: Android app navigation integration test
+    needs: [emulator-startup]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
     defaults:
       run:
         working-directory: znayka_flutter
@@ -62,7 +124,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - name: Run app navigation on Android emulator
+      - name: Run navigation test with ADB failure capture
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -72,12 +134,49 @@ jobs:
           cores: 2
           ram-size: 2048M
           heap-size: 512M
+          emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: |
-            adb devices
+            set -Eeuo pipefail
+            DEVICE_ID=""
+            dump_diagnostics() {
+              status=$?
+              echo "=== FAILURE DIAGNOSTICS (exit=$status) ==="
+              adb devices -l || true
+              if [ -n "$DEVICE_ID" ]; then
+                echo "--- boot properties ---"
+                adb -s "$DEVICE_ID" shell getprop sys.boot_completed || true
+                adb -s "$DEVICE_ID" shell getprop ro.build.version.sdk || true
+                echo "--- focused activity ---"
+                adb -s "$DEVICE_ID" shell dumpsys activity activities | tail -100 || true
+                echo "--- recent Android logcat ---"
+                adb -s "$DEVICE_ID" logcat -d -t 2500 -v time || true
+              else
+                adb logcat -d -t 2500 -v time || true
+              fi
+              exit "$status"
+            }
+            trap dump_diagnostics ERR
+            echo "=== TEST STAGE 1: ADB device discovery ==="
+            adb version
+            adb devices -l
+            DEVICE_ID="$(adb devices | awk '$2 == "device" && $1 ~ /^emulator-/ {print $1; exit}')"
+            if [ -z "$DEVICE_ID" ]; then
+              echo "::error::No ready emulator found before integration test"
+              exit 30
+            fi
+            echo "Using $DEVICE_ID"
+            echo "=== TEST STAGE 2: Android boot readiness ==="
+            booted="$(adb -s "$DEVICE_ID" shell getprop sys.boot_completed | tr -d '\r')"
+            if [ "$booted" != "1" ]; then
+              echo "::error::ADB device is present but Android boot is incomplete (sys.boot_completed=$booted)"
+              exit 31
+            fi
             flutter devices
-            flutter test integration_test/app_navigation_test.dart -d emulator-5554 --reporter expanded
+            echo "=== TEST STAGE 3: Flutter navigation test (12-minute hard limit) ==="
+            timeout --signal=TERM --kill-after=30s 12m flutter test integration_test/app_navigation_test.dart -d "$DEVICE_ID" --reporter expanded
+            echo "ANDROID_NAVIGATION_TEST=PASS"
 
   build:
     name: Build Android debug APK
@@ -199,12 +298,13 @@ jobs:
     name: CI result summary
     runs-on: ubuntu-24.04
     if: always()
-    needs: [analyze, tests, device-integration, build, release, curriculum]
+    needs: [analyze, tests, emulator-startup, device-integration, build, release, curriculum]
     steps:
       - name: Write CI report
         env:
           ANALYZE_RESULT: ${{ needs.analyze.result }}
           TEST_RESULT: ${{ needs.tests.result }}
+          EMULATOR_RESULT: ${{ needs.emulator-startup.result }}
           DEVICE_RESULT: ${{ needs.device-integration.result }}
           BUILD_RESULT: ${{ needs.build.result }}
           RELEASE_RESULT: ${{ needs.release.result }}
@@ -217,11 +317,12 @@ jobs:
             echo "|---|---|"
             echo "| Анализ Flutter | ${ANALYZE_RESULT} |"
             echo "| Тесты | ${TEST_RESULT} |"
-            echo "| Android-эмулятор: переходы экранов | ${DEVICE_RESULT} |"
+            echo "| Android-эмулятор: запуск и ADB | ${EMULATOR_RESULT} |"
+            echo "| Android-эмулятор: тест переходов | ${DEVICE_RESULT} |"
             echo "| Debug APK | ${BUILD_RESULT} |"
             echo "| Release APK | ${RELEASE_RESULT} |"
             echo "| Python-проверки | ${CURRICULUM_RESULT} |"
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Fail workflow when any required job fails
-        if: ${{ needs.analyze.result != 'success' || needs.tests.result != 'success' || needs.device-integration.result != 'success' || needs.build.result != 'success' || needs.release.result != 'success' || needs.curriculum.result != 'success' }}
+        if: ${{ needs.analyze.result != 'success' || needs.tests.result != 'success' || needs.emulator-startup.result != 'success' || needs.device-integration.result != 'success' || needs.build.result != 'success' || needs.release.result != 'success' || needs.curriculum.result != 'success' }}
         run: exit 1
