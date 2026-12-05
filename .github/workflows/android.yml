@@ -49,7 +49,9 @@ jobs:
           cache: true
       - name: Install dependencies
         run: flutter pub get
-      - name: Test
+      - name: Test SaveManager backup and progress
+        run: flutter test test/save_manager_test.dart --reporter expanded
+      - name: Test full Flutter suite
         run: flutter test --reporter expanded
 
   build:

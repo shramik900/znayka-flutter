@@ -15,6 +15,8 @@ void main() {
 
   testWidgets('toy subject card announces its title and opens on tap',
       (tester) async {
+    final semantics = tester.ensureSemantics();
+    addTearDown(semantics.dispose);
     var taps = 0;
     await tester.pumpWidget(
       MaterialApp(
