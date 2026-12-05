@@ -103,7 +103,7 @@ class _ArcadeSessionScreenState extends State<ArcadeSessionScreen> {
   final _rng=math.Random(); final _tts=FlutterTts(); final _audio=AudioPlayer();
   late final ConfettiController _confetti;
   late final List<_Task> _tasks;
-  Timer? _timer; int _seconds=durationSeconds,_index=0,_score=0,_combo=0,_best=0;
+  async.Timer? _timer; int _seconds=durationSeconds,_index=0,_score=0,_combo=0,_best=0;
   bool _finished=false; bool? _lastCorrect;
   String _feedback='Выбери правильный ответ и собирай серию побед!';
   _Task get task=>_tasks[_index%_tasks.length];
