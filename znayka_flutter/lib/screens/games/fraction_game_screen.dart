@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'arcade_sessions_screen.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import 'arcade_game_screen.dart';
@@ -18,6 +19,20 @@ class GamesScreen extends StatelessWidget {
    ('Атомная лаборатория','Собирай атом и исследуй заряд','game_alchemy.svg',Color(0xFF477DC5)),
   ];
   return ListView(padding:const EdgeInsets.all(16),children:[
+   Padding(padding:const EdgeInsets.only(bottom:14),child:Material(color:Colors.transparent,child:InkWell(
+    borderRadius:BorderRadius.circular(22),onTap:()=>Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const ArcadeSessionsScreen())),
+    child:Ink(decoration:BoxDecoration(borderRadius:BorderRadius.circular(22),
+      gradient:const RadialGradient(center:Alignment(-.7,-.8),radius:1.6,colors:[Color(0xFFB9D9FF),Color(0xFF367FE8),Color(0xFF2457B7)]),
+      border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x33345A82),blurRadius:16,offset:Offset(0,7))]),
+      padding:const EdgeInsets.all(16),child:const Row(children:[
+       Icon(Icons.rocket_launch_rounded,color:Colors.white,size:38),SizedBox(width:12),
+       Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Text('4 новые мини-игры',style:TextStyle(color:Colors.white,fontSize:19,fontWeight:FontWeight.w900)),
+        Text('Сессии по 7 минут • таймер • комбо • озвучка',style:TextStyle(color:Colors.white,fontSize:11,fontWeight:FontWeight.w700)),
+       ])),Icon(Icons.arrow_forward_ios_rounded,color:Colors.white,size:20),
+      ])),
+    ),
+   ))),
    ClayCard(color:const Color(0xFF287FC4),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     SizedBox(width:58,height:58,child:SvgPicture.asset('assets/images/game_robot.svg')),SizedBox(height:8),
     Text('Большая игровая площадка',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900)),
