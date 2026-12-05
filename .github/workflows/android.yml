@@ -198,6 +198,24 @@ jobs:
       - name: Configure Android orientation, hardware acceleration and API 23
         run: python3 ../scripts/android/prepare_android.py
       - run: flutter pub get
+      - name: Patch legacy Android ProGuard filename in transitive plugin
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          cache = Path(os.environ.get('PUB_CACHE', str(Path.home() / '.pub-cache')))
+          matches = list(cache.glob('hosted/pub.dev/flutter_inappwebview_android-*/android/build.gradle'))
+          if not matches:
+              raise SystemExit('flutter_inappwebview_android Gradle file not found in pub cache')
+          for path in matches:
+              source = path.read_text()
+              legacy = "getDefaultProguardFile('proguard-android.txt')"
+              if legacy in source:
+                  path.write_text(source.replace(legacy, "getDefaultProguardFile('proguard-android-optimize.txt')"))
+                  print(f'Patched {path}')
+              else:
+                  print(f'No legacy ProGuard filename in {path}; leaving unchanged')
+          PY
       - run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
         with:
@@ -224,6 +242,24 @@ jobs:
       - name: Configure Android orientation, hardware acceleration and API 23
         run: python3 ../scripts/android/prepare_android.py
       - run: flutter pub get
+      - name: Patch legacy Android ProGuard filename in transitive plugin
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          cache = Path(os.environ.get('PUB_CACHE', str(Path.home() / '.pub-cache')))
+          matches = list(cache.glob('hosted/pub.dev/flutter_inappwebview_android-*/android/build.gradle'))
+          if not matches:
+              raise SystemExit('flutter_inappwebview_android Gradle file not found in pub cache')
+          for path in matches:
+              source = path.read_text()
+              legacy = "getDefaultProguardFile('proguard-android.txt')"
+              if legacy in source:
+                  path.write_text(source.replace(legacy, "getDefaultProguardFile('proguard-android-optimize.txt')"))
+                  print(f'Patched {path}')
+              else:
+                  print(f'No legacy ProGuard filename in {path}; leaving unchanged')
+          PY
       - run: flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols
       - name: Report APK sizes
         run: |
