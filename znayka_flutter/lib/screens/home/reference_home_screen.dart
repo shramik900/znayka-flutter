@@ -133,7 +133,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         },
       ),
       const SizedBox(height: 18),
-      _featureBanners(wide),
+      _featureBanners(false),
       if (!wide) ...[
         const SizedBox(height: 16),
         _progressPanel(),
@@ -418,16 +418,18 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors),
         borderRadius: BorderRadius.circular(23), border: Border.all(color: Colors.white.withOpacity(.65), width: 1.5),
         boxShadow: const [BoxShadow(color: Color(0x283D4D9A), blurRadius: 13, offset: Offset(0, 6))]),
-        child: Row(children: [
-          Container(width: 58, height: 58, padding: const EdgeInsets.all(2), decoration: BoxDecoration(color: Colors.white.withOpacity(.16), borderRadius: BorderRadius.circular(17)),
+        child: SizedBox(
+          width: double.infinity,
+          height: 116,
+          child: Semantics(
+            label: '$title. $subtitle',
+            button: true,
             child: Image.asset(illustration, fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 34))),
-          const SizedBox(width: 10), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900)),
-            const SizedBox(height: 3), Text(subtitle, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700)),
-          ])),
-          const Icon(Icons.arrow_forward_rounded, color: Colors.white),
-        ]),
+              errorBuilder: (_, __, ___) => Center(child: Text(title,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)))),
+          ),
+        ),
       )),
   );
 
