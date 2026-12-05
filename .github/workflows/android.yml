@@ -105,8 +105,8 @@ jobs:
               raise SystemExit('Android app Gradle file was not generated')
           source = gradle_file.read_text()
           patterns = (
-              (r'(minSdk\s*=\s*)flutter\.minSdkVersion', r'\\g<1>29'),
-              (r'(minSdkVersion\s+)flutter\.minSdkVersion', r'\\g<1>29'),
+              (r'(minSdk\s*=\s*)flutter\.minSdkVersion', r'\g<1>29'),
+              (r'(minSdkVersion\s+)flutter\.minSdkVersion', r'\g<1>29'),
           )
           updated = source
           total = 0
@@ -153,8 +153,8 @@ jobs:
               raise SystemExit('Android app Gradle file was not generated')
           source = gradle_file.read_text()
           patterns = (
-              (r'(minSdk\s*=\s*)flutter\.minSdkVersion', r'\\g<1>29'),
-              (r'(minSdkVersion\s+)flutter\.minSdkVersion', r'\\g<1>29'),
+              (r'(minSdk\s*=\s*)flutter\.minSdkVersion', r'\g<1>29'),
+              (r'(minSdkVersion\s+)flutter\.minSdkVersion', r'\g<1>29'),
           )
           updated = source
           total = 0
