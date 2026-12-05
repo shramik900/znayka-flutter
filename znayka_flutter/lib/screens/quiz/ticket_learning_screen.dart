@@ -198,6 +198,7 @@ class _TicketLearningScreenState extends State<TicketLearningScreen> {
           keyboardType: _task.kind == TicketTaskKind.number
               ? const TextInputType.numberWithOptions(signed: true)
               : TextInputType.text,
+          onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             labelText: _task.kind == TicketTaskKind.explain ? 'Твой ответ' : 'Введи ответ',
             border: const OutlineInputBorder(),
