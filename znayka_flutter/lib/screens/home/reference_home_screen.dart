@@ -126,8 +126,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         },
       ),
       const SizedBox(height: 16),
-      _featureBanners(false),
-      if (!wide) ...[const SizedBox(height: 14), _progressPanel()],
+      if (!wide) _portraitBottomButtons() else _featureBanners(true),
     ]);
   }
 
@@ -139,16 +138,16 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
 
   (String, List<Color>) _subjectTile(String title) {
     const tiles = <String, (String, List<Color>)>{
-      'Математика': ('subject_math.svg', [Color(0xFF4A9BFA), Color(0xFF1768D8)]),
-      'Русский язык': ('subject_russian.svg', [Color(0xFF9B75D7), Color(0xFF6943B9)]),
-      'Физика': ('subject_physics.svg', [Color(0xFF65C98C), Color(0xFF258A56)]),
-      'Химия': ('subject_chemistry.svg', [Color(0xFFFFB45D), Color(0xFFE97825)]),
-      'Биология': ('subject_biology.svg', [Color(0xFF50CDBB), Color(0xFF168D83)]),
-      'История': ('subject_history.svg', [Color(0xFFFFCB63), Color(0xFFE98B27)]),
-      'География': ('subject_geography.svg', [Color(0xFFB8DB65), Color(0xFF6DAD38)]),
-      'Информатика': ('subject_computer.svg', [Color(0xFF579EF5), Color(0xFF245FCB)]),
-      'Татарский язык': ('subject_tatar.svg', [Color(0xFFE45A91), Color(0xFFB92F70)]),
-      'Татарская литература': ('subject_literature.svg', [Color(0xFFA982E2), Color(0xFF7650BE)]),
+      'Математика': ('icon_07.png', [Color(0xFF4A9BFA), Color(0xFF1768D8)]),
+      'Русский язык': ('icon_08.png', [Color(0xFF9B75D7), Color(0xFF6943B9)]),
+      'Физика': ('icon_09.png', [Color(0xFF65C98C), Color(0xFF258A56)]),
+      'Химия': ('icon_10.png', [Color(0xFFFFB45D), Color(0xFFE97825)]),
+      'Биология': ('icon_11.png', [Color(0xFF50CDBB), Color(0xFF168D83)]),
+      'История': ('icon_12.png', [Color(0xFFFFCB63), Color(0xFFE98B27)]),
+      'География': ('icon_13.png', [Color(0xFFB8DB65), Color(0xFF6DAD38)]),
+      'Информатика': ('icon_14.png', [Color(0xFF579EF5), Color(0xFF245FCB)]),
+      'Татарский язык': ('icon_15.png', [Color(0xFFE45A91), Color(0xFFB92F70)]),
+      'Татарская литература': ('icon_16.png', [Color(0xFFA982E2), Color(0xFF7650BE)]),
     };
     return tiles[title]!;
   }
@@ -184,7 +183,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       )),
       Positioned(right: -2, bottom: -2, width: compact ? 190 : 240, height: compact ? 238 : 265,
         child: Image.asset('assets/images/heroes.png', fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => SvgPicture.asset('assets/images/hero_mascot.svg', fit: BoxFit.contain))),
+          errorBuilder: (_, __, ___) => const SizedBox.shrink())),
       Positioned(right: 12, top: 10, child: Icon(Icons.auto_awesome, color: Colors.white.withOpacity(.8), size: 28)),
     ]));
   }
@@ -304,7 +303,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     child: Semantics(
       label: label,
       image: true,
-      child: Image.asset(asset, fit: BoxFit.contain,
+      child: Image.asset('assets/images/$asset', fit: BoxFit.contain,
         errorBuilder: (_, __, ___) => Center(child: Text(label,
           textAlign: TextAlign.center,
           style: const TextStyle(fontWeight: FontWeight.w900, color: _navy)))),
@@ -381,6 +380,44 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: [Colors.white, unlocked ? color : const Color(0xFFD9E2EF)]), border: Border.all(color: unlocked ? color : const Color(0xFFB7C5D8), width: 2),
       boxShadow: unlocked ? [BoxShadow(color: color.withOpacity(.25), blurRadius: 8, offset: const Offset(0, 3))] : const []),
     child: Icon(icon, color: unlocked ? Colors.white : const Color(0xFF8A9AAF), size: 27));
+
+  Widget _portraitBottomButtons() {
+    Widget imageButton(String asset, int tab) => Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => setState(() => _tab = tab),
+          child: Ink(
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(.42),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.white.withOpacity(.88)),
+              boxShadow: const [
+                BoxShadow(color: Color(0x26345B91), blurRadius: 0, offset: Offset(0, 5)),
+                BoxShadow(color: Color(0x18345B91), blurRadius: 10, offset: Offset(0, 7)),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(15),
+              child: SizedBox(
+                width: double.infinity,
+                height: 112,
+                child: Image.asset('assets/images/$asset', fit: BoxFit.contain,
+                  errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    return Column(children: [
+      imageButton('F3_clean.png', 1),
+      imageButton('F2_clean.png', 2),
+      imageButton('F1_clean.png', 2),
+    ]);
+  }
 
   Widget _featureBanners(bool wide) {
     final cards = [
@@ -540,39 +577,48 @@ class _PixarSubjectCardState extends State<_PixarSubjectCard> {
 
   @override
   Widget build(BuildContext context) => AnimatedScale(
-    scale: _pressed ? .96 : 1,
-    duration: const Duration(milliseconds: 130),
-    curve: Curves.easeOutBack,
-    child: GestureDetector(
-      onTapDown: (_) => setState(() => _pressed = true),
-      onTapCancel: () => setState(() => _pressed = false),
-      onTapUp: (_) => setState(() => _pressed = false),
-      onTap: widget.onTap,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(9, 10, 9, 9),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(23),
-          gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: widget.colors),
-          border: Border.all(color: Colors.white, width: 2),
-          boxShadow: const [
-            BoxShadow(color: Color(0x33456D9C), blurRadius: 0, offset: Offset(0, 6)),
-            BoxShadow(color: Color(0x18345B91), blurRadius: 12, offset: Offset(0, 8)),
-          ],
-        ),
-        child: Column(children: [
-          Expanded(child: Padding(
-            padding: const EdgeInsets.all(3),
-            child: SvgPicture.asset(widget.image, fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => const Icon(Icons.auto_awesome_rounded,
-                size: 48, color: Color(0xFF5795D5)),
+    scale: _pressed ? .95 : 1,
+    duration: const Duration(milliseconds: 100),
+    curve: Curves.easeOut,
+    child: Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: widget.onTap,
+        onTapDown: (_) => setState(() => _pressed = true),
+        onTapUp: (_) => setState(() => _pressed = false),
+        onTapCancel: () => setState(() => _pressed = false),
+        child: Ink(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: widget.colors),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Colors.white.withOpacity(.92), width: 1.2),
+            boxShadow: const [BoxShadow(color: Color(0x55314E86), offset: Offset(0, 5), blurRadius: 0)],
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(2),
+                    child: Image.asset(widget.image, fit: BoxFit.contain,
+                      filterQuality: FilterQuality.high,
+                      errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(widget.title, maxLines: 2, textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Colors.white, fontSize: 9, height: 1.02,
+                    fontWeight: FontWeight.w900,
+                    shadows: [Shadow(color: Color(0x55203A69), blurRadius: 2, offset: Offset(0, 1))])),
+                const SizedBox(height: 2),
+              ],
             ),
-          )),
-          const SizedBox(height: 5),
-          Text(widget.title, maxLines: 2, overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12, height: 1.05,
-              fontWeight: FontWeight.w900, color: Color(0xFF173B70))),
-        ]),
+          ),
+        ),
       ),
     ),
   );
