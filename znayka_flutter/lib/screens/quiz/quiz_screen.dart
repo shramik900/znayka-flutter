@@ -7,6 +7,8 @@ import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../data/generated_practice.dart';
 import '../../data/learning_pathway.dart';
+import '../../data/ticket_engine.dart';
+import 'ticket_learning_screen.dart';
 
 class _Question {
   const _Question({
@@ -133,9 +135,11 @@ class _QuizScreenState extends State<QuizScreen> {
           ),
         ],
       ),
-      body: question == null
-          ? _notReady()
-          : _buildQuestion(question),
+      body: learningTicketFor(widget.subject, widget.topic, widget.schoolClass) != null
+          ? TicketLearningScreen(subject: widget.subject, topic: widget.topic, schoolClass: widget.schoolClass)
+          : question == null
+              ? _notReady()
+              : _buildQuestion(question),
     );
   }
 
