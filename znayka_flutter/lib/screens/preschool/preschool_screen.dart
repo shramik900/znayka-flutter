@@ -10,9 +10,9 @@ class PreschoolScreen extends StatefulWidget {
 }
 
 class _PreschoolScreenState extends State<PreschoolScreen> {
-  int _age = 1;
+  int _age = 0;
   int _stars = 0;
-  bool _pictureMode = false;
+  bool _pictureMode = true;
 
   @override
   void initState() {
@@ -20,7 +20,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
     _stars = SaveManager.instance.stars;
   }
 
-  static const _ages = ['2–3 года', '3–4 года', '4–5 лет', '5–7 лет'];
+  static const _ages = ['3–4 года', '4–5 лет', '5–6 лет'];
   static const _activities = <_PreschoolActivity>[
     _PreschoolActivity('Буквы и звуки', '🔤', Color(0xFFFFE7A8), [
       _PreschoolQuestion('На какую букву начинается слово «Аист»?', ['А', 'О', 'У'], 0, 'Аист начинается со звука [а].'),
@@ -202,6 +202,16 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
   int _correct = 0;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        VoiceManager.instance.speak(widget.activity.questions.first.prompt);
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final question = widget.activity.questions[_questionIndex];
     final isCorrect = _selected == question.correctIndex;
@@ -265,6 +275,7 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                     _selected = null;
                     _checked = false;
                   });
+                  VoiceManager.instance.speak(widget.activity.questions[_questionIndex].prompt);
                 }
               },
               child: Text(!_checked ? 'Проверить' : isLast ? 'Завершить' : 'Дальше'),
