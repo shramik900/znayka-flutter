@@ -53,8 +53,7 @@ class _PhysicsArcadeScreenState extends State<PhysicsArcadeScreen>{
    final landscape=MediaQuery.orientationOf(context)==Orientation.landscape;
    return Column(children:[
     SizedBox(height:48,child:Padding(padding:const EdgeInsets.symmetric(horizontal:8),child:Row(children:[
-     IconButton(tooltip:'Назад',padding:EdgeInsets.zero,constraints:const BoxConstraints(minWidth:42,minHeight:42),
-      onPressed:()=>Navigator.maybePop(context),icon:const Icon(Icons.arrow_back_rounded,color:Color(0xFF24446D))),
+     TextButton(onPressed:()=>Navigator.maybePop(context),child:const FittedBox(fit:BoxFit.scaleDown,child:Text('Назад',style:TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF24446D))))),
      Expanded(child:FittedBox(fit:BoxFit.scaleDown,alignment:Alignment.centerLeft,
       child:Text('${widget.mode.emoji}  ${widget.mode.title}',style:const TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF173B70),fontSize:17)))),
      FittedBox(fit:BoxFit.scaleDown,child:Text('⭐ $_score',style:const TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF9A6418)))),
