@@ -45,18 +45,18 @@ void main() {
     );
 
     expect(saves.topicAttempts('Математика', 1, 'Сложение'), 5);
-    expect(saves.isTopicMastered('Математика', 1, 'Сложение'), isFalse);
+    expect(saves.isTopicMastered('Математика', 1, 'Сложение'), isTrue);
 
     await saves.recordTopicAttempt(
       subject: 'Математика',
       grade: 1,
       topic: 'Сложение',
-      questionId: 'question_4',
-      correct: true,
+      questionId: 'question_3',
+      correct: false,
     );
 
     expect(saves.topicAttempts('Математика', 1, 'Сложение'), 5);
-    expect(saves.isTopicMastered('Математика', 1, 'Сложение'), isTrue);
+    expect(saves.isTopicMastered('Математика', 1, 'Сложение'), isFalse);
   });
 
   test('a repeated question cannot inflate the mastery counter', () async {
