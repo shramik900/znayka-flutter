@@ -57,7 +57,7 @@ class _MascotFlameGame extends FlameGame {
   @override
   Future<void> onLoad() async {
     await super.onLoad();
-    final paint=Paint()..shader=const RadialGradient(colors:[Colors.white,Color(0xFF65B5FF),Color(0xFF2768D5)]).createShader(const Rect.fromCircle(center:Offset(42,44),radius:26));
+    final paint=Paint()..shader=const RadialGradient(colors:[Colors.white,Color(0xFF65B5FF),Color(0xFF2768D5)]).createShader(Rect.fromCircle(center:Offset(42,44),radius:26));
     add(CircleComponent(radius:26,position:Vector2(42,44),anchor:Anchor.center,paint:paint));
     for(final x in [31.0,53.0]) {
       add(CircleComponent(radius:8,position:Vector2(x,36),anchor:Anchor.center,paint:Paint()..color=Colors.white));
