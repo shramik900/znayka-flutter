@@ -1,0 +1,63 @@
+import 'package:flame/game.dart';
+import 'package:flame_forge2d/flame_forge2d.dart';
+import 'package:flutter/material.dart';
+
+enum PhysicsGameMode { scales, slingshot, trampoline, tower, water, magnets }
+extension PhysicsGameModeInfo on PhysicsGameMode {
+  String get title => const ['Волшебные весы','3D-рогатка знаний','Батуты и гравитация','3D-башня слов и формул','Водная физика и сосуды','Магнитные поля'][index];
+  String get hint => const ['Добавляй грузы на чаши и наблюдай за равновесием.','Проведи пальцем, чтобы толкнуть шар и сбить блоки.','Запускай шар на пружинящие платформы.','Сбрасывай блоки и построй устойчивую башню.','Капли падают, сталкиваются и собираются в сосуде.','Толкай шарики и наблюдай за действием магнитного поля.'][index];
+  String get emoji => const ['⚖️','🎯','🟣','🧱','💧','🧲'][index];
+}
+class PhysicsArcadeScreen extends StatefulWidget {
+ const PhysicsArcadeScreen({super.key,required this.mode}); final PhysicsGameMode mode;
+ @override State<PhysicsArcadeScreen> createState()=>_PhysicsArcadeScreenState();
+}
+class _PhysicsArcadeScreenState extends State<PhysicsArcadeScreen>{
+ late _ZnaykaPhysicsGame _game; int _round=0;
+ @override void initState(){super.initState();_create();}
+ void _create(){_game=_ZnaykaPhysicsGame(widget.mode);}
+ void _reset(){setState((){_round++;_create();});}
+ @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text(widget.mode.title,style:const TextStyle(fontWeight:FontWeight.w900))),
+  body:Container(decoration:const BoxDecoration(gradient:LinearGradient(colors:[Color(0xFFEAF5FF),Color(0xFFF3EEFF)])),
+   child:SafeArea(child:Column(children:[
+    Padding(padding:const EdgeInsets.all(14),child:Row(children:[Text(widget.mode.emoji,style:const TextStyle(fontSize:30)),const SizedBox(width:10),Expanded(child:Text(widget.mode.hint,style:const TextStyle(fontWeight:FontWeight.w700,color:Color(0xFF315174))))])),
+    Expanded(child:Padding(padding:const EdgeInsets.symmetric(horizontal:10),child:ClipRRect(borderRadius:BorderRadius.circular(22),child:GameWidget<_ZnaykaPhysicsGame>(game:_game)))),
+    Padding(padding:const EdgeInsets.all(12),child:Wrap(alignment:WrapAlignment.center,spacing:8,children:[
+      FilledButton.icon(onPressed:()=>_game.kickActive(0,-5.5),icon:const Icon(Icons.touch_app_rounded),label:const Text('Толкнуть')),
+      FilledButton.tonalIcon(onPressed:()=>_game.addWeight(),icon:const Icon(Icons.add_circle_outline),label:const Text('Добавить предмет')),
+      OutlinedButton.icon(onPressed:_reset,icon:const Icon(Icons.refresh_rounded),label:const Text('Сначала')),
+    ])),
+   ]))),
+ );
+}
+class _ZnaykaPhysicsGame extends Forge2DGame{
+ _ZnaykaPhysicsGame(this.mode):super(gravity:Vector2(0,10),zoom:10);
+ final PhysicsGameMode mode; final List<_GlossyBody> objects=[]; int _added=0;
+ @override Future<void> onLoad() async{
+  await super.onLoad(); world.addAll([_GlossyBody.wall(Vector2(-8,5),Vector2(8,5)),_GlossyBody.wall(Vector2(-8,-7),Vector2(-8,5)),_GlossyBody.wall(Vector2(8,-7),Vector2(8,5))]);
+  switch(mode){
+   case PhysicsGameMode.scales: world.addAll([_GlossyBody.circle(Vector2(-2,-2),const Color(0xFF55A8F5),.38),_GlossyBody.circle(Vector2(2,-2),const Color(0xFFFFB84E),.62),_GlossyBody.box(Vector2(-2,-3),const Color(0xFF4E9DE8)),_GlossyBody.box(Vector2(2,-3),const Color(0xFFFFA33D))]); break;
+   case PhysicsGameMode.slingshot: world.addAll([_GlossyBody.circle(Vector2(-3.4,-2.5),const Color(0xFF4EA9F5),.42),for(var i=0;i<3;i++) _GlossyBody.box(Vector2(2.1+(i%2)*.7,-2.4-(i~/2)*.8),const Color(0xFFFFB84E))]); break;
+   case PhysicsGameMode.trampoline: world.addAll([_GlossyBody.circle(Vector2(-2.8,-3),const Color(0xFF62B6F4),.42,bounce:1.15),_GlossyBody.platform(Vector2(-1,1),const Color(0xFFED7FB2),1.2),_GlossyBody.platform(Vector2(1.7,-1),const Color(0xFF9B80E9),1.2)]); break;
+   case PhysicsGameMode.tower: for(var i=0;i<5;i++) world.add(_GlossyBody.box(Vector2(0,-4-i*.9),i.isEven?const Color(0xFF4D9DE9):const Color(0xFFFFB24D))); break;
+   case PhysicsGameMode.water: for(var i=0;i<14;i++) world.add(_GlossyBody.circle(Vector2(-2+(i%5)*.8,-4-(i~/5)*.7),Color.lerp(const Color(0xFF43B8F4),const Color(0xFF57D9C2),i/14)!,.2,bounce:.2)); world.addAll([_GlossyBody.wall(Vector2(-2.8,1.8),Vector2(-2.8,4)),_GlossyBody.wall(Vector2(2.8,1.8),Vector2(2.8,4))]); break;
+   case PhysicsGameMode.magnets: for(var i=0;i<7;i++) world.add(_GlossyBody.circle(Vector2(-3+i*.85,-2.5-(i%2)*.8,i.isEven?0:0),i.isEven?const Color(0xFF58B5F5):const Color(0xFFFF6B79),.28)); break;
+  }
+  objects.addAll(world.children.whereType<_GlossyBody>());
+ }
+ void kickActive(double x,double y){if(objects.isNotEmpty) objects[(_added+objects.length-1)%objects.length].body.applyLinearImpulse(Vector2(x,y));}
+ void addWeight(){final x=-2+(_added%5)*.8; final item=_GlossyBody.circle(Vector2(x,-5),Color.fromARGB(255,80+(_added*27)%150,140,225),mode==PhysicsGameMode.water?.18:.32);world.add(item);objects.add(item);_added++;}
+ @override void update(double dt){super.update(dt);if(mode==PhysicsGameMode.magnets){for(final item in objects){final d=Vector2.zero()-item.body.position;if(d.length2>.02){d.scale(.12);item.body.applyForceToCenter(d);}}}}
+}
+class _GlossyBody extends BodyComponent{
+ _GlossyBody.circle(Vector2 p,Color c,double r,{double bounce=.65}):_radius=r,_color=c,super(bodyDef:BodyDef(type:BodyType.dynamic,position:p,angularDamping:.35),fixtureDefs:[FixtureDef(CircleShape()..radius=r,restitution:bounce,friction:.32,density:1)],renderBody:false);
+ _GlossyBody.box(Vector2 p,Color c):_radius:.38,_color=c,super(bodyDef:BodyDef(type:BodyType.dynamic,position:p,angularDamping:.3),fixtureDefs:[FixtureDef(PolygonShape()..setAsBoxXY(.38,.38),restitution:.25,friction:.55,density:1.4)],renderBody:false);
+ _GlossyBody.platform(Vector2 p,Color c,double bounce):_radius:.55,_color=c,super(bodyDef:BodyDef(type:BodyType.static,position:p),fixtureDefs:[FixtureDef(PolygonShape()..setAsBoxXY(.9,.13),restitution:bounce,friction:.3)],renderBody:false);
+ _GlossyBody.wall(Vector2 a,Vector2 b):_radius=0,_color=const Color(0xFF42658D),super(bodyDef:BodyDef(type:BodyType.static),fixtureDefs:[FixtureDef(EdgeShape()..set(a,b),friction:.4)],renderBody:false);
+ final double _radius; final Color _color;
+ @override void render(Canvas canvas){if(_radius<=0)return;final rect=Rect.fromCircle(center:Offset.zero,radius:_radius);
+  canvas.drawCircle(Offset(.05,.08),_radius,Paint()..color=const Color(0x550A1B31)..maskFilter=const MaskFilter.blur(BlurStyle.normal,.08));
+  canvas.drawCircle(Offset.zero,_radius,Paint()..shader=RadialGradient(center:const Alignment(-.38,-.42),colors:[Colors.white,_color,Color.lerp(_color,Colors.black,.3)!],stops:const[0,.38,1]).createShader(rect));
+  canvas.drawCircle(Offset(-_radius*.28,-_radius*.32),_radius*.17,Paint()..color=Colors.white.withOpacity(.72));
+ }
+}
