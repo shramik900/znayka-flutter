@@ -53,7 +53,7 @@ class _PreschoolGamesScreenState extends State<PreschoolGamesScreen> {
 
   void _openGame(int index) {
     if (index == 6) {
-      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PhysicsArcadeScreen(mode: PhysicsGameMode.trampoline)));
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PhysicsArcadeScreen(mode: PhysicsGameMode.trampoline, preschoolMode: true)));
       VoiceManager.instance.speak('Давай играть с гравитацией!');
       return;
     }
