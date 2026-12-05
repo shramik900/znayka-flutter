@@ -156,7 +156,7 @@ class _ArcadeSessionScreenState extends State<ArcadeSessionScreen> {
     final ok=selected==task.correct;
     setState((){
       _lastCorrect=ok;
-      if(ok){_combo++;if(_combo>_best)_best=_combo;_score+=10+math.min(_combo,10)*2;_feedback='Верно! +${10+math.min(_combo,10)*2} очков';}
+      if(ok){_combo++;if(_combo>_best)_best=_combo;final earned=10+(_combo<10?_combo:10)*2;_score+=earned;_feedback='Верно! +$earned очков';}
       else{_combo=0;_feedback='Подсказка: ${task.hint}';}
     });
     if(ok){_confetti.play();await _tts.speak('Верно! Отличная работа!');try{await _audio.play(AssetSource('sounds/correct.mp3'));}catch(_){}}
