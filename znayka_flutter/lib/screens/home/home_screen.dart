@@ -40,16 +40,6 @@ class _HomeScreenState extends State<HomeScreen> {
     _SubjectTileData('Татарская литература', 'subject_literature.svg', [Color(0xFFA982E2), Color(0xFF7650BE)]),
   ];
 
-  static const _extraTiles = <_SubjectTileData>[
-    _SubjectTileData('', 'icon_01.png', [Color(0xFF8AB9F5), Color(0xFF507FCB)]),
-    _SubjectTileData('', 'icon_03.png', [Color(0xFF65C6AE), Color(0xFF31977F)]),
-    _SubjectTileData('', 'icon_04.png', [Color(0xFFEFAC68), Color(0xFFD9783A)]),
-    _SubjectTileData('', 'icon_05.png', [Color(0xFFB48DEB), Color(0xFF8059C8)]),
-    _SubjectTileData('', 'icon_06.png', [Color(0xFF77C9D8), Color(0xFF398DAF)]),
-    _SubjectTileData('', 'icon_17.png', [Color(0xFFE99BCE), Color(0xFFB95DAD)]),
-    _SubjectTileData('', 'icon_18.png', [Color(0xFFFFC05B), Color(0xFFE68A25)]),
-  ];
-
   @override
   void initState() {
     super.initState();
