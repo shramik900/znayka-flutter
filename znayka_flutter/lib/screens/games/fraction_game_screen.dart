@@ -10,7 +10,7 @@ import 'atom_lab_screen.dart';
 class GamesScreen extends StatelessWidget {
  const GamesScreen({super.key});
  @override Widget build(BuildContext context) {
-  final games=< (String,String,String,Color) >[
+  final games = <(String, String, String, Color)>[
    ('Дробный Слайсер','Разрезай пиццу и собирай доли','game_pizza.svg',Color(0xFF368EE8)),
    ('Алхимик Элементов','Смешивай реагенты в лаборатории','game_alchemy.svg',Color(0xFF48B98A)),
    ('Словесный Паркур','Беги и собирай буквы','game_parkour.svg',Color(0xFFFF9B45)),
