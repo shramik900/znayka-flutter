@@ -195,6 +195,31 @@ jobs:
           cache: true
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.znaika --project-name znayka .
+      - name: Allow portrait and landscape sensor rotation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          if not manifest.exists():
+              raise SystemExit('Generated AndroidManifest.xml was not found')
+          source = manifest.read_text()
+          updated, count = re.subn(
+              r'android:screenOrientation="[^"]+"',
+              'android:screenOrientation="fullSensor"',
+              source,
+          )
+          if count == 0:
+              activity = re.search(r'<activity\\b[^>]*', source)
+              if activity is None:
+                  raise SystemExit('Main Flutter activity was not found in AndroidManifest.xml')
+              tag = activity.group(0)
+              updated = source.replace(tag, tag + '\\n            android:screenOrientation="fullSensor"', 1)
+          manifest.write_text(updated)
+          if 'android:screenOrientation="fullSensor"' not in updated:
+              raise SystemExit('Failed to set fullSensor orientation')
+          print('Android activity orientation set to fullSensor')
+          PY
       - name: Set minimum Android version to 10
         run: |
           python3 - <<'PY'
@@ -243,6 +268,31 @@ jobs:
           cache: true
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.znaika --project-name znayka .
+      - name: Allow portrait and landscape sensor rotation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          if not manifest.exists():
+              raise SystemExit('Generated AndroidManifest.xml was not found')
+          source = manifest.read_text()
+          updated, count = re.subn(
+              r'android:screenOrientation="[^"]+"',
+              'android:screenOrientation="fullSensor"',
+              source,
+          )
+          if count == 0:
+              activity = re.search(r'<activity\\b[^>]*', source)
+              if activity is None:
+                  raise SystemExit('Main Flutter activity was not found in AndroidManifest.xml')
+              tag = activity.group(0)
+              updated = source.replace(tag, tag + '\\n            android:screenOrientation="fullSensor"', 1)
+          manifest.write_text(updated)
+          if 'android:screenOrientation="fullSensor"' not in updated:
+              raise SystemExit('Failed to set fullSensor orientation')
+          print('Android activity orientation set to fullSensor')
+          PY
       - name: Set minimum Android version to 10
         run: |
           python3 - <<'PY'
