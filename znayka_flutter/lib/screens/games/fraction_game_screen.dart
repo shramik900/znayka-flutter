@@ -30,7 +30,7 @@ class GamesScreen extends StatelessWidget {
       padding:const EdgeInsets.all(16),child:const Row(children:[
        Icon(Icons.rocket_launch_rounded,color:Colors.white,size:38),SizedBox(width:12),
        Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Text('4 новые мини-игры',style:TextStyle(color:Colors.white,fontSize:19,fontWeight:FontWeight.w900)),
+        Text('8 интерактивных занятий',style:TextStyle(color:Colors.white,fontSize:19,fontWeight:FontWeight.w900)),
         Text('Сессии по 7 минут • таймер • комбо • озвучка',style:TextStyle(color:Colors.white,fontSize:11,fontWeight:FontWeight.w700)),
        ])),Icon(Icons.arrow_forward_ios_rounded,color:Colors.white,size:20),
       ])),
