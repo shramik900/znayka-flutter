@@ -4,6 +4,7 @@ import 'package:flame_forge2d/flame_forge2d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/services/voice_manager.dart';
+import '../../core/widgets/pixar_3d_button.dart';
 
 enum PhysicsGameMode { scales, slingshot, trampoline, tower, water, magnets }
 extension PhysicsGameModeInfo on PhysicsGameMode {
@@ -12,32 +13,58 @@ extension PhysicsGameModeInfo on PhysicsGameMode {
   String get emoji => const ['⚖️','🎯','🟣','🧱','💧','🧲'][index];
 }
 class PhysicsArcadeScreen extends StatefulWidget {
- const PhysicsArcadeScreen({super.key,required this.mode,this.preschoolMode=false}); final PhysicsGameMode mode; final bool preschoolMode;
+ const PhysicsArcadeScreen({super.key,required this.mode,this.preschoolMode=false});
+ final PhysicsGameMode mode; final bool preschoolMode;
  @override State<PhysicsArcadeScreen> createState()=>_PhysicsArcadeScreenState();
 }
 class _PhysicsArcadeScreenState extends State<PhysicsArcadeScreen>{
- late _ZnaykaPhysicsGame _game; int _round=0;
+ late _ZnaykaPhysicsGame _game; int _score=0;
  @override void initState(){super.initState();_create();if(widget.preschoolMode){VoiceManager.instance.speak(widget.mode.hint,character:VoiceCharacter.owl);}}
  void _create(){_game=_ZnaykaPhysicsGame(widget.mode);}
- void _reset(){setState((){_round++;_create();});}
- @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text(widget.mode.title,style:const TextStyle(fontWeight:FontWeight.w900))),
-  body:Container(decoration:const BoxDecoration(gradient:LinearGradient(colors:[Color(0xFFEAF5FF),Color(0xFFF3EEFF)])),
-   child:SafeArea(child:Column(children:[
-    Padding(padding:const EdgeInsets.all(14),child:Row(children:[Text(widget.mode.emoji,style:const TextStyle(fontSize:30)),const SizedBox(width:10),Expanded(child:Text(widget.mode.hint,style:const TextStyle(fontWeight:FontWeight.w700,color:Color(0xFF315174))))])),
-    Expanded(child:Padding(padding:const EdgeInsets.symmetric(horizontal:10),child:ClipRRect(borderRadius:BorderRadius.circular(22),child:GestureDetector(
-            behavior:HitTestBehavior.opaque,
-            onPanStart:(details)=>_game.beginDrag(details.localPosition),
-            onPanUpdate:(details)=>_game.dragActive(details.localPosition),
-            onPanEnd:(_)=>_game.endDrag(),
-            child:GameWidget<_ZnaykaPhysicsGame>(game:_game),
-          )))),
-    Padding(padding:const EdgeInsets.all(12),child:Wrap(alignment:WrapAlignment.center,spacing:8,children:[
-      FilledButton.icon(onPressed:(){HapticFeedback.lightImpact();_game.kickActive(0,-5.5);},icon:const Icon(Icons.touch_app_rounded),label:const Text('Толкнуть')),
-      FilledButton.tonalIcon(onPressed:(){HapticFeedback.selectionClick();_game.addWeight();},icon:const Icon(Icons.add_circle_outline),label:const Text('Добавить предмет')),
-      OutlinedButton.icon(onPressed:_reset,icon:const Icon(Icons.refresh_rounded),label:const Text('Сначала')),
-    ])),
-   ]))),
- );
+ void _reset(){setState((){_score=0;_create();});}
+ Widget _action(String label,VoidCallback onPressed,{List<Color> colors=const [Color(0xFF35BDF5),Color(0xFF2469E8)]})=>
+  Padding(padding:const EdgeInsets.all(4),child:FittedBox(fit:BoxFit.scaleDown,child:SizedBox(width:180,
+   child:Pixar3DButton(label:label,onPressed:onPressed,height:46,colors:colors))));
+ Widget _scene()=>ClipRRect(borderRadius:BorderRadius.circular(22),child:DecoratedBox(
+  decoration:const BoxDecoration(gradient:RadialGradient(center:Alignment(-.4,-.6),radius:1.4,
+   colors:[Color(0xFF8EDBFF),Color(0xFF3E82C9),Color(0xFF202E68)])),
+  child:GestureDetector(behavior:HitTestBehavior.opaque,
+   onPanStart:(d)=>_game.beginDrag(d.localPosition),onPanUpdate:(d)=>_game.dragActive(d.localPosition),
+   onPanEnd:(_)=>_game.endDrag(),child:GameWidget<_ZnaykaPhysicsGame>(game:_game))));
+ Widget _controls({required bool landscape})=>Container(margin:const EdgeInsets.all(6),padding:const EdgeInsets.all(6),
+  decoration:BoxDecoration(color:Colors.white.withOpacity(.86),borderRadius:BorderRadius.circular(22),
+   border:Border.all(color:const Color(0xFFB9DDF9),width:1.5),
+   boxShadow:const[BoxShadow(color:Color(0x22345B91),blurRadius:12,offset:Offset(0,4))]),
+  child:landscape?Column(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[
+   FittedBox(fit:BoxFit.scaleDown,child:Text(widget.mode.hint,textAlign:TextAlign.center,
+    style:const TextStyle(fontSize:12,fontWeight:FontWeight.w800,color:Color(0xFF315174)))),
+   _action('Толкнуть',(){HapticFeedback.lightImpact();_game.kickActive(0,-5.5);setState(()=>_score+=10);}),
+   _action('Добавить предмет',(){HapticFeedback.selectionClick();_game.addWeight();setState(()=>_score+=5);},colors:const[Color(0xFFFFC65A),Color(0xFFEF8435)]),
+   _action('Сначала',_reset,colors:const[Color(0xFFB5C9E7),Color(0xFF637FA9)]),
+  ]):Row(children:[
+   Expanded(child:_action('Толкнуть',(){HapticFeedback.lightImpact();_game.kickActive(0,-5.5);setState(()=>_score+=10);})),
+   Expanded(child:_action('Добавить',(){HapticFeedback.selectionClick();_game.addWeight();setState(()=>_score+=5);},colors:const[Color(0xFFFFC65A),Color(0xFFEF8435)])),
+   Expanded(child:_action('Сначала',_reset,colors:const[Color(0xFFB5C9E7),Color(0xFF637FA9)])),
+  ]));
+ @override Widget build(BuildContext context)=>Scaffold(body:Container(
+  decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,
+   colors:[Color(0xFFEAF5FF),Color(0xFFF3EEFF)])),
+  child:SafeArea(child:LayoutBuilder(builder:(context,box){
+   final landscape=MediaQuery.orientationOf(context)==Orientation.landscape;
+   return Column(children:[
+    SizedBox(height:48,child:Padding(padding:const EdgeInsets.symmetric(horizontal:8),child:Row(children:[
+     IconButton(tooltip:'Назад',padding:EdgeInsets.zero,constraints:const BoxConstraints(minWidth:42,minHeight:42),
+      onPressed:()=>Navigator.maybePop(context),icon:const Icon(Icons.arrow_back_rounded,color:Color(0xFF24446D))),
+     Expanded(child:FittedBox(fit:BoxFit.scaleDown,alignment:Alignment.centerLeft,
+      child:Text('${widget.mode.emoji}  ${widget.mode.title}',style:const TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF173B70),fontSize:17)))),
+     FittedBox(fit:BoxFit.scaleDown,child:Text('⭐ $_score',style:const TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF9A6418)))),
+     const SizedBox(width:7),const FittedBox(fit:BoxFit.scaleDown,child:Text('♥ ♥ ♥',style:TextStyle(color:Color(0xFFE84D70),fontWeight:FontWeight.w900))),
+    ]))),
+    Expanded(child:Padding(padding:const EdgeInsets.all(6),child:landscape
+     ?Row(children:[Expanded(flex:6,child:_scene()),Expanded(flex:4,child:_controls(landscape:true))])
+     :Column(children:[Expanded(flex:6,child:_scene()),Expanded(flex:4,child:_controls(landscape:false))]))),
+   ]);
+  }))));
 }
 class _ZnaykaPhysicsGame extends Forge2DGame{
  _ZnaykaPhysicsGame(this.mode):super(gravity:Vector2(0,10),zoom:10);
@@ -78,39 +105,28 @@ class _GlossyBody extends BodyComponent{
 
 
 class PhysicsArcadeMenuScreen extends StatelessWidget {
-  const PhysicsArcadeMenuScreen({super.key, this.preschoolMode = false});
-  final bool preschoolMode;
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Физические 3D-игры', style: TextStyle(fontWeight: FontWeight.w900))),
-    body: Container(
-      decoration: const BoxDecoration(gradient: LinearGradient(
-        colors: [Color(0xFFEAF5FF), Color(0xFFF3EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight)),
-      child: ListView(padding: const EdgeInsets.all(16), children: [
-        const Text('Выбери эксперимент', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, color: Color(0xFF173B70))),
-        const SizedBox(height: 12),
-        for (final mode in PhysicsGameMode.values)
-          Padding(padding: const EdgeInsets.only(bottom: 10), child: Material(
-            color: Colors.white, borderRadius: BorderRadius.circular(20),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(20),
-              onTap: () {
-                if (preschoolMode) VoiceManager.instance.speak(mode.hint, character: VoiceCharacter.owl);
-                Navigator.of(context).push(MaterialPageRoute<void>(
-                  builder: (_) => PhysicsArcadeScreen(mode: mode, preschoolMode: preschoolMode)));
-              },
-              child: Padding(padding: const EdgeInsets.all(15), child: Row(children: [
-                Text(mode.emoji, style: const TextStyle(fontSize: 34)),
-                const SizedBox(width: 12),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(mode.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF24446D))),
-                  Text(mode.hint, style: const TextStyle(fontSize: 12, color: Color(0xFF60758F))),
-                ])),
-                const Icon(Icons.play_circle_fill_rounded, color: Color(0xFF287ED6), size: 30),
-              ])),
-            ),
-          )),
-      ]),
-    ),
-  );
+ const PhysicsArcadeMenuScreen({super.key,this.preschoolMode=false}); final bool preschoolMode;
+ @override Widget build(BuildContext context)=>Scaffold(
+  appBar:AppBar(title:const Text('Физические 3D-игры',style:TextStyle(fontWeight:FontWeight.w900))),
+  body:Container(decoration:const BoxDecoration(gradient:LinearGradient(colors:[Color(0xFFEAF5FF),Color(0xFFF3EEFF)])),
+   child:SafeArea(child:LayoutBuilder(builder:(context,box){
+    final wide=box.maxWidth>box.maxHeight; final count=wide?3:2;
+    return Padding(padding:const EdgeInsets.all(10),child:Column(children:[
+     const Text('Выбери эксперимент',style:TextStyle(fontSize:20,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+     const SizedBox(height:8),
+     Expanded(child:GridView.builder(physics:const NeverScrollableScrollPhysics(),itemCount:PhysicsGameMode.values.length,
+      gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:count,crossAxisSpacing:8,mainAxisSpacing:8,
+       childAspectRatio:wide?2.1:1.45),
+      itemBuilder:(context,index){final mode=PhysicsGameMode.values[index];
+       return Material(color:Colors.white,borderRadius:BorderRadius.circular(18),child:InkWell(borderRadius:BorderRadius.circular(18),
+        onTap:(){if(preschoolMode)VoiceManager.instance.speak(mode.hint,character:VoiceCharacter.owl);
+         Navigator.of(context).push(MaterialPageRoute<void>(builder:(_)=>PhysicsArcadeScreen(mode:mode,preschoolMode:preschoolMode)));},
+        child:Padding(padding:const EdgeInsets.all(8),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
+         FittedBox(fit:BoxFit.scaleDown,child:Text(mode.emoji,style:const TextStyle(fontSize:34))),
+         FittedBox(fit:BoxFit.scaleDown,child:Text(mode.title,textAlign:TextAlign.center,style:const TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:Color(0xFF24446D)))),
+         FittedBox(fit:BoxFit.scaleDown,child:Text(mode.hint,textAlign:TextAlign.center,style:const TextStyle(fontSize:10,color:Color(0xFF60758F)))),
+        ]))));
+      })),
+    ]));
+   }))));
 }
