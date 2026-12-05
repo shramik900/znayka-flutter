@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 /// Authored classroom-ready scenarios with explicit goals and executable steps.
 class GeneratedLearningGame {
   const GeneratedLearningGame({required this.id,required this.title,required this.subject,required this.schoolClass,required this.ageGroup,required this.topic,required this.durationMinutes,required this.learningGoal,required this.materials,required this.rules,required this.steps,required this.successCriteria,required this.accessibilityNotes});
