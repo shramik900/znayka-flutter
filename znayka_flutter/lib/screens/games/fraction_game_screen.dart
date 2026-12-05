@@ -32,7 +32,7 @@ class GamesScreen extends StatelessWidget {
        ])),Icon(Icons.arrow_forward_ios_rounded,color:Colors.white,size:20),
       ])),
     ),
-   ))),
+   )),
    ClayCard(color:const Color(0xFF287FC4),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     SizedBox(width:58,height:58,child:SvgPicture.asset('assets/images/game_robot.svg')),SizedBox(height:8),
     Text('Большая игровая площадка',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900)),
