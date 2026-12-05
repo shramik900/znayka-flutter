@@ -472,6 +472,31 @@ void main() {
     }
   });
 
+
+  test('middle and upper school topics have authored lesson materials', () {
+    final samples = <(String, String, int)>[
+      ('Русский язык', 'Причастие', 7),
+      ('Физика', 'Работа, мощность и энергия', 7),
+      ('Химия', 'Химическая связь', 8),
+      ('Биология', 'Основы генетики', 9),
+      ('География', 'Климат России', 8),
+      ('Информатика', 'Системы счисления', 8),
+      ('Татарский язык', 'Падежные формы имён существительных', 4),
+      ('Татарский язык', 'Имя прилагательное и степени сравнения', 6),
+      ('Татарская литература', 'Произведения Галимджана Ибрагимова', 8),
+      ('Татарская литература', 'Творчество Каюма Насыри', 9),
+    ];
+
+    for (final sample in samples) {
+      final material = lessonMaterialFor(sample.$1, sample.$2, sample.$3);
+      expect(material, isNotNull, reason: '${sample.$1}: ${sample.$2}');
+      expect(material!.introduction.trim(), isNotEmpty);
+      expect(material.rule.trim(), isNotEmpty);
+      expect(material.example.trim(), isNotEmpty);
+      expect(material.practiceHint.trim(), isNotEmpty);
+    }
+  });
+
   test('curriculum grade ranges match when each subject is taught', () {
     for (var schoolClass = 5; schoolClass <= 11; schoolClass++) {
       expect(hasCurriculumFor('История', schoolClass), isTrue);
