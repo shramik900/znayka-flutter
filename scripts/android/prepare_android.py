@@ -6,22 +6,21 @@ if not manifest.is_file():
     raise SystemExit("AndroidManifest.xml missing after flutter create")
 
 source = manifest.read_text(encoding="utf-8")
-
 if "android.permission.INTERNET" not in source:
     source = re.sub(
-        r"(<manifest\\b[^>]*>)",
-        r'\\1\\n    <uses-permission android:name="android.permission.INTERNET" />',
+        r"(<manifest\b[^>]*>)",
+        r'\1\n    <uses-permission android:name="android.permission.INTERNET" />',
         source,
         count=1,
     )
 
-app_match = re.search(r"<application\\b[^>]*>", source, flags=re.DOTALL)
+app_match = re.search(r"<application\b[^>]*>", source, flags=re.DOTALL)
 if app_match is None:
     raise SystemExit("application element not found in AndroidManifest.xml")
 app_tag = app_match.group(0)
-if re.search(r'android:hardwareAccelerated\\s*=', app_tag):
+if re.search(r'android:hardwareAccelerated\s*=', app_tag):
     app_tag = re.sub(
-        r'android:hardwareAccelerated\\s*=\\s*("[^"]*"|\\'[^\\']*\\')',
+        r'android:hardwareAccelerated\s*=\s*"[^"]*"',
         'android:hardwareAccelerated="true"',
         app_tag,
         count=1,
@@ -30,7 +29,7 @@ else:
     app_tag = app_tag[:-1] + ' android:hardwareAccelerated="true">'
 source = source[:app_match.start()] + app_tag + source[app_match.end():]
 
-activity_matches = list(re.finditer(r"<activity\\b[^>]*>", source, flags=re.DOTALL))
+activity_matches = list(re.finditer(r"<activity\b[^>]*>", source, flags=re.DOTALL))
 if not activity_matches:
     raise SystemExit("No activity element found in AndroidManifest.xml")
 main_activity = next(
@@ -39,9 +38,9 @@ main_activity = next(
     activity_matches[0],
 )
 activity_tag = main_activity.group(0)
-if re.search(r'android:screenOrientation\\s*=', activity_tag):
+if re.search(r'android:screenOrientation\s*=', activity_tag):
     activity_tag = re.sub(
-        r'android:screenOrientation\\s*=\\s*("[^"]*"|\\'[^\\']*\\')',
+        r'android:screenOrientation\s*=\s*"[^"]*"',
         'android:screenOrientation="fullSensor"',
         activity_tag,
         count=1,
@@ -57,8 +56,8 @@ if gradle is None:
     raise SystemExit("Generated Android app Gradle file not found")
 gradle_source = gradle.read_text(encoding="utf-8")
 patterns = [
-    (r"(\\bminSdk\\s*=\\s*)(?:flutter\\.minSdkVersion|\\d+)", r"\\g<1>23"),
-    (r"(\\bminSdkVersion\\s+)(?:flutter\\.minSdkVersion|\\d+)", r"\\g<1>23"),
+    (r"(\bminSdk\s*=\s*)(?:flutter\.minSdkVersion|\d+)", r"\g<1>23"),
+    (r"(\bminSdkVersion\s+)(?:flutter\.minSdkVersion|\d+)", r"\g<1>23"),
 ]
 total = 0
 for pattern, replacement in patterns:
