@@ -78,6 +78,14 @@ LessonMaterial? lessonMaterialFor(String subject, String topic, int schoolClass)
   }
 
   if (subject == 'Русский язык') {
+    if (topic.toLowerCase().contains('звуки и буквы')) {
+      return const LessonMaterial(
+        introduction: 'Речь состоит из слов, а слова мы произносим с помощью звуков и записываем буквами.',
+        rule: 'Звуки мы слышим и произносим, буквы видим и пишем. Гласные звуки можно пропеть; при произнесении согласных есть преграда.',
+        example: 'В слове «мак» три звука [м], [а], [к] и три буквы: м, а, к. Звук [а] — гласный, [м] и [к] — согласные.',
+        practiceHint: 'Произнеси слово медленно, назови звуки по порядку, затем посчитай буквы в его записи.',
+      );
+    }
     if (topic.toLowerCase().contains('части речи') ||
         topic.toLowerCase().contains('имя существительное')) {
       return const LessonMaterial(
