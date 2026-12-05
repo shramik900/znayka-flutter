@@ -443,9 +443,21 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         Icon(Icons.arrow_forward_rounded, color: Colors.white)]))),
   ])));
 
-  Widget _mobileNav(String label, IconData icon, int tab) => ListTile(
-    leading: Icon(icon, color: _blue), title: Text(label, style: const TextStyle(fontWeight: FontWeight.w800, color: _navy)),
-    onTap: () { setState(() => _tab = tab); Navigator.pop(context); },
+  Widget _mobileNav(String label, IconData icon, int tab) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+    child: Material(
+      color: _tab == tab && label == 'Главная' ? _blue : Colors.transparent,
+      borderRadius: BorderRadius.circular(14),
+      child: ListTile(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        selected: _tab == tab && label == 'Главная',
+        selectedTileColor: _blue,
+        leading: Icon(icon, color: _tab == tab && label == 'Главная' ? Colors.white : _blue),
+        title: Text(label, style: TextStyle(fontWeight: FontWeight.w800,
+          color: _tab == tab && label == 'Главная' ? Colors.white : _navy)),
+        onTap: () { setState(() => _tab = tab); Navigator.pop(context); },
+      ),
+    ),
   );
 
   Widget _otherPage() {
