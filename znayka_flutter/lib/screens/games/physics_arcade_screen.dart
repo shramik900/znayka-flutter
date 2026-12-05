@@ -1,6 +1,7 @@
 import 'package:flame/game.dart';
 import 'package:flame_forge2d/flame_forge2d.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 enum PhysicsGameMode { scales, slingshot, trampoline, tower, water, magnets }
 extension PhysicsGameModeInfo on PhysicsGameMode {
@@ -21,10 +22,14 @@ class _PhysicsArcadeScreenState extends State<PhysicsArcadeScreen>{
   body:Container(decoration:const BoxDecoration(gradient:LinearGradient(colors:[Color(0xFFEAF5FF),Color(0xFFF3EEFF)])),
    child:SafeArea(child:Column(children:[
     Padding(padding:const EdgeInsets.all(14),child:Row(children:[Text(widget.mode.emoji,style:const TextStyle(fontSize:30)),const SizedBox(width:10),Expanded(child:Text(widget.mode.hint,style:const TextStyle(fontWeight:FontWeight.w700,color:Color(0xFF315174))))])),
-    Expanded(child:Padding(padding:const EdgeInsets.symmetric(horizontal:10),child:ClipRRect(borderRadius:BorderRadius.circular(22),child:GameWidget<_ZnaykaPhysicsGame>(game:_game)))),
+    Expanded(child:Padding(padding:const EdgeInsets.symmetric(horizontal:10),child:ClipRRect(borderRadius:BorderRadius.circular(22),child:GestureDetector(
+            behavior:HitTestBehavior.opaque,
+            onPanUpdate:(details)=>_game.dragActive(details.delta.dx,details.delta.dy),
+            child:GameWidget<_ZnaykaPhysicsGame>(game:_game),
+          )))),
     Padding(padding:const EdgeInsets.all(12),child:Wrap(alignment:WrapAlignment.center,spacing:8,children:[
-      FilledButton.icon(onPressed:()=>_game.kickActive(0,-5.5),icon:const Icon(Icons.touch_app_rounded),label:const Text('Толкнуть')),
-      FilledButton.tonalIcon(onPressed:()=>_game.addWeight(),icon:const Icon(Icons.add_circle_outline),label:const Text('Добавить предмет')),
+      FilledButton.icon(onPressed:(){HapticFeedback.lightImpact();_game.kickActive(0,-5.5);},icon:const Icon(Icons.touch_app_rounded),label:const Text('Толкнуть')),
+      FilledButton.tonalIcon(onPressed:(){HapticFeedback.selectionClick();_game.addWeight();},icon:const Icon(Icons.add_circle_outline),label:const Text('Добавить предмет')),
       OutlinedButton.icon(onPressed:_reset,icon:const Icon(Icons.refresh_rounded),label:const Text('Сначала')),
     ])),
    ]))),
@@ -46,6 +51,7 @@ class _ZnaykaPhysicsGame extends Forge2DGame{
   await Future<void>.delayed(Duration.zero);
   objects.addAll(world.children.whereType<_GlossyBody>());
  }
+ void dragActive(double dx,double dy){if(objects.isNotEmpty){final target=objects.last;target.body.applyLinearImpulse(Vector2(dx*.035,dy*.035));}}
  void kickActive(double x,double y){if(objects.isNotEmpty) objects[(_added+objects.length-1)%objects.length].body.applyLinearImpulse(Vector2(x,y));}
  void addWeight(){final x=-2+(_added%5)*.8; final item=_GlossyBody.circle(Vector2(x,-5),Color.fromARGB(255,80+(_added*27)%150,140,225),mode==PhysicsGameMode.water?.18:.32);world.add(item);objects.add(item);_added++;}
  @override void update(double dt){super.update(dt);if(mode==PhysicsGameMode.magnets){for(final item in objects){final d=Vector2.zero()-item.body.position;if(d.length2>.02){d.scale(.12);item.body.applyForceToCenter(d);}}}}
