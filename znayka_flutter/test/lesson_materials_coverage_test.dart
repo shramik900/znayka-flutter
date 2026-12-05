@@ -4,6 +4,7 @@ import 'package:znayka/data/lesson_materials.dart';
 void main() {
   test('additional school subjects have complete authored lesson units', () {
     const samples = <({String subject, int grade, String topic})>[
+      (subject: 'Русский язык', grade: 1, topic: 'Звуки и буквы'),
       (subject: 'Литература', grade: 5, topic: 'Фольклор и литературная сказка'),
       (subject: 'Обществознание', grade: 8, topic: 'Экономические системы и рынок'),
       (subject: 'Геометрия', grade: 8, topic: 'Теорема Пифагора'),
