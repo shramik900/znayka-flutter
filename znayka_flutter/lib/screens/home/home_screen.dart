@@ -66,7 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (orientation == Orientation.portrait) {
           return const ReferenceHomeScreen();
         }
-        return LayoutBuilder(builder: (context, screenConstraints) {
+        return LayoutBuilder(builder: (context, _) {
         return Scaffold(
       backgroundColor: const Color(0xFFEAF4FF),
       body: LayoutBuilder(
