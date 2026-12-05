@@ -6,6 +6,7 @@ import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import 'arcade_game_screen.dart';
 import 'atom_lab_screen.dart';
+import 'interactive_3d_lab_screen.dart';
 
 class GamesScreen extends StatelessWidget {
  const GamesScreen({super.key});
@@ -17,6 +18,8 @@ class GamesScreen extends StatelessWidget {
    ('Машина Времени','Собирай события на шкале времени','game_time.svg',Color(0xFF9278DE)),
    ('Код Робота','Программируй маршрут робота','game_robot.svg',Color(0xFF36AFC0)),
    ('Атомная лаборатория','Собирай атом и исследуй заряд','game_alchemy.svg',Color(0xFF477DC5)),
+   ('Вращаемые 3D-модели','Атом, молекула и глобус — вращай пальцем','game_robot.svg',Color(0xFF536FCB)),
+   ('Физическая лаборатория','Опыт с маятником и формулой периода','game_time.svg',Color(0xFF247FA5)),
   ];
   return ListView(padding:const EdgeInsets.all(16),children:[
    Padding(padding:const EdgeInsets.only(bottom:14),child:Material(color:Colors.transparent,child:InkWell(
@@ -42,7 +45,9 @@ class GamesScreen extends StatelessWidget {
    const SizedBox(height:12),
    for(var i=0;i<games.length;i++) Padding(padding:const EdgeInsets.only(bottom:13),child:ClayCard(color:games[i].$4,onTap:(){
     if(i==0){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const FractionGameScreen()));}
-    else if(i==games.length-1){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const AtomLabScreen()));}
+    else if(i==5){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const AtomLabScreen()));}
+    else if(i==6){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const Interactive3DLabScreen()));}
+    else if(i==7){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const PhysicsLabScreen()));}
     else{Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>ArcadeGameScreen(gameIndex:i)));}
    },child:Row(children:[
     Container(width:62,height:62,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(19),border:Border.all(color:Colors.white70,width:1.5)),child:Padding(padding:const EdgeInsets.all(4),child:SvgPicture.asset('assets/images/'+games[i].$3,fit:BoxFit.contain))),
