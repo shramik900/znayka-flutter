@@ -69,9 +69,187 @@ class LearningTicket {
       tasks.map((task) => task.prompt).toSet().length == 20;
 }
 
+LearningTicket _firstGradeRussianSoundsTicket(String topic) {
+  const stages = <TicketStageContent>[
+    TicketStageContent(
+      number: 1,
+      title: 'Слышим и различаем',
+      description: 'Учимся отличать звуки от букв',
+      tasks: [
+        TicketTask(
+          id: 'rus1_sound_01', kind: TicketTaskKind.choose,
+          prompt: 'Что мы слышим и произносим?',
+          options: ['Звуки', 'Буквы', 'Слова на бумаге', 'Знаки препинания'],
+          correctAnswer: 'Звуки', hint: 'Прислушайся к речи.',
+          explanation: 'Мы слышим и произносим звуки, а буквы видим и пишем.',
+        ),
+        TicketTask(
+          id: 'rus1_sound_02', kind: TicketTaskKind.choose,
+          prompt: 'Что помогает записать звук на письме?',
+          options: ['Буква', 'Слог', 'Предложение', 'Ударение'],
+          correctAnswer: 'Буква', hint: 'Это знак, который мы пишем.',
+          explanation: 'Буква — письменный знак для обозначения звука.',
+        ),
+        TicketTask(
+          id: 'rus1_sound_03', kind: TicketTaskKind.choose,
+          prompt: 'Какой звук обозначает буква А в начале слова «арбуз»?',
+          options: ['Гласный', 'Согласный', 'Мягкий согласный', 'Твёрдый согласный'],
+          correctAnswer: 'Гласный', hint: 'Его можно долго пропеть.',
+          explanation: 'Звук [а] — гласный: при его произнесении воздух проходит свободно.',
+        ),
+        TicketTask(
+          id: 'rus1_sound_04', kind: TicketTaskKind.number,
+          prompt: 'Сколько звуков в слове «мак»?',
+          correctAnswer: '3', hint: 'Произнеси слово медленно: м-а-к.',
+          explanation: 'В слове «мак» три звука: [м], [а], [к].',
+        ),
+        TicketTask(
+          id: 'rus1_sound_05', kind: TicketTaskKind.match,
+          prompt: 'Соедини группу звуков с подсказкой.',
+          pairs: {'Гласные': 'Можно пропеть', 'Согласные': 'При произнесении есть преграда'},
+          correctAnswer: 'pairs', hint: 'Попробуй протянуть каждый звук.',
+          explanation: 'Гласные можно пропеть, а при произнесении согласных воздух встречает преграду.',
+        ),
+      ],
+    ),
+    TicketStageContent(
+      number: 2,
+      title: 'Буквы в словах',
+      description: 'Находим буквы и звуки в коротких словах',
+      tasks: [
+        TicketTask(
+          id: 'rus1_sound_06', kind: TicketTaskKind.number,
+          prompt: 'Сколько гласных букв в слове «дом»?',
+          correctAnswer: '1', hint: 'Найди букву, которую можно пропеть.',
+          explanation: 'В слове «дом» одна гласная буква — о.',
+        ),
+        TicketTask(
+          id: 'rus1_sound_07', kind: TicketTaskKind.choose,
+          prompt: 'С какого согласного звука начинается слово «мак»?',
+          options: ['[м]', '[а]', '[к]', '[о]'],
+          correctAnswer: '[м]', hint: 'Послушай самый первый звук.',
+          explanation: 'Слово «мак» начинается со звука [м].',
+        ),
+        TicketTask(
+          id: 'rus1_sound_08', kind: TicketTaskKind.arrange,
+          prompt: 'Расставь буквы по алфавиту: В, А, Б, Г.',
+          options: ['В', 'А', 'Б', 'Г'], correctAnswer: 'А|Б|В|Г',
+          hint: 'Вспомни начало русского алфавита.',
+          explanation: 'Правильный порядок: А, Б, В, Г.',
+        ),
+        TicketTask(
+          id: 'rus1_sound_09', kind: TicketTaskKind.findError,
+          prompt: 'Маша сказала: «Буква — это то, что мы слышим». Что мы слышим?',
+          correctAnswer: 'звук', hint: 'Буквы мы видим, а что воспринимаем ушами?',
+          explanation: 'Мы слышим звук. Букву видим и пишем.',
+        ),
+        TicketTask(
+          id: 'rus1_sound_10', kind: TicketTaskKind.match,
+          prompt: 'Соедини слово с его первым звуком.',
+          pairs: {'кот': '[к]', 'дом': '[д]', 'мак': '[м]'},
+          correctAnswer: 'pairs', hint: 'Произнеси только начало каждого слова.',
+          explanation: 'Кот начинается с [к], дом — с [д], мак — с [м].',
+        ),
+      ],
+    ),
+    TicketStageContent(
+      number: 3,
+      title: 'Звуковой исследователь',
+      description: 'Определяем гласные и согласные',
+      tasks: [
+        TicketTask(
+          id: 'rus1_sound_11', kind: TicketTaskKind.choose,
+          prompt: 'Какие звуки можно пропеть?',
+          options: ['Гласные', 'Согласные', 'Все звуки одинаково', 'Только шипящие'],
+          correctAnswer: 'Гласные', hint: 'Попробуй протянуть звук [а].',
+          explanation: 'Гласные звуки произносятся свободно и могут звучать протяжно.',
+        ),
+        TicketTask(
+          id: 'rus1_sound_12', kind: TicketTaskKind.number,
+          prompt: 'Сколько согласных звуков в слове «нос»?',
+          correctAnswer: '2', hint: 'Назови звуки по порядку: н-о-с.',
+          explanation: 'В слове «нос» два согласных звука: [н] и [с].',
+        ),
+        TicketTask(
+          id: 'rus1_sound_13', kind: TicketTaskKind.explain,
+          prompt: 'Как называется письменный знак, которым обозначают звук?',
+          correctAnswer: 'буква', hint: 'Мы пишем её в тетради.',
+          explanation: 'Звук на письме обозначают буквой.',
+        ),
+        TicketTask(
+          id: 'rus1_sound_14', kind: TicketTaskKind.arrange,
+          prompt: 'Собери слово «сок» из букв в правильном порядке.',
+          options: ['к', 'с', 'о'], correctAnswer: 'с|о|к',
+          hint: 'Первый звук — [с], последний — [к].',
+          explanation: 'Слово записывается буквами с, о, к.',
+        ),
+        TicketTask(
+          id: 'rus1_sound_15', kind: TicketTaskKind.findError,
+          prompt: 'В слове «дом» первая буква — т. Назови правильную первую букву.',
+          correctAnswer: 'д', hint: 'Посмотри на запись слова: д-о-м.',
+          explanation: 'Слово «дом» начинается с буквы д.',
+        ),
+      ],
+    ),
+    TicketStageContent(
+      number: 4,
+      title: 'Финальная проверка',
+      description: 'Применяем знания самостоятельно',
+      tasks: [
+        TicketTask(
+          id: 'rus1_sound_16', kind: TicketTaskKind.match,
+          prompt: 'Определи, какая это буква: гласная или согласная.',
+          pairs: {'А': 'Гласная', 'М': 'Согласная', 'О': 'Гласная'},
+          correctAnswer: 'pairs', hint: 'Гласные можно пропеть.',
+          explanation: 'А и О — гласные буквы, М — согласная.',
+        ),
+        TicketTask(
+          id: 'rus1_sound_17', kind: TicketTaskKind.number,
+          prompt: 'Сколько букв в слове «шар»?',
+          correctAnswer: '3', hint: 'Посчитай знаки в записи: ш-а-р.',
+          explanation: 'В слове «шар» три буквы: ш, а, р.',
+        ),
+        TicketTask(
+          id: 'rus1_sound_18', kind: TicketTaskKind.choose,
+          prompt: 'Что мы записываем в тетради буквами?',
+          options: ['Слова', 'Звуки голосом', 'Шум', 'Музыку'],
+          correctAnswer: 'Слова', hint: 'Из букв составляются письменные единицы речи.',
+          explanation: 'Слова записывают буквами.',
+        ),
+        TicketTask(
+          id: 'rus1_sound_19', kind: TicketTaskKind.arrange,
+          prompt: 'Расставь буквы по алфавиту: М, О, А, К.',
+          options: ['М', 'О', 'А', 'К'], correctAnswer: 'А|К|М|О',
+          hint: 'Найди место каждой буквы в алфавите.',
+          explanation: 'По алфавиту: А, К, М, О.',
+        ),
+        TicketTask(
+          id: 'rus1_sound_20', kind: TicketTaskKind.findError,
+          prompt: 'В слове «мак» последняя буква — г. Какая буква должна быть последней?',
+          correctAnswer: 'к', hint: 'Прочитай слово по буквам: м-а-к.',
+          explanation: 'Последняя буква в слове «мак» — к.',
+        ),
+      ],
+    ),
+  ];
+
+  return LearningTicket(
+    subject: 'Русский язык',
+    grade: 1,
+    topic: topic,
+    stages: stages,
+  );
+}
+
 /// First fully authored reference ticket. This is deliberately narrow:
 /// unsupported topics return null instead of receiving unrelated questions.
 LearningTicket? learningTicketFor(String subject, String topic, int grade) {
+  if (subject == 'Русский язык' &&
+      grade == 1 &&
+      topic.toLowerCase().contains('звуки и буквы')) {
+    return _firstGradeRussianSoundsTicket(topic);
+  }
+
   if (subject != 'Математика' ||
       grade != 1 ||
       !topic.toLowerCase().contains('сложение и вычитание')) {
