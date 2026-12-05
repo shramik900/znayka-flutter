@@ -81,8 +81,26 @@ jobs:
             echo "- flutter test: $T"
             echo "- Android debug APK: $B"
             echo "- Source: ${{ steps.source.outputs.branch }} @ ${{ steps.source.outputs.sha }}"
+            for file in /tmp/pub-get.log /tmp/analyze.log /tmp/tests.log /tmp/build.log; do
+              echo
+              echo "#### $(basename "$file") (last 35 lines)"
+              tail -n 35 "$file"
+            done
           } >> "$GITHUB_STEP_SUMMARY"
           exit 0
+
+      - name: Upload baseline diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: znayka-auto-repair-diagnostics-${{ github.run_id }}
+          path: |
+            /tmp/pub-get.log
+            /tmp/analyze.log
+            /tmp/tests.log
+            /tmp/build.log
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Stop when the current branch is already healthy
         if: steps.checks.outputs.pub_get == '0' && steps.checks.outputs.analyze == '0' && steps.checks.outputs.tests == '0' && steps.checks.outputs.build == '0'
@@ -129,8 +147,11 @@ jobs:
               raise SystemExit("Gemini response was incomplete or blocked.")
           parts = candidate.get("content", {}).get("parts", [])
           answer = "\n".join(p.get("text", "") for p in parts if p.get("text")).strip()
-          if not answer or answer == "NO_SAFE_FIX":
-              raise SystemExit("Gemini did not provide a safe, applicable repair.")
+          if not answer:
+              feedback = data.get("promptFeedback", {})
+              raise SystemExit("Gemini returned no text. Candidate count: " + str(len(candidates)) + "; prompt feedback: " + json.dumps(feedback, ensure_ascii=False)[:1200])
+          if answer.strip() == "NO_SAFE_FIX":
+              raise SystemExit("Gemini explicitly found no safe repair. Baseline diagnostics are available in the workflow summary and artifact.")
           if answer.startswith("```"):
               lines = answer.splitlines()
               if lines and lines[0].startswith("```"):
@@ -138,8 +159,12 @@ jobs:
               if lines and lines[-1].strip() == "```":
                   lines = lines[:-1]
               answer = "\n".join(lines).strip()
+          diff_start = answer.find("diff --git ")
+          if diff_start < 0:
+              raise SystemExit("Gemini response contained no unified diff. Response excerpt: " + answer[:1800])
+          answer = answer[diff_start:].strip()
           if not answer.startswith("diff --git "):
-              raise SystemExit("Gemini response is not a unified git diff.")
+              raise SystemExit("Gemini diff extraction failed.")
           Path("/tmp/repair.patch").write_text(answer + "\n")
           PY
 
