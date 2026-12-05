@@ -12,9 +12,55 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
+  models:
+    name: Generate and verify 11 GLB models
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install GLB generator
+        run: python -m pip install 'trimesh>=4.5,<5' numpy
+      - name: Generate the eleven teaching models
+        run: python scripts/models/generate_glb_models.py
+      - name: Verify all GLB files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          root = Path('znayka_flutter/assets/models')
+          expected = ['heroes','chest','flask','atom','planet','shapes','dna','castle','book','laptop','trophy']
+          for name in expected:
+              path = root / f'{name}.glb'
+              data = path.read_bytes()
+              assert data[:4] == b'glTF', f'Invalid GLB: {path}'
+              assert len(data) > 1024, f'Model too small: {path}'
+              print(f'{path}: {len(data):,} bytes')
+          assert len(list(root.glob('*.glb'))) == 11
+          PY
+      - name: Commit generated models to the working branch
+        if: github.event_name == 'push'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add znayka_flutter/assets/models/*.glb
+          if git diff --cached --quiet; then
+            echo 'GLB files are already current.'
+          else
+            git commit -m 'Add eleven generated Znayka GLB models'
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: znayka-glb-models
+          path: znayka_flutter/assets/models/*.glb
+          if-no-files-found: error
+          retention-days: 14
+
   analyze:
     name: Flutter static analysis
     runs-on: ubuntu-24.04
@@ -182,6 +228,7 @@ jobs:
 
   build:
     name: Build Android debug APK
+    needs: [models]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     defaults:
@@ -193,6 +240,10 @@ jobs:
         with:
           channel: stable
           cache: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: znayka-glb-models
+          path: znayka_flutter/assets/models
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.znaika --project-name znayka .
       - name: Configure Android orientation, hardware acceleration and API 23
@@ -226,6 +277,7 @@ jobs:
 
   release:
     name: Build Android release APKs (per ABI)
+    needs: [models]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     defaults:
@@ -237,6 +289,10 @@ jobs:
         with:
           channel: stable
           cache: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: znayka-glb-models
+          path: znayka_flutter/assets/models
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.znaika --project-name znayka .
       - name: Configure Android orientation, hardware acceleration and API 23
@@ -293,7 +349,7 @@ jobs:
     name: CI result summary
     runs-on: ubuntu-24.04
     if: always()
-    needs: [analyze, tests, emulator-startup, device-integration, build, release, curriculum]
+    needs: [models, analyze, tests, emulator-startup, device-integration, build, release, curriculum]
     steps:
       - name: Write CI report
         env:
@@ -304,11 +360,13 @@ jobs:
           BUILD_RESULT: ${{ needs.build.result }}
           RELEASE_RESULT: ${{ needs.release.result }}
           CURRICULUM_RESULT: ${{ needs.curriculum.result }}
+          MODELS_RESULT: ${{ needs.models.result }}
         run: |
           {
             echo "## Знайка — результат автоматической проверки"
             echo ""
             echo "| Этап | Результат |"
+            echo "| GLB-модели (11 файлов) | ${MODELS_RESULT} |"
             echo "|---|---|"
             echo "| Анализ Flutter | ${ANALYZE_RESULT} |"
             echo "| Тесты | ${TEST_RESULT} |"
@@ -319,5 +377,5 @@ jobs:
             echo "| Python-проверки | ${CURRICULUM_RESULT} |"
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Fail workflow when any required job fails
-        if: ${{ needs.analyze.result != 'success' || needs.tests.result != 'success' || needs.emulator-startup.result != 'success' || needs.device-integration.result != 'success' || needs.build.result != 'success' || needs.release.result != 'success' || needs.curriculum.result != 'success' }}
+        if: ${{ needs.analyze.result != 'success' || needs.tests.result != 'success' || needs.emulator-startup.result != 'success' || needs.device-integration.result != 'success' || needs.build.result != 'success' || needs.release.result != 'success' || needs.curriculum.result != 'success' || needs.models.result != 'success' }}
         run: exit 1
