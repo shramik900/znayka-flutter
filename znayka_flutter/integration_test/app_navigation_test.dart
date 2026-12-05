@@ -2,10 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:znayka/main.dart' as app;
 
-Future<void> openDrawerPage(WidgetTester tester, String label) async {
-  await tester.tap(find.byTooltip('Open navigation menu'));
-  await tester.pumpAndSettle();
-  final item = find.text(label).last;
+Future<void> openMenuPage(WidgetTester tester, String label) async {
+  final item = find.text(label).first;
+  await tester.ensureVisible(item);
   await tester.tap(item);
   await tester.pumpAndSettle();
 }
@@ -13,33 +12,33 @@ Future<void> openDrawerPage(WidgetTester tester, String label) async {
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Android device can open every primary section and a lesson catalogue',
+  testWidgets('Android landscape home opens primary sections and a lesson catalogue',
       (tester) async {
     await app.main();
     await tester.pumpAndSettle();
 
     expect(find.text('Школьные предметы'), findsOneWidget);
-    expect(find.text('Математика'), findsOneWidget);
+    expect(find.text('Математика'), findsWidgets);
 
-    await openDrawerPage(tester, 'Олимпиады');
+    await openMenuPage(tester, 'Олимпиады');
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
 
-    await openDrawerPage(tester, 'Игры');
+    await openMenuPage(tester, 'Игры');
     expect(find.text('Дробный Слайсер'), findsOneWidget);
 
-    await openDrawerPage(tester, 'Работа над ошибками');
+    await openMenuPage(tester, 'Работа над ошибками');
     expect(find.text('Пока нет ошибок. Так держать!'), findsOneWidget);
 
-    await openDrawerPage(tester, 'Настройки');
+    await openMenuPage(tester, 'Настройки');
     expect(find.text('Резервная копия прогресса'), findsOneWidget);
 
-    await openDrawerPage(tester, 'Мир открытий');
+    await openMenuPage(tester, 'Мир открытий');
     expect(find.text('Выбери приключение'), findsOneWidget);
 
-    await openDrawerPage(tester, 'Дошкольникам');
+    await openMenuPage(tester, 'Дошкольникам');
     expect(find.text('Знайка Малыш'), findsOneWidget);
 
-    await openDrawerPage(tester, 'Главная');
+    await openMenuPage(tester, 'Главная');
     expect(find.text('Школьные предметы'), findsOneWidget);
 
     final math = find.text('Математика').first;
