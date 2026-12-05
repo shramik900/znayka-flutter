@@ -131,6 +131,12 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     ]);
   }
 
+  List<Subject> _featuredSubjects() {
+    const wanted = ['Математика', 'Русский язык', 'Физика', 'Химия', 'Биология',
+      'История', 'География', 'Информатика', 'Татарский язык', 'Татарская литература'];
+    return wanted.map((name) => subjects.firstWhere((subject) => subject.title == name)).toList();
+  }
+
   (String, List<Color>) _subjectTile(String title) {
     const tiles = <String, (String, List<Color>)>{
       'Математика': ('subject_math.svg', [Color(0xFF4A9BFA), Color(0xFF1768D8)]),
