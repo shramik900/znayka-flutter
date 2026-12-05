@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/services/voice_manager.dart';
+import '../games/physics_arcade_screen.dart';
 
 class PreschoolGamesScreen extends StatefulWidget {
   const PreschoolGamesScreen({super.key});
@@ -16,6 +17,7 @@ class _PreschoolGamesScreenState extends State<PreschoolGamesScreen> {
     'Весёлые пузыри',
     'Найди нужный цвет',
     'Построй башню',
+    'Физическая лаборатория',
   ];
   static const _descriptions = [
     'Перетаскивай фигуры в подходящие домики',
@@ -24,8 +26,9 @@ class _PreschoolGamesScreenState extends State<PreschoolGamesScreen> {
     'Лопай разноцветные пузыри',
     'Послушай подсказку и нажми на нужный цвет',
     'Перетаскивай кубики, чтобы построить башню',
+    'Играй с гравитацией, батутами и магнитами',
   ];
-  static const _emojis = ['🧩', '🐰', '🃏', '🫧', '🎨', '🧱'];
+  static const _emojis = ['🧩', '🐰', '🃏', '🫧', '🎨', '🧱', '⚖️'];
   static const _colors = [
     Color(0xFF8A78E8),
     Color(0xFF48B987),
@@ -33,6 +36,7 @@ class _PreschoolGamesScreenState extends State<PreschoolGamesScreen> {
     Color(0xFF39A9D6),
     Color(0xFFE56D9A),
     Color(0xFF4D91C9),
+    Color(0xFF368EC5),
   ];
 
   int? _game;
@@ -48,6 +52,11 @@ class _PreschoolGamesScreenState extends State<PreschoolGamesScreen> {
   int _blocksPlaced = 0;
 
   void _openGame(int index) {
+    if (index == 6) {
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PhysicsArcadeScreen(mode: PhysicsGameMode.trampoline)));
+      VoiceManager.instance.speak('Давай играть с гравитацией!');
+      return;
+    }
     VoiceManager.instance.speak(_descriptions[index]);
     setState(() {
       _game = index;
