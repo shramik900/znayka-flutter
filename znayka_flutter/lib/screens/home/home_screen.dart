@@ -228,8 +228,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _mainContent() {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final heroHeight = (constraints.maxHeight * .27).clamp(88.0, 178.0).toDouble();
-        final bannerHeight = (constraints.maxHeight * .17).clamp(52.0, 112.0).toDouble();
+        final heroHeight = (constraints.maxHeight * .30).clamp(110.0, 178.0).toDouble();
+        final bannerHeight = (constraints.maxHeight * .16).clamp(48.0, 112.0).toDouble();
         return Column(
           children: [
             SizedBox(height: heroHeight, child: _hero()),
@@ -263,7 +263,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _hero() {
     return Container(
-      padding: const EdgeInsets.fromLTRB(17, 9, 10, 8),
+      padding: const EdgeInsets.fromLTRB(15, 6, 9, 6),
       decoration: BoxDecoration(
         gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight,
           colors: [Color(0xDDFBFEFF), Color(0xBDE2F1FF), Color(0xCDECE5FF)]),
@@ -280,11 +280,11 @@ class _HomeScreenState extends State<HomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('Привет, Знайка!', maxLines: 1, overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: _navy, height: 1.05)),
-                const SizedBox(height: 5),
-                const Text('Сегодня отличный день для новых открытий!', maxLines: 2, overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: _navy, height: 1.0)),
+                const SizedBox(height: 4),
+                const Text('Сегодня отличный день для новых открытий!', maxLines: 1, overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF547397))),
-                const SizedBox(height: 8),
+                const SizedBox(height: 6),
                 _startButton(),
               ],
             ),
@@ -306,7 +306,7 @@ class _HomeScreenState extends State<HomeScreen> {
           if (available.isNotEmpty) _open(SubjectScreen(subject: available.first, schoolClass: _grade));
         },
         child: Ink(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
           decoration: BoxDecoration(
             gradient: const LinearGradient(colors: [Color(0xFFFFB52B), Color(0xFFFF8A00), Color(0xFFE96800)]),
             borderRadius: BorderRadius.circular(24),
