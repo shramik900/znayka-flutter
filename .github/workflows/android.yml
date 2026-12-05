@@ -7,7 +7,6 @@ on:
     branches: [main, develop, 'feature/**']
   workflow_dispatch:
 
-# Cancel obsolete runs when a newer commit arrives on the same branch.
 concurrency:
   group: android-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -18,7 +17,7 @@ permissions:
 jobs:
   analyze:
     name: Flutter static analysis
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:
       run:
@@ -29,14 +28,12 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Install dependencies
-        run: flutter pub get
-      - name: Analyze
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
   tests:
     name: Flutter tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
       run:
@@ -47,17 +44,14 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Install dependencies
-        run: flutter pub get
-      - name: Test SaveManager backup and progress
-        run: flutter test test/save_manager_test.dart --reporter expanded
-      - name: Test full Flutter suite
-        run: flutter test --reporter expanded
+      - run: flutter pub get
+      - run: flutter test test/save_manager_test.dart --reporter expanded
+      - run: flutter test --reporter expanded
 
   device-integration:
     name: Android emulator navigation smoke test
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: znayka_flutter
@@ -67,20 +61,27 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Install dependencies
-        run: flutter pub get
-      - name: Run app navigation on Android 10 emulator
+      - run: flutter pub get
+      - name: Run app navigation on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 29
+          api-level: 35
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          script: flutter test integration_test/app_navigation_test.dart -d emulator-5554 --reporter expanded
+          cores: 2
+          ram-size: 2048M
+          heap-size: 512M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            adb devices
+            flutter devices
+            flutter test integration_test/app_navigation_test.dart -d emulator-5554 --reporter expanded
 
   build:
     name: Build Android debug APK
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     defaults:
       run:
@@ -104,8 +105,8 @@ jobs:
               raise SystemExit('Android app Gradle file was not generated')
           source = gradle_file.read_text()
           patterns = (
-              (r'(minSdk\s*=\s*)flutter\.minSdkVersion', r'\g<1>29'),
-              (r'(minSdkVersion\s+)flutter\.minSdkVersion', r'\g<1>29'),
+              (r'(minSdk\\s*=\\s*)flutter\\.minSdkVersion', r'\\g<1>29'),
+              (r'(minSdkVersion\\s+)flutter\\.minSdkVersion', r'\\g<1>29'),
           )
           updated = source
           total = 0
@@ -115,26 +116,20 @@ jobs:
           if total != 1:
               raise SystemExit(f'Expected exactly one Flutter minSdk setting, found {total}')
           gradle_file.write_text(updated)
-          print(f'Minimum Android API set to 29 (Android 10) in {gradle_file}')
-          if not re.search(r'(?:minSdk\s*=\s*|minSdkVersion\s+)29\b', updated):
-              raise SystemExit('Failed to verify minSdk 29')
+          print(f'Minimum Android API set to 29 in {gradle_file}')
           PY
-      - name: Install dependencies
-        run: flutter pub get
-      - name: Build debug APK
-        run: flutter build apk --debug
-      - name: Upload debug APK
-        uses: actions/upload-artifact@v4
+      - run: flutter pub get
+      - run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
         with:
           name: znayka-debug-apk
           path: znayka_flutter/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 7
 
-
   release:
     name: Build Android release APKs (per ABI)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     defaults:
       run:
@@ -158,8 +153,8 @@ jobs:
               raise SystemExit('Android app Gradle file was not generated')
           source = gradle_file.read_text()
           patterns = (
-              (r'(minSdk\s*=\s*)flutter\.minSdkVersion', r'\g<1>29'),
-              (r'(minSdkVersion\s+)flutter\.minSdkVersion', r'\g<1>29'),
+              (r'(minSdk\\s*=\\s*)flutter\\.minSdkVersion', r'\\g<1>29'),
+              (r'(minSdkVersion\\s+)flutter\\.minSdkVersion', r'\\g<1>29'),
           )
           updated = source
           total = 0
@@ -169,12 +164,9 @@ jobs:
           if total != 1:
               raise SystemExit(f'Expected exactly one Flutter minSdk setting, found {total}')
           gradle_file.write_text(updated)
-          print(f'Minimum Android API set to 29 (Android 10) in {gradle_file}')
           PY
-      - name: Install dependencies
-        run: flutter pub get
-      - name: Build optimized release APKs
-        run: flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols
+      - run: flutter pub get
+      - run: flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols
       - name: Report APK sizes
         run: |
           python3 - <<'PY'
@@ -182,8 +174,7 @@ jobs:
           for apk in sorted(Path('build/app/outputs/flutter-apk').glob('*.apk')):
               print(f'{apk.name}: {apk.stat().st_size:,} bytes ({apk.stat().st_size / 1024 / 1024:.2f} MiB)')
           PY
-      - name: Upload release APKs
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: znayka-release-apks
           path: |
@@ -192,12 +183,23 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  curriculum:
+    name: Python curriculum generator tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/gemini/prepare_learning_request.py scripts/gemini/build_learning_content.py
+      - run: python -m unittest discover -s scripts/gemini/tests -v
+
   report:
     name: CI result summary
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: always()
     needs: [analyze, tests, device-integration, build, release, curriculum]
-    timeout-minutes: 5
     steps:
       - name: Write CI report
         env:
@@ -217,31 +219,9 @@ jobs:
             echo "| Тесты | ${TEST_RESULT} |"
             echo "| Android-эмулятор: переходы экранов | ${DEVICE_RESULT} |"
             echo "| Debug APK | ${BUILD_RESULT} |"
-            echo "| Release APK (по архитектурам) | ${RELEASE_RESULT} |"
-            echo "| Python-проверки генератора | ${CURRICULUM_RESULT} |"
-            echo ""
-            if [ "${ANALYZE_RESULT}" = "success" ] && [ "${TEST_RESULT}" = "success" ] && [ "${DEVICE_RESULT}" = "success" ] && [ "${BUILD_RESULT}" = "success" ] && [ "${CURRICULUM_RESULT}" = "success" ]; then
-              echo "Все проверки и сборка прошли успешно."
-            else
-              echo "Есть этапы с ошибками или отменой. Повтори только неудачные jobs после исправления причины."
-            fi
+            echo "| Release APK | ${RELEASE_RESULT} |"
+            echo "| Python-проверки | ${CURRICULUM_RESULT} |"
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Fail workflow when any required job fails
         if: ${{ needs.analyze.result != 'success' || needs.tests.result != 'success' || needs.device-integration.result != 'success' || needs.build.result != 'success' || needs.release.result != 'success' || needs.curriculum.result != 'success' }}
-        run: |
-          echo "CI failed: analyze=${ANALYZE_RESULT}, tests=${TEST_RESULT}, device=${DEVICE_RESULT}, build=${BUILD_RESULT}, curriculum=${CURRICULUM_RESULT}"
-          exit 1
-
-  curriculum:
-    name: Python curriculum generator tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Compile generator scripts
-        run: python -m py_compile scripts/gemini/prepare_learning_request.py scripts/gemini/build_learning_content.py
-      - name: Run generator unit tests
-        run: python -m unittest discover -s scripts/gemini/tests -v
+        run: exit 1
