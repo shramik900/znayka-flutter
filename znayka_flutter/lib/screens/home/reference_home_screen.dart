@@ -154,7 +154,9 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   }
 
   Widget _hero(bool compact) {
-    final heroHeight = compact ? 250.0 : 280.0;
+    // Keep the hero copy and CTA inside the card on very narrow phones.
+    final narrowPhone = MediaQuery.sizeOf(context).width <= 360;
+    final heroHeight = compact ? (narrowPhone ? 310.0 : 250.0) : 280.0;
     return SizedBox(height: heroHeight, child: Stack(clipBehavior: Clip.none, children: [
       Positioned.fill(child: Container(
         padding: const EdgeInsets.fromLTRB(17, 16, 17, 16),
