@@ -731,7 +731,7 @@ void main() {
     await tester.pumpWidget(const ZnaykaApp());
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Начать обучение'), findsOneWidget);
+    expect(find.text('Начать'), findsOneWidget);
     expect(
       tester.takeException(),
       isNull,
