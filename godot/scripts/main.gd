@@ -255,7 +255,7 @@ func _make_subject_tile(subject: Dictionary) -> Button:
 	button.custom_minimum_size = Vector2(0, 112)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.text = "%s\n%s" % [subject.icon, subject.name]
-		button.add_theme_font_size_override("font_size", 17)
+	button.add_theme_font_size_override("font_size", 17)
 	button.add_theme_color_override("font_color", Color("#183B63"))
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#FFFFFF")
