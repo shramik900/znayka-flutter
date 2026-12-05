@@ -199,7 +199,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _navItem(String label, IconData icon, int tab, {VoidCallback? onTap}) {
-    final active = _tab == tab && onTap == null;
+    final active = _tab == tab && (label == 'Главная' || label == 'Олимпиады' || label == 'Игры' || label == 'Настройки');
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: Material(
