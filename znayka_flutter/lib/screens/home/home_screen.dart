@@ -436,7 +436,12 @@ class _HomeScreenState extends State<HomeScreen> {
           runSpacing: 8,
           children: [
             const Padding(padding: EdgeInsets.only(bottom: 5),
-              child: Text('Выбери класс', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900))),
+              child: Text('Выбери уровень обучения', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900))),
+            ListTile(
+              leading: const Icon(Icons.child_friendly_rounded, color: Color(0xFF167FE5)),
+              title: const Text('Дошкольники (3–6 лет)', style: TextStyle(fontWeight: FontWeight.w800)),
+              onTap: () { Navigator.pop(ctx); if (mounted) setState(() => _tab = 7); },
+            ),
             for (var grade = 1; grade <= 11; grade++)
               ChoiceChip(label: Text('$grade класс'), selected: _grade == grade,
                 onSelected: (_) => Navigator.pop(ctx, grade)),
