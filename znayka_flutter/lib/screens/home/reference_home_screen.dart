@@ -421,14 +421,15 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       border: Border.all(color: const Color(0xFFBDE5FF)), boxShadow: const [BoxShadow(color: Color(0x14345B91), blurRadius: 15, offset: Offset(0, 5))]),
     child: child);
 
-  Widget _mobileDrawer() => Drawer(backgroundColor: const Color(0xFFF2F7FF), child: SafeArea(child: Column(children: [
-    const SizedBox(height: 16),
-    SizedBox(width: 82, height: 62, child: SvgPicture.asset('assets/images/brand_cap.svg')),
-    const Text('Знайка', style: TextStyle(fontSize: 34, fontWeight: FontWeight.w900, color: Color(0xFF1267F3))),
-    const Text('Учись. Играй. Развивайся!', style: TextStyle(color: Color(0xFF6882A5), fontWeight: FontWeight.w800)),
-    const SizedBox(height: 14),
-    _gradePicker(),
-    Expanded(child: ListView(children: [
+  Widget _mobileDrawer() => Drawer(backgroundColor: const Color(0xFFF2F7FF), child: SafeArea(child: ListView(
+    padding: const EdgeInsets.only(top: 16, bottom: 14),
+    children: [
+      SizedBox(width: 82, height: 62, child: SvgPicture.asset('assets/images/brand_cap.svg')),
+      const Center(child: Text('Знайка', style: TextStyle(fontSize: 34, fontWeight: FontWeight.w900, color: Color(0xFF1267F3)))),
+      const Center(child: Text('Учись. Играй. Развивайся!', style: TextStyle(color: Color(0xFF6882A5), fontWeight: FontWeight.w800))),
+      const SizedBox(height: 14),
+      Center(child: _gradePicker()),
+      const SizedBox(height: 10),
       _mobileNav('Главная', Icons.home_rounded, 0),
       _mobileNav('Школа', Icons.school_rounded, 0),
       ListTile(leading: const Icon(Icons.grid_view_rounded, color: _blue), title: const Text('Классы'), onTap: () { Navigator.pop(context); _chooseGrade(); }),
@@ -438,15 +439,15 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       ListTile(leading: const Icon(Icons.workspace_premium_rounded, color: _blue), title: const Text('Достижения'), onTap: () { Navigator.pop(context); _notice(); }),
       _mobileNav('Настройки', Icons.settings_rounded, 4),
       _mobileNav('Помощь', Icons.help_rounded, 5),
-    ])),
-    Padding(padding: const EdgeInsets.all(14), child: Container(width: double.infinity,
-      padding: const EdgeInsets.all(15), decoration: BoxDecoration(
-        gradient: const LinearGradient(colors: [Color(0xFF168BFF), Color(0xFF0754E8)]),
-        borderRadius: BorderRadius.circular(18), boxShadow: const [BoxShadow(color: Color(0x332B6DE0), blurRadius: 12, offset: Offset(0, 5))]),
-      child: const Row(children: [Icon(Icons.card_giftcard_rounded, color: Colors.white, size: 25), SizedBox(width: 10),
-        Expanded(child: Text('Бонусы и награды!', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14))),
-        Icon(Icons.arrow_forward_rounded, color: Colors.white)]))),
-  ])));
+      Padding(padding: const EdgeInsets.all(14), child: Container(width: double.infinity,
+        padding: const EdgeInsets.all(15), decoration: BoxDecoration(
+          gradient: const LinearGradient(colors: [Color(0xFF168BFF), Color(0xFF0754E8)]),
+          borderRadius: BorderRadius.circular(18), boxShadow: const [BoxShadow(color: Color(0x332B6DE0), blurRadius: 12, offset: Offset(0, 5))]),
+        child: const Row(children: [Icon(Icons.card_giftcard_rounded, color: Colors.white, size: 25), SizedBox(width: 10),
+          Expanded(child: Text('Бонусы и награды!', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14))),
+          Icon(Icons.arrow_forward_rounded, color: Colors.white)]))),
+    ],
+  )));
 
   Widget _mobileNav(String label, IconData icon, int tab) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
