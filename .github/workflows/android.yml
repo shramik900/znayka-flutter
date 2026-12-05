@@ -213,8 +213,8 @@ jobs:
               activity = re.search(r'<activity\b[^>]*', source)
               if activity is None:
                   raise SystemExit('Main Flutter activity was not found in AndroidManifest.xml')
-              tag = activity.group(0)
-              updated = source.replace(tag, tag + '\n            android:screenOrientation="fullSensor"', 1)
+              tag_end = activity.end()
+              updated = source[:tag_end] + ' android:screenOrientation="fullSensor"' + source[tag_end:]
           manifest.write_text(updated)
           if 'android:screenOrientation="fullSensor"' not in updated:
               raise SystemExit('Failed to set fullSensor orientation')
