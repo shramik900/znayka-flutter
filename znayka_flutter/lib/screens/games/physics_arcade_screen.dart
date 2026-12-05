@@ -24,7 +24,9 @@ class _PhysicsArcadeScreenState extends State<PhysicsArcadeScreen>{
     Padding(padding:const EdgeInsets.all(14),child:Row(children:[Text(widget.mode.emoji,style:const TextStyle(fontSize:30)),const SizedBox(width:10),Expanded(child:Text(widget.mode.hint,style:const TextStyle(fontWeight:FontWeight.w700,color:Color(0xFF315174))))])),
     Expanded(child:Padding(padding:const EdgeInsets.symmetric(horizontal:10),child:ClipRRect(borderRadius:BorderRadius.circular(22),child:GestureDetector(
             behavior:HitTestBehavior.opaque,
-            onPanUpdate:(details)=>_game.dragActive(details.delta.dx,details.delta.dy),
+            onPanStart:(details)=>_game.beginDrag(details.localPosition),
+            onPanUpdate:(details)=>_game.dragActive(details.localPosition),
+            onPanEnd:(_)=>_game.endDrag(),
             child:GameWidget<_ZnaykaPhysicsGame>(game:_game),
           )))),
     Padding(padding:const EdgeInsets.all(12),child:Wrap(alignment:WrapAlignment.center,spacing:8,children:[
@@ -49,19 +51,22 @@ class _ZnaykaPhysicsGame extends Forge2DGame{
    case PhysicsGameMode.magnets: for(var i=0;i<7;i++) world.add(_GlossyBody.circle(Vector2(-3+i*.85,-2.5-(i%2)*.8),i.isEven?const Color(0xFF58B5F5):const Color(0xFFFF6B79),.28)); break;
   }
   await Future<void>.delayed(Duration.zero);
-  objects.addAll(world.children.whereType<_GlossyBody>());
+  objects.addAll(world.children.whereType<_GlossyBody>().where((body)=>body.draggable));
  }
- void dragActive(double dx,double dy){if(objects.isNotEmpty){final target=objects.last;target.body.applyLinearImpulse(Vector2(dx*.035,dy*.035));}}
+ _GlossyBody? _dragged;
+ void beginDrag(Offset local){if(objects.isEmpty)return;_dragged=objects.last;dragActive(local);}
+ void dragActive(Offset local){final target=_dragged;if(target==null)return;final p=screenToWorld(Vector2(local.dx,local.dy));target.body.setTransform(p,target.body.angle);}
+ void endDrag(){_dragged=null;}
  void kickActive(double x,double y){if(objects.isNotEmpty) objects[(_added+objects.length-1)%objects.length].body.applyLinearImpulse(Vector2(x,y));}
- void addWeight(){final x=-2+(_added%5)*.8; final item=_GlossyBody.circle(Vector2(x,-5),Color.fromARGB(255,80+(_added*27)%150,140,225),mode==PhysicsGameMode.water?.18:.32);world.add(item);objects.add(item);_added++;}
+ void addWeight(){final x=-2+(_added%5)*.8; final item=_GlossyBody.circle(Vector2(x,-5),Color.fromARGB(255,80+(_added*27)%150,140,225),mode == PhysicsGameMode.water ? .18 : .32);world.add(item);objects.add(item);_added++;}
  @override void update(double dt){super.update(dt);if(mode==PhysicsGameMode.magnets){for(final item in objects){final d=Vector2.zero()-item.body.position;if(d.length2>.02){d.scale(.12);item.body.applyForceToCenter(d);}}}}
 }
 class _GlossyBody extends BodyComponent{
- _GlossyBody.circle(Vector2 p,Color c,double r,{double bounce=.65}):_radius=r,_color=c,super(bodyDef:BodyDef(type:BodyType.dynamic,position:p,angularDamping:.35),fixtureDefs:[FixtureDef(CircleShape()..radius=r,restitution:bounce,friction:.32,density:1)],renderBody:false);
- _GlossyBody.box(Vector2 p,Color c):_radius=.38,_color=c,super(bodyDef:BodyDef(type:BodyType.dynamic,position:p,angularDamping:.3),fixtureDefs:[FixtureDef(PolygonShape()..setAsBoxXY(.38,.38),restitution:.25,friction:.55,density:1.4)],renderBody:false);
- _GlossyBody.platform(Vector2 p,Color c,double bounce):_radius=.55,_color=c,super(bodyDef:BodyDef(type:BodyType.static,position:p),fixtureDefs:[FixtureDef(PolygonShape()..setAsBoxXY(.9,.13),restitution:bounce,friction:.3)],renderBody:false);
- _GlossyBody.wall(Vector2 a,Vector2 b):_radius=0,_color=const Color(0xFF42658D),super(bodyDef:BodyDef(type:BodyType.static),fixtureDefs:[FixtureDef(EdgeShape()..set(a,b),friction:.4)],renderBody:false);
- final double _radius; final Color _color;
+ _GlossyBody.circle(Vector2 p,Color c,double r,{double bounce=.65}):draggable=true,_radius=r,_color=c,super(bodyDef:BodyDef(type:BodyType.dynamic,position:p,angularDamping:.35),fixtureDefs:[FixtureDef(CircleShape()..radius=r,restitution:bounce,friction:.32,density:1)],renderBody:false);
+ _GlossyBody.box(Vector2 p,Color c):draggable=true,_radius=.38,_color=c,super(bodyDef:BodyDef(type:BodyType.dynamic,position:p,angularDamping:.3),fixtureDefs:[FixtureDef(PolygonShape()..setAsBoxXY(.38,.38),restitution:.25,friction:.55,density:1.4)],renderBody:false);
+ _GlossyBody.platform(Vector2 p,Color c,double bounce):draggable=false,_radius=.55,_color=c,super(bodyDef:BodyDef(type:BodyType.static,position:p),fixtureDefs:[FixtureDef(PolygonShape()..setAsBoxXY(.9,.13),restitution:bounce,friction:.3)],renderBody:false);
+ _GlossyBody.wall(Vector2 a,Vector2 b):draggable=false,_radius=0,_color=const Color(0xFF42658D),super(bodyDef:BodyDef(type:BodyType.static),fixtureDefs:[FixtureDef(EdgeShape()..set(a,b),friction:.4)],renderBody:false);
+ final bool draggable; final double _radius; final Color _color;
  @override void render(Canvas canvas){if(_radius<=0)return;final rect=Rect.fromCircle(center:Offset.zero,radius:_radius);
   canvas.drawCircle(Offset(.05,.08),_radius,Paint()..color=const Color(0x550A1B31)..maskFilter=const MaskFilter.blur(BlurStyle.normal,.08));
   canvas.drawCircle(Offset.zero,_radius,Paint()..shader=RadialGradient(center:const Alignment(-.38,-.42),colors:[Colors.white,_color,Color.lerp(_color,Colors.black,.3)!],stops:const[0,.38,1]).createShader(rect));
