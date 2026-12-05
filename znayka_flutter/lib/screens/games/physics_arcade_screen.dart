@@ -41,16 +41,15 @@ class _ZnaykaPhysicsGame extends Forge2DGame{
  _ZnaykaPhysicsGame(this.mode):super(gravity:Vector2(0,10),zoom:10);
  final PhysicsGameMode mode; final List<_GlossyBody> objects=[]; int _added=0;
  @override Future<void> onLoad() async{
-  await super.onLoad(); world.addAll([_GlossyBody.wall(Vector2(-8,5),Vector2(8,5)),_GlossyBody.wall(Vector2(-8,-7),Vector2(-8,5)),_GlossyBody.wall(Vector2(8,-7),Vector2(8,5))]);
+  await super.onLoad(); await world.addAll([_GlossyBody.wall(Vector2(-8,5),Vector2(8,5)),_GlossyBody.wall(Vector2(-8,-7),Vector2(-8,5)),_GlossyBody.wall(Vector2(8,-7),Vector2(8,5))]);
   switch(mode){
-   case PhysicsGameMode.scales: world.addAll([_GlossyBody.circle(Vector2(-2,-2),const Color(0xFF55A8F5),.38),_GlossyBody.circle(Vector2(2,-2),const Color(0xFFFFB84E),.62),_GlossyBody.box(Vector2(-2,-3),const Color(0xFF4E9DE8)),_GlossyBody.box(Vector2(2,-3),const Color(0xFFFFA33D))]); break;
-   case PhysicsGameMode.slingshot: world.addAll([_GlossyBody.circle(Vector2(-3.4,-2.5),const Color(0xFF4EA9F5),.42),for(var i=0;i<3;i++) _GlossyBody.box(Vector2(2.1+(i%2)*.7,-2.4-(i~/2)*.8),const Color(0xFFFFB84E))]); break;
-   case PhysicsGameMode.trampoline: world.addAll([_GlossyBody.circle(Vector2(-2.8,-3),const Color(0xFF62B6F4),.42,bounce:1.15),_GlossyBody.platform(Vector2(-1,1),const Color(0xFFED7FB2),1.2),_GlossyBody.platform(Vector2(1.7,-1),const Color(0xFF9B80E9),1.2)]); break;
-   case PhysicsGameMode.tower: for(var i=0;i<5;i++) world.add(_GlossyBody.box(Vector2(0,-4-i*.9),i.isEven?const Color(0xFF4D9DE9):const Color(0xFFFFB24D))); break;
-   case PhysicsGameMode.water: for(var i=0;i<14;i++) world.add(_GlossyBody.circle(Vector2(-2+(i%5)*.8,-4-(i~/5)*.7),Color.lerp(const Color(0xFF43B8F4),const Color(0xFF57D9C2),i/14)!,.2,bounce:.2)); world.addAll([_GlossyBody.wall(Vector2(-2.8,1.8),Vector2(-2.8,4)),_GlossyBody.wall(Vector2(2.8,1.8),Vector2(2.8,4))]); break;
-   case PhysicsGameMode.magnets: for(var i=0;i<7;i++) world.add(_GlossyBody.circle(Vector2(-3+i*.85,-2.5-(i%2)*.8),i.isEven?const Color(0xFF58B5F5):const Color(0xFFFF6B79),.28)); break;
+   case PhysicsGameMode.scales: await world.addAll([_GlossyBody.circle(Vector2(-2,-2),const Color(0xFF55A8F5),.38),_GlossyBody.circle(Vector2(2,-2),const Color(0xFFFFB84E),.62),_GlossyBody.box(Vector2(-2,-3),const Color(0xFF4E9DE8)),_GlossyBody.box(Vector2(2,-3),const Color(0xFFFFA33D))]); break;
+   case PhysicsGameMode.slingshot: await world.addAll([_GlossyBody.circle(Vector2(-3.4,-2.5),const Color(0xFF4EA9F5),.42),for(var i=0;i<3;i++) _GlossyBody.box(Vector2(2.1+(i%2)*.7,-2.4-(i~/2)*.8),const Color(0xFFFFB84E))]); break;
+   case PhysicsGameMode.trampoline: await world.addAll([_GlossyBody.circle(Vector2(-2.8,-3),const Color(0xFF62B6F4),.42,bounce:1.15),_GlossyBody.platform(Vector2(-1,1),const Color(0xFFED7FB2),1.2),_GlossyBody.platform(Vector2(1.7,-1),const Color(0xFF9B80E9),1.2)]); break;
+   case PhysicsGameMode.tower: for(var i=0;i<5;i++) await world.add(_GlossyBody.box(Vector2(0,-4-i*.9),i.isEven?const Color(0xFF4D9DE9):const Color(0xFFFFB24D))); break;
+   case PhysicsGameMode.water: for(var i=0;i<14;i++) await world.add(_GlossyBody.circle(Vector2(-2+(i%5)*.8,-4-(i~/5)*.7),Color.lerp(const Color(0xFF43B8F4),const Color(0xFF57D9C2),i/14)!,.2,bounce:.2)); await world.addAll([_GlossyBody.wall(Vector2(-2.8,1.8),Vector2(-2.8,4)),_GlossyBody.wall(Vector2(2.8,1.8),Vector2(2.8,4))]); break;
+   case PhysicsGameMode.magnets: for(var i=0;i<7;i++) await world.add(_GlossyBody.circle(Vector2(-3+i*.85,-2.5-(i%2)*.8),i.isEven?const Color(0xFF58B5F5):const Color(0xFFFF6B79),.28)); break;
   }
-  await Future<void>.delayed(Duration.zero);
   objects.addAll(world.children.whereType<_GlossyBody>().where((body)=>body.draggable));
  }
  _GlossyBody? _dragged;
