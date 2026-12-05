@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/save_manager.dart';
 import '../../data/subjects.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/toy_subject_card.dart';
 import '../subject/subject_screen.dart';
 import '../olympiads/olympiads_screen.dart';
 import '../games/games_screen.dart';
@@ -423,46 +424,12 @@ class _HomeScreenState extends State<HomeScreen>{
      itemCount:available.length,
      itemBuilder:(ctx,i){
       final subject=available[i];
-      return ClayCard(
-       color:subject.color,
-       padding:EdgeInsets.fromLTRB(compact?9:12,compact?9:12,compact?9:12,compact?10:13),
-       onTap:()=>_open(SubjectScreen(subject:subject,schoolClass:_class)),
-       child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
-        Expanded(
-         child:Center(
-          child:Container(
-           width:compact?78:100,
-           height:compact?78:100,
-           padding:const EdgeInsets.all(10),
-           decoration:BoxDecoration(
-            color:Colors.white.withOpacity(.93),
-            shape:BoxShape.circle,
-            border:Border.all(color:Colors.white,width:2.5),
-            boxShadow:const[BoxShadow(color:Color(0x30304B8A),blurRadius:14,offset:Offset(0,6))],
-           ),
-           child:SvgPicture.asset(_subjectIllustration(subject.title),fit:BoxFit.contain),
-          ),
-         ),
-        ),
-        const SizedBox(height:7),
-        Container(
-         width:double.infinity,
-         padding:EdgeInsets.symmetric(horizontal:6,vertical:compact?8:9),
-         decoration:BoxDecoration(
-          gradient:const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFFFFFFFF),Color(0xFFEAF4FF)]),
-          borderRadius:BorderRadius.circular(15),
-          border:Border.all(color:Colors.white,width:1.5),
-          boxShadow:const[BoxShadow(color:Color(0x33304B8A),blurRadius:8,offset:Offset(0,4))],
-         ),
-         child:Column(mainAxisSize:MainAxisSize.min,children:[
-          Text(subject.title,maxLines:2,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:TextStyle(color:const Color(0xFF173B70),fontWeight:FontWeight.w900,fontSize:compact?11.5:13,height:1.08)),
-          if(!compact)...[
-           const SizedBox(height:4),
-           Text(subject.description,maxLines:1,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:const TextStyle(color:Color(0xFF71829B),fontWeight:FontWeight.w600,fontSize:9)),
-          ],
-         ]),
-        ),
-       ]),
+      return ToySubjectCard(
+       subject: ToySubjectTheme.forTitle(subject.title),
+       compact: compact,
+       onTap: () => _open(
+         SubjectScreen(subject: subject, schoolClass: _class),
+       ),
       );
      },
     ),
