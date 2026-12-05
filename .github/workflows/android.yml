@@ -107,11 +107,72 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+
+  release:
+    name: Build Android release APKs (per ABI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: znayka_flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate Android platform
+        run: flutter create --platforms=android --org com.znaika --project-name znayka .
+      - name: Set minimum Android version to 10
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          gradle_files = [Path('android/app/build.gradle.kts'), Path('android/app/build.gradle')]
+          gradle_file = next((p for p in gradle_files if p.exists()), None)
+          if gradle_file is None:
+              raise SystemExit('Android app Gradle file was not generated')
+          source = gradle_file.read_text()
+          patterns = (
+              (r'(minSdk\\s*=\\s*)flutter\\.minSdkVersion', r'\\g<1>29'),
+              (r'(minSdkVersion\\s+)flutter\\.minSdkVersion', r'\\g<1>29'),
+          )
+          updated = source
+          total = 0
+          for pattern, replacement in patterns:
+              updated, count = re.subn(pattern, replacement, updated)
+              total += count
+          if total != 1:
+              raise SystemExit(f'Expected exactly one Flutter minSdk setting, found {total}')
+          gradle_file.write_text(updated)
+          print(f'Minimum Android API set to 29 (Android 10) in {gradle_file}')
+          PY
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Build optimized release APKs
+        run: flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols
+      - name: Report APK sizes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for apk in sorted(Path('build/app/outputs/flutter-apk').glob('*.apk')):
+              print(f'{apk.name}: {apk.stat().st_size:,} bytes ({apk.stat().st_size / 1024 / 1024:.2f} MiB)')
+          PY
+      - name: Upload release APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: znayka-release-apks
+          path: |
+            znayka_flutter/build/app/outputs/flutter-apk/*-release.apk
+            znayka_flutter/build/symbols/**
+          if-no-files-found: error
+          retention-days: 14
+
   report:
     name: CI result summary
     runs-on: ubuntu-latest
     if: always()
-    needs: [analyze, tests, build, curriculum]
+    needs: [analyze, tests, build, release, curriculum]
     timeout-minutes: 5
     steps:
       - name: Write CI report
@@ -119,6 +180,7 @@ jobs:
           ANALYZE_RESULT: ${{ needs.analyze.result }}
           TEST_RESULT: ${{ needs.tests.result }}
           BUILD_RESULT: ${{ needs.build.result }}
+          RELEASE_RESULT: ${{ needs.release.result }}
           CURRICULUM_RESULT: ${{ needs.curriculum.result }}
         run: |
           {
@@ -128,7 +190,8 @@ jobs:
             echo "|---|---|"
             echo "| Анализ Flutter | ${ANALYZE_RESULT} |"
             echo "| Тесты | ${TEST_RESULT} |"
-            echo "| Сборка APK | ${BUILD_RESULT} |"
+            echo "| Debug APK | ${BUILD_RESULT} |"
+            echo "| Release APK (по архитектурам) | ${RELEASE_RESULT} |"
             echo "| Python-проверки генератора | ${CURRICULUM_RESULT} |"
             echo ""
             if [ "${ANALYZE_RESULT}" = "success" ] && [ "${TEST_RESULT}" = "success" ] && [ "${BUILD_RESULT}" = "success" ] && [ "${CURRICULUM_RESULT}" = "success" ]; then
@@ -138,7 +201,7 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Fail workflow when any required job fails
-        if: ${{ needs.analyze.result != 'success' || needs.tests.result != 'success' || needs.build.result != 'success' || needs.curriculum.result != 'success' }}
+        if: ${{ needs.analyze.result != 'success' || needs.tests.result != 'success' || needs.build.result != 'success' || needs.release.result != 'success' || needs.curriculum.result != 'success' }}
         run: |
           echo "CI failed: analyze=${ANALYZE_RESULT}, tests=${TEST_RESULT}, build=${BUILD_RESULT}, curriculum=${CURRICULUM_RESULT}"
           exit 1
