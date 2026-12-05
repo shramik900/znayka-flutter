@@ -705,7 +705,9 @@ void main() {
 
   testWidgets('preschool offers a no-reading picture mode', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await openDrawerSection(tester, 'Дошкольникам');
+    await openDrawerSection(tester, 'Помощь');
+    await tester.tap(find.text('Дошкольникам'));
+    await tester.pumpAndSettle();
 
     expect(find.text('2–3 года'), findsOneWidget);
     expect(find.text('Я пока не читаю'), findsOneWidget);
