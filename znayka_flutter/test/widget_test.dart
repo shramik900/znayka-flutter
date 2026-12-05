@@ -51,8 +51,10 @@ void main() {
     await tester.pumpWidget(const ZnaykaApp());
 
     expect(find.text('Знайка'), findsOneWidget);
-    expect(find.text('Школьные предметы'), findsOneWidget);
-    expect(find.text('Математика'), findsOneWidget);
+    expect(find.text('Школьные предметы'), findsNothing);
+    for (final subject in ['Математика', 'Русский язык', 'Физика', 'Химия', 'Биология', 'История', 'География', 'Информатика', 'Татарский язык', 'Татарская литература']) {
+      expect(find.text(subject), findsOneWidget, reason: 'Предмет должен быть в фиксированном списке: $subject');
+    }
     expect(find.text('7 класс'), findsWidgets);
     expect(find.byType(DropdownButton<int>), findsOneWidget);
     expect(find.textContaining('⭐'), findsOneWidget);
@@ -67,8 +69,8 @@ void main() {
 
     expect(find.text('Математика'), findsOneWidget);
     expect(find.text('Русский язык'), findsOneWidget);
-    expect(find.text('Физика'), findsNothing);
-    expect(find.text('Химия'), findsNothing);
+    expect(find.text('Физика'), findsOneWidget);
+    expect(find.text('Химия'), findsOneWidget);
     expect(find.text('Геометрия'), findsNothing);
   });
 
@@ -619,7 +621,9 @@ void main() {
   
   testWidgets('preschool section is accessible and contains age-based learning games', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await openDrawerSection(tester, 'Дошкольникам');
+    await openDrawerSection(tester, 'Помощь');
+    await tester.tap(find.text('Дошкольникам'));
+    await tester.pumpAndSettle();
     await tester.pumpAndSettle();
 
     expect(find.text('Знайка Малыш'), findsOneWidget);
@@ -681,7 +685,9 @@ void main() {
   testWidgets('discovery hub offers a playable counting activity', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
-    await openDrawerSection(tester, 'Мир открытий');
+    await openDrawerSection(tester, 'Помощь');
+    await tester.tap(find.text('Мир открытий'));
+    await tester.pumpAndSettle();
     await tester.pumpAndSettle();
     expect(find.text('Мир открытий'), findsOneWidget);
     expect(find.textContaining('читать необязательно!'), findsOneWidget);
@@ -725,7 +731,7 @@ void main() {
     await tester.pumpWidget(const ZnaykaApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Начать'), findsOneWidget);
+    expect(find.textContaining('Начать обучение'), findsOneWidget);
     expect(
       tester.takeException(),
       isNull,
@@ -752,11 +758,12 @@ void main() {
       await tester.pumpWidget(const ZnaykaApp());
       await tester.pumpAndSettle();
 
-      expect(
-        find.text('Школьные предметы'),
-        findsOneWidget,
-        reason: 'Главный экран должен отображаться при размере $viewport',
-      );
+      expect(find.text('Школьные предметы'), findsNothing,
+        reason: 'Лишний заголовок не должен отображаться при размере $viewport');
+      for (final subject in ['Математика', 'Русский язык', 'Физика', 'Химия', 'Биология', 'История', 'География', 'Информатика', 'Татарский язык', 'Татарская литература']) {
+        expect(find.text(subject), findsOneWidget,
+          reason: 'Фиксированный список предметов должен отображаться при размере $viewport: $subject');
+      }
       expect(
         tester.takeException(),
         isNull,
