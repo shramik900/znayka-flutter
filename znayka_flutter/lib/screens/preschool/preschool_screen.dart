@@ -110,7 +110,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                     Text('🎮', style: TextStyle(fontSize: 38)),
                     SizedBox(width: 12),
                     Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('4 развивающие игры', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900)),
+                      Text('6 развивающих игр', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900)),
                       Text('Сортер, кормление зверят, пары и пузыри', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
                     ])),
                     Icon(Icons.arrow_forward_ios_rounded, color: Colors.white),
