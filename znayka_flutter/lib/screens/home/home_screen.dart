@@ -150,8 +150,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     _navItem('Достижения', Icons.workspace_premium_rounded, 0,
                       onTap: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Раздел достижений готовится')))),
                     _navItem('Настройки', Icons.settings_rounded, 4),
-                    _navItem('Помощь', Icons.help_rounded, 0,
-                      onTap: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Помощь скоро появится')))),
+                    _navItem('Помощь', Icons.help_rounded, 5),
                   ],
                 ),
               ),
@@ -406,13 +405,23 @@ class _HomeScreenState extends State<HomeScreen> {
           2 => const GamesScreen(),
           3 => const MistakesScreen(),
           4 => const SettingsScreen(),
-          5 => const DiscoveryScreen(),
-          6 => const PreschoolScreen(),
+          5 => _helpHub(),
+          6 => const DiscoveryScreen(),
+          7 => const PreschoolScreen(),
           _ => const DiscoveryScreen(),
         },
       ),
     );
   }
+
+  Widget _helpHub() => ListView(padding: const EdgeInsets.all(20), children: [
+    const Text('Помощь и дополнительные разделы', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: _navy)),
+    const SizedBox(height: 14),
+    Card(child: ListTile(leading: const Icon(Icons.explore_rounded, color: _blue), title: const Text('Мир открытий'),
+      subtitle: const Text('Познавательные задания и игры'), onTap: () => _selectTab(6))),
+    Card(child: ListTile(leading: const Icon(Icons.child_friendly_rounded, color: _blue), title: const Text('Дошкольникам'),
+      subtitle: const Text('Игры для младших детей'), onTap: () => _selectTab(7))),
+  ]);
 
   Future<void> _chooseGrade() async {
     final selected = await showModalBottomSheet<int>(
