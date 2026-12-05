@@ -233,7 +233,7 @@ class _PreschoolGamesScreenState extends State<PreschoolGamesScreen> {
         Text('Морковок съедено: $_fed из 10', style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
         const SizedBox(height: 18),
         DragTarget<String>(
-          onAcceptWithDetails: (_) => setState(() => _fed = (_fed + 1).clamp(0, 10)),
+          onAcceptWithDetails: (_) => setState(() => _fed = _fed < 10 ? _fed + 1 : 10),
           builder: (context, candidates, rejected) => Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(color: candidates.isNotEmpty ? const Color(0xFFD9F6E5) : Colors.white, borderRadius: BorderRadius.circular(22), border: Border.all(color: const Color(0xFFB7D4EF), width: 2)),
