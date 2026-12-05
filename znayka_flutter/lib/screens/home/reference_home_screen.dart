@@ -47,8 +47,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     return OrientationBuilder(builder: (context, orientation) {
       return LayoutBuilder(builder: (context, constraints) {
       final wide = orientation == Orientation.landscape && constraints.maxWidth >= 1120;
-      final medium = constraints.maxWidth >= 760;
-      final content = _tab == 0 ? _dashboard(wide, medium) : _otherPage();
+      final content = _tab == 0 ? _dashboard(wide) : _otherPage();
       return Scaffold(
         backgroundColor: _sky,
         drawer: wide ? null : _mobileDrawer(),
@@ -87,7 +86,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     });
   }
 
-  Widget _dashboard(bool wide, bool medium) {
+  Widget _dashboard(bool wide) {
     final list = _featuredSubjects();
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(wide ? 22 : 16, wide ? 18 : 12, wide ? 22 : 16, 28),
@@ -97,7 +96,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
             const SizedBox(width: 16),
             SizedBox(width: 258, child: _rightRail()),
           ])
-        : _mainColumn(list, medium),
+        : _mainColumn(list, false),
     );
   }
 
