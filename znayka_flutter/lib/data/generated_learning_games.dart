@@ -1,35 +1,20 @@
-/// Gemini-authored short educational game scenarios for later app integration.
-///
-/// Scenarios are reviewed in a pull request before they are included in the app.
-class GeneratedLearningGame {
-  const GeneratedLearningGame({
-    required this.title,
-    required this.subject,
-    required this.schoolClass,
-    required this.ageGroup,
-    required this.topic,
-    required this.durationMinutes,
-    required this.learningGoal,
-    required this.materials,
-    required this.rules,
-    required this.steps,
-    required this.successCriteria,
-    required this.accessibilityNotes,
-  });
+import 'package:flutter/material.dart';
 
-  final String title;
-  final String subject;
-  /// 0 means preschool; 1–11 are school grades.
-  final int schoolClass;
-  final String ageGroup;
-  final String topic;
-  final int durationMinutes;
-  final String learningGoal;
-  final List<String> materials;
-  final List<String> rules;
-  final List<String> steps;
-  final String successCriteria;
-  final String accessibilityNotes;
+/// Authored classroom-ready scenarios with explicit goals and executable steps.
+class GeneratedLearningGame {
+  const GeneratedLearningGame({required this.id,required this.title,required this.subject,required this.schoolClass,required this.ageGroup,required this.topic,required this.durationMinutes,required this.learningGoal,required this.materials,required this.rules,required this.steps,required this.successCriteria,required this.accessibilityNotes});
+  final String id,title,subject,ageGroup,topic,learningGoal,successCriteria,accessibilityNotes;
+  final int schoolClass,durationMinutes;
+  final List<String> materials,rules,steps;
 }
 
-const List<GeneratedLearningGame> generatedLearningGames = [];
+const List<GeneratedLearningGame> generatedLearningGames = [
+  GeneratedLearningGame(id:'math1_number_bridge',title:'Мост через десяток',subject:'Математика',schoolClass:1,ageGroup:'6–8 лет',topic:'Сложение в пределах 20',durationMinutes:7,learningGoal:'Разложить второе слагаемое и сначала дополнить первое число до 10.',materials:['Числовая дорожка 0–20','Перетаскиваемые фишки','Поля «до 10» и «остаток»'],rules:['Сначала заполни пустые места до 10.','Оставшиеся фишки перенеси во второе поле.','Сложи 10 и остаток.'],steps:['Появляется пример 8 + 5.','Перетащи 2 фишки к числу 8, чтобы получить 10.','Перенеси оставшиеся 3 фишки.','Собери итог 10 + 3 и назови ответ.'],successCriteria:'Верно решены 4 примера подряд; ученик объясняет разложение 5 на 2 и 3.',accessibilityNotes:'Фишки доступны нажатием; цвет дублируется цифрами и подписями.'),
+  GeneratedLearningGame(id:'biology5_food_web',title:'Экосистема: кто кого ест?',subject:'Биология',schoolClass:5,ageGroup:'10–12 лет',topic:'Пищевые цепи и сети',durationMinutes:9,learningGoal:'Построить корректные пищевые связи и показать направление передачи энергии.',materials:['Карточки организмов','Стрелки пищевых связей','Поле экосистемы'],rules:['Начинай цепь с производителя.','Стрелка идёт от пищи к тому, кто её ест.','Один организм может входить в несколько цепей.'],steps:['Выбери экосистему луга.','Размести траву как производителя.','Добавь мышь и зайца.','Свяжи мышь с совой, зайца с лисой.','Найди общий источник энергии.'],successCriteria:'Созданы две непротиворечивые цепи; стрелки направлены от пищи к потребителю.',accessibilityNotes:'Стрелки можно добавлять кнопками; схема имеет текстовое описание.'),
+  GeneratedLearningGame(id:'physics7_force_lab',title:'Лаборатория силы трения',subject:'Физика',schoolClass:7,ageGroup:'12–14 лет',topic:'Сила трения скольжения',durationMinutes:10,learningGoal:'Исследовать влияние материала поверхностей и силы прижатия на силу трения.',materials:['Брусок','Динамометр','Сменные поверхности','Таблица измерений'],rules:['Меняй только один параметр за опыт.','Снимай показания при равномерном движении.','Записывай силу в ньютонах.'],steps:['Выбери поверхность.','Потяни брусок динамометром.','Запиши силу.','Добавь груз и повтори опыт.','Сравни результаты и сформулируй вывод.'],successCriteria:'Заполнены четыре измерения и сделан вывод с опорой на данные.',accessibilityNotes:'Результаты доступны таблицей; нет ограничения времени.'),
+  GeneratedLearningGame(id:'chemistry8_atom_builder',title:'Собери атом',subject:'Химия',schoolClass:8,ageGroup:'13–15 лет',topic:'Строение атома',durationMinutes:8,learningGoal:'Связать число протонов с порядковым номером и собрать нейтральный атом.',materials:['Модель ядра','Протоны и нейтроны','Электронные оболочки'],rules:['Число протонов задаёт элемент.','В нейтральном атоме электронов столько же, сколько протонов.','Нейтроны влияют на массовое число.'],steps:['Выбери элемент по номеру.','Добавь нужное число протонов.','Добавь нейтроны.','Размести электроны на оболочках.','Проверь заряд атома.'],successCriteria:'Число протонов и электронов совпадает; ученик объясняет роль нейтронов.',accessibilityNotes:'Частицы имеют символы p+, n0 и e−; доступна альтернатива жестам.'),
+  GeneratedLearningGame(id:'informatics6_robot_route',title:'Маршрут робота',subject:'Информатика',schoolClass:6,ageGroup:'11–13 лет',topic:'Алгоритмы и исполнители',durationMinutes:8,learningGoal:'Составить и отладить последовательность команд исполнителя.',materials:['Поле-клетки','Робот','Команды движения','Препятствия'],rules:['Команда вперёд перемещает на одну клетку.','Поворот меняет направление.','Робот не проходит сквозь препятствия.'],steps:['Изучи поле.','Собери команды.','Запусти алгоритм пошагово.','Найди ошибочную команду.','Исправь маршрут.'],successCriteria:'Робот достигает цели без столкновений; ученик объясняет исправление.',accessibilityNotes:'Есть пошаговый запуск и текстовый журнал команд.'),
+];
+
+List<GeneratedLearningGame> gamesForClass(int schoolClass)=>generatedLearningGames.where((g)=>g.schoolClass==schoolClass).toList();
+List<GeneratedLearningGame> gamesForSubject(String subject)=>generatedLearningGames.where((g)=>g.subject==subject).toList();
