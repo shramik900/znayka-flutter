@@ -1,7 +1,9 @@
+import 'dart:math' as math;
 import 'package:flame/game.dart';
 import 'package:flame_forge2d/flame_forge2d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../core/services/voice_manager.dart';
 
 enum PhysicsGameMode { scales, slingshot, trampoline, tower, water, magnets }
 extension PhysicsGameModeInfo on PhysicsGameMode {
@@ -10,12 +12,12 @@ extension PhysicsGameModeInfo on PhysicsGameMode {
   String get emoji => const ['⚖️','🎯','🟣','🧱','💧','🧲'][index];
 }
 class PhysicsArcadeScreen extends StatefulWidget {
- const PhysicsArcadeScreen({super.key,required this.mode}); final PhysicsGameMode mode;
+ const PhysicsArcadeScreen({super.key,required this.mode,this.preschoolMode=false}); final PhysicsGameMode mode; final bool preschoolMode;
  @override State<PhysicsArcadeScreen> createState()=>_PhysicsArcadeScreenState();
 }
 class _PhysicsArcadeScreenState extends State<PhysicsArcadeScreen>{
  late _ZnaykaPhysicsGame _game; int _round=0;
- @override void initState(){super.initState();_create();}
+ @override void initState(){super.initState();_create();if(widget.preschoolMode){VoiceManager.instance.speak(widget.mode.hint,character:VoiceCharacter.owl);}}
  void _create(){_game=_ZnaykaPhysicsGame(widget.mode);}
  void _reset(){setState((){_round++;_create();});}
  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text(widget.mode.title,style:const TextStyle(fontWeight:FontWeight.w900))),
@@ -39,6 +41,7 @@ class _PhysicsArcadeScreenState extends State<PhysicsArcadeScreen>{
 }
 class _ZnaykaPhysicsGame extends Forge2DGame{
  _ZnaykaPhysicsGame(this.mode):super(gravity:Vector2(0,10),zoom:10);
+ @override void onGameResize(Vector2 size){super.onGameResize(size);if(size.x>0&&size.y>0){camera.zoom=math.min(size.x/16,size.y/12);}}
  final PhysicsGameMode mode; final List<_GlossyBody> objects=[]; int _added=0;
  @override Future<void> onLoad() async{
   await super.onLoad(); await world.addAll([_GlossyBody.wall(Vector2(-8,5),Vector2(8,5)),_GlossyBody.wall(Vector2(-8,-7),Vector2(-8,5)),_GlossyBody.wall(Vector2(8,-7),Vector2(8,5))]);
