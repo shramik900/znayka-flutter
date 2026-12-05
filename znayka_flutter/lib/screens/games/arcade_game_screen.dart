@@ -28,7 +28,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
  Widget _alchemy(){
   final viewport = MediaQuery.sizeOf(context);
   final modelSize = math.min((viewport.width - 48).clamp(120.0, 220.0).toDouble(),
-      (viewport.height * .27).clamp(120.0, 220.0).toDouble());
+      (viewport.height * .27).clamp(120.0, 220.0).toDouble()).toDouble();
   final targets=[
    {'name':'Водород','symbol':'H','number':1,'p':1,'n':0,'e':1,'hint':'Самый лёгкий элемент. В ядре один протон.'},
    {'name':'Гелий','symbol':'He','number':2,'p':2,'n':2,'e':2,'hint':'У гелия два протона и обычно два нейтрона.'},
