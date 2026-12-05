@@ -112,7 +112,7 @@ class _ArcadeSessionScreenState extends State<ArcadeSessionScreen> {
     super.initState(); _confetti=ConfettiController(duration:const Duration(seconds:2));
     _tasks=_makeTasks(widget.kind)..shuffle(_rng);
     _tts.setLanguage('ru-RU'); _tts.setSpeechRate(.48);
-    _timer=Timer.periodic(const Duration(seconds:1),(_){
+    _timer=async.Timer.periodic(const Duration(seconds:1),(_){
       if(!mounted||_finished)return;
       if(_seconds<=1){setState(()=>_seconds=0);_finish();}else{setState(()=>_seconds--);}
     });
