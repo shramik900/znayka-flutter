@@ -133,6 +133,7 @@ class _ToySubjectCardState extends State<ToySubjectCard> {
     return Semantics(
       button: true,
       label: s.title,
+      excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: (_) => _setPressed(true),

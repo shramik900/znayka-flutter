@@ -10,6 +10,7 @@ import '../games/games_screen.dart';
 import '../mistakes/mistakes_screen.dart';
 import '../settings/settings_screen.dart';
 import '../discovery/discovery_screen.dart';
+import '../preschool/preschool_screen.dart';
 
 const _navy = Color(0xFF071B70);
 const _blue = Color(0xFF1267F3);
@@ -185,7 +186,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
           Text('Сегодня отличный день для новых открытий! 🚀',
             style: TextStyle(fontSize: compact ? 11 : 14, height: 1.35, fontWeight: FontWeight.w700, color: const Color(0xFF547397))),
           const SizedBox(height: 15),
-          _startButton(),
+          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: _startButton()),
         ])),
         SizedBox(width: compact ? 104 : 220, height: compact ? 145 : 225,
           child: Stack(alignment: Alignment.center, children: [
@@ -260,6 +261,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         _navItem('Игры', Icons.sports_esports_rounded, 2),
         _navItem('Мир открытий', Icons.public_rounded, 5),
         _navItem('Работа над ошибками', Icons.track_changes_rounded, 3),
+        _navItem('Дошкольникам', Icons.child_friendly_rounded, 6),
         _navItem('Настройки', Icons.settings_rounded, 4),
       ])),
       Container(padding: const EdgeInsets.all(13), decoration: BoxDecoration(
@@ -303,6 +305,8 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       child: SvgPicture.asset('assets/images/profile_child.svg')),
     const SizedBox(height: 8),
     const Text('Мой профиль', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: _navy)),
+    const SizedBox(height: 3),
+    const Text('Накоплено звёзд', style: TextStyle(fontSize: 10, color: Color(0xFF71829B), fontWeight: FontWeight.w700)),
     Text('$_grade класс • Знайка', style: const TextStyle(fontSize: 11, color: Color(0xFF71829B), fontWeight: FontWeight.w700)),
     const SizedBox(height: 12),
     Row(children: [
@@ -406,7 +410,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       _mobileNav('Главная', Icons.home_rounded, 0), _mobileNav('Школа', Icons.school_rounded, 0),
       _mobileNav('Олимпиады', Icons.emoji_events_rounded, 1), _mobileNav('Экзамены', Icons.assignment_rounded, 1),
       _mobileNav('Игры', Icons.sports_esports_rounded, 2), _mobileNav('Мир открытий', Icons.public_rounded, 5),
-      _mobileNav('Работа над ошибками', Icons.track_changes_rounded, 3), _mobileNav('Настройки', Icons.settings_rounded, 4),
+      _mobileNav('Работа над ошибками', Icons.track_changes_rounded, 3), _mobileNav('Дошкольникам', Icons.child_friendly_rounded, 6), _mobileNav('Настройки', Icons.settings_rounded, 4),
     ])),
   ])));
 
@@ -421,6 +425,8 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       case 2: return const GamesScreen();
       case 3: return const MistakesScreen();
       case 4: return const SettingsScreen();
+      case 5: return const DiscoveryScreen();
+      case 6: return const PreschoolScreen();
       default: return const DiscoveryScreen();
     }
   }
