@@ -11,6 +11,7 @@ import '../mistakes/mistakes_screen.dart';
 import '../settings/settings_screen.dart';
 import '../discovery/discovery_screen.dart';
 import '../preschool/preschool_screen.dart';
+import 'reference_home_screen.dart';
 
 const _navy = Color(0xFF173B70);
 const _blue = Color(0xFF167FE5);
@@ -59,7 +60,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return LayoutBuilder(
+      builder: (context, screenConstraints) {
+        if (screenConstraints.maxWidth < screenConstraints.maxHeight) {
+          return const ReferenceHomeScreen();
+        }
+        return Scaffold(
       backgroundColor: const Color(0xFFEAF4FF),
       body: LayoutBuilder(
         builder: (context, constraints) {
@@ -101,6 +107,8 @@ class _HomeScreenState extends State<HomeScreen> {
           );
         },
       ),
+        );
+      },
     );
   }
 
