@@ -98,6 +98,15 @@ class SaveManager {
         .toList();
   }
 
+  String _ticketProgressKey(String subject, int grade, String topic) =>
+      'ticket_progress_${grade}_${Uri.encodeComponent(subject)}_${Uri.encodeComponent(topic)}';
+
+  int ticketProgress(String subject, int grade, String topic) =>
+      _prefs.getInt(_ticketProgressKey(subject, grade, topic)) ?? 0;
+
+  Future<void> setTicketProgress(String subject, int grade, String topic, int nextTask) =>
+      _prefs.setInt(_ticketProgressKey(subject, grade, topic), nextTask);
+
   String? getDraft(String key) => _prefs.getString(key);
 
   Future<void> setDraft(String key, String value) async {

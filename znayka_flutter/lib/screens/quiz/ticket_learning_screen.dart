@@ -39,6 +39,24 @@ class _TicketLearningScreenState extends State<TicketLearningScreen> {
   void initState() {
     super.initState();
     _resetTaskInputs();
+    _restoreProgress();
+  }
+
+  Future<void> _restoreProgress() async {
+    final savedIndex = SaveManager.instance.ticketProgress(
+      widget.subject,
+      widget.schoolClass,
+      widget.topic,
+    );
+    if (!mounted) return;
+    setState(() {
+      if (savedIndex >= _tasks.length) {
+        _finished = true;
+      } else if (savedIndex > 0) {
+        _index = savedIndex;
+        _resetTaskInputs();
+      }
+    });
   }
 
   @override
@@ -80,6 +98,12 @@ class _TicketLearningScreenState extends State<TicketLearningScreen> {
       topic: widget.topic,
       questionId: _task.id,
       correct: correct,
+    );
+    await SaveManager.instance.setTicketProgress(
+      widget.subject,
+      widget.schoolClass,
+      widget.topic,
+      _index + 1,
     );
     if (correct) {
       await SaveManager.instance.addStars(5);
@@ -225,7 +249,28 @@ class _TicketLearningScreenState extends State<TicketLearningScreen> {
               const SizedBox(height: 8),
               const Text('Ответы сохранены. Звёзды и ошибки добавлены в общий прогресс.', textAlign: TextAlign.center),
               const SizedBox(height: 18),
-              FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Вернуться к теме')),
+              FilledButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Вернуться к теме'),
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: () async {
+                  await SaveManager.instance.setTicketProgress(
+                    widget.subject,
+                    widget.schoolClass,
+                    widget.topic,
+                    0,
+                  );
+                  if (!mounted) return;
+                  setState(() {
+                    _index = 0;
+                    _finished = false;
+                    _resetTaskInputs();
+                  });
+                },
+                child: const Text('Пройти билет ещё раз'),
+              ),
             ],
           ),
         ),
@@ -241,16 +286,8 @@ class _TicketLearningScreenState extends State<TicketLearningScreen> {
                 ? _ordered.isNotEmpty
                 : _answerController.text.trim().isNotEmpty;
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFF5F8FD),
-      appBar: AppBar(
-        title: const Text('Учебный билет'),
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        elevation: 0,
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
+    return SafeArea(
+      child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -278,8 +315,11 @@ class _TicketLearningScreenState extends State<TicketLearningScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(_stage.title.toUpperCase(),
+                    Text('ЭТАП ${_stage.number} ИЗ 4 · ${_stage.title.toUpperCase()}',
                       style: const TextStyle(color: Color(0xFF397BD2), fontWeight: FontWeight.w900, letterSpacing: 1)),
+                    const SizedBox(height: 5),
+                    Text(_stage.description,
+                      style: const TextStyle(color: Color(0xFF71829A), fontSize: 12)),
                     const SizedBox(height: 8),
                     Text(widget.topic, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
                     const SizedBox(height: 14),
@@ -338,7 +378,6 @@ class _TicketLearningScreenState extends State<TicketLearningScreen> {
             ],
           ),
         ),
-      ),
     );
   }
 }

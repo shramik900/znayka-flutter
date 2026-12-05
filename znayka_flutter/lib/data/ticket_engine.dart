@@ -225,7 +225,7 @@ LearningTicket? learningTicketFor(String subject, String topic, int grade) {
         options: ['4 + 1', '7 − 2', '3 + 3'],
         correctAnswer: '4 + 1|7 − 2|3 + 3',
         hint: 'Найди каждый результат, затем сравни числа.',
-        explanation: 'Первые два выражения равны пяти, третье равно шести. Допустим любой порядок первых двух.',
+        explanation: 'Один верный вариант: 4 + 1 = 5, затем 7 − 2 = 5, затем 3 + 3 = 6. Первые два результата равны пяти.',
       ),
       TicketTask(
         id: 'math1_add_19', kind: TicketTaskKind.findError,
