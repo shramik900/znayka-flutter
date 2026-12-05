@@ -6,6 +6,7 @@ import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../data/generated_practice.dart';
+import '../../data/learning_pathway.dart';
 
 class _Question {
   const _Question({
@@ -193,7 +194,7 @@ class _QuizScreenState extends State<QuizScreen> {
                     border: Border.all(color: const Color(0xFFE1EAF5)),
                   ),
                   child: Text(
-                    '${widget.schoolClass} класс',
+                    '${widget.schoolClass} класс · ${learningAgeTitle(widget.schoolClass)}',
                     style: const TextStyle(
                       color: Color(0xFF536A86),
                       fontSize: 12,
@@ -291,7 +292,13 @@ class _QuizScreenState extends State<QuizScreen> {
                       if (!_checked) {
                         setState(() => _checked = true);
                         if (!_savedResult) {
-                          if (_answer == question.correctIndex) {
+                          await SaveManager.instance.recordTopicAttempt(
+                          subject: widget.subject,
+                          grade: widget.schoolClass,
+                          topic: widget.topic,
+                          correct: _answer == question.correctIndex,
+                        );
+                        if (_answer == question.correctIndex) {
                             await SaveManager.instance.addStars(5);
                             await VoiceManager.instance.speak(
                               'Правильно! Отличная работа! Ты зарабатываешь звёзды!',

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../data/lesson_materials.dart';
+import '../../data/learning_pathway.dart';
 import '../quiz/quiz_screen.dart';
 import 'food_chain_practice.dart';
 
@@ -37,6 +38,34 @@ class LessonScreen extends StatelessWidget {
             Text(material.introduction, style: const TextStyle(fontSize: 14, height: 1.5, color: Color(0xFF536A86))),
           ])),
         ])),
+      const SizedBox(height: 18),
+      ClayCard(color: const Color(0xFFF7F9FD), child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Маршрут освоения темы', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xFF243752))),
+          const SizedBox(height: 5),
+          Text('${learningAgeTitle(schoolClass)} · ${learningAgeDescription(schoolClass)}',
+            style: const TextStyle(fontSize: 12, height: 1.4, color: Color(0xFF657A94))),
+          const SizedBox(height: 12),
+          for (var i = 0; i < standardLearningSteps.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 9),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Container(width: 28, height: 28,
+                  decoration: BoxDecoration(color: i < 4 ? const Color(0xFFE6F2FF) : const Color(0xFFEFF1F5), borderRadius: BorderRadius.circular(9)),
+                  child: Icon(standardLearningSteps[i].icon, size: 16, color: i < 4 ? const Color(0xFF397BD2) : const Color(0xFF8795A7))),
+                const SizedBox(width: 10),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(standardLearningSteps[i].title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF344B68))),
+                  Text(standardLearningSteps[i].description, style: const TextStyle(fontSize: 11, height: 1.3, color: Color(0xFF71829A))),
+                ])),
+                if (i < 4) const Icon(Icons.check_circle_outline, size: 17, color: Color(0xFF35A66B)),
+              ]),
+            ),
+          const Text('Этапы проверки и повторения будут отмечаться по реальным результатам заданий, а не за одно открытие урока.',
+            style: TextStyle(fontSize: 11, height: 1.4, color: Color(0xFF71829A))),
+        ],
+      )),
       const SizedBox(height: 22),
       _sectionTitle(Icons.rule_rounded, 'Правило', const Color(0xFF4388DC)),
       const SizedBox(height: 10),

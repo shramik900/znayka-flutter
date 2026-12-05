@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import '../../models/subject.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../data/curriculum.dart';
+import '../../data/lesson_materials.dart';
+import '../../data/learning_pathway.dart';
+import '../../core/services/save_manager.dart';
 import '../lesson/lesson_screen.dart';
 
 class SubjectScreen extends StatelessWidget {
@@ -12,6 +15,9 @@ class SubjectScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final topics = topicsFor(subject.title, schoolClass);
+    final masteredCount = topics.where((topic) => SaveManager.instance.isTopicMastered(subject.title, schoolClass, topic)).length;
+    final materialCount = topics.where((topic) => lessonMaterialFor(subject.title, topic, schoolClass) != null).length;
+    final quarters = topicsByQuarter(topics);
     return Scaffold(
       appBar: AppBar(title: Text(subject.title), centerTitle: false),
       body: LayoutBuilder(builder: (context, viewport) {
@@ -42,6 +48,38 @@ class SubjectScreen extends StatelessWidget {
                     ]),
                   ])),
                 ])),
+              const SizedBox(height: 20),
+              if (topics.isNotEmpty) ClayCard(
+                color: const Color(0xFFF1F7FF),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    const Icon(Icons.route_rounded, color: Color(0xFF397BD2)),
+                    const SizedBox(width: 9),
+                    const Expanded(child: Text('Карта учебного года', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFF243752)))),
+                    Text('$masteredCount/${topics.length}', style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF397BD2))),
+                  ]),
+                  const SizedBox(height: 7),
+                  Text('Есть объяснения: $materialCount из ${topics.length} тем. Освоенными считаются только темы с подтверждёнными результатами.', style: const TextStyle(fontSize: 12, height: 1.4, color: Color(0xFF657A94))),
+                  const SizedBox(height: 10),
+                  ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(
+                    value: topics.isEmpty ? 0 : masteredCount / topics.length,
+                    minHeight: 8, backgroundColor: const Color(0xFFDCE8F6),
+                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF35A66B)),
+                  )),
+                  const SizedBox(height: 12),
+                  Wrap(spacing: 7, runSpacing: 7, children: [
+                    for (var q = 0; q < 4; q++)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+                        child: Text('${q + 1} четверть · ${quarters[q].length} тем', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF536A86))),
+                      ),
+                  ]),
+                  const SizedBox(height: 8),
+                  Text('Возрастной формат: ${learningAgeTitle(schoolClass)}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFF397BD2))),
+                  Text(learningAgeDescription(schoolClass), style: const TextStyle(fontSize: 11, color: Color(0xFF657A94))),
+                ]),
+              ),
               const SizedBox(height: 26),
               Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -77,7 +115,7 @@ class SubjectScreen extends StatelessWidget {
                         child: Icon(_topicIcon(index), color: _topicColor(index), size: 25)),
                       const SizedBox(width: 13),
                       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                        Text('ТЕМА ${(index + 1).toString().padLeft(2, '0')}', style: TextStyle(color: _topicColor(index), fontSize: 10, letterSpacing: 1.1, fontWeight: FontWeight.w900)),
+                        Text('${quarterForTopicIndex(index, topics.length)} ЧЕТВЕРТЬ • ТЕМА ${(index + 1).toString().padLeft(2, '0')}', style: TextStyle(color: _topicColor(index), fontSize: 10, letterSpacing: 1.1, fontWeight: FontWeight.w900)),
                         const SizedBox(height: 6),
                         Text(topic, maxLines: 2, overflow: TextOverflow.ellipsis,
                           style: const TextStyle(color: Color(0xFF243752), fontSize: 15, height: 1.2, fontWeight: FontWeight.w900)),

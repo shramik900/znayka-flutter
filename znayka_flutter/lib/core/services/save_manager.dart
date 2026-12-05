@@ -34,6 +34,60 @@ class SaveManager {
     await _prefs.setStringList('mistakes', items);
   }
 
+  List<String> get masteredTopics =>
+      _prefs.getStringList('mastered_topics') ?? <String>[];
+
+  String _topicKey(String subject, int grade, String topic) =>
+      '${grade}_${Uri.encodeComponent(subject)}_${Uri.encodeComponent(topic)}';
+
+  bool isTopicMastered(String subject, int grade, String topic) =>
+      masteredTopics.contains(_topicKey(subject, grade, topic));
+
+  int topicAttempts(String subject, int grade, String topic) =>
+      _prefs.getInt('attempts_${_topicKey(subject, grade, topic)}') ?? 0;
+
+  /// A topic is mastered only after at least five attempts with 80% accuracy.
+  /// Merely opening a lesson never marks it as completed.
+  Future<void> recordTopicAttempt({
+    required String subject,
+    required int grade,
+    required String topic,
+    required bool correct,
+  }) async {
+    final key = _topicKey(subject, grade, topic);
+    final attemptsKey = 'attempts_$key';
+    final correctKey = 'correct_$key';
+    final attempts = (_prefs.getInt(attemptsKey) ?? 0) + 1;
+    final correctCount = (_prefs.getInt(correctKey) ?? 0) + (correct ? 1 : 0);
+    await _prefs.setInt(attemptsKey, attempts);
+    await _prefs.setInt(correctKey, correctCount);
+
+    final mastered = masteredTopics;
+    if (attempts >= 5 && correctCount / attempts >= .8) {
+      if (!mastered.contains(key)) {
+        mastered.add(key);
+        await _prefs.setStringList('mastered_topics', mastered);
+      }
+    } else if (!correct && mastered.remove(key)) {
+      await _prefs.setStringList('mastered_topics', mastered);
+    }
+
+    final intervalDays = correct ? (correctCount >= 4 ? 14 : correctCount >= 2 ? 3 : 1) : 1;
+    await _prefs.setInt(
+      'review_due_$key',
+      DateTime.now().add(Duration(days: intervalDays)).millisecondsSinceEpoch,
+    );
+  }
+
+  List<String> get topicsDueForReview {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    return _prefs.getKeys()
+        .where((key) => key.startsWith('review_due_'))
+        .where((key) => (_prefs.getInt(key) ?? now + 1) <= now)
+        .map((key) => key.substring('review_due_'.length))
+        .toList();
+  }
+
   String? getDraft(String key) => _prefs.getString(key);
 
   Future<void> setDraft(String key, String value) async {
