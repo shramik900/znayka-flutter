@@ -27,8 +27,8 @@ if re.search(r'android:hardwareAccelerated\s*=', app_tag):
     )
 else:
     app_tag = app_tag[:-1] + ' android:hardwareAccelerated="true">'
-if re.search(r'android:usesCleartextTraffic\\s*=', app_tag):
-    app_tag = re.sub(r'android:usesCleartextTraffic\\s*=\\s*"[^"]*"', 'android:usesCleartextTraffic="true"', app_tag, count=1)
+if re.search(r'android:usesCleartextTraffic\s*=', app_tag):
+    app_tag = re.sub(r'android:usesCleartextTraffic\s*=\\s*"[^"]*"', 'android:usesCleartextTraffic="true"', app_tag, count=1)
 else:
     app_tag = app_tag[:-1] + ' android:usesCleartextTraffic="true">'
 source = source[:app_match.start()] + app_tag + source[app_match.end():]
