@@ -39,6 +39,16 @@ class _HomeScreenState extends State<HomeScreen> {
     _SubjectTileData('Татарская литература', 'icon_16.png', [Color(0xFFE99BCE), Color(0xFFB95DAD)]),
   ];
 
+  static const _extraTiles = <_SubjectTileData>[
+    _SubjectTileData('', 'icon_01.png', [Color(0xFF8AB9F5), Color(0xFF507FCB)]),
+    _SubjectTileData('', 'icon_03.png', [Color(0xFF65C6AE), Color(0xFF31977F)]),
+    _SubjectTileData('', 'icon_04.png', [Color(0xFFEFAC68), Color(0xFFD9783A)]),
+    _SubjectTileData('', 'icon_05.png', [Color(0xFFB48DEB), Color(0xFF8059C8)]),
+    _SubjectTileData('', 'icon_06.png', [Color(0xFF77C9D8), Color(0xFF398DAF)]),
+    _SubjectTileData('', 'icon_17.png', [Color(0xFFE99BCE), Color(0xFFB95DAD)]),
+    _SubjectTileData('', 'icon_18.png', [Color(0xFFFFC05B), Color(0xFFE68A25)]),
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -317,7 +327,23 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  List<_SubjectTileData> _tilesForGrade() {
+    final result = _tiles
+        .where((tile) => _subjectFor(tile.title).isAvailableFor(_grade))
+        .toList();
+    var extraIndex = 0;
+    for (final subject in subjects.where((item) => item.isAvailableFor(_grade))) {
+      if (result.length >= 10) break;
+      if (result.any((tile) => tile.title == subject.title)) continue;
+      final art = _extraTiles[extraIndex % _extraTiles.length];
+      result.add(_SubjectTileData(subject.title, art.image, art.colors));
+      extraIndex++;
+    }
+    return result.take(10).toList();
+  }
+
   Widget _subjectGrid() {
+    final visibleTiles = _tilesForGrade();
     return LayoutBuilder(
       builder: (context, constraints) {
         final tileWidth = (constraints.maxWidth - 4 * 7) / 5;
@@ -326,12 +352,12 @@ class _HomeScreenState extends State<HomeScreen> {
         return GridView.builder(
           padding: const EdgeInsets.only(bottom: 5, left: 2, right: 2),
           physics: const NeverScrollableScrollPhysics(),
-          itemCount: _tiles.length,
+          itemCount: visibleTiles.length,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 5, crossAxisSpacing: 7, mainAxisSpacing: 7, childAspectRatio: ratio,
           ),
           itemBuilder: (context, index) {
-            final tile = _tiles[index];
+            final tile = visibleTiles[index];
             final subject = _subjectFor(tile.title);
             return _AnimatedSubjectTile(data: tile,
               onTap: () => _open(SubjectScreen(subject: subject, schoolClass: _grade)));
