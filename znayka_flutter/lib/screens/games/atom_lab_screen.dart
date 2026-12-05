@@ -16,8 +16,8 @@ class _AtomLabScreenState extends State<AtomLabScreen>{
   appBar:AppBar(title:const Text('Атомная лаборатория',style:TextStyle(fontWeight:FontWeight.w900))),
   body:Container(decoration:const BoxDecoration(gradient:LinearGradient(colors:[Color(0xFFEAF5FF),Color(0xFFF5F0FF)],begin:Alignment.topCenter,end:Alignment.bottomCenter)),
    child:SafeArea(child:LayoutBuilder(builder:(context,c){
-    final availableWidth = (c.maxWidth - 32).clamp(140.0, 380.0).toDouble();
-    final availableHeight = (c.maxHeight * .42).clamp(140.0, 380.0).toDouble();
+    final availableWidth = (c.maxWidth - 32).clamp(100.0, 380.0).toDouble();
+    final availableHeight = (c.maxHeight * .42).clamp(100.0, 380.0).toDouble();
     final side = math.min(availableWidth, availableHeight);
     return ListView(padding:const EdgeInsets.all(16),children:[
      Container(padding:const EdgeInsets.all(15),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(20)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
