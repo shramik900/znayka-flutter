@@ -70,6 +70,8 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
             colors: [Color(0xFFF8FCFF), Color(0xFFEAF5FF), Color(0xFFD9E6F7)],
           )),
           child: Stack(children: [
+            Positioned.fill(child: Image.asset('assets/images/bg.png', fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink())),
             const Positioned.fill(child: CustomPaint(painter: _SkyPainter())),
             if (wide)
               Row(children: [
@@ -103,8 +105,8 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     final screenWidth = MediaQuery.sizeOf(context).width;
     final columns = wide ? (screenWidth >= 1120 ? 5 : 3) : 2;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      if (!wide) ...[_portraitStatusStrip(), const SizedBox(height: 12)],
       _hero(compact),
-      if (!wide) ...[const SizedBox(height: 12), _portraitStatusStrip()],
       const SizedBox(height: 22),
       Row(children: [
         const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -124,9 +126,9 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         ),
         itemBuilder: (context, index) {
           final subject = list[index];
-          return ToySubjectCard(
-            subject: ToySubjectTheme.forTitle(subject.title),
-            compact: !wide,
+          return _PixarSubjectCard(
+            title: subject.title,
+            image: 'assets/images/icon_${(index + 7).toString().padLeft(2, '0')}.png',
             onTap: () => _open(SubjectScreen(subject: subject, schoolClass: _grade)),
           );
         },
@@ -503,4 +505,63 @@ class _SkyPainter extends CustomPainter {
   }
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+
+class _PixarSubjectCard extends StatefulWidget {
+  const _PixarSubjectCard({required this.title, required this.image, required this.onTap});
+
+  final String title;
+  final String image;
+  final VoidCallback onTap;
+
+  @override
+  State<_PixarSubjectCard> createState() => _PixarSubjectCardState();
+}
+
+class _PixarSubjectCardState extends State<_PixarSubjectCard> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) => AnimatedScale(
+    scale: _pressed ? .96 : 1,
+    duration: const Duration(milliseconds: 130),
+    curve: Curves.easeOutBack,
+    child: GestureDetector(
+      onTapDown: (_) => setState(() => _pressed = true),
+      onTapCancel: () => setState(() => _pressed = false),
+      onTapUp: (_) => setState(() => _pressed = false),
+      onTap: widget.onTap,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(9, 10, 9, 9),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(23),
+          gradient: const RadialGradient(
+            center: Alignment(-.45, -.65),
+            radius: 1.15,
+            colors: [Color(0xFFFFFFFF), Color(0xFFEAF4FF), Color(0xFFD3E6FF)],
+          ),
+          border: Border.all(color: Colors.white, width: 2),
+          boxShadow: const [
+            BoxShadow(color: Color(0x33456D9C), blurRadius: 0, offset: Offset(0, 6)),
+            BoxShadow(color: Color(0x18345B91), blurRadius: 12, offset: Offset(0, 8)),
+          ],
+        ),
+        child: Column(children: [
+          Expanded(child: Padding(
+            padding: const EdgeInsets.all(3),
+            child: Image.asset(widget.image, fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => const Icon(Icons.auto_awesome_rounded,
+                size: 48, color: Color(0xFF5795D5)),
+            ),
+          )),
+          const SizedBox(height: 5),
+          Text(widget.title, maxLines: 2, overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 12, height: 1.05,
+              fontWeight: FontWeight.w900, color: Color(0xFF173B70))),
+        ]),
+      ),
+    ),
+  );
 }
