@@ -7,6 +7,8 @@ import '../../core/widgets/clay_card.dart';
 import 'arcade_game_screen.dart';
 import 'atom_lab_screen.dart';
 import 'interactive_3d_lab_screen.dart';
+import 'physics_arcade_screen.dart';
+import 'model_catalog_screen.dart';
 
 class GamesScreen extends StatelessWidget {
  const GamesScreen({super.key});
@@ -20,6 +22,13 @@ class GamesScreen extends StatelessWidget {
    ('Атомная лаборатория','Собирай атом и исследуй заряд','game_alchemy.svg',Color(0xFF477DC5)),
    ('Вращаемые 3D-модели','Атом, молекула и глобус — вращай пальцем','game_robot.svg',Color(0xFF536FCB)),
    ('Физическая лаборатория','Опыт с маятником и формулой периода','game_time.svg',Color(0xFF247FA5)),
+   ('11 настоящих 3D-моделей','Вращай робота, атом, планету и другие модели','game_robot.svg',Color(0xFF4F6FC8)),
+   ('Волшебные весы','Балансируй грузы и числа','game_alchemy.svg',Color(0xFF2D91B9)),
+   ('3D-рогатка знаний','Сбивай блоки правильными ответами','game_robot.svg',Color(0xFFEC8B48)),
+   ('Батуты и гравитация','Направляй шар пружинящими платформами','game_time.svg',Color(0xFF9A75D8)),
+   ('3D-башня слов и формул','Строй башню из падающих блоков','game_parkour.svg',Color(0xFF4CA982)),
+   ('Водная физика и сосуды','Изучай капли, столкновения и уровень воды','game_alchemy.svg',Color(0xFF299CCB)),
+   ('Магнитные поля','Исследуй притяжение и отталкивание','game_robot.svg',Color(0xFFD66E79)),
   ];
   return ListView(padding:const EdgeInsets.all(16),children:[
    Padding(padding:const EdgeInsets.only(bottom:14),child:Material(color:Colors.transparent,child:InkWell(
@@ -30,7 +39,7 @@ class GamesScreen extends StatelessWidget {
       padding:const EdgeInsets.all(16),child:const Row(children:[
        Icon(Icons.rocket_launch_rounded,color:Colors.white,size:38),SizedBox(width:12),
        Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Text('8 интерактивных занятий',style:TextStyle(color:Colors.white,fontSize:19,fontWeight:FontWeight.w900)),
+        Text('15 интерактивных занятий',style:TextStyle(color:Colors.white,fontSize:19,fontWeight:FontWeight.w900)),
         Text('Мини-игры • 3D-модели • физические опыты',style:TextStyle(color:Colors.white,fontSize:11,fontWeight:FontWeight.w700)),
        ])),Icon(Icons.arrow_forward_ios_rounded,color:Colors.white,size:20),
       ])),
@@ -39,7 +48,7 @@ class GamesScreen extends StatelessWidget {
    ClayCard(color:const Color(0xFF287FC4),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     SizedBox(width:58,height:58,child:SvgPicture.asset('assets/images/game_robot.svg')),SizedBox(height:8),
     Text('Большая игровая площадка',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900)),
-    Text('Восемь интерактивных занятий: играй, вращай 3D-модели и проводи опыты.',style:TextStyle(color:Colors.white)),
+    Text('Играй с реальной физикой, вращай 11 GLB-моделей и проводи опыты.',style:TextStyle(color:Colors.white)),
    ])),
    const SizedBox(height:18),const Text('ВЫБИРАЙ ПРИКЛЮЧЕНИЕ',style:TextStyle(fontSize:19,fontWeight:FontWeight.w900)),
    const SizedBox(height:12),
@@ -48,6 +57,8 @@ class GamesScreen extends StatelessWidget {
     else if(i==5){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const AtomLabScreen()));}
     else if(i==6){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const Interactive3DLabScreen()));}
     else if(i==7){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const PhysicsLabScreen()));}
+    else if(i==8){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const ZnaykaModelCatalogScreen()));}
+    else if(i>=9){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>PhysicsArcadeScreen(mode:PhysicsGameMode.values[i-9])));}
     else{Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>ArcadeGameScreen(gameIndex:i)));}
    },child:Row(children:[
     Container(width:62,height:62,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(19),border:Border.all(color:Colors.white70,width:1.5)),child:Padding(padding:const EdgeInsets.all(4),child:SvgPicture.asset('assets/images/'+games[i].$3,fit:BoxFit.contain))),
