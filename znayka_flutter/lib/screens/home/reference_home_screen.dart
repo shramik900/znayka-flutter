@@ -218,7 +218,10 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     padding: const EdgeInsets.symmetric(horizontal: 9),
     decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16),
       border: Border.all(color: const Color(0xFFBDE5FF)), boxShadow: const [BoxShadow(color: Color(0x10345B91), blurRadius: 8, offset: Offset(0, 3))]),
-    child: DropdownButton<int>(
+    child: SizedBox(
+      width: 250,
+      child: DropdownButton<int>(
+      isExpanded: true,
       value: _grade, underline: const SizedBox.shrink(), borderRadius: BorderRadius.circular(14),
       items: [
         const DropdownMenuItem(value: 0, child: Text('Дошкольники 3–6 лет')),
@@ -231,6 +234,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
           _setGrade(value);
         }
       },
+      ),
     ),
   );
 
@@ -422,7 +426,11 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       ),
     );
     return Column(children: [
-      imageButton('F3_clean.png', 1),
+      Semantics(
+        label: 'Олимпиады и соревнования. Покажи свои знания!',
+        button: true,
+        child: imageButton('F3_clean.png', 1),
+      ),
       imageButton('F2_clean.png', 2),
       imageButton('F1_clean.png', 2),
     ]);
