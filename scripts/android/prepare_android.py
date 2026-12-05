@@ -65,18 +65,18 @@ for pattern, replacement in patterns:
     total += count
 if total != 1:
     raise SystemExit(f"Expected one minSdk setting, found {total} in {gradle}")
-if not re.search(r"\\bmultiDexEnabled\\b", gradle_source):
+if not re.search(r"\bmultiDexEnabled\b", gradle_source):
     if gradle.name.endswith(".kts"):
         gradle_source, count = re.subn(
-            r"(defaultConfig\\s*\\{)",
-            r"\\1\\n        multiDexEnabled = true",
+            r"(defaultConfig\s*\{)",
+            r"\1\n        multiDexEnabled = true",
             gradle_source,
             count=1,
         )
     else:
         gradle_source, count = re.subn(
-            r"(defaultConfig\\s*\\{)",
-            r"\\1\\n        multiDexEnabled true",
+            r"(defaultConfig\s*\{)",
+            r"\1\n        multiDexEnabled true",
             gradle_source,
             count=1,
         )
@@ -91,6 +91,6 @@ if 'android:screenOrientation="fullSensor"' not in check_manifest:
     raise SystemExit("fullSensor was not applied")
 if "android.permission.INTERNET" not in check_manifest:
     raise SystemExit("INTERNET permission was not applied")
-if not re.search(r"\\bmultiDexEnabled\\s*(?:=\\s*)?true", gradle.read_text(encoding="utf-8")):
+if not re.search(r"\bmultiDexEnabled\s*(?:=\s*)?true", gradle.read_text(encoding="utf-8")):
     raise SystemExit("multiDexEnabled=true was not applied")
 print(f"Android configured: minSdk=23, hardware acceleration=true, fullSensor ({gradle})")
