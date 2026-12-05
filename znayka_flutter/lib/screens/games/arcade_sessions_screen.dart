@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'dart:async' as async;
 import 'dart:math' as math;
 import 'package:audioplayers/audioplayers.dart';
 import 'package:confetti/confetti.dart';
