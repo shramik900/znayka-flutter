@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/services/voice_manager.dart';
 
 class PreschoolGamesScreen extends StatefulWidget {
   const PreschoolGamesScreen({super.key});
@@ -47,6 +48,7 @@ class _PreschoolGamesScreenState extends State<PreschoolGamesScreen> {
   int _blocksPlaced = 0;
 
   void _openGame(int index) {
+    VoiceManager.instance.speak(_descriptions[index]);
     setState(() {
       _game = index;
       _sorted.clear();
@@ -358,7 +360,14 @@ class _PreschoolGamesScreenState extends State<PreschoolGamesScreen> {
       Wrap(alignment: WrapAlignment.center, spacing: 12, runSpacing: 12,
         children: List.generate(labels.length, (i) => InkWell(
           key: ValueKey('preschool-color-$i'),
-          onTap: () => setState(() { if (i == target) _colorRound++; }),
+          onTap: () {
+            if (i == target) {
+              setState(() => _colorRound++);
+              VoiceManager.instance.speak('Правильно! Отлично!');
+            } else {
+              VoiceManager.instance.speak('Попробуй ещё раз. Найди цвет ' + labels[target]);
+            }
+          },
           borderRadius: BorderRadius.circular(20),
           child: Container(width: 112, height: 100,
             decoration: BoxDecoration(color: colors[i], borderRadius: BorderRadius.circular(20),
@@ -378,7 +387,12 @@ class _PreschoolGamesScreenState extends State<PreschoolGamesScreen> {
       Text('Поставь кубики: $_blocksPlaced из 5', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
       const SizedBox(height: 16),
       DragTarget<int>(
-        onAcceptWithDetails: (details) => setState(() { if (_blocksPlaced < 5) _blocksPlaced++; }),
+        onAcceptWithDetails: (details) {
+          if (_blocksPlaced < 5) {
+            setState(() => _blocksPlaced++);
+            VoiceManager.instance.speak('Кубик на месте!');
+          }
+        },
         builder: (context, candidates, rejected) => Container(
           width: 220, height: 250, alignment: Alignment.bottomCenter,
           decoration: BoxDecoration(color: candidates.isNotEmpty ? const Color(0xFFD9F6E5) : Colors.white,
