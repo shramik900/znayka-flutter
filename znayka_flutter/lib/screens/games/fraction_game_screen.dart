@@ -105,7 +105,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
     final availableWidth = (c.maxWidth - 36).clamp(100.0, 320.0).toDouble();
     final availableHeight = (c.maxHeight * .43).clamp(100.0, 320.0).toDouble();
     final side = math.min(availableWidth, availableHeight).toDouble();
-    return Padding(padding:const EdgeInsets.fromLTRB(18,8,18,14),child:Column(children:[
+    return SingleChildScrollView(padding:const EdgeInsets.fromLTRB(18,8,18,14),child:Column(children:[
      Row(children:[Expanded(child:Text('УРОВЕНЬ '+(level+1).toString()+' ИЗ '+targets.length.toString(),style:const TextStyle(fontWeight:FontWeight.w900))),
       Text('Комбо x'+(combo+1).toString(),style:const TextStyle(color:Color(0xFFB36B25),fontWeight:FontWeight.w900))]),
      const SizedBox(height:7),ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(value:(level+(done?1:0))/targets.length,minHeight:9)),
@@ -114,7 +114,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
      const SizedBox(height:8),
      Center(child:GestureDetector(key:const ValueKey('fraction-slice-surface'),onPanStart:(d){setState((){start=d.localPosition;last=d.localPosition;trail..clear()..add(d.localPosition);});},onPanUpdate:(d){setState((){last=d.localPosition;trail.add(d.localPosition);if(trail.length>28)trail.removeAt(0);});},onPanEnd:(d){finishCut(Size(side,side));setState(()=>trail.clear());},
       child:SizedBox(width:side,height:side,child:CustomPaint(painter:PizzaPainter(cuts:cuts,done:done,parts:parts,trail:trail))))),
-     const Spacer(),
+     const SizedBox(height:12),
      Row(children:[
       Expanded(child:Draggable<String>(key:const ValueKey('fraction-token'),data:fraction,maxSimultaneousDrags:done||cuts.length<requiredCuts?0:1,
        feedback:FractionToken(value:fraction),childWhenDragging:Opacity(opacity:.25,child:FractionToken(value:fraction)),child:FractionToken(value:fraction))),
