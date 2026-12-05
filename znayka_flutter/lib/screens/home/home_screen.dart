@@ -28,16 +28,16 @@ class _HomeScreenState extends State<HomeScreen> {
   int _tab = 0;
 
   static const _tiles = <_SubjectTileData>[
-    _SubjectTileData('Математика', 'subject_math.svg', [Color(0xFF4A9BFA), Color(0xFF1768D8)]),
-    _SubjectTileData('Русский язык', 'subject_russian.svg', [Color(0xFF9B75D7), Color(0xFF6943B9)]),
-    _SubjectTileData('Физика', 'subject_physics.svg', [Color(0xFF65C98C), Color(0xFF258A56)]),
-    _SubjectTileData('Химия', 'subject_chemistry.svg', [Color(0xFFFFB45D), Color(0xFFE97825)]),
-    _SubjectTileData('Биология', 'subject_biology.svg', [Color(0xFF50CDBB), Color(0xFF168D83)]),
-    _SubjectTileData('История', 'subject_history.svg', [Color(0xFFFFCB63), Color(0xFFE98B27)]),
-    _SubjectTileData('География', 'subject_geography.svg', [Color(0xFFB8DB65), Color(0xFF6DAD38)]),
-    _SubjectTileData('Информатика', 'subject_computer.svg', [Color(0xFF579EF5), Color(0xFF245FCB)]),
-    _SubjectTileData('Татарский язык', 'subject_tatar.svg', [Color(0xFFE45A91), Color(0xFFB92F70)]),
-    _SubjectTileData('Татарская литература', 'subject_literature.svg', [Color(0xFFA982E2), Color(0xFF7650BE)]),
+    _SubjectTileData('Математика', 'icon_07.png', [Color(0xFF4A9BFA), Color(0xFF1768D8)]),
+    _SubjectTileData('Русский язык', 'icon_08.png', [Color(0xFF9B75D7), Color(0xFF6943B9)]),
+    _SubjectTileData('Физика', 'icon_09.png', [Color(0xFF65C98C), Color(0xFF258A56)]),
+    _SubjectTileData('Химия', 'icon_10.png', [Color(0xFFFFB45D), Color(0xFFE97825)]),
+    _SubjectTileData('Биология', 'icon_11.png', [Color(0xFF50CDBB), Color(0xFF168D83)]),
+    _SubjectTileData('История', 'icon_12.png', [Color(0xFFFFCB63), Color(0xFFE98B27)]),
+    _SubjectTileData('География', 'icon_13.png', [Color(0xFFB8DB65), Color(0xFF6DAD38)]),
+    _SubjectTileData('Информатика', 'icon_14.png', [Color(0xFF579EF5), Color(0xFF245FCB)]),
+    _SubjectTileData('Татарский язык', 'icon_15.png', [Color(0xFFE45A91), Color(0xFFB92F70)]),
+    _SubjectTileData('Татарская литература', 'icon_16.png', [Color(0xFFA982E2), Color(0xFF7650BE)]),
   ];
 
   @override
