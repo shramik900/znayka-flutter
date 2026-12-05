@@ -242,7 +242,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         _navItem('Игры', Icons.sports_esports_rounded, 2),
         _navItem('Достижения', Icons.workspace_premium_rounded, 0, onTap: _notice),
         _navItem('Настройки', Icons.settings_rounded, 4),
-        _navItem('Помощь', Icons.help_rounded, 0, onTap: _notice),
+        _navItem('Помощь', Icons.help_rounded, 5),
       ])),
       Container(padding: const EdgeInsets.all(13), decoration: BoxDecoration(
         gradient: const LinearGradient(colors: [Color(0xFF168BFF), Color(0xFF0754E8)]), borderRadius: BorderRadius.circular(18),
@@ -431,7 +431,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       _mobileNav('Игры', Icons.sports_esports_rounded, 2),
       ListTile(leading: const Icon(Icons.workspace_premium_rounded, color: _blue), title: const Text('Достижения'), onTap: () { Navigator.pop(context); _notice(); }),
       _mobileNav('Настройки', Icons.settings_rounded, 4),
-      ListTile(leading: const Icon(Icons.help_rounded, color: _blue), title: const Text('Помощь'), onTap: () { Navigator.pop(context); _notice(); }),
+      _mobileNav('Помощь', Icons.help_rounded, 5),
     ])),
     Padding(padding: const EdgeInsets.all(14), child: Container(width: double.infinity,
       padding: const EdgeInsets.all(15), decoration: BoxDecoration(
@@ -465,11 +465,21 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       case 2: return const GamesScreen();
       case 3: return const MistakesScreen();
       case 4: return const SettingsScreen();
-      case 5: return const DiscoveryScreen();
-      case 6: return const PreschoolScreen();
+      case 5: return _helpHub();
+      case 6: return const DiscoveryScreen();
+      case 7: return const PreschoolScreen();
       default: return const DiscoveryScreen();
     }
   }
+
+  Widget _helpHub() => ListView(padding: const EdgeInsets.all(20), children: [
+    const Text('Помощь и дополнительные разделы', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: _navy)),
+    const SizedBox(height: 14),
+    Card(child: ListTile(leading: const Icon(Icons.explore_rounded, color: _blue), title: const Text('Мир открытий'),
+      subtitle: const Text('Познавательные задания и игры'), onTap: () => setState(() => _tab = 6))),
+    Card(child: ListTile(leading: const Icon(Icons.child_friendly_rounded, color: _blue), title: const Text('Дошкольникам'),
+      subtitle: const Text('Игры для младших детей'), onTap: () => setState(() => _tab = 7))),
+  ]);
 
   Future<void> _chooseGrade() async {
     final selected = await showModalBottomSheet<int>(context: context, builder: (ctx) => SafeArea(
