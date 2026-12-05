@@ -71,8 +71,8 @@ jobs:
               raise SystemExit("Generated Android Gradle file not found")
           source = gradle.read_text()
           patterns = [
-              (r"(minSdk\\s*=\\s*)flutter\\.minSdkVersion", r"\\g<1>29"),
-              (r"(minSdkVersion\\s+)flutter\\.minSdkVersion", r"\\g<1>29"),
+              (r"(minSdk\s*=\s*)flutter\.minSdkVersion", r"\g<1>29"),
+              (r"(minSdkVersion\s+)flutter\.minSdkVersion", r"\g<1>29"),
           ]
           updated = source
           matches = 0
@@ -82,7 +82,7 @@ jobs:
           if matches != 1:
               raise SystemExit(f"Expected one minSdk setting, found {matches}")
           gradle.write_text(updated)
-          if not re.search(r"(?:minSdk\\s*=\\s*|minSdkVersion\\s+)29\\b", updated):
+          if not re.search(r"(?:minSdk\s*=\s*|minSdkVersion\s+)29\b", updated):
               raise SystemExit("Could not verify minSdk 29")
           print("Android minimum SDK set to 29 (Android 10)")
           PY
