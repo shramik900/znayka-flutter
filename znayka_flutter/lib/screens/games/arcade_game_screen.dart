@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/services/voice_manager.dart';
@@ -25,6 +26,9 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
  ])))));
  Widget _playArea(){switch(widget.gameIndex){case 1:return _alchemy();case 2:return _parkour();case 3:return _timeMachine();default:return _robot();}}
  Widget _alchemy(){
+  final viewport = MediaQuery.sizeOf(context);
+  final modelSize = math.min((viewport.width - 48).clamp(120.0, 220.0).toDouble(),
+      (viewport.height * .27).clamp(120.0, 220.0).toDouble());
   final targets=[
    {'name':'Водород','symbol':'H','number':1,'p':1,'n':0,'e':1,'hint':'Самый лёгкий элемент. В ядре один протон.'},
    {'name':'Гелий','symbol':'He','number':2,'p':2,'n':2,'e':2,'hint':'У гелия два протона и обычно два нейтрона.'},
@@ -42,15 +46,15 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
     Expanded(child:_particle('−','Электрон','e',const Color(0xFF348FE5))),
    ]),
    const SizedBox(height:12),
-   SizedBox(height:270,child:Container(width:double.infinity,padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:Colors.white.withOpacity(.8),borderRadius:BorderRadius.circular(24),border:Border.all(color:Colors.white,width:2)),child:Column(children:[
+   SizedBox(height:modelSize+50,child:Container(width:double.infinity,padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:Colors.white.withOpacity(.8),borderRadius:BorderRadius.circular(24),border:Border.all(color:Colors.white,width:2)),child:Column(children:[
     const Text('МОДЕЛЬ АТОМА',style:TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF526783),letterSpacing:1)),
     const SizedBox(height:10),
-    Expanded(child:Center(child:SizedBox(width:220,height:220,child:Stack(alignment:Alignment.center,children:[
-     Container(width:190,height:190,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:const Color(0xFF7CB9EF),width:2),boxShadow:const[BoxShadow(color:Color(0x223B8BD0),blurRadius:12)])),
-     Container(width:125,height:125,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:const Color(0xFF9BCDF2),width:2))),
-     DragTarget<String>(onWillAcceptWithDetails:(d)=>d.data=='p'||d.data=='n',onAcceptWithDetails:(d){setState(()=>d.data=='p'?protons++:neutrons++);},builder:(ctx,candidates,rejected)=>Container(width:100,height:100,decoration:BoxDecoration(shape:BoxShape.circle,gradient:const RadialGradient(colors:[Color(0xFFFFE6B8),Color(0xFFFFC96B)]),border:Border.all(color:Colors.white,width:3),boxShadow:const[BoxShadow(color:Color(0x334D6688),blurRadius:12,offset:Offset(0,4))]),child:Center(child:Text('＋ $protons\n● $neutrons',textAlign:TextAlign.center,style:const TextStyle(fontWeight:FontWeight.w900,fontSize:17,color:Color(0xFF65451F)))))),
-     for(var i=0;i<electrons.clamp(0,8);i++)Transform.rotate(angle:(i*2*3.14159/8),child:Transform.translate(offset:const Offset(0,-95),child:Container(width:17,height:17,decoration:const BoxDecoration(color:Color(0xFF348FE5),shape:BoxShape.circle,boxShadow:[BoxShadow(color:Color(0x55348FE5),blurRadius:7)])))),
-     DragTarget<String>(onWillAcceptWithDetails:(d)=>d.data=='e',onAcceptWithDetails:(d){setState(()=>electrons++);},builder:(ctx,candidates,rejected)=>const SizedBox(width:190,height:190)),
+    Expanded(child:Center(child:SizedBox(width:modelSize,height:modelSize,child:Stack(alignment:Alignment.center,children:[
+     Container(width:modelSize*.86,height:modelSize*.86,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:const Color(0xFF7CB9EF),width:2),boxShadow:const[BoxShadow(color:Color(0x223B8BD0),blurRadius:12)])),
+     Container(width:modelSize*.57,height:modelSize*.57,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:const Color(0xFF9BCDF2),width:2))),
+     DragTarget<String>(onWillAcceptWithDetails:(d)=>d.data=='p'||d.data=='n',onAcceptWithDetails:(d){setState(()=>d.data=='p'?protons++:neutrons++);},builder:(ctx,candidates,rejected)=>Container(width:modelSize*.46,height:modelSize*.46,decoration:BoxDecoration(shape:BoxShape.circle,gradient:const RadialGradient(colors:[Color(0xFFFFE6B8),Color(0xFFFFC96B)]),border:Border.all(color:Colors.white,width:3),boxShadow:const[BoxShadow(color:Color(0x334D6688),blurRadius:12,offset:Offset(0,4))]),child:Center(child:Text('＋ $protons\n● $neutrons',textAlign:TextAlign.center,style:const TextStyle(fontWeight:FontWeight.w900,fontSize:17,color:Color(0xFF65451F)))))),
+     for(var i=0;i<electrons.clamp(0,8);i++)Transform.rotate(angle:(i*2*3.14159/8),child:Transform.translate(offset:Offset(0,-modelSize*.43),child:Container(width:17,height:17,decoration:const BoxDecoration(color:Color(0xFF348FE5),shape:BoxShape.circle,boxShadow:[BoxShadow(color:Color(0x55348FE5),blurRadius:7)])))),
+     DragTarget<String>(onWillAcceptWithDetails:(d)=>d.data=='e',onAcceptWithDetails:(d){setState(()=>electrons++);},builder:(ctx,candidates,rejected)=>SizedBox(width:modelSize*.86,height:modelSize*.86)),
     ])))),
     Row(children:[
      Expanded(child:_dropCounter('Ядро: протоны',protons,Color(0xFFE95B68), (v)=>setState(()=>protons=v))),
