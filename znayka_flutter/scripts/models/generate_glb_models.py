@@ -5,7 +5,7 @@ import math
 import trimesh
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2] / "znayka_flutter" / "assets" / "models"
+ROOT = Path(__file__).resolve().parents[2] / "assets" / "models"
 ROOT.mkdir(parents=True, exist_ok=True)
 
 def paint(mesh, rgba):
