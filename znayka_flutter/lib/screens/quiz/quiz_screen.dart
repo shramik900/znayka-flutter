@@ -296,6 +296,7 @@ class _QuizScreenState extends State<QuizScreen> {
                           subject: widget.subject,
                           grade: widget.schoolClass,
                           topic: widget.topic,
+                          questionId: question.prompt,
                           correct: _answer == question.correctIndex,
                         );
                         if (_answer == question.correctIndex) {

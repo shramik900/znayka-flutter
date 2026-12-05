@@ -59,7 +59,7 @@ class LessonScreen extends StatelessWidget {
                   Text(standardLearningSteps[i].title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF344B68))),
                   Text(standardLearningSteps[i].description, style: const TextStyle(fontSize: 11, height: 1.3, color: Color(0xFF71829A))),
                 ])),
-                if (i < 4) const Icon(Icons.check_circle_outline, size: 17, color: Color(0xFF35A66B)),
+                Text(i < 4 ? 'В уроке' : 'Далее', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: i < 4 ? const Color(0xFF397BD2) : const Color(0xFF8795A7))),
               ]),
             ),
           const Text('Этапы проверки и повторения будут отмечаться по реальным результатам заданий, а не за одно открытие урока.',

@@ -44,23 +44,33 @@ class SaveManager {
       masteredTopics.contains(_topicKey(subject, grade, topic));
 
   int topicAttempts(String subject, int grade, String topic) =>
-      _prefs.getInt('attempts_${_topicKey(subject, grade, topic)}') ?? 0;
+      (_prefs.getStringList('questions_${_topicKey(subject, grade, topic)}') ?? <String>[]).length;
 
-  /// A topic is mastered only after at least five attempts with 80% accuracy.
-  /// Merely opening a lesson never marks it as completed.
+  /// Mastery requires five distinct questions and at least 80% correct.
+  /// Repeating one question cannot complete a topic.
   Future<void> recordTopicAttempt({
     required String subject,
     required int grade,
     required String topic,
+    required String questionId,
     required bool correct,
   }) async {
     final key = _topicKey(subject, grade, topic);
-    final attemptsKey = 'attempts_$key';
-    final correctKey = 'correct_$key';
-    final attempts = (_prefs.getInt(attemptsKey) ?? 0) + 1;
-    final correctCount = (_prefs.getInt(correctKey) ?? 0) + (correct ? 1 : 0);
-    await _prefs.setInt(attemptsKey, attempts);
-    await _prefs.setInt(correctKey, correctCount);
+    final questionKey = Uri.encodeComponent(questionId);
+    final questionsKey = 'questions_$key';
+    final correctKey = 'correct_questions_$key';
+    final questions = _prefs.getStringList(questionsKey) ?? <String>[];
+    final correctQuestions = _prefs.getStringList(correctKey) ?? <String>[];
+    if (!questions.contains(questionKey)) questions.add(questionKey);
+    if (correct) {
+      if (!correctQuestions.contains(questionKey)) correctQuestions.add(questionKey);
+    } else {
+      correctQuestions.remove(questionKey);
+    }
+    final attempts = questions.length;
+    final correctCount = correctQuestions.length;
+    await _prefs.setStringList(questionsKey, questions);
+    await _prefs.setStringList(correctKey, correctQuestions);
 
     final mastered = masteredTopics;
     if (attempts >= 5 && correctCount / attempts >= .8) {
