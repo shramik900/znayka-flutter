@@ -144,7 +144,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       'Химия': ('icon_10.png', [Color(0xFFFFB45D), Color(0xFFE97825)]),
       'Биология': ('icon_11.png', [Color(0xFF50CDBB), Color(0xFF168D83)]),
       'История': ('icon_12.png', [Color(0xFFFFCB63), Color(0xFFE98B27)]),
-      'География': ('icon_13.png', [Color(0xFFB8DB65), Color(0xFF6DAD38)]),
+      'География': ('assets/images/globe.svg', [Color(0xFFB8DB65), Color(0xFF6DAD38)]),
       'Информатика': ('icon_14.png', [Color(0xFF579EF5), Color(0xFF245FCB)]),
       'Татарский язык': ('icon_15.png', [Color(0xFFE45A91), Color(0xFFB92F70)]),
       'Татарская литература': ('icon_16.png', [Color(0xFFA982E2), Color(0xFF7650BE)]),
@@ -626,9 +626,11 @@ class _PixarSubjectCardState extends State<_PixarSubjectCard> {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.all(2),
-                    child: Image.asset(widget.image, fit: BoxFit.contain,
-                      filterQuality: FilterQuality.high,
-                      errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+                    child: widget.image.endsWith('.svg')
+                      ? SvgPicture.asset(widget.image, fit: BoxFit.contain)
+                      : Image.asset(widget.image, fit: BoxFit.contain,
+                          filterQuality: FilterQuality.high,
+                          errorBuilder: (_, __, ___) => const SizedBox.shrink()),
                   ),
                 ),
                 const SizedBox(height: 2),
