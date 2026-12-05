@@ -182,6 +182,18 @@ class _PreschoolActivitySheet extends StatefulWidget {
 }
 
 class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
+  @override
+  void initState() {
+    super.initState();
+    // Children who are not reading yet should hear the instruction as soon
+    // as an activity opens, and again whenever the next question appears.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.pictureMode) {
+        VoiceManager.instance.speak(widget.activity.questions.first.prompt);
+      }
+    });
+  }
+
   String _answerPicture(String answer) {
     const pictures = <String, String>{
       'А':'🦢', 'О':'🐙', 'У':'☂️', 'С':'🐘', 'М':'🐻', 'Т':'🐯',
@@ -265,6 +277,15 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                     _selected = null;
                     _checked = false;
                   });
+                  if (widget.pictureMode) {
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      if (mounted) {
+                        VoiceManager.instance.speak(
+                          widget.activity.questions[_questionIndex].prompt,
+                        );
+                      }
+                    });
+                  }
                 }
               },
               child: Text(!_checked ? 'Проверить' : isLast ? 'Завершить' : 'Дальше'),
