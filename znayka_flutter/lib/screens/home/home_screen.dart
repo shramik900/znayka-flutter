@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/save_manager.dart';
 import '../../data/subjects.dart';
 import '../../models/subject.dart';
@@ -70,18 +71,19 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, screenConstraints) {
-        if (screenConstraints.maxWidth < screenConstraints.maxHeight) {
+    return OrientationBuilder(
+      builder: (context, orientation) {
+        if (orientation == Orientation.portrait) {
           return const ReferenceHomeScreen();
         }
+        return LayoutBuilder(builder: (context, screenConstraints) {
         return Scaffold(
       backgroundColor: const Color(0xFFEAF4FF),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;
           final leftWidth = width * .20;
-          final rightWidth = width * .22;
+          final rightWidth = width * .19;
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -118,6 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
         );
+        });
       },
     );
   }
@@ -137,25 +140,28 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           child: Column(
             children: [
-              const Text('Знайка', maxLines: 1,
-                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: _navy, letterSpacing: -.7)),
+              SizedBox(width: 58, height: 48, child: SvgPicture.asset('assets/images/brand_cap.svg')),
               const SizedBox(height: 2),
-              const Text('ТВОЯ ТЕРРИТОРИЯ ЗНАНИЙ', maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 7, letterSpacing: .7, fontWeight: FontWeight.w900, color: Color(0xFF6882A5))),
+              const FittedBox(fit: BoxFit.scaleDown, child: Text('Знайка', maxLines: 1,
+                style: TextStyle(fontSize: 31, fontWeight: FontWeight.w900, color: Color(0xFF0877F9), letterSpacing: -.8))),
+              const FittedBox(fit: BoxFit.scaleDown, child: Text('Учись. Играй. Развивайся!',
+                style: TextStyle(fontSize: 8, fontWeight: FontWeight.w900, color: Color(0xFF4778AD)))),
               const SizedBox(height: 8),
               Expanded(
                 child: ListView(
                   padding: EdgeInsets.zero,
                   children: [
                     _navItem('Главная', Icons.home_rounded, 0),
+                    _navItem('Школа', Icons.school_rounded, 0),
                     _navItem('Классы', Icons.grid_view_rounded, 0, onTap: _chooseGrade),
                     _navItem('Олимпиады', Icons.emoji_events_rounded, 1),
                     _navItem('Экзамены', Icons.assignment_rounded, 1),
                     _navItem('Игры', Icons.sports_esports_rounded, 2),
-                    _navItem('Работа над ошибками', Icons.track_changes_rounded, 3),
-                    _navItem('Мир открытий', Icons.public_rounded, 5),
-                    _navItem('Дошкольникам', Icons.child_friendly_rounded, 6),
+                    _navItem('Достижения', Icons.workspace_premium_rounded, 0,
+                      onTap: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Раздел достижений готовится')))),
                     _navItem('Настройки', Icons.settings_rounded, 4),
+                    _navItem('Помощь', Icons.help_rounded, 0,
+                      onTap: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Помощь скоро появится')))),
                   ],
                 ),
               ),
@@ -170,7 +176,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Ink(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(colors: [Color(0xFF8D42E8), Color(0xFF572BC5)]),
+                      gradient: const LinearGradient(colors: [Color(0xFF168BFF), Color(0xFF0754E8)]),
                       borderRadius: BorderRadius.circular(14),
                       boxShadow: const [BoxShadow(color: Color(0x443D2DA0), blurRadius: 0, offset: Offset(0, 4))],
                     ),
@@ -228,7 +234,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _mainContent() {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final heroHeight = (constraints.maxHeight * .30).clamp(110.0, 178.0).toDouble();
+        final heroHeight = (constraints.maxHeight * .39).clamp(135.0, 235.0).toDouble();
         final bannerHeight = (constraints.maxHeight * .16).clamp(48.0, 112.0).toDouble();
         return Column(
           children: [
@@ -250,38 +256,32 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _hero() {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(15, 6, 9, 6),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight,
-          colors: [Color(0xDDFBFEFF), Color(0xBDE2F1FF), Color(0xCDECE5FF)]),
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: Colors.white.withOpacity(.95), width: 1.5),
-        boxShadow: const [BoxShadow(color: Color(0x33306AC2), blurRadius: 12, offset: Offset(0, 5))],
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            flex: 6,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('Привет, Знайка!', maxLines: 1, overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: _navy, height: 1.0)),
-                const SizedBox(height: 4),
-                const Text('Сегодня отличный день для новых открытий!', maxLines: 1, overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF547397))),
-                const SizedBox(height: 6),
-                _startButton(),
-              ],
-            ),
-          ),
-          const SizedBox(width: 5),
-          Expanded(flex: 5, child: _assetImage('heroes.png', fit: BoxFit.contain)),
-        ],
-      ),
-    );
+    final screenHeight = MediaQuery.sizeOf(context).height;
+    return Stack(clipBehavior: Clip.none, children: [
+      Positioned.fill(child: Container(
+        padding: const EdgeInsets.fromLTRB(15, 8, 15, 8),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight,
+            colors: [Color(0xDDFBFEFF), Color(0xBDE2F1FF), Color(0xCDECE5FF)]),
+          borderRadius: BorderRadius.circular(22), border: Border.all(color: Colors.white.withOpacity(.95), width: 1.5),
+          boxShadow: const [BoxShadow(color: Color(0x33306AC2), blurRadius: 12, offset: Offset(0, 5))],
+        ),
+        child: Align(alignment: Alignment.centerLeft, child: FractionallySizedBox(widthFactor: .60,
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('Привет, Знайка!', maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: _navy, height: 1.0)),
+            const SizedBox(height: 4),
+            const Text('Сегодня отличный день для новых открытий!', maxLines: 2, overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF547397))),
+            const SizedBox(height: 8), _startButton(),
+          ]),
+        )),
+      )),
+      Positioned(right: -5, bottom: -4, width: MediaQuery.sizeOf(context).width * .34,
+        height: screenHeight * .45,
+        child: Image.asset('assets/images/heroes.png', fit: BoxFit.contain,
+          errorBuilder: (_, __, ___) => const SizedBox.shrink())),
+    ]);
   }
 
   Widget _startButton() {
@@ -524,10 +524,9 @@ class _AnimatedSubjectTileState extends State<_AnimatedSubjectTile> {
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.all(2),
-                      child: Image.asset(
+                      child: SvgPicture.asset(
                         'assets/images/' + widget.data.image,
                         fit: BoxFit.contain,
-                        filterQuality: FilterQuality.high,
                         errorBuilder: (context, error, stackTrace) => const Icon(
                           Icons.auto_awesome_rounded, color: Colors.white, size: 28),
                       ),
