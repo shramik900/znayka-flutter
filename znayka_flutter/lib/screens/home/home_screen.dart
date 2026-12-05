@@ -64,8 +64,8 @@ class _HomeScreenState extends State<HomeScreen> {
       body: LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;
-          final leftWidth = (width * .20).clamp(126.0, 250.0).toDouble();
-          final rightWidth = (width * .22).clamp(150.0, 280.0).toDouble();
+          final leftWidth = width * .20;
+          final rightWidth = width * .22;
           return Stack(
             fit: StackFit.expand,
             children: [
