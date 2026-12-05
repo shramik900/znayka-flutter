@@ -27,16 +27,16 @@ class _HomeScreenState extends State<HomeScreen> {
   int _tab = 0;
 
   static const _tiles = <_SubjectTileData>[
-    _SubjectTileData('Математика', 'icon_07.png', [Color(0xFF4A9BFA), Color(0xFF1768D8)]),
-    _SubjectTileData('Русский язык', 'icon_08.png', [Color(0xFFFF8178), Color(0xFFE74D68)]),
-    _SubjectTileData('Физика', 'icon_09.png', [Color(0xFF9875F5), Color(0xFF6546D8)]),
-    _SubjectTileData('Химия', 'icon_10.png', [Color(0xFF43C9B0), Color(0xFF139B88)]),
-    _SubjectTileData('Биология', 'icon_11.png', [Color(0xFF82C96C), Color(0xFF3C9A55)]),
-    _SubjectTileData('История', 'icon_12.png', [Color(0xFFFFC05B), Color(0xFFE68A25)]),
-    _SubjectTileData('География', 'icon_13.png', [Color(0xFF52C6D0), Color(0xFF168FAF)]),
-    _SubjectTileData('Информатика', 'icon_14.png', [Color(0xFF5F9EF5), Color(0xFF365FD0)]),
-    _SubjectTileData('Татарский язык', 'icon_15.png', [Color(0xFF54C58D), Color(0xFF188C68)]),
-    _SubjectTileData('Татарская литература', 'icon_16.png', [Color(0xFFE99BCE), Color(0xFFB95DAD)]),
+    _SubjectTileData('Математика', 'subject_math.svg', [Color(0xFF4A9BFA), Color(0xFF1768D8)]),
+    _SubjectTileData('Русский язык', 'subject_russian.svg', [Color(0xFF9B75D7), Color(0xFF6943B9)]),
+    _SubjectTileData('Физика', 'subject_physics.svg', [Color(0xFF65C98C), Color(0xFF258A56)]),
+    _SubjectTileData('Химия', 'subject_chemistry.svg', [Color(0xFFFFB45D), Color(0xFFE97825)]),
+    _SubjectTileData('Биология', 'subject_biology.svg', [Color(0xFF50CDBB), Color(0xFF168D83)]),
+    _SubjectTileData('История', 'subject_history.svg', [Color(0xFFFFCB63), Color(0xFFE98B27)]),
+    _SubjectTileData('География', 'subject_geography.svg', [Color(0xFFB8DB65), Color(0xFF6DAD38)]),
+    _SubjectTileData('Информатика', 'subject_computer.svg', [Color(0xFF579EF5), Color(0xFF245FCB)]),
+    _SubjectTileData('Татарский язык', 'subject_tatar.svg', [Color(0xFFE45A91), Color(0xFFB92F70)]),
+    _SubjectTileData('Татарская литература', 'subject_literature.svg', [Color(0xFFA982E2), Color(0xFF7650BE)]),
   ];
 
   static const _extraTiles = <_SubjectTileData>[
@@ -237,18 +237,6 @@ class _HomeScreenState extends State<HomeScreen> {
             Expanded(
               child: Column(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 5),
-                    child: Row(
-                      children: [
-                        const Expanded(child: Text('Школьные предметы', maxLines: 1, overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: _navy))),
-                        Text('$_grade класс',
-                          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: Color(0xFF4E719B))),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 5),
                   Expanded(child: _subjectGrid()),
                 ],
               ),
@@ -327,20 +315,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  List<_SubjectTileData> _tilesForGrade() {
-    final result = _tiles
-        .where((tile) => _subjectFor(tile.title).isAvailableFor(_grade))
-        .toList();
-    var extraIndex = 0;
-    for (final subject in subjects.where((item) => item.isAvailableFor(_grade))) {
-      if (result.length >= 10) break;
-      if (result.any((tile) => tile.title == subject.title)) continue;
-      final art = _extraTiles[extraIndex % _extraTiles.length];
-      result.add(_SubjectTileData(subject.title, art.image, art.colors));
-      extraIndex++;
-    }
-    return result.take(10).toList();
-  }
+  List<_SubjectTileData> _tilesForGrade() => _tiles;
 
   Widget _subjectGrid() {
     final visibleTiles = _tilesForGrade();
