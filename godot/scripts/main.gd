@@ -40,14 +40,19 @@ func _build_shell() -> void:
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 18)
+	margin.add_theme_constant_override("margin_right", 18)
+	margin.add_theme_constant_override("margin_top", 16)
+	margin.add_theme_constant_override("margin_bottom", 12)
+	add_child(margin)
+
 	root_column = VBoxContainer.new()
-	root_column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	root_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root_column.add_theme_constant_override("separation", 12)
-	root_column.add_theme_constant_override("margin_left", 18)
-	root_column.add_theme_constant_override("margin_right", 18)
-	root_column.add_theme_constant_override("margin_top", 16)
-	root_column.add_theme_constant_override("margin_bottom", 12)
-	add_child(root_column)
+	margin.add_child(root_column)
 
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 10)
@@ -126,8 +131,7 @@ func _make_subject_tile(subject: Dictionary) -> Button:
 	button.custom_minimum_size = Vector2(0, 112)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.text = "%s\n%s" % [subject.icon, subject.name]
-	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	button.add_theme_font_size_override("font_size", 17)
+		button.add_theme_font_size_override("font_size", 17)
 	button.add_theme_color_override("font_color", Color("#183B63"))
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#FFFFFF")
