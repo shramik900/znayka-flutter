@@ -208,7 +208,6 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
           Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: 25),
           SizedBox(width: 9),
           Text('Начать', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w900)),
-          Text(' обучение →', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w900)),
         ]),
       ),
     ),
