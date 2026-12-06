@@ -719,6 +719,10 @@ void main() {
       matching: find.byType(Scrollable),
     );
     await tester.scrollUntilVisible(letters, 240, scrollable: preschoolScroll);
+    // scrollUntilVisible can leave a tall list tile at the viewport edge.
+    // Ensure the tile is fully inside the viewport before tapping it.
+    await tester.ensureVisible(letters);
+    await tester.pumpAndSettle();
     await tester.tap(letters);
     await tester.pumpAndSettle();
     expect(find.text('🦢'), findsOneWidget);
