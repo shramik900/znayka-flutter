@@ -62,6 +62,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
           ),
         ),
         child: ListView(
+          key: const ValueKey('preschool-main-scroll'),
           padding: const EdgeInsets.all(16),
           children: [
             Container(
