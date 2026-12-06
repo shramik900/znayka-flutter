@@ -714,7 +714,11 @@ void main() {
     await tester.tap(find.text('Я пока не читаю'));
     await tester.pumpAndSettle();
     final letters = find.byKey(const ValueKey('preschool-Буквы и звуки'));
-    await tester.scrollUntilVisible(letters, 240, scrollable: find.byType(Scrollable).last);
+    final preschoolScroll = find.descendant(
+      of: find.byKey(const ValueKey('preschool-main-scroll')),
+      matching: find.byType(Scrollable),
+    );
+    await tester.scrollUntilVisible(letters, 240, scrollable: preschoolScroll);
     await tester.tap(letters);
     await tester.pumpAndSettle();
     expect(find.text('🦢'), findsOneWidget);
