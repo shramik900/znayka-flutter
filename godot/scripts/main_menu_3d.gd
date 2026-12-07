@@ -287,7 +287,7 @@ func _interactive_card(node_name: String, position_3d: Vector3, size: Vector2, c
 
 	_add_rounded_box(area, Vector3(size.x, size.y, 0.34), minf(size.y * 0.18, 0.38), _mat(color.darkened(0.30), 0.08, 0.32), Vector3(0.0, -0.10, -0.18))
 	_add_rounded_box(area, Vector3(size.x, size.y, 0.32), minf(size.y * 0.18, 0.38), _mat(color, 0.08, 0.20), Vector3.ZERO)
-	_add_rounded_box(area, Vector3(size.x * 0.84, maxf(0.035, size.y * 0.035), 0.025), 0.025, _mat(Color("#FFFFFF", 0.35), 0.0, 0.16), Vector3(0.0, size.y * 0.43, 0.19))
+	_add_rounded_box(area, Vector3(size.x * 0.84, maxf(0.035, size.y * 0.035), 0.025), 0.025, _mat(Color("#FFFFFF", 0.35), 0.0, 0.16), Vector3(0.0, size.y * 0.34, 0.19))
 	area.set_meta("action", action)
 	area.input_ray_pickable = true
 	add_child(area)
@@ -393,13 +393,13 @@ func _progress_panel(position_3d: Vector3, size: Vector2) -> void:
 
 func _profile_panel(position_3d: Vector3, size: Vector2) -> void:
 	var panel := _panel("UI3D_Profile", position_3d, Vector3(size.x, size.y, 0.4), Color("#F5FAFF"))
-	_text("ТВОЙ ПРОФИЛЬ", position_3d + Vector3(0.0, size.y * 0.39, 0.45), 0.30, Color("#174A82"), 25)
-	_text("Ученик Знайки", position_3d + Vector3(0.0, size.y * 0.29, 0.45), 0.27, Color("#315F8E"), 21)
-	_text(_class_label(), position_3d + Vector3(0.0, size.y * 0.19, 0.45), 0.34, Color("#164A83"), 27)
-	_text("Уведомления  ·  0", position_3d + Vector3(0.0, size.y * 0.08, 0.45), 0.22, Color("#315F8E"), 18)
-	_text("%d XP   ·   ★ %d" % [xp, stars], position_3d + Vector3(0.0, -size.y * 0.04, 0.45), 0.28, Color("#D58A25"), 23)
+	_text("ТВОЙ ПРОФИЛЬ", position_3d + Vector3(0.0, size.y * 0.40, 0.45), 0.30, Color("#174A82"), 25)
+	_text("Ученик Знайки", position_3d + Vector3(0.0, size.y * 0.22, 0.45), 0.27, Color("#315F8E"), 21)
+	_text(_class_label(), position_3d + Vector3(0.0, size.y * 0.20, 0.45), 0.34, Color("#164A83"), 27)
+	_text("Уведомления  ·  0", position_3d + Vector3(0.0, size.y * 0.10, 0.45), 0.22, Color("#315F8E"), 18)
+	_text("%d XP   ·   ★ %d" % [xp, stars], position_3d + Vector3(0.0, -0.0, 0.45), 0.28, Color("#D58A25"), 23)
 	var percent: int = roundi(100.0 * float(completed_lessons) / float(maxi(1, total_lessons)))
-	_text("Уровень %d  ·  %d%%" % [1 + int(xp / 500), percent], position_3d + Vector3(0.0, -size.y * 0.15, 0.45), 0.25, Color("#315F8E"), 20)
+	_text("Уровень %d  ·  %d%%" % [1 + int(xp / 500), percent], position_3d + Vector3(0.0, -size.y * 0.10, 0.45), 0.25, Color("#315F8E"), 20)
 	var ring := TorusMesh.new()
 	ring.inner_radius = 0.34
 	ring.outer_radius = 0.43
@@ -410,8 +410,8 @@ func _profile_panel(position_3d: Vector3, size: Vector2) -> void:
 	ring_node.material_override = _mat(Color("#43B98A"), 0.08, 0.24)
 	add_child(ring_node)
 	_text("ТВОИ НАГРАДЫ", position_3d + Vector3(0.0, -size.y * 0.43, 0.45), 0.22, Color("#174A82"), 18)
-	_text("★     ★     ★", position_3d + Vector3(0.0, -size.y * 0.50, 0.45), 0.32, Color("#E6A93E"), 27)
-	_text("Ты можешь больше!", position_3d + Vector3(0.0, -size.y * 0.59, 0.45), 0.25, Color("#315F8E"), 19)
+	_text("★     ★     ★", position_3d + Vector3(0.0, -size.y * 0.41, 0.45), 0.32, Color("#E6A93E"), 27)
+	_text("Ты можешь больше!", position_3d + Vector3(0.0, -size.y * 0.46, 0.45), 0.25, Color("#315F8E"), 19)
 
 func _activate(action: String, area: Area3D = null) -> void:
 	if area != null and is_instance_valid(area):
