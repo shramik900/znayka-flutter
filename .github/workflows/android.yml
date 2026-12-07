@@ -83,7 +83,7 @@ jobs:
     name: CI result summary
     runs-on: ubuntu-latest
     if: always()
-    needs: [analyze, tests, build]
+    needs: [analyze, tests, build, curriculum]
     timeout-minutes: 5
     steps:
       - name: Write CI report
@@ -91,6 +91,7 @@ jobs:
           ANALYZE_RESULT: ${{ needs.analyze.result }}
           TEST_RESULT: ${{ needs.tests.result }}
           BUILD_RESULT: ${{ needs.build.result }}
+          CURRICULUM_RESULT: ${{ needs.curriculum.result }}
         run: |
           {
             echo "## Знайка — результат автоматической проверки"
@@ -100,15 +101,30 @@ jobs:
             echo "| Анализ Flutter | ${ANALYZE_RESULT} |"
             echo "| Тесты | ${TEST_RESULT} |"
             echo "| Сборка APK | ${BUILD_RESULT} |"
+            echo "| Python-проверки генератора | ${CURRICULUM_RESULT} |"
             echo ""
-            if [ "${ANALYZE_RESULT}" = "success" ] && [ "${TEST_RESULT}" = "success" ] && [ "${BUILD_RESULT}" = "success" ]; then
+            if [ "${ANALYZE_RESULT}" = "success" ] && [ "${TEST_RESULT}" = "success" ] && [ "${BUILD_RESULT}" = "success" ] && [ "${CURRICULUM_RESULT}" = "success" ]; then
               echo "Все проверки и сборка прошли успешно."
             else
               echo "Есть этапы с ошибками или отменой. Повтори только неудачные jobs после исправления причины."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Fail workflow when any required job fails
-        if: ${{ needs.analyze.result != 'success' || needs.tests.result != 'success' || needs.build.result != 'success' }}
+        if: ${{ needs.analyze.result != 'success' || needs.tests.result != 'success' || needs.build.result != 'success' || needs.curriculum.result != 'success' }}
         run: |
-          echo "CI failed: analyze=${ANALYZE_RESULT}, tests=${TEST_RESULT}, build=${BUILD_RESULT}"
+          echo "CI failed: analyze=${ANALYZE_RESULT}, tests=${TEST_RESULT}, build=${BUILD_RESULT}, curriculum=${CURRICULUM_RESULT}"
           exit 1
+
+  curriculum:
+    name: Python curriculum generator tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile generator scripts
+        run: python -m py_compile scripts/gemini/prepare_learning_request.py scripts/gemini/build_learning_content.py
+      - name: Run generator unit tests
+        run: python -m unittest discover -s scripts/gemini/tests -v
