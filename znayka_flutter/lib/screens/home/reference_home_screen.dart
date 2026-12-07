@@ -107,7 +107,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       if (!wide) ...[_portraitStatusStrip(), const SizedBox(height: 12)],
       _hero(compact),
       const SizedBox(height: 12),
-      Row(mainAxisAlignment: MainAxisAlignment.end, children: [_gradePicker()]),
+      Align(alignment: Alignment.centerRight, child: _gradePicker()),
       const SizedBox(height: 10),
       GridView.builder(
         shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
