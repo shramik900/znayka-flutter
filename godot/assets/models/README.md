@@ -1,20 +1,16 @@
-# Free animated 3D mascots
+# Animated 3D mascots
 
-The Android build downloads these verified assets into this Godot folder before importing the project:
+The Android build downloads two rigged character GLBs from Gobkit's public library before Godot imports the project.
 
 | File | Role | License | Source |
 |---|---|---|---|
-| `Corgi.glb` | Main friendly mascot | CC0 1.0 | https://github.com/Ariescar/gobkit-free-assets/blob/main/animal/Corgi.glb |
-| `Duck.glb` | Secondary mascot | CC0 1.0 | https://github.com/Ariescar/gobkit-free-assets/blob/main/animal/Duck.glb |
+| `Schoolboy.glb` | Main student mascot | CC0 1.0 | https://gobkit.com/freebies/human019/Schoolboy.glb |
+| `TinToyRobot.glb` | Robot companion | CC0 1.0 | https://gobkit.com/freebies/human018/TinToyRobot.glb |
 
-Upstream license: https://github.com/Ariescar/gobkit-free-assets/blob/main/LICENSE
+Both assets are rigged GLB 2.0 characters. Each includes separately named `Idle`, `Walk`, `Run`, `Death`, `Hit`, `Attack` and `Special` animation clips at 30 FPS. The menu plays the named `Idle` and `Special` clips; it does not slice legacy frame ranges from a single timeline.
 
-Both are standalone GLB 2.0 models with embedded skins and animations. Gobkit packs actions onto a single 24 FPS timeline:
-- Idle: frames 0–29 (loop)
-- Attack: frames 30–59 (loop)
-- Dead: frames 60–89 (one-shot)
-- Walk: frames 90–119 (loop; animal pack)
+Gobkit's public manifest: https://gobkit.com/api/free
+Gobkit source and licence information: https://github.com/Ariescar/gobkit-free-assets
+Licence: CC0 1.0 Universal — public domain dedication, commercial and personal use permitted, no attribution required.
 
-The menu scrubs idle and walk only; it never loops the death animation. The build script validates the GLB header, version, byte length, skin and animation metadata before Godot imports the models.
-
-CC0 permits commercial use, modification and redistribution without attribution. Sources and license are recorded here for provenance.
+The download script validates GLB magic, version, declared byte length, skin data and required named clips before the Godot import step. The binary files are downloaded during CI and are not committed to Git.
