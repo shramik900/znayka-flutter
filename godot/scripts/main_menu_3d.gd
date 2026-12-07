@@ -85,7 +85,7 @@ func _layout_scene() -> void:
 	camera.position = Vector3(0, 0, 28)
 	for child in get_children():
 		if child.name.begins_with("UI3D_"):
-			child.queue_free()
+			child.free()
 	clickable.clear()
 	mascot_animations.clear()
 	if is_landscape:
