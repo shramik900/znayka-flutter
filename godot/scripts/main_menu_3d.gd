@@ -377,13 +377,13 @@ func _fit_font(value: String, preferred: int) -> int:
 	return preferred
 
 func _progress_panel(position_3d: Vector3, size: Vector2) -> void:
-	_panel("UI3D_Progress", position_3d, Vector3(size.x, size.y, 0.34), Color("#F7FBFF"))
+	var panel := _panel("UI3D_Progress", position_3d, Vector3(size.x, size.y, 0.34), Color("#F7FBFF"))
 	var percent: int = roundi(100.0 * float(completed_lessons) / float(maxi(1, total_lessons)))
-	_text("Мой прогресс     %d%%     ★ %d     %d XP" % [percent, stars, xp], position_3d + Vector3(0.0, size.y * 0.17, 0.35), 0.27, Color("#164A83"), 25)
+	_text_child(panel, "Мой прогресс     %d%%     ★ %d     %d XP" % [percent, stars, xp], Vector3(0.0, size.y * 0.17, 0.22), 0.27, Color("#164A83"), 25)
 	var bar_width: float = size.x * 0.78
-	_add_rounded_box(self, Vector3(bar_width, size.y * 0.13, 0.16), size.y * 0.06, _mat(Color("#D7E8F7"), 0.0, 0.4), Vector3(position_3d.x, position_3d.y - size.y * 0.20, position_3d.z + 0.45))
+	_add_rounded_box(panel, Vector3(bar_width, size.y * 0.13, 0.16), size.y * 0.06, _mat(Color("#D7E8F7"), 0.0, 0.4), Vector3(0.0, -size.y * 0.20, 0.24))
 	var fill_width: float = maxf(0.15, bar_width * float(completed_lessons) / float(maxi(1, total_lessons)))
-	_add_rounded_box(self, Vector3(fill_width, size.y * 0.13, 0.19), size.y * 0.06, _mat(Color("#35BE8B"), 0.05, 0.22), Vector3(position_3d.x - (bar_width - fill_width) * 0.5, position_3d.y - size.y * 0.20, position_3d.z + 0.55))
+	_add_rounded_box(panel, Vector3(fill_width, size.y * 0.13, 0.19), size.y * 0.06, _mat(Color("#35BE8B"), 0.05, 0.22), Vector3(-(bar_width - fill_width) * 0.5, -size.y * 0.20, 0.34))
 
 func _profile_panel(position_3d: Vector3, size: Vector2) -> void:
 	_panel("UI3D_Profile", position_3d, Vector3(size.x, size.y, 0.4), Color("#F5FAFF"))
@@ -435,6 +435,12 @@ func _handle_menu_item(item: String) -> void:
 		_open_section("Школьные предметы")
 	elif item == "Профили и возраст" or item == "Выбрать возраст":
 		_open_section("Профили и возраст")
+	elif item == "Дошкольники":
+		_activate("age:preschool")
+	elif item == "1–4 классы":
+		_activate("age:primary")
+	elif item == "5–11 классы":
+		_activate("age:senior")
 	elif item == "Мой прогресс":
 		_open_section("Мой прогресс")
 	elif item == "Настройки":
@@ -461,14 +467,14 @@ func _show_drawer() -> void:
 	var panel_w: float = w * (0.86 if not is_landscape else 0.54)
 	var panel_h: float = h * 0.88
 	var center_x: float = -w * 0.06 if not is_landscape else -w * 0.10
-	_panel("UI3D_Overlay_Drawer", Vector3(center_x, 0.0, 3.0), Vector3(panel_w, panel_h, 0.62), Color("#EAF6FF"))
-	_text("РАЗДЕЛЫ ЗНАЙКИ", Vector3(center_x, panel_h * 0.39, 3.42), 0.43, Color("#124A91"), 34)
+	var drawer_panel := _panel("UI3D_Overlay_Drawer", Vector3(center_x, 0.0, 3.0), Vector3(panel_w, panel_h, 0.62), Color("#EAF6FF"))
+	_text_child(drawer_panel, "РАЗДЕЛЫ ЗНАЙКИ", Vector3(0.0, panel_h * 0.39, 0.42), 0.43, Color("#124A91"), 34)
 	var button_h: float = h * (0.055 if not is_landscape else 0.075)
 	var step: float = button_h * 1.28
 	for index in range(NAV_ITEMS.size()):
 		var y: float = panel_h * 0.27 - float(index) * step
-		_button3d("drawer_%d" % index, NAV_ITEMS[index], Vector3(center_x, y, 3.5), Vector2(panel_w * 0.82, button_h), Color("#FFFFFF"), Color("#214B78"), "nav:" + NAV_ITEMS[index], 26)
-	_button3d("drawer_close", "Закрыть", Vector3(center_x, -panel_h * 0.40, 3.5), Vector2(panel_w * 0.48, button_h), Color("#CFE5FA"), Color("#214B78"), "close", 25)
+		_button3d("Overlay_Drawer_Item_%d" % index, NAV_ITEMS[index], Vector3(center_x, y, 3.5), Vector2(panel_w * 0.82, button_h), Color("#FFFFFF"), Color("#214B78"), "nav:" + NAV_ITEMS[index], 26)
+	_button3d("Overlay_Drawer_Close", "Закрыть", Vector3(center_x, -panel_h * 0.40, 3.5), Vector2(panel_w * 0.48, button_h), Color("#CFE5FA"), Color("#214B78"), "close", 25)
 
 func _open_section(title: String) -> void:
 	_clear_overlay()
@@ -477,14 +483,14 @@ func _open_section(title: String) -> void:
 	var w: float = h * last_size.x / maxf(last_size.y, 1.0)
 	var panel_w: float = w * 0.90
 	var panel_h: float = h * 0.88
-	_panel("UI3D_Overlay_Section", Vector3(0.0, 0.0, 3.0), Vector3(panel_w, panel_h, 0.62), Color("#F0F8FF"))
-	_text(title.to_upper(), Vector3(0.0, panel_h * 0.39, 3.42), 0.46, Color("#124A91"), 36)
+	var section_panel := _panel("UI3D_Overlay_Section", Vector3(0.0, 0.0, 3.0), Vector3(panel_w, panel_h, 0.62), Color("#F0F8FF"))
+	_text_child(section_panel, title.to_upper(), Vector3(0.0, panel_h * 0.39, 0.42), 0.46, Color("#124A91"), 36)
 
 	var items: Array[String] = _section_items(title)
 	if items.is_empty():
 		items = ["Раздел готовится к подключению", "Прогресс сохраняется на устройстве"]
 	if title == "Мой прогресс":
-		_show_progress_details(panel_w, panel_h)
+		_show_progress_details(section_panel, panel_w, panel_h)
 	else:
 		var button_h: float = h * (0.066 if not is_landscape else 0.078)
 		var step: float = button_h * 1.22
@@ -495,8 +501,8 @@ func _open_section(title: String) -> void:
 			var row: int = index / 2
 			var x: float = (-0.235 if column == 0 else 0.235) * panel_w
 			var y: float = start_y - float(row) * step
-			_button3d("section_item_%d" % index, items[index], Vector3(x, y, 3.5), Vector2(item_w, button_h), Color("#FFFFFF"), Color("#214B78"), "item:" + items[index], 24)
-	_button3d("section_back", "← На главную", Vector3(0.0, -panel_h * 0.40, 3.5), Vector2(panel_w * 0.40, h * (0.06 if not is_landscape else 0.08)), Color("#D3E9FB"), Color("#214B78"), "back", 25)
+			_button3d("Overlay_Section_Item_%d" % index, items[index], Vector3(x, y, 3.5), Vector2(item_w, button_h), Color("#FFFFFF"), Color("#214B78"), "item:" + items[index], 24)
+	_button3d("Overlay_Section_Back", "← На главную", Vector3(0.0, -panel_h * 0.40, 3.5), Vector2(panel_w * 0.40, h * (0.06 if not is_landscape else 0.08)), Color("#D3E9FB"), Color("#214B78"), "back", 25)
 
 func _section_items(title: String) -> Array[String]:
 	var result: Array[String] = []
@@ -536,15 +542,15 @@ func _section_items(title: String) -> Array[String]:
 				result = ["Открыть раздел", "Вернуться на главную"]
 	return result
 
-func _show_progress_details(panel_w: float, panel_h: float) -> void:
+func _show_progress_details(panel: Node3D, panel_w: float, panel_h: float) -> void:
 	var percent: int = roundi(100.0 * float(completed_lessons) / float(maxi(1, total_lessons)))
-	_text("Уроки: %d из %d" % [completed_lessons, total_lessons], Vector3(0.0, panel_h * 0.15, 3.48), 0.32, Color("#214B78"), 28)
-	_text("Опыт: %d XP     Награды: %d ★" % [xp, stars], Vector3(0.0, panel_h * 0.05, 3.48), 0.30, Color("#D18B2A"), 26)
+	_text_child(panel, "Уроки: %d из %d" % [completed_lessons, total_lessons], Vector3(0.0, panel_h * 0.15, 0.42), 0.32, Color("#214B78"), 28)
+	_text_child(panel, "Опыт: %d XP     Награды: %d ★" % [xp, stars], Vector3(0.0, panel_h * 0.05, 0.42), 0.30, Color("#D18B2A"), 26)
 	var bar_width: float = panel_w * 0.64
-	_add_rounded_box(self, Vector3(bar_width, panel_h * 0.045, 0.18), panel_h * 0.02, _mat(Color("#D6E7F5"), 0.0, 0.4), Vector3(0.0, -panel_h * 0.06, 3.55))
+	_add_rounded_box(panel, Vector3(bar_width, panel_h * 0.045, 0.18), panel_h * 0.02, _mat(Color("#D6E7F5"), 0.0, 0.4), Vector3(0.0, -panel_h * 0.06, 0.24))
 	var fill_width: float = maxf(0.12, bar_width * float(completed_lessons) / float(maxi(1, total_lessons)))
-	_add_rounded_box(self, Vector3(fill_width, panel_h * 0.045, 0.21), panel_h * 0.02, _mat(Color("#35BE8B"), 0.05, 0.22), Vector3(-(bar_width - fill_width) * 0.5, -panel_h * 0.06, 3.65))
-	_text("%d%% учебного пути пройдено" % percent, Vector3(0.0, -panel_h * 0.15, 3.48), 0.27, Color("#214B78"), 24)
+	_add_rounded_box(panel, Vector3(fill_width, panel_h * 0.045, 0.21), panel_h * 0.02, _mat(Color("#35BE8B"), 0.05, 0.22), Vector3(-(bar_width - fill_width) * 0.5, -panel_h * 0.06, 0.34))
+	_text_child(panel, "%d%% учебного пути пройдено" % percent, Vector3(0.0, -panel_h * 0.15, 0.42), 0.27, Color("#214B78"), 24)
 
 func _clear_overlay() -> void:
 	for child in get_children():
