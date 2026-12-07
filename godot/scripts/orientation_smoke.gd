@@ -7,6 +7,12 @@ func _fail(message: String) -> void:
 	push_error(message)
 	quit(1)
 
+func _count_render_meshes(node: Node) -> int:
+	var count: int = 1 if node is MeshInstance3D else 0
+	for child in node.get_children():
+		count += _count_render_meshes(child)
+	return count
+
 func _check_mascots(menu: Node) -> bool:
 	for mascot_name in ["Schoolboy", "TinToyRobot"]:
 		var mascot := menu.get_node_or_null("UI3D_Mascot_" + mascot_name) as Node3D
@@ -23,8 +29,20 @@ func _check_mascots(menu: Node) -> bool:
 			if not menu.is_landscape or kitten.name != "UI3D_Mascot_Kitten":
 				_fail("Procedural kitten mascot is in the wrong layout")
 				return false
-			if kitten.get_node_or_null("Mascot_Tap_Area") == null:
+			if _count_render_meshes(kitten) == 0:
+				_fail("Kitten GLB was instantiated but contains no visible 3D mesh")
+				return false
+			var tap_area := kitten.get_node_or_null("Mascot_Tap_Area") as Area3D
+			if tap_area == null:
 				_fail("Kitten mascot has no interactive tap area")
+				return false
+			var tap_collision := tap_area.get_node_or_null("CollisionShape3D") as CollisionShape3D
+			if tap_collision == null:
+				_fail("Kitten tap area has no collision shape")
+				return false
+			var tap_sphere := tap_collision.shape as SphereShape3D
+			if tap_sphere == null or tap_sphere.radius <= 0.0:
+				_fail("Kitten tap area has no valid sphere hit target")
 				return false
 			continue
 		var player := entry["player"] as AnimationPlayer
