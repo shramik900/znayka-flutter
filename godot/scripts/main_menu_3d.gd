@@ -29,6 +29,33 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_update_mascot_animations(delta)
 
+func _unhandled_input(event: InputEvent) -> void:
+	var screen_position := Vector2.ZERO
+	var pressed := false
+	if event is InputEventScreenTouch:
+		screen_position = event.position
+		pressed = event.pressed
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		screen_position = event.position
+		pressed = event.pressed
+	if not pressed or camera == null:
+		return
+	var ray_origin := camera.project_ray_origin(screen_position)
+	var ray_end := ray_origin + camera.project_ray_normal(screen_position) * 100.0
+	var query := PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return
+	var target := hit.get("collider") as Area3D
+	if target == null:
+		return
+	if target.has_meta("mascot"):
+		_play_mascot_action(target.get_meta("mascot") as Node3D)
+	elif target.has_meta("action"):
+		_activate(str(target.get_meta("action")), target)
+
 func _on_viewport_changed() -> void:
 	if get_viewport().get_visible_rect().size != last_size:
 		_layout_scene()
@@ -231,8 +258,8 @@ func _text(value: String, pos: Vector3, size: float, color: Color) -> Label3D:
 	label.name = "UI3D_Label"
 	label.text = value
 	label.position = pos
-	label.font_size = int(64.0 * size)
-	label.pixel_size = 0.006
+	label.font_size = maxi(30, int(64.0 * size))
+	label.pixel_size = 0.014
 	label.modulate = color
 	label.outline_size = 8
 	label.outline_modulate = Color("#FFFFFF")
@@ -263,14 +290,17 @@ func _button3d(n: String, title: String, pos: Vector3, size: Vector2, bg: Color,
 	area.add_child(edge)
 	var label := Label3D.new()
 	label.text = title
-	label.font_size = maxi(18, int(52 * font_scale))
-	label.pixel_size = 0.006
+	label.font_size = maxi(32, int(68 * font_scale))
+	label.pixel_size = 0.014
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.position.z = 0.15
 	label.modulate = fg
 	label.outline_size = 5
 	label.outline_modulate = bg.darkened(0.35)
 	area.add_child(label)
-	area.input_event.connect(_on_button_input.bind(action, area))
+	area.set_meta("action", action)
+	area.input_ray_pickable = true
 	add_child(area)
 	clickable.append(area)
 	_animate_ui_entry(area, float(clickable.size() - 1) * 0.025)
@@ -283,16 +313,54 @@ func _on_button_input(_camera: Node, event: InputEvent, _position: Vector3, _nor
 
 func _activate(action: String, area: Area3D) -> void:
 	_press_feedback(area)
-	if action.begins_with("subject:"):
-		print("Открыть предмет: ", action.trim_prefix("subject:"))
-	elif action == "start":
-		print("Начать обучение")
-	elif action == "drawer":
-		print("Открыть меню")
+	if action == "drawer":
+		_show_drawer()
+	elif action == "close_drawer":
+		_clear_named_nodes("UI3D_Drawer")
+	elif action == "back":
+		_clear_named_nodes("UI3D_Section")
+	elif action.begins_with("subject:"):
+		_open_section(action.trim_prefix("subject:"))
 	elif action.begins_with("nav:"):
-		print("Навигация: ", NAV[int(action.get_slice(":", 1))])
+		var index := int(action.get_slice(":", 1))
+		if index >= 0 and index < NAV.size():
+			_open_section(NAV[index])
+	elif action == "start":
+		_open_section("Начать обучение")
+	elif action.begins_with("bottom:"):
+		var index := int(action.get_slice(":", 1))
+		var titles := ["Олимпиады и соревнования", "Игровые задания", "Развивающие игры"]
+		if index >= 0 and index < titles.size():
+			_open_section(titles[index])
 	else:
-		print("Открыть раздел: ", action)
+		_open_section(action)
+
+func _clear_named_nodes(prefix: String) -> void:
+	for child in get_children():
+		if child.name.begins_with(prefix):
+			child.free()
+
+func _show_drawer() -> void:
+	_clear_named_nodes("UI3D_Drawer")
+	_clear_named_nodes("UI3D_Section")
+	var h := 25.0
+	var w := h * last_size.x / maxf(last_size.y, 1.0)
+	_panel("UI3D_Drawer_Background", Vector3(-w * 0.22, 0.0, 2.4), Vector3(w * 0.52, h * 0.88, 0.55), Color("#EAF7FF"))
+	_text("Разделы Знайки", Vector3(-w * 0.22, h * 0.36, 2.9), 0.46, Color("#0755B9")).name = "UI3D_Drawer_Title"
+	for i in range(NAV.size()):
+		var y := h * 0.27 - i * h * 0.071
+		_button3d("Drawer_Item_" + str(i), NAV[i], Vector3(-w * 0.22, y, 3.1), Vector2(w * 0.43, h * 0.058), Color("#FFFFFF"), Color("#123B79"), "nav:" + str(i), 0.48)
+	_button3d("Drawer_Close", "Закрыть", Vector3(-w * 0.22, -h * 0.34, 3.1), Vector2(w * 0.34, h * 0.06), Color("#D7E9FF"), Color("#123B79"), "close_drawer", 0.42)
+
+func _open_section(title: String) -> void:
+	_clear_named_nodes("UI3D_Drawer")
+	_clear_named_nodes("UI3D_Section")
+	var h := camera.size
+	var w := h * last_size.x / maxf(last_size.y, 1.0)
+	_panel("UI3D_Section_Background", Vector3(0.0, 0.0, 2.6), Vector3(w * 0.88, h * 0.72, 0.6), Color("#EAF7FF"))
+	_text(title, Vector3(0.0, h * 0.20, 3.05), 0.58, Color("#0755B9")).name = "UI3D_Section_Title"
+	_text("Раздел выбран. Учебные материалы и задания подключаются следующим этапом.", Vector3(0.0, h * 0.04, 3.05), 0.25, Color("#17447A")).name = "UI3D_Section_Description"
+	_button3d("Section_Back", "Вернуться на главную", Vector3(0.0, -h * 0.19, 3.1), Vector2(w * 0.52, h * 0.085), Color("#168CF5"), Color.WHITE, "back", 0.48)
 
 func _subject_tile(subject: Dictionary, pos: Vector3, size: Vector2) -> void:
 	var area := Area3D.new()
@@ -337,21 +405,26 @@ func _subject_tile(subject: Dictionary, pos: Vector3, size: Vector2) -> void:
 	area.add_child(stand)
 	var icon := Label3D.new()
 	icon.text = ["М","Я","Ф","Х","Г","И","К","Т","Л","Б"][int(subject.kind)]
-	icon.font_size = 70 if is_landscape else 52
+	icon.font_size = 84 if is_landscape else 68
+	icon.pixel_size = 0.014
+	icon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	icon.position.y = size.y * 0.10
 	icon.position.z = 0.22
 	icon.modulate = Color.WHITE
 	area.add_child(icon)
 	var label := Label3D.new()
 	label.text = str(subject.name)
-	label.font_size = 25 if is_landscape else 19
+	label.font_size = 40 if is_landscape else 34
+	label.pixel_size = 0.014
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.position.y = -size.y * 0.30
 	label.position.z = 0.23
 	label.modulate = Color.WHITE
 	label.outline_size = 7
 	label.outline_modulate = subject.color.darkened(0.5)
 	area.add_child(label)
-	area.input_event.connect(_on_subject_input.bind(str(subject.name), area))
+	area.set_meta("action", "subject:" + str(subject.name))
+	area.input_ray_pickable = true
 	add_child(area)
 	clickable.append(area)
 	_animate_ui_entry(area, float(clickable.size() - 1) * 0.02)
@@ -396,7 +469,7 @@ func _spawn_mascot(path: String, pos: Vector3, model_scale: float, mascot_name: 
 	hit_shape.position.y = 0.92
 	hit_area.add_child(hit_shape)
 	hit_area.input_ray_pickable = true
-	hit_area.input_event.connect(_on_mascot_input.bind(instance))
+	hit_area.set_meta("mascot", instance)
 	instance.add_child(hit_area)
 
 	var entrance := create_tween()
