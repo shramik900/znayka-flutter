@@ -200,7 +200,9 @@ func _build_portrait() -> void:
 	for index in range(AGE_GROUPS.size()):
 		var age: Dictionary = AGE_GROUPS[index]
 		var x: float = (float(index) - 1.0) * w * 0.315
-		_button3d("age_%d" % index, str(age.title), Vector3(x, h * 0.157, 1.0), Vector2(w * 0.292, h * 0.047), age.color, Color("#173D68"), str(age.action), 23)
+		var age_key: String = str(age.action).trim_prefix("age:")
+		var age_color: Color = age.color.lightened(0.16) if selected_age == age_key else age.color
+		_button3d("age_%d" % index, str(age.title), Vector3(x, h * 0.157, 1.0), Vector2(w * 0.292, h * 0.047), age_color, Color("#173D68"), str(age.action), 23)
 
 	var card_size := Vector2(w * 0.435, h * 0.112)
 	var positions: Array[Vector3] = [
@@ -235,7 +237,9 @@ func _build_landscape() -> void:
 	for index in range(AGE_GROUPS.size()):
 		var age: Dictionary = AGE_GROUPS[index]
 		var x: float = -w * 0.12 + float(index) * w * 0.15
-		_button3d("age_%d" % index, str(age.title), Vector3(x, h * 0.205, 1.0), Vector2(w * 0.135, h * 0.085), age.color, Color("#173D68"), str(age.action), 21)
+		var age_key: String = str(age.action).trim_prefix("age:")
+		var age_color: Color = age.color.lightened(0.16) if selected_age == age_key else age.color
+		_button3d("age_%d" % index, str(age.title), Vector3(x, h * 0.205, 1.0), Vector2(w * 0.135, h * 0.085), age_color, Color("#173D68"), str(age.action), 21)
 
 	var card_size := Vector2(w * 0.17, h * 0.18)
 	var positions: Array[Vector3] = [
@@ -305,6 +309,9 @@ func _panel(node_name: String, position_3d: Vector3, size: Vector3, color: Color
 	_add_rounded_box(panel, Vector3(size.x * 1.01, size.y * 1.01, size.z * 0.72), minf(size.y * 0.10, 0.48), _mat(Color("#557DAA"), 0.0, 0.9), Vector3(0.0, -0.10, -0.16))
 	_add_rounded_box(panel, size, minf(size.y * 0.10, 0.48), _mat(color, 0.04, 0.24), Vector3.ZERO)
 	add_child(panel)
+	panel.scale = Vector3.ONE * 0.94
+	var panel_tween := create_tween()
+	panel_tween.tween_property(panel, "scale", Vector3.ONE, 0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	return panel
 
 func _add_rounded_box(parent: Node3D, size: Vector3, radius: float, material: Material, offset: Vector3) -> void:
