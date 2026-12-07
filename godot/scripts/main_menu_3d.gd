@@ -19,6 +19,7 @@ var selected_class := 5
 var is_landscape := false
 var last_size := Vector2.ZERO
 var clickable: Array[Area3D] = []
+var mascot_animations: Array[Dictionary] = []
 
 func _ready() -> void:
 	_build_world()
@@ -31,6 +32,7 @@ func _process(delta: float) -> void:
 		var node := clickable[i]
 		if is_instance_valid(node):
 			node.position.y += sin(t * 1.25 + i * 0.7) * delta * 0.035
+	_update_mascot_animations(delta)
 
 func _on_viewport_changed() -> void:
 	if get_viewport().get_visible_rect().size != last_size:
@@ -85,6 +87,7 @@ func _layout_scene() -> void:
 		if child.name.begins_with("UI3D_"):
 			child.queue_free()
 	clickable.clear()
+	mascot_animations.clear()
 	if is_landscape:
 		_build_landscape(h)
 	else:
@@ -101,10 +104,9 @@ func _build_landscape(h: float) -> void:
 		_button3d("nav_" + str(i), NAV[i], Vector3(-w * 0.405, y, 0.8), Vector2(w * 0.155, h * 0.059), Color("#FFFFFF"), Color("#123B79"), "nav:" + str(i), 0.25)
 
 	_panel("UI3D_welcome", Vector3(-w * 0.025, h * 0.36, -0.4), Vector3(w * 0.49, h * 0.19, 0.3), Color("#CBEAFF"))
-	_text("⭐ Привет, Знайка!", Vector3(-w * 0.025, h * 0.385, 0.2), 0.62, Color("#092E8C"))
+	_text("Привет, Знайка!", Vector3(-w * 0.025, h * 0.385, 0.2), 0.62, Color("#092E8C"))
 	_text("Сегодня отличный день для новых открытий!", Vector3(-w * 0.025, h * 0.325, 0.2), 0.25, Color("#123C7B"))
-	_hero_boy(Vector3(-w * 0.10, h * 0.105, 0.1), 0.78)
-	_hero_robot(Vector3(w * 0.105, h * 0.10, 0.1), 0.8)
+	_spawn_mascot_pair(Vector3(-w * 0.025, h * 0.105, 0.1), 0.68)
 	_button3d("start_learning", "▶  Начать обучение", Vector3(-w * 0.025, h * 0.215, 1.0), Vector2(w * 0.26, h * 0.085), Color("#FF9A00"), Color.WHITE, "start", 0.43)
 
 	var tile_w := w * 0.105
@@ -116,7 +118,7 @@ func _build_landscape(h: float) -> void:
 		var pos := Vector3(start_x + col * (tile_w + gap), h * 0.005 - row * h * 0.19, 0.5)
 		_subject_tile(SUBJECTS[i], pos, Vector2(tile_w, h * 0.16))
 	for i in range(3):
-		var labels := ["🏆 Олимпиады и соревнования","🎮 Игровые задания","🎁 Развивающие игры"]
+		var labels := ["Олимпиады и соревнования","Игровые задания","Развивающие игры"]
 		var colors := [Color("#7A22D7"),Color("#12AD43"),Color("#F18A05")]
 		var x := -w * 0.18 + i * w * 0.18
 		_button3d("bottom_" + str(i), labels[i], Vector3(x, -h * 0.405, 1.0), Vector2(w * 0.17, h * 0.13), colors[i], Color.WHITE, "bottom:" + str(i), 0.27)
@@ -124,24 +126,23 @@ func _build_landscape(h: float) -> void:
 	_panel("UI3D_profile", Vector3(w * 0.405, h * 0.30, 0), Vector3(w * 0.17, h * 0.37, 0.4), Color("#E8F6FF"))
 	_text("Иван", Vector3(w * 0.405, h * 0.39, 0.5), 0.44, Color("#092E8C"))
 	_text("%d класс  ▾" % selected_class, Vector3(w * 0.405, h * 0.335, 0.5), 0.25, Color("#17447A"))
-	_text("👑 1280   +50", Vector3(w * 0.405, h * 0.25, 0.5), 0.38, Color("#17447A"))
-	_text("⭐ 85%", Vector3(w * 0.405, h * 0.18, 0.5), 0.36, Color("#17447A"))
+	_text("Очки: 1280   +50", Vector3(w * 0.405, h * 0.25, 0.5), 0.38, Color("#17447A"))
+	_text("Успеваемость: 85%", Vector3(w * 0.405, h * 0.18, 0.5), 0.36, Color("#17447A"))
 	_panel("UI3D_progress", Vector3(w * 0.405, -h * 0.19, 0), Vector3(w * 0.17, h * 0.48, 0.4), Color("#E8F6FF"))
 	_text("Твой прогресс", Vector3(w * 0.405, -h * 0.04, 0.5), 0.37, Color("#092E8C"))
 	_torus(Vector3(w * 0.405, -h * 0.19, 0.65), 0.52, Color("#18B7E8"))
 	_text("78%", Vector3(w * 0.405, -h * 0.20, 0.8), 0.48, Color("#092E8C"))
 	_text("Твои достижения", Vector3(w * 0.405, -h * 0.34, 0.5), 0.31, Color("#092E8C"))
-	_text("🏅   ⭐   👑", Vector3(w * 0.405, -h * 0.405, 0.5), 0.4, Color("#E99A16"))
+	_text("Награды и достижения", Vector3(w * 0.405, -h * 0.405, 0.5), 0.4, Color("#E99A16"))
 
 func _build_portrait(h: float) -> void:
 	var w := h * last_size.x / maxf(last_size.y, 1.0)
-	_text("☰   Знайка", Vector3(0, h * 0.455, 0.8), 0.65, Color("#0755B9"))
-	_button3d("drawer", "☰", Vector3(-w * 0.40, h * 0.455, 1.0), Vector2(w * 0.13, h * 0.065), Color("#FFFFFF"), Color("#123B79"), "drawer", 0.3)
-	_button3d("profile_small", "Иван · %d класс   👑 1280" % selected_class, Vector3(w * 0.15, h * 0.455, 1.0), Vector2(w * 0.42, h * 0.065), Color("#E9F6FF"), Color("#123B79"), "profile", 0.24)
+	_text("Знайка", Vector3(0, h * 0.455, 0.8), 0.65, Color("#0755B9"))
+	_button3d("drawer", "Меню", Vector3(-w * 0.40, h * 0.455, 1.0), Vector2(w * 0.13, h * 0.065), Color("#FFFFFF"), Color("#123B79"), "drawer", 0.3)
+	_button3d("profile_small", "Иван · %d класс · 1280 очков" % selected_class, Vector3(w * 0.15, h * 0.455, 1.0), Vector2(w * 0.42, h * 0.065), Color("#E9F6FF"), Color("#123B79"), "profile", 0.24)
 	_panel("UI3D_welcome", Vector3(0, h * 0.345, 0), Vector3(w * 0.9, h * 0.12, 0.3), Color("#CBEAFF"))
-	_text("⭐ Привет, Знайка!", Vector3(0, h * 0.365, 0.5), 0.48, Color("#092E8C"))
-	_hero_boy(Vector3(-w * 0.16, h * 0.19, 0.5), 0.53)
-	_hero_robot(Vector3(w * 0.16, h * 0.19, 0.5), 0.55)
+	_text("Привет, Знайка!", Vector3(0, h * 0.365, 0.5), 0.48, Color("#092E8C"))
+	_spawn_mascot_pair(Vector3(0, h * 0.19, 0.5), 0.42)
 	_button3d("start_learning", "▶  Начать обучение", Vector3(0, h * 0.10, 1), Vector2(w * 0.72, h * 0.055), Color("#FF9900"), Color.WHITE, "start", 0.35)
 	for i in range(10):
 		var col := i % 2
@@ -150,7 +151,7 @@ func _build_portrait(h: float) -> void:
 		var y := h * 0.015 - row * h * 0.09
 		_subject_tile(SUBJECTS[i], Vector3(x, y, 0.8), Vector2(w * 0.43, h * 0.078))
 	for i in range(3):
-		var labels := ["🏆 Олимпиады и соревнования","🎮 Игровые задания","🎁 Развивающие игры"]
+		var labels := ["Олимпиады и соревнования","Игровые задания","Развивающие игры"]
 		var colors := [Color("#7A22D7"),Color("#12AD43"),Color("#F18A05")]
 		_button3d("bottom_" + str(i), labels[i], Vector3(0, -h * 0.39 - i * h * 0.07, 1), Vector2(w * 0.86, h * 0.06), colors[i], Color.WHITE, "bottom:" + str(i), 0.24)
 
@@ -281,7 +282,7 @@ func _subject_tile(subject: Dictionary, pos: Vector3, size: Vector2) -> void:
 	stand.material_override = _mat(subject.color.lightened(0.28), 0.28, 0.2)
 	area.add_child(stand)
 	var icon := Label3D.new()
-	icon.text = ["π","📖","⚛","⚗","🌎","🏛","⌨","✒","📚","🔬"][int(subject.kind)]
+	icon.text = ["М","Я","Ф","Х","Г","И","К","Т","Л","Б"][int(subject.kind)]
 	icon.font_size = 70 if is_landscape else 52
 	icon.position.y = size.y * 0.10
 	icon.position.z = 0.22
@@ -307,47 +308,76 @@ func _book_logo(pos: Vector3) -> void:
 	_box(Color("#F8FBFF"), Vector3(1.5, 0.12, 0.7), pos)
 	_box(Color("#E9B849"), Vector3(0.08, 0.18, 0.72), pos + Vector3(0, 0.12, 0))
 
-func _hero_boy(pos: Vector3, s: float) -> void:
-	var group := Node3D.new()
-	group.position = pos
-	group.scale = Vector3.ONE * s
-	add_child(group)
-	_sphere_at(group, Color("#F6B47E"), Vector3(0, 0.78, 0), Vector3(0.62, 0.72, 0.48))
-	_sphere_at(group, Color("#5A2C1C"), Vector3(-0.12, 1.18, -0.04), Vector3(0.68, 0.45, 0.5))
-	_sphere_at(group, Color("#0878E8"), Vector3(0, -0.08, 0), Vector3(0.9, 0.85, 0.48))
-	_sphere_at(group, Color.WHITE, Vector3(-0.2, 0.82, 0.42), Vector3(0.17, 0.22, 0.1))
-	_sphere_at(group, Color.WHITE, Vector3(0.2, 0.82, 0.42), Vector3(0.17, 0.22, 0.1))
-	_sphere_at(group, Color("#142B68"), Vector3(-0.2, 0.82, 0.52), Vector3(0.07, 0.12, 0.06))
-	_sphere_at(group, Color("#142B68"), Vector3(0.2, 0.82, 0.52), Vector3(0.07, 0.12, 0.06))
-	_text_child(group, "Z", Vector3(0, -0.12, 0.27), 44, Color("#FFFFFF"))
+func _spawn_mascot_pair(center: Vector3, model_scale: float) -> void:
+	_spawn_animated_animal("res://assets/models/Corgi.glb", center + Vector3(-0.78 * model_scale, 0.0, 0.0), model_scale, "Corgi")
+	_spawn_animated_animal("res://assets/models/Duck.glb", center + Vector3(0.78 * model_scale, -0.08, 0.05), model_scale * 0.82, "Duck")
 
-func _hero_robot(pos: Vector3, s: float) -> void:
-	var group := Node3D.new()
-	group.position = pos
-	group.scale = Vector3.ONE * s
-	add_child(group)
-	_sphere_at(group, Color("#C5E8FF"), Vector3(0, 0.0, 0), Vector3(0.72, 0.86, 0.55))
-	_sphere_at(group, Color("#102C5D"), Vector3(0, 0.62, 0.35), Vector3(0.62, 0.43, 0.22))
-	_sphere_at(group, Color("#08D8FF"), Vector3(-0.2, 0.65, 0.55), Vector3(0.09, 0.12, 0.04))
-	_sphere_at(group, Color("#08D8FF"), Vector3(0.2, 0.65, 0.55), Vector3(0.09, 0.12, 0.04))
-	_text_child(group, "Z", Vector3(0, -0.12, 0.30), 42, Color("#00A9DD"))
+func _spawn_animated_animal(path: String, pos: Vector3, model_scale: float, model_name: String) -> void:
+	if not ResourceLoader.exists(path):
+		push_warning("Бесплатная 3D-модель не найдена: " + path)
+		return
+	var packed := load(path) as PackedScene
+	if packed == null:
+		push_warning("Не удалось загрузить GLB: " + path)
+		return
+	var instance := packed.instantiate() as Node3D
+	if instance == null:
+		push_warning("GLB не содержит корневой Node3D: " + path)
+		return
+	instance.name = "UI3D_Mascot_" + model_name
+	instance.position = pos
+	instance.scale = Vector3.ONE * model_scale
+	add_child(instance)
+	var player := _find_animation_player(instance)
+	if player == null:
+		_animate_fallback(instance)
+		push_warning("В модели %s нет AnimationPlayer; включена мягкая Tween-анимация." % model_name)
+		return
+	var animation_name := ""
+	for candidate in player.get_animation_list():
+		if candidate != "RESET":
+			animation_name = candidate
+			break
+	if animation_name.is_empty():
+		_animate_fallback(instance)
+		return
+	# Gobkit packs actions into a baked 24-fps track. Scrub only idle and walk ranges.
+	player.play(animation_name)
+	player.speed_scale = 0.0
+	player.seek(0.0, true)
+	mascot_animations.append({"player": player, "elapsed": 0.0})
+	var float_tween := create_tween().set_loops()
+	float_tween.tween_property(instance, "position:y", pos.y + 0.10, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	float_tween.tween_property(instance, "position:y", pos.y, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
-func _sphere_at(parent: Node3D, color: Color, pos: Vector3, scale: Vector3) -> void:
-	var mesh := SphereMesh.new()
-	var node := MeshInstance3D.new()
-	node.mesh = mesh
-	node.position = pos
-	node.scale = scale
-	node.material_override = _mat(color, 0.05, 0.22)
-	parent.add_child(node)
+func _find_animation_player(node: Node) -> AnimationPlayer:
+	if node is AnimationPlayer:
+		return node as AnimationPlayer
+	for child in node.get_children():
+		var found := _find_animation_player(child)
+		if found != null:
+			return found
+	return null
 
-func _text_child(parent: Node3D, value: String, pos: Vector3, size: int, color: Color) -> void:
-	var label := Label3D.new()
-	label.text = value
-	label.font_size = size
-	label.position = pos
-	label.modulate = color
-	parent.add_child(label)
+func _update_mascot_animations(delta: float) -> void:
+	for entry in mascot_animations:
+		var player: AnimationPlayer = entry["player"]
+		if not is_instance_valid(player):
+			continue
+		entry["elapsed"] = float(entry["elapsed"]) + delta
+		var cycle_time: float = fposmod(float(entry["elapsed"]), 7.0)
+		var frame: float
+		if cycle_time < 5.0:
+			frame = fposmod(cycle_time * 24.0, 30.0)
+		else:
+			frame = 90.0 + fposmod((cycle_time - 5.0) * 24.0, 30.0)
+		player.seek(frame / 24.0, true)
+
+func _animate_fallback(node: Node3D) -> void:
+	var start_y := node.position.y
+	var tween := create_tween().set_loops()
+	tween.tween_property(node, "position:y", start_y + 0.12, 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(node, "position:y", start_y, 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _torus(pos: Vector3, radius: float, color: Color) -> void:
 	var mesh := TorusMesh.new()
