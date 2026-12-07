@@ -27,11 +27,6 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_on_viewport_changed)
 
 func _process(delta: float) -> void:
-	var t := Time.get_ticks_msec() / 1000.0
-	for i in range(clickable.size()):
-		var node := clickable[i]
-		if is_instance_valid(node):
-			node.position.y += sin(t * 1.25 + i * 0.7) * delta * 0.035
 	_update_mascot_animations(delta)
 
 func _on_viewport_changed() -> void:
@@ -51,16 +46,31 @@ func _build_world() -> void:
 	sky.sky_material = sky_mat
 	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color("#B8D9FF")
-	environment.ambient_light_energy = 0.8
+	environment.ambient_light_color = Color("#D9EAFF")
+	environment.ambient_light_energy = 0.95
 	env.environment = environment
 	add_child(env)
 
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-42, -25, 0)
-	sun.light_energy = 1.35
+	sun.rotation_degrees = Vector3(-38, -28, 0)
+	sun.light_energy = 1.55
 	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 36.0
 	add_child(sun)
+
+	var fill_light := OmniLight3D.new()
+	fill_light.position = Vector3(-6.0, 3.5, 8.0)
+	fill_light.light_color = Color("#B8DCFF")
+	fill_light.light_energy = 0.7
+	fill_light.omni_range = 24.0
+	add_child(fill_light)
+
+	var rim_light := OmniLight3D.new()
+	rim_light.position = Vector3(7.0, 2.5, -4.0)
+	rim_light.light_color = Color("#FFDDA6")
+	rim_light.light_energy = 1.1
+	rim_light.omni_range = 20.0
+	add_child(rim_light)
 
 	camera = Camera3D.new()
 	camera.position = Vector3(0, 0, 26)
@@ -69,13 +79,12 @@ func _build_world() -> void:
 	add_child(camera)
 	camera.current = true
 
-	# Объёмные облака и парящие острова — геометрия, не плоские картинки.
-	for i in range(7):
-		var cloud := _sphere(Color("#FFFFFF"), Vector3(1.0 + (i % 3) * 0.35, 0.32, 0.45), Vector3(-9.0 + i * 3.0, 5.8 + sin(i) * 1.1, -3.0))
+	# Парящие острова с травяной кромкой, каменным основанием и мягкими облаками.
+	for i in range(8):
+		var cloud := _sphere(Color("#FFFFFF"), Vector3(1.1 + (i % 3) * 0.42, 0.28, 0.5), Vector3(-10.0 + i * 2.9, 6.0 + sin(float(i)) * 0.9, -4.0))
 		cloud.name = "Cloud3D_%d" % i
 	for i in range(3):
-		var island := _box(Color("#57B66D"), Vector3(1.4, 0.25, 1.1), Vector3(-7.0 + i * 7.0, 6.7 + (i % 2), -2.0))
-		_sphere(Color("#4B9EED"), Vector3(0.35, 0.35, 0.35), Vector3(-7.0 + i * 7.0, 7.15 + (i % 2), -2.0))
+		_build_floating_island(-7.0 + i * 7.0, 6.8 + (i % 2), -2.5, 1.0 + (i % 2) * 0.18)
 
 func _layout_scene() -> void:
 	last_size = get_viewport().get_visible_rect().size
@@ -156,14 +165,32 @@ func _build_portrait(h: float) -> void:
 		_button3d("bottom_" + str(i), labels[i], Vector3(0, -h * 0.39 - i * h * 0.07, 1), Vector2(w * 0.86, h * 0.06), colors[i], Color.WHITE, "bottom:" + str(i), 0.24)
 
 func _panel(n: String, p: Vector3, size: Vector3, color: Color) -> void:
+	var shadow_mesh := BoxMesh.new()
+	shadow_mesh.size = Vector3(size.x * 1.035, size.y * 1.035, size.z * 0.72)
+	var shadow := MeshInstance3D.new()
+	shadow.name = "UI3D_" + n + "_shadow"
+	shadow.mesh = shadow_mesh
+	shadow.position = p + Vector3(0.0, -0.07, -0.18)
+	shadow.material_override = _mat(Color("#557DAA"), 0.0, 0.85)
+	add_child(shadow)
+
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	var node := MeshInstance3D.new()
 	node.name = "UI3D_" + n
 	node.mesh = mesh
 	node.position = p
-	node.material_override = _mat(color, 0.12, 0.0)
+	node.material_override = _mat(color, 0.08, 0.2)
 	add_child(node)
+
+	var sheen_mesh := BoxMesh.new()
+	sheen_mesh.size = Vector3(size.x * 0.92, maxf(0.025, size.y * 0.035), 0.018)
+	var sheen := MeshInstance3D.new()
+	sheen.name = "UI3D_" + n + "_sheen"
+	sheen.mesh = sheen_mesh
+	sheen.position = p + Vector3(0.0, size.y * 0.43, size.z * 0.5 + 0.012)
+	sheen.material_override = _mat(Color("#FFFFFF", 0.36), 0.0, 0.12)
+	add_child(sheen)
 
 func _box(color: Color, size: Vector3, pos: Vector3) -> MeshInstance3D:
 	var mesh := BoxMesh.new()
@@ -191,9 +218,12 @@ func _mat(color: Color, metallic: float, roughness: float) -> StandardMaterial3D
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
 	material.metallic = metallic
-	material.roughness = 0.27 if roughness == 0.0 else roughness
+	material.roughness = clampf(roughness, 0.12, 0.92)
 	material.clearcoat_enabled = true
-	material.clearcoat = 0.7
+	material.clearcoat = 0.82
+	material.clearcoat_roughness = 0.16
+	if color.a < 1.0:
+		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	return material
 
 func _text(value: String, pos: Vector3, size: float, color: Color) -> Label3D:
@@ -224,6 +254,13 @@ func _button3d(n: String, title: String, pos: Vector3, size: Vector2, bg: Color,
 	visual.mesh = mesh
 	visual.material_override = _mat(bg, 0.1, 0.18)
 	area.add_child(visual)
+	var edge_mesh := BoxMesh.new()
+	edge_mesh.size = Vector3(size.x * 1.035, size.y * 1.04, 0.14)
+	var edge := MeshInstance3D.new()
+	edge.mesh = edge_mesh
+	edge.position.z = -0.13
+	edge.material_override = _mat(bg.darkened(0.22), 0.12, 0.28)
+	area.add_child(edge)
 	var label := Label3D.new()
 	label.text = title
 	label.font_size = maxi(18, int(52 * font_scale))
@@ -236,6 +273,7 @@ func _button3d(n: String, title: String, pos: Vector3, size: Vector2, bg: Color,
 	area.input_event.connect(_on_button_input.bind(action, area))
 	add_child(area)
 	clickable.append(area)
+	_animate_ui_entry(area, float(clickable.size() - 1) * 0.025)
 
 func _on_button_input(_camera: Node, event: InputEvent, _position: Vector3, _normal: Vector3, _shape: int, action: String, area: Area3D) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -244,8 +282,8 @@ func _on_button_input(_camera: Node, event: InputEvent, _position: Vector3, _nor
 		_activate(action, area)
 
 func _activate(action: String, area: Area3D) -> void:
+	_press_feedback(area)
 	if action.begins_with("subject:"):
-		area.scale = Vector3.ONE * 0.94
 		print("Открыть предмет: ", action.trim_prefix("subject:"))
 	elif action == "start":
 		print("Начать обучение")
@@ -266,11 +304,27 @@ func _subject_tile(subject: Dictionary, pos: Vector3, size: Vector2) -> void:
 	collision.shape = shape
 	area.add_child(collision)
 	var base := BoxMesh.new()
-	base.size = Vector3(size.x, size.y, 0.3)
+	base.size = Vector3(size.x, size.y, 0.36)
 	var tile := MeshInstance3D.new()
 	tile.mesh = base
-	tile.material_override = _mat(subject.color, 0.18, 0.2)
+	tile.material_override = _mat(subject.color, 0.12, 0.18)
 	area.add_child(tile)
+
+	var back_mesh := BoxMesh.new()
+	back_mesh.size = Vector3(size.x * 1.035, size.y * 1.06, 0.18)
+	var back := MeshInstance3D.new()
+	back.mesh = back_mesh
+	back.position.z = -0.17
+	back.material_override = _mat(subject.color.darkened(0.30), 0.18, 0.28)
+	area.add_child(back)
+
+	var shine_mesh := BoxMesh.new()
+	shine_mesh.size = Vector3(size.x * 0.86, maxf(0.025, size.y * 0.045), 0.025)
+	var shine := MeshInstance3D.new()
+	shine.mesh = shine_mesh
+	shine.position = Vector3(0.0, size.y * 0.40, 0.205)
+	shine.material_override = _mat(Color("#FFFFFF", 0.48), 0.0, 0.12)
+	area.add_child(shine)
 	var pedestal := CylinderMesh.new()
 	pedestal.top_radius = size.x * 0.48
 	pedestal.bottom_radius = size.x * 0.52
@@ -297,22 +351,24 @@ func _subject_tile(subject: Dictionary, pos: Vector3, size: Vector2) -> void:
 	label.outline_size = 7
 	label.outline_modulate = subject.color.darkened(0.5)
 	area.add_child(label)
-	area.input_event.connect(_on_subject_input.bind(str(subject.name)))
+	area.input_event.connect(_on_subject_input.bind(str(subject.name), area))
 	add_child(area)
+	clickable.append(area)
+	_animate_ui_entry(area, float(clickable.size() - 1) * 0.02)
 
-func _on_subject_input(_camera: Node, event: InputEvent, _position: Vector3, _normal: Vector3, _shape: int, subject: String) -> void:
-	if (event is InputEventMouseButton and event.pressed) or (event is InputEventScreenTouch and event.pressed):
-		print("Выбран предмет: ", subject)
+func _on_subject_input(_camera: Node, event: InputEvent, _position: Vector3, _normal: Vector3, _shape: int, subject: String, area: Area3D) -> void:
+	if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed):
+		_activate("subject:" + subject, area)
 
 func _book_logo(pos: Vector3) -> void:
 	_box(Color("#F8FBFF"), Vector3(1.5, 0.12, 0.7), pos)
 	_box(Color("#E9B849"), Vector3(0.08, 0.18, 0.72), pos + Vector3(0, 0.12, 0))
 
 func _spawn_mascot_pair(center: Vector3, model_scale: float) -> void:
-	_spawn_animated_animal("res://assets/models/Corgi.glb", center + Vector3(-0.78 * model_scale, 0.0, 0.0), model_scale, "Corgi")
-	_spawn_animated_animal("res://assets/models/Duck.glb", center + Vector3(0.78 * model_scale, -0.08, 0.05), model_scale * 0.82, "Duck")
+	_spawn_mascot("res://assets/models/Schoolboy.glb", center + Vector3(-0.68 * model_scale, -0.05, 0.0), model_scale * 0.72, "Schoolboy")
+	_spawn_mascot("res://assets/models/TinToyRobot.glb", center + Vector3(0.68 * model_scale, -0.05, 0.05), model_scale * 0.72, "TinToyRobot")
 
-func _spawn_animated_animal(path: String, pos: Vector3, model_scale: float, model_name: String) -> void:
+func _spawn_mascot(path: String, pos: Vector3, model_scale: float, mascot_name: String) -> void:
 	if not ResourceLoader.exists(path):
 		push_warning("Бесплатная 3D-модель не найдена: " + path)
 		return
@@ -324,28 +380,70 @@ func _spawn_animated_animal(path: String, pos: Vector3, model_scale: float, mode
 	if instance == null:
 		push_warning("GLB не содержит корневой Node3D: " + path)
 		return
-	instance.name = "UI3D_Mascot_" + model_name
+
+	instance.name = "UI3D_Mascot_" + mascot_name
 	instance.position = pos
-	instance.scale = Vector3.ONE * model_scale
+	var target_scale := Vector3.ONE * model_scale
+	instance.scale = Vector3.ONE * 0.001
 	add_child(instance)
+
+	var hit_area := Area3D.new()
+	hit_area.name = "UI3D_Mascot_HitArea"
+	var hit_shape := CollisionShape3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = 0.88
+	hit_shape.shape = sphere
+	hit_shape.position.y = 0.92
+	hit_area.add_child(hit_shape)
+	hit_area.input_ray_pickable = true
+	hit_area.input_event.connect(_on_mascot_input.bind(instance))
+	instance.add_child(hit_area)
+
+	var entrance := create_tween()
+	entrance.tween_property(instance, "scale", target_scale, 0.62).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
 	var player := _find_animation_player(instance)
+	var idle_name := _find_animation_name(player, "Idle")
+	var greeting_name := _find_animation_name(player, "Special")
+	if player == null or idle_name.is_empty():
+		mascot_animations.append({"player": null, "node": instance, "base_y": pos.y, "elapsed": 0.0})
+		return
+
+	player.animation_finished.connect(_on_mascot_animation_finished.bind(player, idle_name, greeting_name))
+	player.play(idle_name)
+	mascot_animations.append({"player": player, "node": instance, "base_y": pos.y, "elapsed": 0.0, "idle": idle_name, "greeting": greeting_name})
+	if not greeting_name.is_empty():
+		player.play(greeting_name)
+
+func _on_mascot_input(_camera: Node, event: InputEvent, _position: Vector3, _normal: Vector3, _shape: int, mascot: Node3D) -> void:
+	if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed):
+		_play_mascot_action(mascot)
+
+func _play_mascot_action(mascot: Node3D) -> void:
+	if not is_instance_valid(mascot):
+		return
+	var player := _find_animation_player(mascot)
+	var action_name := _find_animation_name(player, "Special")
+	if action_name.is_empty():
+		action_name = _find_animation_name(player, "Walk")
+	if player != null and not action_name.is_empty():
+		player.play(action_name)
+	var base_scale := mascot.scale
+	var bounce := create_tween()
+	bounce.tween_property(mascot, "scale", base_scale * 1.09, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	bounce.tween_property(mascot, "scale", base_scale, 0.22).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+
+func _find_animation_name(player: AnimationPlayer, wanted: String) -> String:
 	if player == null:
-		_animate_fallback(instance)
-		push_warning("В модели %s нет AnimationPlayer; включена мягкая Tween-анимация." % model_name)
-		return
-	var animation_name := ""
-	for candidate in player.get_animation_list():
-		if candidate != "RESET":
-			animation_name = candidate
-			break
-	if animation_name.is_empty():
-		_animate_fallback(instance)
-		return
-	# Gobkit packs actions into a baked 24-fps track. Scrub only idle and walk ranges.
-	player.play(animation_name)
-	player.speed_scale = 0.0
-	player.seek(0.0, true)
-	mascot_animations.append({"player": player, "node": instance, "base_y": pos.y, "elapsed": 0.0})
+		return ""
+	for animation_name in player.get_animation_list():
+		if str(animation_name).to_lower() == wanted.to_lower():
+			return str(animation_name)
+	return ""
+
+func _on_mascot_animation_finished(animation_name: StringName, player: AnimationPlayer, idle_name: String, greeting_name: String) -> void:
+	if str(animation_name) == greeting_name and is_instance_valid(player):
+		player.play(idle_name)
 
 func _find_animation_player(node: Node) -> AnimationPlayer:
 	if node is AnimationPlayer:
@@ -359,23 +457,56 @@ func _find_animation_player(node: Node) -> AnimationPlayer:
 func _update_mascot_animations(delta: float) -> void:
 	for entry in mascot_animations:
 		entry["elapsed"] = float(entry["elapsed"]) + delta
-		var elapsed := float(entry["elapsed"])
 		var mascot := entry["node"] as Node3D
 		if is_instance_valid(mascot):
-			mascot.position.y = float(entry["base_y"]) + sin(elapsed * 1.8) * 0.10
-		var player := entry["player"] as AnimationPlayer
-		if not is_instance_valid(player):
-			continue
-		var cycle_time: float = fposmod(elapsed, 7.0)
-		var frame: float
-		if cycle_time < 5.0:
-			frame = fposmod(cycle_time * 24.0, 30.0)
-		else:
-			frame = 90.0 + fposmod((cycle_time - 5.0) * 24.0, 30.0)
-		player.seek(frame / 24.0, true)
+			var phase := float(entry["elapsed"])
+			mascot.position.y = float(entry["base_y"]) + sin(phase * 1.7) * 0.055
 
-func _animate_fallback(node: Node3D) -> void:
-	mascot_animations.append({"player": null, "node": node, "base_y": node.position.y, "elapsed": 0.0})
+func _animate_ui_entry(node: Node3D, delay: float = 0.0) -> void:
+	node.scale = Vector3.ONE * 0.001
+	var tween := create_tween()
+	tween.tween_interval(delay)
+	tween.tween_property(node, "scale", Vector3.ONE, 0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func _press_feedback(node: Node3D) -> void:
+	var tween := create_tween()
+	tween.tween_property(node, "scale", Vector3.ONE * 0.94, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(node, "scale", Vector3.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func _build_floating_island(x: float, y: float, z: float, scale_factor: float) -> void:
+	var island := Node3D.new()
+	island.name = "FloatingIsland3D"
+	island.position = Vector3(x, y, z)
+	add_child(island)
+
+	var rock := MeshInstance3D.new()
+	var rock_mesh := SphereMesh.new()
+	rock_mesh.radius = 1.0
+	rock_mesh.height = 2.0
+	rock.mesh = rock_mesh
+	rock.scale = Vector3(1.65, 0.42, 1.12) * scale_factor
+	rock.position.y = -0.16
+	rock.material_override = _mat(Color("#7C91A7"), 0.0, 0.92)
+	island.add_child(rock)
+
+	var grass := MeshInstance3D.new()
+	var grass_mesh := SphereMesh.new()
+	grass_mesh.radius = 1.0
+	grass_mesh.height = 2.0
+	grass.mesh = grass_mesh
+	grass.scale = Vector3(1.68, 0.22, 1.15) * scale_factor
+	grass.position.y = 0.06
+	grass.material_override = _mat(Color("#55BD75"), 0.0, 0.78)
+	island.add_child(grass)
+
+	var crystal := MeshInstance3D.new()
+	var crystal_mesh := SphereMesh.new()
+	crystal_mesh.radius = 0.22
+	crystal_mesh.height = 0.44
+	crystal.mesh = crystal_mesh
+	crystal.position = Vector3(0.0, 0.42, 0.0)
+	crystal.material_override = _mat(Color("#70D9FF"), 0.28, 0.12)
+	island.add_child(crystal)
 
 func _torus(pos: Vector3, radius: float, color: Color) -> void:
 	var mesh := TorusMesh.new()
