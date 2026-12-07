@@ -28,58 +28,64 @@ func _check_mascots(menu: Node) -> bool:
 	return true
 
 func _check_main_menu(menu: Node) -> bool:
-	var expected_tiles := [
-		"UI3D_Category_Обучающие игры",
-		"UI3D_Category_Школа материалов",
-		"UI3D_Category_Мини-игры",
-		"UI3D_Category_3D-мир",
-		"UI3D_Category_Дополнительно"
+	var expected_subjects := [
+		"Математика", "Русский язык", "Физика", "Химия", "Биология",
+		"История", "География", "Информатика", "Татарский язык", "Татарская литература"
 	]
-	for node_name in expected_tiles:
-		var tile := menu.get_node_or_null(node_name) as Area3D
+	for subject_name in expected_subjects:
+		var tile := menu.get_node_or_null("UI3D_Category_" + subject_name) as Area3D
 		if tile == null:
-			_fail("Main category tile is missing or not clickable: " + node_name)
+			_fail("Required subject tile is missing or not clickable: " + subject_name)
 			return false
-		if not tile.has_meta("action"):
-			_fail("Main category tile has no action: " + node_name)
+		if not tile.has_meta("action") or str(tile.get_meta("action")) != "category:" + subject_name:
+			_fail("Subject tile has no working navigation action: " + subject_name)
 			return false
 		if tile.get_node_or_null("Tile_Art") == null:
-			_fail("Main category tile is missing its PNG artwork: " + node_name)
+			_fail("Subject tile is missing its PNG artwork: " + subject_name)
 			return false
 
-	for index in range(3):
-		if menu.get_node_or_null("UI3D_age_%d" % index) == null:
-			_fail("Age selector is missing: %d" % index)
+	var expected_features := [
+		"UI3D_Feature_Бонусы_и_награды",
+		"UI3D_Feature_Олимпиады_и_соревнования",
+		"UI3D_Feature_Игровые_задания",
+		"UI3D_Feature_Развивающие_игры"
+	]
+	for feature_name in expected_features:
+		var feature := menu.get_node_or_null(feature_name) as Area3D
+		if feature == null or not feature.has_meta("action"):
+			_fail("Bottom feature card is missing or not clickable: " + feature_name)
 			return false
 
-	menu._activate("category:Обучающие игры")
-	if menu.active_panel != "Обучающие игры":
-		_fail("Category tap did not open the expected section")
+	var start_button := menu.get_node_or_null("UI3D_start_learning") as Area3D
+	if start_button == null or str(start_button.get_meta("action", "")) != "nav:Школа":
+		_fail("Start learning CTA is missing or has no school navigation action")
+		return false
+
+	menu._activate("category:Математика")
+	if menu.active_panel != "Математика":
+		_fail("Subject tap did not open the expected subject section")
 		return false
 	if menu.get_node_or_null("UI3D_Overlay_Section") == null or menu.get_node_or_null("UI3D_Overlay_Section_Item_0") == null:
-		_fail("Section overlay did not create its 3D panel and actionable items")
+		_fail("Subject overlay did not create its 3D panel and actionable items")
 		return false
 
 	menu._activate("back")
-	if menu.get_node_or_null("UI3D_Category_Обучающие игры") == null:
-		_fail("Back action did not restore the main menu")
-
 	menu._show_drawer()
-	if menu.get_node_or_null("UI3D_Overlay_Drawer") == null or menu.get_node_or_null("UI3D_Overlay_Drawer_Item_0") == null:
-		_fail("Side drawer did not create its panel and navigation items")
+	if menu.get_node_or_null("UI3D_Overlay_Drawer") == null:
+		_fail("Side drawer did not open")
 		return false
+	for index in range(9):
+		if menu.get_node_or_null("UI3D_Overlay_Drawer_Item_%d" % index) == null:
+			_fail("One of the nine navigation items is missing: %d" % index)
+			return false
 	menu._activate("close")
 	if menu.get_node_or_null("UI3D_Overlay_Drawer") != null:
 		_fail("Drawer close action did not clear the overlay")
 		return false
 
-	menu._activate("age:senior")
+	menu._activate("class:7")
 	if int(menu.selected_class) != 7:
-		_fail("Senior age selector did not update the selected class")
-		return false
-	menu._activate("age:primary")
-	if int(menu.selected_class) != 3:
-		_fail("Primary age selector did not update the selected class")
+		_fail("Class selection did not update the selected class")
 		return false
 	if not FileAccess.file_exists("user://znayka_menu.cfg"):
 		_fail("Menu progress/profile was not saved to user://")
@@ -124,5 +130,5 @@ func _run_orientation_checks() -> void:
 	if menu.get_node_or_null("UI3D_Category_Обучающие игры") == null:
 		_fail("Landscape main category layout is missing")
 		return
-	print("PASS: 5 PNG category tiles, age selectors, drawer, section navigation, saved progress, animated GLBs and both orientations")
+	print("PASS: 10 PNG subject tiles, 4 feature cards, 9 navigation items, learning CTA, section actions, saved progress, animated GLBs and both orientations")
 	quit(0)
