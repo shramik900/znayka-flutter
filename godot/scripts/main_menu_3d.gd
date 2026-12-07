@@ -406,6 +406,7 @@ func _profile_panel(position_3d: Vector3, size: Vector2) -> void:
 	var ring_node := MeshInstance3D.new()
 	ring_node.name = "UI3D_Profile_Progress_Ring"
 	ring_node.mesh = ring
+	ring_node.rotation_degrees.x = 90.0
 	ring_node.position = position_3d + Vector3(0.0, -size.y * 0.22, 0.58)
 	ring_node.material_override = _mat(Color("#43B98A"), 0.08, 0.24)
 	add_child(ring_node)
