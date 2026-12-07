@@ -1,16 +1,16 @@
 extends Node3D
 
 const MAIN_TILES: Array[Dictionary] = [
-	{"title":"Математика", "subtitle":"Счёт и логика", "icon":"res://assets/images/icon_11.png", "color":Color("#5799F5"), "action":"Предмет:Математика"},
-	{"title":"Русский язык", "subtitle":"Читаем и пишем", "icon":"res://assets/images/icon_12.png", "color":Color("#FF827B"), "action":"Предмет:Русский язык"},
-	{"title":"Физика", "subtitle":"Законы природы", "icon":"res://assets/images/icon_13.png", "color":Color("#9B83E8"), "action":"Предмет:Физика"},
-	{"title":"Химия", "subtitle":"Вещества и реакции", "icon":"res://assets/images/icon_14.png", "color":Color("#43BFA0"), "action":"Предмет:Химия"},
-	{"title":"Биология", "subtitle":"Жизнь вокруг нас", "icon":"res://assets/images/icon_15.png", "color":Color("#70AE65"), "action":"Предмет:Биология"},
-	{"title":"История", "subtitle":"События и эпохи", "icon":"res://assets/images/icon_16.png", "color":Color("#E9AC4C"), "action":"Предмет:История"},
-	{"title":"География", "subtitle":"Страны и планета", "icon":"res://assets/images/icon_17.png", "color":Color("#54A8A0"), "action":"Предмет:География"},
-	{"title":"Информатика", "subtitle":"Цифровой мир", "icon":"res://assets/images/icon_18.png", "color":Color("#42B7C8"), "action":"Предмет:Информатика"},
-	{"title":"Татарский язык", "subtitle":"Тел һәм сөйләм", "icon":"res://assets/images/icon_01.png", "color":Color("#55B78B"), "action":"Предмет:Татарский язык"},
-	{"title":"Татарская литература", "subtitle":"Әдәбият дөньясы", "icon":"res://assets/images/icon_03.png", "color":Color("#E69A55"), "action":"Предмет:Татарская литература"}
+	{"title":"Математика", "subtitle":"Счёт и логика", "icon":"res://assets/images/icon_11.png", "color":Color("#5799F5"), "action":"category:Математика"},
+	{"title":"Русский язык", "subtitle":"Читаем и пишем", "icon":"res://assets/images/icon_12.png", "color":Color("#FF827B"), "action":"category:Русский язык"},
+	{"title":"Физика", "subtitle":"Законы природы", "icon":"res://assets/images/icon_13.png", "color":Color("#9B83E8"), "action":"category:Физика"},
+	{"title":"Химия", "subtitle":"Вещества и реакции", "icon":"res://assets/images/icon_14.png", "color":Color("#43BFA0"), "action":"category:Химия"},
+	{"title":"Биология", "subtitle":"Жизнь вокруг нас", "icon":"res://assets/images/icon_15.png", "color":Color("#70AE65"), "action":"category:Биология"},
+	{"title":"История", "subtitle":"События и эпохи", "icon":"res://assets/images/icon_16.png", "color":Color("#E9AC4C"), "action":"category:История"},
+	{"title":"География", "subtitle":"Страны и планета", "icon":"res://assets/images/icon_17.png", "color":Color("#54A8A0"), "action":"category:География"},
+	{"title":"Информатика", "subtitle":"Цифровой мир", "icon":"res://assets/images/icon_18.png", "color":Color("#42B7C8"), "action":"category:Информатика"},
+	{"title":"Татарский язык", "subtitle":"Тел һәм сөйләм", "icon":"res://assets/images/icon_01.png", "color":Color("#55B78B"), "action":"category:Татарский язык"},
+	{"title":"Татарская литература", "subtitle":"Әдәбият дөньясы", "icon":"res://assets/images/icon_03.png", "color":Color("#E69A55"), "action":"category:Татарская литература"}
 ]
 const FEATURE_TILES: Array[Dictionary] = [
 	{"title":"Бонусы и награды!", "action":"Бонусы и награды", "color":Color("#F6C96B")},
