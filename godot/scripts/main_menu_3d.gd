@@ -394,10 +394,10 @@ func _progress_panel(position_3d: Vector3, size: Vector2) -> void:
 func _profile_panel(position_3d: Vector3, size: Vector2) -> void:
 	var panel := _panel("UI3D_Profile", position_3d, Vector3(size.x, size.y, 0.4), Color("#F5FAFF"))
 	_text("ТВОЙ ПРОФИЛЬ", position_3d + Vector3(0.0, size.y * 0.40, 0.45), 0.30, Color("#174A82"), 25)
-	_text("Ученик Знайки", position_3d + Vector3(0.0, size.y * 0.22, 0.45), 0.27, Color("#315F8E"), 21)
+	_text("Ученик Знайки", position_3d + Vector3(0.0, size.y * 0.30, 0.45), 0.27, Color("#315F8E"), 21)
 	_text(_class_label(), position_3d + Vector3(0.0, size.y * 0.20, 0.45), 0.34, Color("#164A83"), 27)
 	_text("Уведомления  ·  0", position_3d + Vector3(0.0, size.y * 0.10, 0.45), 0.22, Color("#315F8E"), 18)
-	_text("%d XP   ·   ★ %d" % [xp, stars], position_3d + Vector3(0.0, -0.0, 0.45), 0.28, Color("#D58A25"), 23)
+	_text("%d XP   ·   ★ %d" % [xp, stars], position_3d + Vector3(0.0, 0.0, 0.45), 0.28, Color("#D58A25"), 23)
 	var percent: int = roundi(100.0 * float(completed_lessons) / float(maxi(1, total_lessons)))
 	_text("Уровень %d  ·  %d%%" % [1 + int(xp / 500), percent], position_3d + Vector3(0.0, -size.y * 0.10, 0.45), 0.25, Color("#315F8E"), 20)
 	var ring := TorusMesh.new()
@@ -406,10 +406,10 @@ func _profile_panel(position_3d: Vector3, size: Vector2) -> void:
 	var ring_node := MeshInstance3D.new()
 	ring_node.name = "UI3D_Profile_Progress_Ring"
 	ring_node.mesh = ring
-	ring_node.position = position_3d + Vector3(0.0, -size.y * 0.30, 0.58)
+	ring_node.position = position_3d + Vector3(0.0, -size.y * 0.22, 0.58)
 	ring_node.material_override = _mat(Color("#43B98A"), 0.08, 0.24)
 	add_child(ring_node)
-	_text("ТВОИ НАГРАДЫ", position_3d + Vector3(0.0, -size.y * 0.43, 0.45), 0.22, Color("#174A82"), 18)
+	_text("ТВОИ НАГРАДЫ", position_3d + Vector3(0.0, -size.y * 0.34, 0.45), 0.22, Color("#174A82"), 18)
 	_text("★     ★     ★", position_3d + Vector3(0.0, -size.y * 0.41, 0.45), 0.32, Color("#E6A93E"), 27)
 	_text("Ты можешь больше!", position_3d + Vector3(0.0, -size.y * 0.46, 0.45), 0.25, Color("#315F8E"), 19)
 
