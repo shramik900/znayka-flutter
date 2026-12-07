@@ -287,7 +287,7 @@ func _interactive_card(node_name: String, position_3d: Vector3, size: Vector2, c
 
 	_add_rounded_box(area, Vector3(size.x, size.y, 0.34), minf(size.y * 0.18, 0.38), _mat(color.darkened(0.30), 0.08, 0.32), Vector3(0.0, -0.10, -0.18))
 	_add_rounded_box(area, Vector3(size.x, size.y, 0.32), minf(size.y * 0.18, 0.38), _mat(color, 0.08, 0.20), Vector3.ZERO)
-	_add_rounded_box(area, Vector3(size.x * 0.84, maxf(0.035, size.y * 0.035), 0.025), 0.025, _mat(Color("#FFFFFF", 0.35), 0.0, 0.16), Vector3(0.0, size.y * 0.34, 0.19))
+	_add_rounded_box(area, Vector3(size.x * 0.84, maxf(0.035, size.y * 0.035), 0.025), 0.025, _mat(Color("#FFFFFF", 0.35), 0.0, 0.16), Vector3(0.0, size.y * 0.43, 0.19))
 	area.set_meta("action", action)
 	area.input_ray_pickable = true
 	add_child(area)
