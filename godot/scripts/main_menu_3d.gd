@@ -1,11 +1,22 @@
 extends Node3D
 
 const MAIN_TILES: Array[Dictionary] = [
-	{"title":"Обучающие игры", "subtitle":"Играй и узнавай новое", "icon":"res://assets/images/icon_11.png", "color":Color("#FFB64D"), "action":"category:Обучающие игры"},
-	{"title":"Школа материалов", "subtitle":"Предметы, темы и уроки", "icon":"res://assets/images/icon_12.png", "color":Color("#55B7E9"), "action":"category:Школа материалов"},
-	{"title":"Мини-игры", "subtitle":"Короткие игровые задания", "icon":"res://assets/images/icon_13.png", "color":Color("#8D78E8"), "action":"category:Мини-игры"},
-	{"title":"3D-мир", "subtitle":"Исследуй мир Знайки", "icon":"res://assets/images/icon_14.png", "color":Color("#52C58B"), "action":"category:3D"},
-	{"title":"Дополнительно", "subtitle":"Олимпиады и достижения", "icon":"res://assets/images/icon_15.png", "color":Color("#F17E9C"), "action":"category:Дополнительно"}
+	{"title":"Математика", "subtitle":"Счёт и логика", "icon":"res://assets/images/icon_11.png", "color":Color("#5799F5"), "action":"Предмет:Математика"},
+	{"title":"Русский язык", "subtitle":"Читаем и пишем", "icon":"res://assets/images/icon_12.png", "color":Color("#FF827B"), "action":"Предмет:Русский язык"},
+	{"title":"Физика", "subtitle":"Законы природы", "icon":"res://assets/images/icon_13.png", "color":Color("#9B83E8"), "action":"Предмет:Физика"},
+	{"title":"Химия", "subtitle":"Вещества и реакции", "icon":"res://assets/images/icon_14.png", "color":Color("#43BFA0"), "action":"Предмет:Химия"},
+	{"title":"Биология", "subtitle":"Жизнь вокруг нас", "icon":"res://assets/images/icon_15.png", "color":Color("#70AE65"), "action":"Предмет:Биология"},
+	{"title":"История", "subtitle":"События и эпохи", "icon":"res://assets/images/icon_16.png", "color":Color("#E9AC4C"), "action":"Предмет:История"},
+	{"title":"География", "subtitle":"Страны и планета", "icon":"res://assets/images/icon_17.png", "color":Color("#54A8A0"), "action":"Предмет:География"},
+	{"title":"Информатика", "subtitle":"Цифровой мир", "icon":"res://assets/images/icon_18.png", "color":Color("#42B7C8"), "action":"Предмет:Информатика"},
+	{"title":"Татарский язык", "subtitle":"Тел һәм сөйләм", "icon":"res://assets/images/icon_01.png", "color":Color("#55B78B"), "action":"Предмет:Татарский язык"},
+	{"title":"Татарская литература", "subtitle":"Әдәбият дөньясы", "icon":"res://assets/images/icon_03.png", "color":Color("#E69A55"), "action":"Предмет:Татарская литература"}
+]
+const FEATURE_TILES: Array[Dictionary] = [
+	{"title":"Бонусы и награды!", "action":"Бонусы и награды", "color":Color("#F6C96B")},
+	{"title":"Олимпиады и соревнования", "action":"Олимпиады", "color":Color("#8C82E8")},
+	{"title":"Игровые задания", "action":"Игровые задания", "color":Color("#63B9E8")},
+	{"title":"Развивающие игры", "action":"Развивающие игры", "color":Color("#62C69A")}
 ]
 const AGE_GROUPS: Array[Dictionary] = [
 	{"title":"Дошкольники", "action":"age:preschool", "color":Color("#F7C96A")},
@@ -13,25 +24,20 @@ const AGE_GROUPS: Array[Dictionary] = [
 	{"title":"5–11 классы", "action":"age:senior", "color":Color("#9B8AE8")}
 ]
 const NAV_ITEMS: Array[String] = [
-	"Главная", "Школьные предметы", "Профили и возраст",
-	"Обучающие игры", "3D-мир", "Мини-игры", "Мой прогресс", "Настройки"
+	"Главная", "Школа", "Классы", "Олимпиады", "Экзамены",
+	"Игры", "Достижения", "Настройки", "Помощь"
 ]
 const SUBJECTS: Array[Dictionary] = [
 	{"name":"Математика", "min":1, "max":11},
 	{"name":"Русский язык", "min":1, "max":11},
-	{"name":"Литературное чтение", "min":1, "max":4},
-	{"name":"Литература", "min":5, "max":11},
-	{"name":"Окружающий мир", "min":1, "max":4},
-	{"name":"Иностранный язык", "min":2, "max":11},
-	{"name":"Татарский язык", "min":1, "max":11},
-	{"name":"Татарская литература", "min":1, "max":11},
-	{"name":"История", "min":5, "max":11},
-	{"name":"Обществознание", "min":6, "max":11},
-	{"name":"География", "min":5, "max":11},
-	{"name":"Биология", "min":5, "max":11},
 	{"name":"Физика", "min":7, "max":11},
+	{"name":"Химия", "min":8, "max":11},
+	{"name":"Биология", "min":5, "max":11},
+	{"name":"История", "min":5, "max":11},
+	{"name":"География", "min":5, "max":11},
 	{"name":"Информатика", "min":7, "max":11},
-	{"name":"Химия", "min":8, "max":11}
+	{"name":"Татарский язык", "min":1, "max":11},
+	{"name":"Татарская литература", "min":1, "max":11}
 ]
 
 var camera: Camera3D
@@ -170,7 +176,7 @@ func _on_viewport_changed() -> void:
 func _layout_scene() -> void:
 	last_size = get_viewport().get_visible_rect().size
 	is_landscape = last_size.x > last_size.y
-	camera.size = 15.0 if is_landscape else 24.0
+	camera.size = 16.0 if is_landscape else 24.0
 	camera.position = Vector3(0.0, 0.0, 30.0)
 	for child in get_children():
 		if child.name.begins_with("UI3D_"):
@@ -186,73 +192,66 @@ func _layout_scene() -> void:
 func _build_portrait() -> void:
 	var h: float = camera.size
 	var w: float = h * last_size.x / maxf(last_size.y, 1.0)
-
-	_text("ЗНАЙКА", Vector3(0.0, h * 0.455, 0.8), 0.74, Color("#124A91"), 58)
-	_button3d("drawer", "☰", Vector3(-w * 0.405, h * 0.455, 1.2), Vector2(w * 0.13, h * 0.064), Color("#FFFFFF"), Color("#17477C"), "drawer", 34)
-	_button3d("profile", "Класс %s  ·  %d XP" % [_class_label(), xp], Vector3(w * 0.22, h * 0.455, 1.2), Vector2(w * 0.43, h * 0.064), Color("#FFFFFF"), Color("#17477C"), "nav:Профиль", 24)
-
-	_panel("UI3D_Welcome", Vector3(0.0, h * 0.355, -0.2), Vector3(w * 0.91, h * 0.075, 0.38), Color("#D8EEFF"))
-	_text("Привет, исследователь!", Vector3(0.0, h * 0.365, 0.45), 0.47, Color("#123E78"), 38)
-	_text("Сегодня тебя ждут новые открытия", Vector3(0.0, h * 0.335, 0.45), 0.25, Color("#315F8E"), 24)
-	_spawn_mascot_pair(Vector3(0.0, h * 0.265, 0.6), 0.58)
-
-	_text("Выбери свой возраст", Vector3(0.0, h * 0.195, 0.8), 0.30, Color("#164A83"), 27)
-	for index in range(AGE_GROUPS.size()):
-		var age: Dictionary = AGE_GROUPS[index]
-		var x: float = (float(index) - 1.0) * w * 0.315
-		var age_key: String = str(age.action).trim_prefix("age:")
-		var age_color: Color = age.color.lightened(0.16) if selected_age == age_key else age.color
-		_button3d("age_%d" % index, str(age.title), Vector3(x, h * 0.157, 1.0), Vector2(w * 0.292, h * 0.047), age_color, Color("#173D68"), str(age.action), 23)
-
-	var card_size := Vector2(w * 0.435, h * 0.112)
-	var positions: Array[Vector3] = [
-		Vector3(-w * 0.235, h * 0.070, 1.0),
-		Vector3(w * 0.235, h * 0.070, 1.0),
-		Vector3(-w * 0.235, -h * 0.068, 1.0),
-		Vector3(w * 0.235, -h * 0.068, 1.0),
-		Vector3(0.0, -h * 0.206, 1.0)
-	]
+	_button3d("drawer", "Разделы", Vector3(-w * 0.34, h * 0.455, 1.2), Vector2(w * 0.27, h * 0.052), Color("#FFFFFF"), Color("#17477C"), "drawer", 25)
+	_button3d("profile", "%d класс · %d XP" % [selected_class, xp], Vector3(w * 0.27, h * 0.455, 1.2), Vector2(w * 0.34, h * 0.052), Color("#FFFFFF"), Color("#17477C"), "nav:Достижения", 22)
+	_text("Привет, Знайка!", Vector3(0.0, h * 0.375, 0.8), 0.54, Color("#123E78"), 42)
+	_text("Выбери предмет и начни обучение", Vector3(0.0, h * 0.335, 0.8), 0.25, Color("#315F8E"), 23)
+	_spawn_mascot_pair(Vector3(0.0, h * 0.245, 0.6), 0.42)
+	_button3d("start_learning", "Начать обучение →", Vector3(0.0, h * 0.175, 1.0), Vector2(w * 0.72, h * 0.052), Color("#55B98C"), Color("#FFFFFF"), "nav:Школа", 24)
+	var card_size := Vector2(w * 0.455, h * 0.066)
 	for index in range(MAIN_TILES.size()):
-		var tile: Dictionary = MAIN_TILES[index]
-		_category_card(tile, positions[index], card_size)
-
-	_progress_panel(Vector3(0.0, -h * 0.365, 0.3), Vector2(w * 0.91, h * 0.105))
+		var column: int = index % 2
+		var row: int = index / 2
+		var x: float = (-0.235 if column == 0 else 0.235) * w
+		var y: float = h * 0.105 - float(row) * h * 0.079
+		_category_card(MAIN_TILES[index], Vector3(x, y, 1.0), card_size)
+	var feature_size := Vector2(w * 0.455, h * 0.055)
+	for index in range(FEATURE_TILES.size()):
+		var column: int = index % 2
+		var row: int = index / 2
+		var x: float = (-0.235 if column == 0 else 0.235) * w
+		var y: float = -h * 0.315 - float(row) * h * 0.068
+		_feature_card(FEATURE_TILES[index], Vector3(x, y, 1.0), feature_size)
+	_progress_panel(Vector3(0.0, -h * 0.455, 0.3), Vector2(w * 0.91, h * 0.055))
 
 func _build_landscape() -> void:
 	var h: float = camera.size
 	var w: float = h * last_size.x / maxf(last_size.y, 1.0)
-
-	_panel("UI3D_Sidebar", Vector3(-w * 0.405, 0.0, 0.1), Vector3(w * 0.17, h * 0.93, 0.52), Color("#EAF6FF"))
-	_text("ЗНАЙКА", Vector3(-w * 0.405, h * 0.405, 0.55), 0.54, Color("#124A91"), 42)
-	_text("Учись и играй", Vector3(-w * 0.405, h * 0.355, 0.55), 0.20, Color("#416B92"), 20)
+	var side_width: float = w * 0.18
+	var panel_height: float = h * 0.94
+	_panel("UI3D_Sidebar", Vector3(-w * 0.405, 0.0, 0.1), Vector3(side_width, panel_height, 0.52), Color("#EAF6FF"))
+	_text("ЗНАЙКА", Vector3(-w * 0.405, h * 0.405, 0.55), 0.54, Color("#124A91"), 40)
+	_text("Учись и открывай новое", Vector3(-w * 0.405, h * 0.355, 0.55), 0.18, Color("#416B92"), 16)
 	for index in range(NAV_ITEMS.size()):
-		var y: float = h * 0.245 - float(index) * h * 0.074
-		_button3d("side_%d" % index, NAV_ITEMS[index], Vector3(-w * 0.405, y, 0.9), Vector2(w * 0.15, h * 0.061), Color("#FFFFFF"), Color("#214B78"), "nav:" + NAV_ITEMS[index], 21)
+		var y: float = h * 0.265 - float(index) * h * 0.078
+		_button3d("side_%d" % index, NAV_ITEMS[index], Vector3(-w * 0.405, y, 0.9), Vector2(side_width * 0.88, h * 0.061), Color("#FFFFFF"), Color("#214B78"), "nav:" + NAV_ITEMS[index], 20)
 
-	_text("Привет, исследователь!", Vector3(-w * 0.045, h * 0.425, 0.8), 0.54, Color("#123E78"), 42)
-	_panel("UI3D_Welcome", Vector3(-w * 0.035, h * 0.325, -0.2), Vector3(w * 0.53, h * 0.15, 0.35), Color("#D8EEFF"))
-	_text("Сегодня тебя ждут новые открытия", Vector3(-w * 0.06, h * 0.335, 0.45), 0.25, Color("#315F8E"), 24)
-	_spawn_mascot_pair(Vector3(w * 0.105, h * 0.32, 0.7), 0.48)
+	_text("Привет, Знайка!", Vector3(-w * 0.015, h * 0.405, 0.8), 0.54, Color("#123E78"), 40)
+	_text("Выбери предмет — и начни своё приключение в знаниях", Vector3(-w * 0.015, h * 0.355, 0.8), 0.22, Color("#315F8E"), 20)
+	_spawn_mascot_pair(Vector3(-w * 0.015, h * 0.265, 0.7), 0.34)
+	_button3d("start_learning", "Начать обучение →", Vector3(-w * 0.015, h * 0.165, 1.0), Vector2(w * 0.28, h * 0.062), Color("#55B98C"), Color("#FFFFFF"), "nav:Школа", 23)
 
-	for index in range(AGE_GROUPS.size()):
-		var age: Dictionary = AGE_GROUPS[index]
-		var x: float = -w * 0.12 + float(index) * w * 0.15
-		var age_key: String = str(age.action).trim_prefix("age:")
-		var age_color: Color = age.color.lightened(0.16) if selected_age == age_key else age.color
-		_button3d("age_%d" % index, str(age.title), Vector3(x, h * 0.205, 1.0), Vector2(w * 0.135, h * 0.085), age_color, Color("#173D68"), str(age.action), 21)
-
-	var card_size := Vector2(w * 0.17, h * 0.18)
-	var positions: Array[Vector3] = [
-		Vector3(-w * 0.125, -h * 0.015, 1.0),
-		Vector3(w * 0.055, -h * 0.015, 1.0),
-		Vector3(w * 0.235, -h * 0.015, 1.0),
-		Vector3(-w * 0.035, -h * 0.235, 1.0),
-		Vector3(w * 0.145, -h * 0.235, 1.0)
-	]
+	var subject_size := Vector2(w * 0.064, h * 0.112)
+	var subject_gap: float = w * 0.004
+	var subject_start_x: float = -w * 0.145
 	for index in range(MAIN_TILES.size()):
-		_category_card(MAIN_TILES[index], positions[index], card_size)
+		var column: int = index % 5
+		var row: int = index / 5
+		var x: float = subject_start_x + float(column) * (subject_size.x + subject_gap)
+		var y: float = h * 0.035 - float(row) * h * 0.137
+		_category_card(MAIN_TILES[index], Vector3(x, y, 1.0), subject_size)
 
-	_profile_panel(Vector3(w * 0.405, -h * 0.08, 0.2), Vector2(w * 0.16, h * 0.68))
+	var feature_size := Vector2(w * 0.075, h * 0.105)
+	for index in range(FEATURE_TILES.size()):
+		var x: float = -w * 0.135 + float(index) * w * 0.09
+		_feature_card(FEATURE_TILES[index], Vector3(x, -h * 0.285, 1.0), feature_size)
+
+	_profile_panel(Vector3(w * 0.405, 0.0, 0.2), Vector2(side_width * 0.91, h * 0.86))
+
+func _feature_card(tile: Dictionary, position_3d: Vector3, size: Vector2) -> void:
+	var area := _interactive_card("Feature_" + str(tile.action).replace(" ", "_"), position_3d, size, tile.color, str(tile.action))
+	_text_child(area, str(tile.title), Vector3(0.0, 0.0, 0.28), 0.28, Color("#FFFFFF"), _fit_font(str(tile.title), 22))
+
 
 func _category_card(tile: Dictionary, position_3d: Vector3, size: Vector2) -> void:
 	var area := _interactive_card(
