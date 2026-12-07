@@ -13,18 +13,30 @@ func _check_mascots(menu: Node) -> bool:
 		if mascot == null:
 			_fail(mascot_name + " GLB was not instantiated")
 			return false
-	if menu.mascot_animations.size() != 2:
-		_fail("Expected two mascot animation controllers, found %d" % menu.mascot_animations.size())
+	var expected_count: int = 3 if menu.is_landscape else 2
+	if menu.mascot_animations.size() != expected_count:
+		_fail("Expected %d mascot controllers, found %d" % [expected_count, menu.mascot_animations.size()])
 		return false
 	for entry in menu.mascot_animations:
+		if entry.get("procedural_idle", false):
+			var kitten := entry["node"] as Node3D
+			if not menu.is_landscape or kitten.name != "UI3D_Mascot_Kitten":
+				_fail("Procedural kitten mascot is in the wrong layout")
+				return false
+			if kitten.get_node_or_null("Mascot_Tap_Area") == null:
+				_fail("Kitten mascot has no interactive tap area")
+				return false
+			continue
 		var player := entry["player"] as AnimationPlayer
 		if player == null:
-			_fail("A mascot has no AnimationPlayer")
+			_fail("A rigged mascot has no AnimationPlayer")
 			return false
 		for clip in ["Idle", "Walk", "Special"]:
 			if menu._find_animation_name(player, clip).is_empty():
 				_fail("Mascot animation clip is missing: " + clip)
 				return false
+	if menu.is_landscape and menu.get_node_or_null("UI3D_Mascot_Kitten") == null:
+		_fail("Profile panel is missing the 3D kitten")
 	return true
 
 func _check_main_menu(menu: Node) -> bool:
@@ -142,5 +154,10 @@ func _run_orientation_checks() -> void:
 	if menu.get_node_or_null("UI3D_Category_Математика") == null:
 		_fail("Landscape main category layout is missing")
 		return
-	print("PASS: global Noto Sans Tatar glyphs, 10 PNG subject tiles, 4 feature cards, 9 navigation items, learning CTA, section actions, saved progress, animated GLBs and both orientations")
+	var kitten := menu.get_node_or_null("UI3D_Mascot_Kitten") as Node3D
+	if kitten == null:
+		_fail("3D kitten is missing from the right profile panel")
+		return
+	menu._play_mascot_action(kitten)
+	print("PASS: global Noto Sans Tatar glyphs, 10 PNG subject tiles, 4 feature cards, 9 navigation items, learning CTA, section actions, saved progress, animated student and robot, procedural 3D kitten, and both orientations")
 	quit(0)
