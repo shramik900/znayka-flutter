@@ -392,14 +392,26 @@ func _progress_panel(position_3d: Vector3, size: Vector2) -> void:
 	_add_rounded_box(panel, Vector3(fill_width, size.y * 0.13, 0.19), size.y * 0.06, _mat(Color("#35BE8B"), 0.05, 0.22), Vector3(-(bar_width - fill_width) * 0.5, -size.y * 0.20, 0.34))
 
 func _profile_panel(position_3d: Vector3, size: Vector2) -> void:
-	_panel("UI3D_Profile", position_3d, Vector3(size.x, size.y, 0.4), Color("#F5FAFF"))
-	_text("ТВОЙ ПРОФИЛЬ", position_3d + Vector3(0.0, size.y * 0.36, 0.45), 0.30, Color("#174A82"), 26)
-	_text("Ученик Знайки", position_3d + Vector3(0.0, size.y * 0.22, 0.45), 0.27, Color("#315F8E"), 23)
-	_text(_class_label(), position_3d + Vector3(0.0, size.y * 0.08, 0.45), 0.34, Color("#164A83"), 30)
-	_text("%d XP" % xp, position_3d + Vector3(0.0, -size.y * 0.08, 0.45), 0.33, Color("#D58A25"), 30)
-	_text("★  %d наград" % stars, position_3d + Vector3(0.0, -size.y * 0.23, 0.45), 0.26, Color("#315F8E"), 23)
+	var panel := _panel("UI3D_Profile", position_3d, Vector3(size.x, size.y, 0.4), Color("#F5FAFF"))
+	_text("ТВОЙ ПРОФИЛЬ", position_3d + Vector3(0.0, size.y * 0.39, 0.45), 0.30, Color("#174A82"), 25)
+	_text("Ученик Знайки", position_3d + Vector3(0.0, size.y * 0.29, 0.45), 0.27, Color("#315F8E"), 21)
+	_text(_class_label(), position_3d + Vector3(0.0, size.y * 0.19, 0.45), 0.34, Color("#164A83"), 27)
+	_text("Уведомления  ·  0", position_3d + Vector3(0.0, size.y * 0.08, 0.45), 0.22, Color("#315F8E"), 18)
+	_text("%d XP   ·   ★ %d" % [xp, stars], position_3d + Vector3(0.0, -size.y * 0.04, 0.45), 0.28, Color("#D58A25"), 23)
 	var percent: int = roundi(100.0 * float(completed_lessons) / float(maxi(1, total_lessons)))
-	_text("Прогресс %d%%" % percent, position_3d + Vector3(0.0, -size.y * 0.38, 0.45), 0.25, Color("#315F8E"), 22)
+	_text("Уровень %d  ·  %d%%" % [1 + int(xp / 500), percent], position_3d + Vector3(0.0, -size.y * 0.15, 0.45), 0.25, Color("#315F8E"), 20)
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.34
+	ring.outer_radius = 0.43
+	var ring_node := MeshInstance3D.new()
+	ring_node.name = "UI3D_Profile_Progress_Ring"
+	ring_node.mesh = ring
+	ring_node.position = position_3d + Vector3(0.0, -size.y * 0.30, 0.58)
+	ring_node.material_override = _mat(Color("#43B98A"), 0.08, 0.24)
+	add_child(ring_node)
+	_text("ТВОИ НАГРАДЫ", position_3d + Vector3(0.0, -size.y * 0.43, 0.45), 0.22, Color("#174A82"), 18)
+	_text("★     ★     ★", position_3d + Vector3(0.0, -size.y * 0.50, 0.45), 0.32, Color("#E6A93E"), 27)
+	_text("Ты можешь больше!", position_3d + Vector3(0.0, -size.y * 0.59, 0.45), 0.25, Color("#315F8E"), 19)
 
 func _activate(action: String, area: Area3D = null) -> void:
 	if area != null and is_instance_valid(area):
@@ -437,8 +449,18 @@ func _activate(action: String, area: Area3D = null) -> void:
 func _handle_menu_item(item: String) -> void:
 	if item == "Главная":
 		_layout_scene()
-	elif item == "Школьные предметы":
+	elif item == "Школьные предметы" or item == "Школа":
 		_open_section("Школьные предметы")
+	elif item == "Классы":
+		_open_section("Выбор класса")
+	elif item == "Экзамены":
+		_open_section("Экзамены")
+	elif item == "Игры":
+		_open_section("Развивающие игры")
+	elif item == "Достижения":
+		_open_section("Достижения")
+	elif item == "Помощь":
+		_open_section("Помощь")
 	elif item == "Профили и возраст" or item == "Выбрать возраст":
 		_open_section("Профили и возраст")
 	elif item == "Дошкольники":
@@ -513,9 +535,13 @@ func _open_section(title: String) -> void:
 func _section_items(title: String) -> Array[String]:
 	var result: Array[String] = []
 	match title:
-		"Обучающие игры":
+		"Обучающие игры", "Развивающие игры":
 			result = ["Счёт и логика", "Слова и чтение", "Природа и открытия", "Математический маршрут", "Игровая сессия 5–10 минут"]
-		"Школа материалов", "Школьные предметы":
+		"Игровые задания":
+			result = ["Задания на внимание", "Логические цепочки", "Память и наблюдательность", "Собери последовательность"]
+		"Бонусы и награды", "Достижения":
+			result = ["Мои звёзды", "Награды за уроки", "Уровень и опыт", "История достижений"]
+		"Школа", "Школа материалов", "Школьные предметы":
 			if selected_class == 0:
 				result = ["Развитие речи", "Подготовка к школе", "Логика и счёт", "Окружающий мир"]
 			else:
@@ -526,8 +552,6 @@ func _section_items(title: String) -> Array[String]:
 			result = ["Память", "Собери слово", "Быстрый счёт", "Найди пару", "Логические цепочки"]
 		"3D", "3D-мир":
 			result = ["Мир Знайки", "Персонажи", "Коллекция наград", "Исследование островов"]
-		"Дополнительно":
-			result = ["Олимпиады", "Мой прогресс", "Профиль", "Настройки", "Работа над ошибками"]
 		"Профили и возраст":
 			result = ["Дошкольники", "1–4 классы", "5–11 классы", "Выбрать класс"]
 		"Выбор класса":
@@ -537,12 +561,16 @@ func _section_items(title: String) -> Array[String]:
 			result = ["Выбрать класс", "Выбрать возраст", "Сбросить прогресс"]
 		"Олимпиады":
 			result = ["Эверест", "Школьные олимпиады", "Предметная подготовка"]
+		"Экзамены":
+			result = ["ОГЭ", "ЕГЭ", "Пробные варианты", "Разбор ошибок"]
 		"Мой прогресс":
 			result = ["Завершённые уроки", "Звёзды и награды", "Опыт ученика"]
+		"Помощь":
+			result = ["Как выбрать класс", "Как начать урок", "Как сохраняется прогресс"]
 		"Профиль", "Профиль ученика":
 			result = ["Выбрать класс", "Выбрать возраст", "Мой прогресс"]
 		_:
-			if title in ["Математика", "Русский язык", "Литературное чтение", "Литература", "Окружающий мир", "Иностранный язык", "Татарский язык", "Татарская литература", "История", "Обществознание", "География", "Биология", "Физика", "Информатика", "Химия"]:
+			if title in ["Математика", "Русский язык", "Физика", "Химия", "Биология", "История", "География", "Информатика", "Татарский язык", "Татарская литература"]:
 				result = ["Темы и уроки", "Правила и примеры", "Упражнения", "Проверка знаний", "Олимпиадные задания"]
 			else:
 				result = ["Открыть раздел", "Вернуться на главную"]
