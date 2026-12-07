@@ -127,7 +127,7 @@ func _run_orientation_checks() -> void:
 		return
 	if not _check_mascots(menu):
 		return
-	if menu.get_node_or_null("UI3D_Category_Обучающие игры") == null:
+	if menu.get_node_or_null("UI3D_Category_Математика") == null:
 		_fail("Landscape main category layout is missing")
 		return
 	print("PASS: 10 PNG subject tiles, 4 feature cards, 9 navigation items, learning CTA, section actions, saved progress, animated GLBs and both orientations")
