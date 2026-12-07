@@ -39,8 +39,12 @@ jobs:
           find "$RUNNER_TEMP/godot-templates" -type f -exec cp {} "$TEMPLATE_DIR/" \;
           mkdir -p "$HOME/.config/godot"
           printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$ANDROID_HOME" "$JAVA_HOME" > "$HOME/.config/godot/editor_settings-4.tres"
+      - name: Download and verify free CC0 animated mascots
+        run: bash godot/scripts/download_cc0_models.sh
       - name: Import project
         run: ./Godot_v4.7.2-stable_linux.x86_64 --headless --path godot --editor --quit
+      - name: Check portrait and landscape layouts
+        run: ./Godot_v4.7.2-stable_linux.x86_64 --headless --path godot --script res://scripts/orientation_smoke.gd
       - name: Export Android debug APK
         run: |
           mkdir -p godot/build
