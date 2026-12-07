@@ -410,9 +410,10 @@ func _profile_panel(position_3d: Vector3, size: Vector2) -> void:
 	ring_node.position = position_3d + Vector3(0.0, -size.y * 0.22, 0.58)
 	ring_node.material_override = _mat(Color("#43B98A"), 0.08, 0.24)
 	add_child(ring_node)
-	_text("ТВОИ НАГРАДЫ", position_3d + Vector3(0.0, -size.y * 0.34, 0.45), 0.22, Color("#174A82"), 18)
-	_text("★     ★     ★", position_3d + Vector3(0.0, -size.y * 0.41, 0.45), 0.32, Color("#E6A93E"), 27)
-	_text("Ты можешь больше!", position_3d + Vector3(0.0, -size.y * 0.46, 0.45), 0.25, Color("#315F8E"), 19)
+	_text("ТВОИ НАГРАДЫ", position_3d + Vector3(0.0, -size.y * 0.30, 0.45), 0.22, Color("#174A82"), 18)
+	_text("★     ★     ★", position_3d + Vector3(0.0, -size.y * 0.35, 0.45), 0.32, Color("#E6A93E"), 27)
+	_text("Ты можешь больше!", position_3d + Vector3(0.0, -size.y * 0.39, 0.45), 0.25, Color("#315F8E"), 19)
+	_spawn_kitten(position_3d + Vector3(0.0, -size.y * 0.455, 0.78), 1.35)
 
 func _activate(action: String, area: Area3D = null) -> void:
 	if area != null and is_instance_valid(area):
@@ -648,6 +649,49 @@ func _spawn_mascot(path: String, position_3d: Vector3, model_scale: float, masco
 	else:
 		mascot_animations.append({"player":null, "node":instance, "base_y":position_3d.y, "elapsed":0.0})
 
+
+func _spawn_kitten(position_3d: Vector3, model_scale: float) -> void:
+	var path := "res://assets/models/CuteCat.glb"
+	if not ResourceLoader.exists(path):
+		push_warning("Не найдена GLB-модель котёнка: " + path)
+		return
+	var packed := load(path) as PackedScene
+	if packed == null:
+		push_warning("Не удалось загрузить GLB-модель котёнка: " + path)
+		return
+	var instance := packed.instantiate() as Node3D
+	if instance == null:
+		push_warning("Корень GLB котёнка не является Node3D")
+		return
+	instance.name = "UI3D_Mascot_Kitten"
+	instance.position = position_3d
+	instance.rotation_degrees.x = -90.0
+	instance.scale = Vector3.ONE * 0.001
+	add_child(instance)
+
+	var hit_area := Area3D.new()
+	hit_area.name = "Mascot_Tap_Area"
+	var hit_shape := CollisionShape3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = 0.48
+	hit_shape.shape = sphere
+	hit_shape.position.y = 0.30
+	hit_area.add_child(hit_shape)
+	hit_area.set_meta("mascot", instance)
+	hit_area.input_ray_pickable = true
+	instance.add_child(hit_area)
+
+	var entrance := create_tween()
+	entrance.tween_property(instance, "scale", Vector3.ONE * model_scale, 0.68).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	mascot_animations.append({
+		"player": null,
+		"node": instance,
+		"base_y": position_3d.y,
+		"base_yaw": instance.rotation_degrees.y,
+		"elapsed": 0.0,
+		"procedural_idle": true
+	})
+
 func _play_mascot_action(mascot: Node3D) -> void:
 	if not is_instance_valid(mascot):
 		return
@@ -691,7 +735,9 @@ func _update_mascot_animations(delta: float) -> void:
 		var mascot: Node3D = entry["node"] as Node3D
 		if is_instance_valid(mascot):
 			var phase: float = float(entry["elapsed"])
-			mascot.position.y = float(entry["base_y"]) + sin(phase * 1.65) * 0.055
+			mascot.position.y = float(entry["base_y"]) + sin(phase * 1.65) * (0.055 if entry.get("procedural_idle", false) else 0.055)
+			if entry.get("procedural_idle", false):
+				mascot.rotation_degrees.y = float(entry["base_yaw"]) + sin(phase * 0.82) * 4.0
 
 func _animate_ui_entry(node: Node3D, delay: float = 0.0) -> void:
 	node.scale = Vector3.ONE * 0.001
