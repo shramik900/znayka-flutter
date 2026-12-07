@@ -43,7 +43,8 @@ jobs:
         run: bash godot/scripts/download_cc0_models.sh
       - name: Download verified Noto Sans font (Cyrillic and Tatar)
         run: bash godot/scripts/download_noto_font.sh
-      - name: Import project
+      # Required: Godot must import every project asset/resource before layout checks or APK export.
+      - name: Import assets (Godot project import)
         run: ./Godot_v4.7.2-stable_linux.x86_64 --headless --path godot --import --quit
       - name: Check portrait and landscape layouts
         run: ./Godot_v4.7.2-stable_linux.x86_64 --headless --path godot --script res://scripts/orientation_smoke.gd
