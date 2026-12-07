@@ -1,10 +1,8 @@
-name: Build Znayka Android APK
+name: Legacy Flutter build (manual only — Godot migration)
 
 on:
-  push:
-    branches: [main, develop, 'feature/**']
-  pull_request:
-    branches: [main, develop, 'feature/**']
+  # Automatic Flutter builds are disabled while Godot is the active app target.
+  # Keep manual dispatch temporarily for controlled legacy comparisons only.
   workflow_dispatch:
 
 concurrency:
