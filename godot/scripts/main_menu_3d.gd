@@ -345,10 +345,7 @@ func _spawn_animated_animal(path: String, pos: Vector3, model_scale: float, mode
 	player.play(animation_name)
 	player.speed_scale = 0.0
 	player.seek(0.0, true)
-	mascot_animations.append({"player": player, "elapsed": 0.0})
-	var float_tween := create_tween().set_loops()
-	float_tween.tween_property(instance, "position:y", pos.y + 0.10, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	float_tween.tween_property(instance, "position:y", pos.y, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	mascot_animations.append({"player": player, "node": instance, "base_y": pos.y, "elapsed": 0.0})
 
 func _find_animation_player(node: Node) -> AnimationPlayer:
 	if node is AnimationPlayer:
@@ -361,11 +358,15 @@ func _find_animation_player(node: Node) -> AnimationPlayer:
 
 func _update_mascot_animations(delta: float) -> void:
 	for entry in mascot_animations:
-		var player: AnimationPlayer = entry["player"]
+		entry["elapsed"] = float(entry["elapsed"]) + delta
+		var elapsed := float(entry["elapsed"])
+		var mascot := entry["node"] as Node3D
+		if is_instance_valid(mascot):
+			mascot.position.y = float(entry["base_y"]) + sin(elapsed * 1.8) * 0.10
+		var player := entry["player"] as AnimationPlayer
 		if not is_instance_valid(player):
 			continue
-		entry["elapsed"] = float(entry["elapsed"]) + delta
-		var cycle_time: float = fposmod(float(entry["elapsed"]), 7.0)
+		var cycle_time: float = fposmod(elapsed, 7.0)
 		var frame: float
 		if cycle_time < 5.0:
 			frame = fposmod(cycle_time * 24.0, 30.0)
@@ -374,10 +375,7 @@ func _update_mascot_animations(delta: float) -> void:
 		player.seek(frame / 24.0, true)
 
 func _animate_fallback(node: Node3D) -> void:
-	var start_y := node.position.y
-	var tween := create_tween().set_loops()
-	tween.tween_property(node, "position:y", start_y + 0.12, 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(node, "position:y", start_y, 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	mascot_animations.append({"player": null, "node": node, "base_y": node.position.y, "elapsed": 0.0})
 
 func _torus(pos: Vector3, radius: float, color: Color) -> void:
 	var mesh := TorusMesh.new()
