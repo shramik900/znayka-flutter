@@ -46,7 +46,7 @@ func _check_main_menu(menu: Node) -> bool:
 
 	var expected_features := [
 		"UI3D_Feature_Бонусы_и_награды",
-		"UI3D_Feature_Олимпиады_и_соревнования",
+		"UI3D_Feature_Олимпиады",
 		"UI3D_Feature_Игровые_задания",
 		"UI3D_Feature_Развивающие_игры"
 	]
