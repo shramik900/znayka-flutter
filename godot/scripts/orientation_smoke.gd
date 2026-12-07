@@ -101,6 +101,18 @@ func _run_orientation_checks() -> void:
 	if scene == null:
 		_fail("Main scene failed to load")
 		return
+	var theme_path := str(ProjectSettings.get_setting("gui/theme/custom", ""))
+	if theme_path != "res://resources/default_theme.tres":
+		_fail("Global theme is not configured")
+		return
+	var project_theme := load(theme_path) as Theme
+	if project_theme == null or project_theme.default_font == null:
+		_fail("Global Noto Sans font could not be loaded")
+		return
+	for codepoint in [0x04D8, 0x04D9, 0x04E8, 0x04E9, 0x04AE, 0x04AF, 0x0496, 0x0497, 0x04A2, 0x04A3, 0x04BA, 0x04BB]:
+		if not project_theme.default_font.has_char(codepoint):
+			_fail("Global font is missing Tatar glyph U+%04X" % codepoint)
+			return
 	var menu := scene.instantiate()
 	viewport.add_child(menu)
 	await process_frame
@@ -130,5 +142,5 @@ func _run_orientation_checks() -> void:
 	if menu.get_node_or_null("UI3D_Category_Математика") == null:
 		_fail("Landscape main category layout is missing")
 		return
-	print("PASS: 10 PNG subject tiles, 4 feature cards, 9 navigation items, learning CTA, section actions, saved progress, animated GLBs and both orientations")
+	print("PASS: global Noto Sans Tatar glyphs, 10 PNG subject tiles, 4 feature cards, 9 navigation items, learning CTA, section actions, saved progress, animated GLBs and both orientations")
 	quit(0)
