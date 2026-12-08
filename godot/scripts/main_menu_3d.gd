@@ -939,13 +939,15 @@ func _press_feedback(node: Node3D) -> void:
 	tween.tween_property(node, "scale", Vector3.ONE, 0.17).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _mat(color: Color, metallic: float, roughness: float) -> StandardMaterial3D:
+	# Use a restrained clear coat so each surface keeps its own material character:
+	# glossy paint and plastic stay tactile, while roads, grass and concrete remain crisp.
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
-	material.metallic = metallic
-	material.roughness = clampf(roughness, 0.12, 0.94)
+	material.metallic = clampf(metallic, 0.0, 0.72)
+	material.roughness = clampf(roughness, 0.18, 0.88)
 	material.clearcoat_enabled = true
-	material.clearcoat = 0.78
-	material.clearcoat_roughness = 0.18
+	material.clearcoat = 0.42 if roughness < 0.48 else 0.18
+	material.clearcoat_roughness = 0.24
 	if color.a < 1.0:
 		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	return material
