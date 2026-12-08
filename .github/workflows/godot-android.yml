@@ -10,6 +10,7 @@ on:
   pull_request:
     branches:
       - feature/godot-full-migration
+      - feature/godot-font-hitbox-ci-fix
     paths:
       - "godot/**"
       - ".github/workflows/godot-android.yml"
