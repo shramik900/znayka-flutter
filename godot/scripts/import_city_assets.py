@@ -58,7 +58,7 @@ TEXTURE_SOURCES = {
     DEST / "Commercial" / "Models" / "Textures" / "colormap.png":
         "https://api.flockbay.com/bootstrap/library/models/v1/a0ea260e935dd2287836fc074c9f6994c0f12fc968554d7b9290f8a74ac29db7/Textures/colormap.png",
 }
-PNG_SIGNATURE = b"\\x89PNG\\r\\n\\x1a\\n"
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 for target, url in TEXTURE_SOURCES.items():
     target.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -68,7 +68,7 @@ for target, url in TEXTURE_SOURCES.items():
     except Exception as error:
         fail(f"could not download required CC0 texture for {target.parent.parent.parent.name}: {error}")
     if not texture.startswith(PNG_SIGNATURE) or not 8_000 <= len(texture) <= 20_000:
-        fail(f"invalid or unexpected CC0 texture payload for {target.parent.parent.name}: {len(texture)} bytes")
+        fail(f"invalid or unexpected CC0 texture payload for {target.parent.parent.parent.name}: {len(texture)} bytes")
     target.write_bytes(texture)
     print(f"Restored {target.relative_to(ROOT)} ({len(texture)} bytes)")
 
