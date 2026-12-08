@@ -6,57 +6,22 @@ on:
       - feature/godot-font-hitbox-ci-fix
     paths:
       - "godot/incoming/znayka-city-assets.zip"
+      - ".github/workflows/godot-import-city-assets.yml"
+      - "godot/scripts/import_city_assets.py"
 
 permissions:
   contents: write
 
 jobs:
   import-city-assets:
-    if: contains(github.event.head_commit.added, 'godot/incoming/znayka-city-assets.zip') || contains(github.event.head_commit.modified, 'godot/incoming/znayka-city-assets.zip')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
 
-      - name: Validate uploaded city asset archive
-        run: |
-          python3 - <<'PY'
-          import pathlib, zipfile
-          archive = pathlib.Path("godot/incoming/znayka-city-assets.zip")
-          if not archive.is_file() or archive.stat().st_size == 0:
-              raise SystemExit("City asset archive is missing or empty")
-          with zipfile.ZipFile(archive) as z:
-              bad = z.testzip()
-              if bad:
-                  raise SystemExit(f"Corrupt ZIP entry: {bad}")
-              names = [i.filename for i in z.infolist() if not i.is_dir()]
-              for name in names:
-                  p = pathlib.PurePosixPath(name)
-                  if p.is_absolute() or ".." in p.parts or not name.startswith("godot/assets/city/"):
-                      raise SystemExit(f"Unsafe or unexpected archive path: {name}")
-              required = [
-                  "godot/assets/city/Commercial/License.txt",
-                  "godot/assets/city/Suburban/License.txt",
-                  "godot/assets/city/KayKit/License.txt",
-              ]
-              missing = [name for name in required if name not in names]
-              if missing:
-                  raise SystemExit(f"Missing original license files: {missing}")
-              print(f"Validated {len(names)} files in city asset archive")
-          PY
-
-      - name: Extract CC0 city assets
-        run: |
-          python3 - <<'PY'
-          import zipfile
-          with zipfile.ZipFile("godot/incoming/znayka-city-assets.zip") as z:
-              z.extractall(".")
-          PY
-          test -s godot/assets/city/asset_manifest.json
-          grep -q "Creative Commons Zero" godot/assets/city/Commercial/License.txt
-          grep -q "Creative Commons Zero" godot/assets/city/Suburban/License.txt
-          grep -q "Creative Commons Zero" godot/assets/city/KayKit/License.txt
+      - name: Safely extract and validate CC0 city assets
+        run: python3 godot/scripts/import_city_assets.py
 
       - name: Download Godot 4.7.2
         run: |
