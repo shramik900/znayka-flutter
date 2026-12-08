@@ -57,6 +57,41 @@ func _check_mascots(menu: Node) -> bool:
 		_fail("Profile panel is missing the 3D kitten")
 	return true
 
+func _check_city_world(menu: Node) -> bool:
+	for required_name in [
+		"World_City_Ground", "World_City_Road",
+		"World_City_Bench_Left", "World_City_Bench_Right",
+		"World_City_Light_Left", "World_City_Light_Right"
+	]:
+		if menu.get_node_or_null(required_name) == null:
+			_fail("3D city is missing required object: " + required_name)
+			return false
+
+	var sidewalk_count := 0
+	var marking_count := 0
+	var building_count := 0
+	var tree_count := 0
+	var bush_count := 0
+	for child in menu.get_children():
+		var child_name := str(child.name)
+		if child_name.begins_with("World_City_Sidewalk"):
+			sidewalk_count += 1
+		elif child_name.begins_with("World_City_Road_Marking_"):
+			marking_count += 1
+		elif child_name.begins_with("World_City_Building_"):
+			building_count += 1
+		elif child_name.begins_with("World_City_Tree_"):
+			tree_count += 1
+		elif child_name.begins_with("World_City_Bush_"):
+			bush_count += 1
+	if sidewalk_count != 2 or marking_count != 9:
+		_fail("City road layout incomplete: %d sidewalks, %d markings" % [sidewalk_count, marking_count])
+		return false
+	if building_count != 7 or tree_count != 4 or bush_count != 4:
+		_fail("City scenery incomplete: %d buildings, %d trees, %d bushes" % [building_count, tree_count, bush_count])
+		return false
+	return true
+
 func _check_main_menu(menu: Node) -> bool:
 	var expected_subjects := [
 		"Математика", "Русский язык", "Физика", "Химия", "Биология",
@@ -148,6 +183,8 @@ func _run_orientation_checks() -> void:
 	await process_frame
 	if menu.is_landscape:
 		_fail("Portrait layout was not selected")
+		return
+	if not _check_city_world(menu):
 		return
 	if not _check_mascots(menu):
 		return
