@@ -1,0 +1,25 @@
+{
+  "name": "Znayka City Starter Assets",
+  "format": "Godot 4 compatible city models",
+  "license": "All included model packs declare CC0 1.0",
+  "sources": [
+    {
+      "name": "Kenney City Kit Commercial 2.1",
+      "license_file": "godot/assets/city/Commercial/License.txt",
+      "model_format": "GLB",
+      "model_count": 41
+    },
+    {
+      "name": "Kenney City Kit Suburban 2.0",
+      "license_file": "godot/assets/city/Suburban/License.txt",
+      "model_format": "GLB",
+      "model_count": 40
+    },
+    {
+      "name": "KayKit City Builder Bits 1.0 FREE",
+      "license_file": "godot/assets/city/KayKit/License.txt",
+      "model_format": "glTF + BIN",
+      "model_count": 41
+    }
+  ]
+}
