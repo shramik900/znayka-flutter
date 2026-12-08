@@ -160,13 +160,67 @@ func _build_world() -> void:
 	add_child(camera)
 	camera.current = true
 
-	_build_floating_island(-8.5, 8.0, -5.0, 1.0)
-	_build_floating_island(8.0, 8.8, -7.0, 0.82)
-	_build_floating_island(0.0, -10.0, -9.0, 0.72)
+	_build_city_world()
 	for index in range(7):
 		var cloud := _world_sphere(Color("#FFFFFF"), Vector3(1.25 + float(index % 3) * 0.35, 0.30, 0.52))
 		cloud.name = "World_Cloud_%d" % index
 		cloud.position = Vector3(-12.0 + float(index) * 4.0, 9.0 + sin(float(index)) * 0.8, -12.0)
+
+func _build_city_world() -> void:
+	# A distant 3D skyline gives the menu a real city-world backdrop.
+	var ground_mesh := BoxMesh.new()
+	ground_mesh.size = Vector3(34.0, 0.34, 5.0)
+	var ground := MeshInstance3D.new()
+	ground.name = "World_City_Ground"
+	ground.mesh = ground_mesh
+	ground.position = Vector3(0.0, -9.05, -14.0)
+	ground.material_override = _mat(Color("#72B98A"), 0.0, 0.92)
+	add_child(ground)
+
+	var buildings: Array[Dictionary] = [
+		{"path":"res://assets/city/Suburban/Models/building-type-a.glb", "x":-12.0, "scale":0.78},
+		{"path":"res://assets/city/Commercial/Models/building-b.glb", "x":-8.0, "scale":0.78},
+		{"path":"res://assets/city/Commercial/Models/building-skyscraper-a.glb", "x":-4.0, "scale":0.62},
+		{"path":"res://assets/city/Suburban/Models/building-type-h.glb", "x":0.0, "scale":0.78},
+		{"path":"res://assets/city/Commercial/Models/building-f.glb", "x":4.0, "scale":0.78},
+		{"path":"res://assets/city/Commercial/Models/building-skyscraper-c.glb", "x":8.0, "scale":0.60},
+		{"path":"res://assets/city/Suburban/Models/building-type-p.glb", "x":12.0, "scale":0.78}
+	]
+	for index in range(buildings.size()):
+		var entry: Dictionary = buildings[index]
+		var model_path := str(entry.path)
+		var packed := load(model_path) as PackedScene
+		if packed == null:
+			push_warning("Не удалось загрузить городскую модель: %s" % model_path)
+			continue
+		var building := packed.instantiate() as Node3D
+		if building == null:
+			push_warning("Городская модель не является Node3D: %s" % model_path)
+			continue
+		building.name = "World_City_Building_%02d" % index
+		building.position = Vector3(float(entry.x), -8.86, -13.2 - float(index % 2) * 0.25)
+		building.rotation_degrees.y = -8.0 if index % 2 == 0 else 8.0
+		var scale_value := float(entry.scale)
+		building.scale = Vector3.ONE * scale_value
+		add_child(building)
+
+	var tree_paths := [
+		"res://assets/city/Suburban/Models/tree-large.glb",
+		"res://assets/city/Suburban/Models/tree-small.glb"
+	]
+	for index in range(4):
+		var tree_path: String = tree_paths[index % tree_paths.size()]
+		var tree_scene := load(tree_path) as PackedScene
+		if tree_scene == null:
+			push_warning("Не удалось загрузить дерево: %s" % tree_path)
+			continue
+		var tree := tree_scene.instantiate() as Node3D
+		if tree == null:
+			continue
+		tree.name = "World_City_Tree_%02d" % index
+		tree.position = Vector3(-14.0 + float(index) * 9.3, -8.9, -12.2)
+		tree.scale = Vector3.ONE * (0.72 if index % 2 == 0 else 0.58)
+		add_child(tree)
 
 func _on_viewport_changed() -> void:
 	var size: Vector2 = get_viewport().get_visible_rect().size
