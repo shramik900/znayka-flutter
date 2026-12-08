@@ -176,6 +176,7 @@ func _build_city_world() -> void:
 	ground.position = Vector3(0.0, -9.05, -14.0)
 	ground.material_override = _mat(Color("#72B98A"), 0.0, 0.92)
 	add_child(ground)
+	_build_city_street()
 
 	var buildings: Array[Dictionary] = [
 		{"path":"res://assets/city/Suburban/Models/building-type-a.glb", "x":-12.0, "scale":0.78},
@@ -221,6 +222,62 @@ func _build_city_world() -> void:
 		tree.position = Vector3(-14.0 + float(index) * 9.3, -8.9, -12.2)
 		tree.scale = Vector3.ONE * (0.72 if index % 2 == 0 else 0.58)
 		add_child(tree)
+
+func _build_city_street() -> void:
+	# Layered street and sidewalks add depth without covering the learning cards.
+	var road := MeshInstance3D.new()
+	road.name = "World_City_Road"
+	var road_mesh := BoxMesh.new()
+	road_mesh.size = Vector3(30.0, 0.12, 1.65)
+	road.mesh = road_mesh
+	road.position = Vector3(0.0, -8.15, -10.6)
+	road.material_override = _mat(Color("#52677A"), 0.0, 0.94)
+	add_child(road)
+
+	for side in [-1.0, 1.0]:
+		var sidewalk := MeshInstance3D.new()
+		sidewalk.name = "World_City_Sidewalk"
+		var sidewalk_mesh := BoxMesh.new()
+		sidewalk_mesh.size = Vector3(30.0, 0.18, 0.42)
+		sidewalk.mesh = sidewalk_mesh
+		sidewalk.position = Vector3(0.0, -8.02, -10.6 + side * 1.02)
+		sidewalk.material_override = _mat(Color("#D8E3E9"), 0.0, 0.88)
+		add_child(sidewalk)
+
+	for index in range(9):
+		var marking := MeshInstance3D.new()
+		marking.name = "World_City_Road_Marking_%02d" % index
+		var marking_mesh := BoxMesh.new()
+		marking_mesh.size = Vector3(1.35, 0.025, 0.075)
+		marking.mesh = marking_mesh
+		marking.position = Vector3(-12.0 + float(index) * 3.0, -8.075, -10.6)
+		marking.material_override = _mat(Color("#F8F3D7"), 0.0, 0.72)
+		add_child(marking)
+
+	_spawn_city_prop("res://assets/city/KayKit/gltf/bench.gltf", Vector3(-7.0, -7.88, -9.45), 0.72, "World_City_Bench_Left")
+	_spawn_city_prop("res://assets/city/KayKit/gltf/bench.gltf", Vector3(7.0, -7.88, -9.45), 0.72, "World_City_Bench_Right")
+	_spawn_city_prop("res://assets/city/KayKit/gltf/streetlight.gltf", Vector3(-11.0, -7.90, -9.45), 0.72, "World_City_Light_Left")
+	_spawn_city_prop("res://assets/city/KayKit/gltf/streetlight.gltf", Vector3(11.0, -7.90, -9.45), 0.72, "World_City_Light_Right")
+	for index in range(4):
+		var x := -10.0 + float(index) * 6.7
+		_spawn_city_prop("res://assets/city/KayKit/gltf/bush.gltf", Vector3(x, -7.90, -11.65), 0.62, "World_City_Bush_%02d" % index)
+
+func _spawn_city_prop(resource_path: String, position_3d: Vector3, scale_value: float, node_name: String) -> void:
+	if not ResourceLoader.exists(resource_path):
+		push_warning("Не найден городской объект: %s" % resource_path)
+		return
+	var packed := load(resource_path) as PackedScene
+	if packed == null:
+		push_warning("Не удалось импортировать городской объект: %s" % resource_path)
+		return
+	var prop := packed.instantiate() as Node3D
+	if prop == null:
+		push_warning("Городской объект не является Node3D: %s" % resource_path)
+		return
+	prop.name = node_name
+	prop.position = position_3d
+	prop.scale = Vector3.ONE * scale_value
+	add_child(prop)
 
 func _on_viewport_changed() -> void:
 	var size: Vector2 = get_viewport().get_visible_rect().size
