@@ -1,22 +1,21 @@
 extends Node3D
 
 const MAIN_TILES: Array[Dictionary] = [
-	{"title":"Математика", "subtitle":"Счёт и логика", "icon":"res://assets/images/icon_11.png", "color":Color("#5799F5"), "action":"category:Математика"},
-	{"title":"Русский язык", "subtitle":"Читаем и пишем", "icon":"res://assets/images/icon_12.png", "color":Color("#FF827B"), "action":"category:Русский язык"},
-	{"title":"Физика", "subtitle":"Законы природы", "icon":"res://assets/images/icon_13.png", "color":Color("#9B83E8"), "action":"category:Физика"},
-	{"title":"Химия", "subtitle":"Вещества и реакции", "icon":"res://assets/images/icon_14.png", "color":Color("#43BFA0"), "action":"category:Химия"},
-	{"title":"Биология", "subtitle":"Жизнь вокруг нас", "icon":"res://assets/images/icon_15.png", "color":Color("#70AE65"), "action":"category:Биология"},
-	{"title":"История", "subtitle":"События и эпохи", "icon":"res://assets/images/icon_16.png", "color":Color("#E9AC4C"), "action":"category:История"},
-	{"title":"География", "subtitle":"Страны и планета", "icon":"res://assets/images/icon_17.png", "color":Color("#54A8A0"), "action":"category:География"},
-	{"title":"Информатика", "subtitle":"Цифровой мир", "icon":"res://assets/images/icon_18.png", "color":Color("#42B7C8"), "action":"category:Информатика"},
-	{"title":"Татарский язык", "subtitle":"Тел һәм сөйләм", "icon":"res://assets/images/icon_01.png", "color":Color("#55B78B"), "action":"category:Татарский язык"},
-	{"title":"Татарская литература", "subtitle":"Әдәбият дөньясы", "icon":"res://assets/images/icon_03.png", "color":Color("#E69A55"), "action":"category:Татарская литература"}
+	{"title":"Математика", "subtitle":"Счёт и логика", "icon":"res://assets/images/icon_11.png", "color":Color("#0B9DFF"), "action":"category:Математика"},
+	{"title":"Русский язык", "subtitle":"Читаем и пишем", "icon":"res://assets/images/icon_12.png", "color":Color("#A52BFF"), "action":"category:Русский язык"},
+	{"title":"Физика", "subtitle":"Законы природы", "icon":"res://assets/images/icon_13.png", "color":Color("#10BD34"), "action":"category:Физика"},
+	{"title":"Химия", "subtitle":"Вещества и реакции", "icon":"res://assets/images/icon_14.png", "color":Color("#FF9D00"), "action":"category:Химия"},
+	{"title":"География", "subtitle":"Страны и планета", "icon":"res://assets/images/icon_17.png", "color":Color("#00BFC8"), "action":"category:География"},
+	{"title":"История", "subtitle":"События и эпохи", "icon":"res://assets/images/icon_16.png", "color":Color("#FFB000"), "action":"category:История"},
+	{"title":"Информатика", "subtitle":"Цифровой мир", "icon":"res://assets/images/icon_18.png", "color":Color("#0CBF58"), "action":"category:Информатика"},
+	{"title":"Татарский язык", "subtitle":"Тел һәм сөйләм", "icon":"res://assets/images/icon_01.png", "color":Color("#F23DA6"), "action":"category:Татарский язык"},
+	{"title":"Татарская литература", "subtitle":"Әдәбият дөньясы", "icon":"res://assets/images/icon_03.png", "color":Color("#A33BEF"), "action":"category:Татарская литература"},
+	{"title":"Биология", "subtitle":"Жизнь вокруг нас", "icon":"res://assets/images/icon_15.png", "color":Color("#078BFA"), "action":"category:Биология"}
 ]
 const FEATURE_TILES: Array[Dictionary] = [
-	{"title":"Бонусы и награды!", "action":"Бонусы и награды", "color":Color("#F6C96B")},
-	{"title":"Олимпиады и соревнования", "action":"Олимпиады", "color":Color("#8C82E8")},
-	{"title":"Игровые задания", "action":"Игровые задания", "color":Color("#63B9E8")},
-	{"title":"Развивающие игры", "action":"Развивающие игры", "color":Color("#62C69A")}
+	{"title":"Олимпиады и соревнования", "action":"Олимпиады", "color":Color("#9024F5")},
+	{"title":"Игровые задания", "action":"Игровые задания", "color":Color("#09A64A")},
+	{"title":"Развивающие игры", "action":"Развивающие игры", "color":Color("#F47B00")}
 ]
 const AGE_GROUPS: Array[Dictionary] = [
 	{"title":"Дошкольники", "action":"age:preschool", "color":Color("#F7C96A")},
@@ -25,19 +24,19 @@ const AGE_GROUPS: Array[Dictionary] = [
 ]
 const NAV_ITEMS: Array[String] = [
 	"Главная", "Школа", "Классы", "Олимпиады", "Экзамены",
-	"Игры", "Достижения", "Настройки", "Помощь"
+	"Игры", "Мир открытий", "Настройки", "Помощь"
 ]
 const SUBJECTS: Array[Dictionary] = [
 	{"name":"Математика", "min":1, "max":11},
 	{"name":"Русский язык", "min":1, "max":11},
 	{"name":"Физика", "min":7, "max":11},
 	{"name":"Химия", "min":8, "max":11},
-	{"name":"Биология", "min":5, "max":11},
-	{"name":"История", "min":5, "max":11},
 	{"name":"География", "min":5, "max":11},
+	{"name":"История", "min":5, "max":11},
 	{"name":"Информатика", "min":7, "max":11},
 	{"name":"Татарский язык", "min":1, "max":11},
-	{"name":"Татарская литература", "min":1, "max":11}
+	{"name":"Татарская литература", "min":1, "max":11},
+	{"name":"Биология", "min":5, "max":11}
 ]
 
 var camera: Camera3D
@@ -465,16 +464,18 @@ func _build_landscape() -> void:
 	_text("Учись и открывай новое", Vector3(-w * 0.405, h * 0.355, 0.55), 0.18, Color("#416B92"), 16)
 	for index in range(NAV_ITEMS.size()):
 		var y: float = h * 0.265 - float(index) * h * 0.078
-		_button3d("side_%d" % index, NAV_ITEMS[index], Vector3(-w * 0.405, y, 0.9), Vector2(side_width * 0.88, h * 0.061), Color("#FFFFFF"), Color("#214B78"), "nav:" + NAV_ITEMS[index], 20)
+		var active: bool = index == 0
+		_button3d("side_%d" % index, NAV_ITEMS[index], Vector3(-w * 0.405, y, 0.9), Vector2(side_width * 0.88, h * 0.061), Color("#0878F5") if active else Color("#F8FCFF"), Color("#FFFFFF") if active else Color("#071B70"), "nav:" + NAV_ITEMS[index], 20)
+	_button3d("sidebar_bonus", "Бонусы и награды!", Vector3(-w * 0.405, -h * 0.405, 0.95), Vector2(side_width * 0.88, h * 0.070), Color("#9024F5"), Color("#FFFFFF"), "Бонусы и награды", 18)
 
-	_text("Привет, Знайка!", Vector3(-w * 0.015, h * 0.405, 0.8), 0.54, Color("#123E78"), 40)
-	_text("Выбери предмет — и начни своё приключение в знаниях", Vector3(-w * 0.015, h * 0.355, 0.8), 0.22, Color("#315F8E"), 20)
-	_spawn_mascot_pair(Vector3(-w * 0.015, h * 0.265, 0.7), 0.34)
-	_button3d("start_learning", "Начать обучение →", Vector3(-w * 0.015, h * 0.165, 1.0), Vector2(w * 0.28, h * 0.062), Color("#55B98C"), Color("#FFFFFF"), "nav:Школа", 23)
+	_text("Привет, Знайка!", Vector3(-w * 0.17, h * 0.405, 0.8), 0.54, Color("#071B70"), 40)
+	_text("Сегодня отличный день для новых открытий!", Vector3(-w * 0.17, h * 0.355, 0.8), 0.22, Color("#071B70"), 20)
+	_spawn_mascot_pair(Vector3(w * 0.075, h * 0.265, 0.7), 0.34)
+	_button3d("start_learning", "Начать обучение →", Vector3(-w * 0.17, h * 0.165, 1.0), Vector2(w * 0.29, h * 0.062), Color("#FF9000"), Color("#FFFFFF"), "nav:Школа", 23)
 
-	var subject_size := Vector2(w * 0.064, h * 0.112)
-	var subject_gap: float = w * 0.004
-	var subject_start_x: float = -w * 0.145
+	var subject_size := Vector2(w * 0.112, h * 0.112)
+	var subject_gap: float = w * 0.007
+	var subject_start_x: float = -w * 0.25
 	for index in range(MAIN_TILES.size()):
 		var column: int = index % 5
 		var row: int = index / 5
@@ -482,10 +483,10 @@ func _build_landscape() -> void:
 		var y: float = h * 0.035 - float(row) * h * 0.137
 		_category_card(MAIN_TILES[index], Vector3(x, y, 1.0), subject_size)
 
-	var feature_size := Vector2(w * 0.075, h * 0.105)
+	var feature_size := Vector2(w * 0.18, h * 0.105)
 	for index in range(FEATURE_TILES.size()):
-		var x: float = -w * 0.135 + float(index) * w * 0.09
-		_feature_card(FEATURE_TILES[index], Vector3(x, -h * 0.285, 1.0), feature_size)
+		var x: float = -w * 0.20 + float(index) * w * 0.20
+		_feature_card(FEATURE_TILES[index], Vector3(x, -h * 0.36, 1.0), feature_size)
 
 	_profile_panel(Vector3(w * 0.405, 0.0, 0.2), Vector2(side_width * 0.91, h * 0.86))
 
