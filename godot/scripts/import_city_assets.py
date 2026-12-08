@@ -4,6 +4,7 @@ from pathlib import Path, PurePosixPath
 import shutil
 import stat
 import sys
+import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -48,6 +49,28 @@ try:
 
 except zipfile.BadZipFile:
     fail("uploaded file is not a valid ZIP archive")
+
+# Kenney City Kit GLBs reference these sibling texture paths. Keep each kit's
+# own CC0 atlas; omitting either file makes Godot import the buildings untextured.
+TEXTURE_SOURCES = {
+    DEST / "Suburban" / "Models" / "Textures" / "colormap.png":
+        "https://api.flockbay.com/bootstrap/library/models/v1/f0ac3d83eb0e38b7d6729c8615ce3c558a298e59d3840562e6eddc8de8f181a4/Textures/colormap.png",
+    DEST / "Commercial" / "Models" / "Textures" / "colormap.png":
+        "https://api.flockbay.com/bootstrap/library/models/v1/a0ea260e935dd2287836fc074c9f6994c0f12fc968554d7b9290f8a74ac29db7/Textures/colormap.png",
+}
+PNG_SIGNATURE = b"\\x89PNG\\r\\n\\x1a\\n"
+for target, url in TEXTURE_SOURCES.items():
+    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "Znayka-Godot-asset-import/1.0"})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            texture = response.read()
+    except Exception as error:
+        fail(f"could not download required CC0 texture for {target.parent.parent.name}: {error}")
+    if not texture.startswith(PNG_SIGNATURE) or not 8_000 <= len(texture) <= 20_000:
+        fail(f"invalid or unexpected CC0 texture payload for {target.parent.parent.name}: {len(texture)} bytes")
+    target.write_bytes(texture)
+    print(f"Restored {target.relative_to(ROOT)} ({len(texture)} bytes)")
 
 files = [p for p in DEST.rglob("*") if p.is_file()]
 glb = [p for p in files if p.suffix.lower() == ".glb"]
