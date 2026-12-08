@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extract and validate CC0 city assets
+        run: python3 godot/scripts/import_city_assets.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
