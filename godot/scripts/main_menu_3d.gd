@@ -359,11 +359,66 @@ func _on_viewport_changed() -> void:
 	if size != last_size:
 		_layout_scene()
 
+func _layout_city_world() -> void:
+	# Keep the city in the visible hero band instead of hiding it beneath the
+	# subject and feature cards at the bottom of the screen.
+	var side_x: float = 5.65 if not is_landscape else 8.0
+	var road_y: float = 3.10 if not is_landscape else 2.05
+	var road_width: float = 13.0 if not is_landscape else 20.0
+	var road := get_node_or_null("World_City_Road") as MeshInstance3D
+	if road != null:
+		road.position = Vector3(0.0, road_y, -10.6)
+		var road_mesh := road.mesh as BoxMesh
+		if road_mesh != null:
+			road_mesh.size.x = road_width
+	var ground := get_node_or_null("World_City_Ground") as MeshInstance3D
+	if ground != null:
+		ground.position = Vector3(0.0, road_y - 0.55, -14.0)
+	for side in [-1.0, 1.0]:
+		var side_name := "World_City_Sidewalk_Left" if side < 0.0 else "World_City_Sidewalk_Right"
+		var sidewalk := get_node_or_null(side_name) as MeshInstance3D
+		if sidewalk != null:
+			sidewalk.position = Vector3(0.0, road_y + side * 0.72, -10.6)
+	for index in range(9):
+		var marking := get_node_or_null("World_City_Road_Marking_%02d" % index) as MeshInstance3D
+		if marking != null:
+			marking.position = Vector3(-road_width * 0.43 + float(index) * road_width * 0.1075, road_y + 0.07, -10.58)
+	var sedan := get_node_or_null("World_City_Car_Sedan") as Node3D
+	if sedan != null:
+		sedan.position = Vector3(-side_x, road_y + 0.10, -9.55)
+	var taxi := get_node_or_null("World_City_Car_Taxi") as Node3D
+	if taxi != null:
+		taxi.position = Vector3(side_x, road_y + 0.10, -9.55)
+	for index in range(7):
+		var building := get_node_or_null("World_City_Building_%02d" % index) as Node3D
+		if building != null:
+			var x_step: float = 1.85 if not is_landscape else 2.35
+			building.position = Vector3((float(index) - 3.0) * x_step, 6.55 if not is_landscape else 5.35, -13.2)
+	for index in range(4):
+		var tree := get_node_or_null("World_City_Tree_%02d" % index) as Node3D
+		if tree != null:
+			var x := (-1.0 if index < 2 else 1.0) * (4.8 if index % 2 == 0 else 6.15)
+			tree.position = Vector3(x, 4.55 if not is_landscape else 3.75, -12.2)
+	for name_and_x in [
+		["World_City_Bench_Left", -side_x * 0.82],
+		["World_City_Bench_Right", side_x * 0.82],
+		["World_City_Light_Left", -side_x * 1.04],
+		["World_City_Light_Right", side_x * 1.04]
+	]:
+		var prop := get_node_or_null(str(name_and_x[0])) as Node3D
+		if prop != null:
+			prop.position = Vector3(float(name_and_x[1]), road_y + 0.72, -9.45)
+	for index in range(4):
+		var bush := get_node_or_null("World_City_Bush_%02d" % index) as Node3D
+		if bush != null:
+			bush.position = Vector3(-side_x + float(index) * (side_x * 0.66), road_y - 0.15, -11.65)
+
 func _layout_scene() -> void:
 	last_size = get_viewport().get_visible_rect().size
 	is_landscape = last_size.x > last_size.y
 	camera.size = 16.0 if is_landscape else 24.0
 	camera.position = Vector3(0.0, 0.0, 30.0)
+	_layout_city_world()
 	for child in get_children():
 		if child.name.begins_with("UI3D_"):
 			child.free()
