@@ -66,7 +66,7 @@ for target, url in TEXTURE_SOURCES.items():
         with urllib.request.urlopen(request, timeout=30) as response:
             texture = response.read()
     except Exception as error:
-        fail(f"could not download required CC0 texture for {target.parent.parent.name}: {error}")
+        fail(f"could not download required CC0 texture for {target.parent.parent.parent.name}: {error}")
     if not texture.startswith(PNG_SIGNATURE) or not 8_000 <= len(texture) <= 20_000:
         fail(f"invalid or unexpected CC0 texture payload for {target.parent.parent.name}: {len(texture)} bytes")
     target.write_bytes(texture)
