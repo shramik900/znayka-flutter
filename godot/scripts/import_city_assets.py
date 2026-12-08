@@ -33,7 +33,7 @@ try:
             mode = item.external_attr >> 16
             if stat.S_ISLNK(mode):
                 fail(f"symbolic links are not allowed: {name}")
-            relative = Path(*path.parts[2:])
+            relative = Path(*path.parts[3:])
             if not relative.parts:
                 fail(f"invalid asset path: {name}")
             planned.append((item, relative))
