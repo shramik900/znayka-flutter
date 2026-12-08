@@ -161,6 +161,7 @@ func _build_world() -> void:
 	camera.current = true
 
 	_build_city_world()
+	_build_schoolyard()
 	for index in range(7):
 		var cloud := _world_sphere(Color("#FFFFFF"), Vector3(1.25 + float(index % 3) * 0.35, 0.30, 0.52))
 		cloud.name = "World_Cloud_%d" % index
@@ -222,6 +223,77 @@ func _build_city_world() -> void:
 		tree.position = Vector3(-14.0 + float(index) * 9.3, -8.9, -12.2)
 		tree.scale = Vector3.ONE * (0.72 if index % 2 == 0 else 0.58)
 		add_child(tree)
+
+func _build_schoolyard() -> void:
+	# A compact sports yard sits beside the street, built from native 3D meshes.
+	var yard := MeshInstance3D.new()
+	yard.name = "World_Schoolyard_Ground"
+	var yard_mesh := BoxMesh.new()
+	yard_mesh.size = Vector3(7.8, 0.18, 5.2)
+	yard.mesh = yard_mesh
+	yard.position = Vector3(9.2, -8.72, -6.8)
+	yard.material_override = _mat(Color("#72B98A"), 0.0, 0.88)
+	add_child(yard)
+
+	var court := MeshInstance3D.new()
+	court.name = "World_Schoolyard_Court"
+	var court_mesh := BoxMesh.new()
+	court_mesh.size = Vector3(5.8, 0.08, 3.65)
+	court.mesh = court_mesh
+	court.position = Vector3(9.2, -8.60, -6.8)
+	court.material_override = _mat(Color("#4F9FD4"), 0.0, 0.62)
+	add_child(court)
+
+	for line_data in [
+		{"name":"World_Schoolyard_Line_Top", "size":Vector3(5.55, 0.025, 0.055), "pos":Vector3(9.2, -8.545, -8.52)},
+		{"name":"World_Schoolyard_Line_Bottom", "size":Vector3(5.55, 0.025, 0.055), "pos":Vector3(9.2, -8.545, -5.08)},
+		{"name":"World_Schoolyard_Line_Left", "size":Vector3(0.055, 0.025, 3.45), "pos":Vector3(6.48, -8.545, -6.8)},
+		{"name":"World_Schoolyard_Line_Right", "size":Vector3(0.055, 0.025, 3.45), "pos":Vector3(11.92, -8.545, -6.8)}
+	]:
+		var court_line := MeshInstance3D.new()
+		court_line.name = str(line_data.name)
+		var line_mesh := BoxMesh.new()
+		line_mesh.size = line_data.size
+		court_line.mesh = line_mesh
+		court_line.position = line_data.pos
+		court_line.material_override = _mat(Color("#F8F5E8"), 0.0, 0.7)
+		add_child(court_line)
+
+	var pole := MeshInstance3D.new()
+	pole.name = "World_Schoolyard_Hoop_Pole"
+	var pole_mesh := CylinderMesh.new()
+	pole_mesh.top_radius = 0.075
+	pole_mesh.bottom_radius = 0.11
+	pole_mesh.height = 1.65
+	pole.mesh = pole_mesh
+	pole.position = Vector3(11.55, -7.72, -6.65)
+	pole.material_override = _mat(Color("#E9EEF4"), 0.35, 0.28)
+	add_child(pole)
+
+	var backboard := MeshInstance3D.new()
+	backboard.name = "World_Schoolyard_Hoop_Backboard"
+	var board_mesh := BoxMesh.new()
+	board_mesh.size = Vector3(0.95, 0.68, 0.10)
+	backboard.mesh = board_mesh
+	backboard.position = Vector3(11.55, -6.95, -6.65)
+	backboard.material_override = _mat(Color("#FFFFFF"), 0.0, 0.32)
+	add_child(backboard)
+
+	var rim := MeshInstance3D.new()
+	rim.name = "World_Schoolyard_Hoop_Rim"
+	var rim_mesh := TorusMesh.new()
+	rim_mesh.inner_radius = 0.19
+	rim_mesh.outer_radius = 0.235
+	rim_mesh.rings = 12
+	rim_mesh.ring_segments = 16
+	rim.mesh = rim_mesh
+	rim.position = Vector3(11.55, -7.23, -6.38)
+	rim.material_override = _mat(Color("#F08B45"), 0.2, 0.3)
+	add_child(rim)
+
+	_spawn_city_prop("res://assets/city/KayKit/gltf/bench.gltf", Vector3(7.0, -7.88, -4.15), 0.58, "World_Schoolyard_Bench")
+	_spawn_city_prop("res://assets/city/KayKit/gltf/bush.gltf", Vector3(6.0, -7.90, -8.95), 0.52, "World_Schoolyard_Bush_Left")
+	_spawn_city_prop("res://assets/city/KayKit/gltf/bush.gltf", Vector3(12.4, -7.90, -8.95), 0.52, "World_Schoolyard_Bush_Right")
 
 func _build_city_street() -> void:
 	# Layered street and sidewalks add depth without covering the learning cards.
