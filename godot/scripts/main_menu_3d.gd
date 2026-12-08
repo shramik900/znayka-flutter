@@ -13,9 +13,9 @@ const MAIN_TILES: Array[Dictionary] = [
 	{"title":"Биология", "subtitle":"Жизнь вокруг нас", "icon":"res://assets/images/icon_15.png", "color":Color("#078BFA"), "action":"category:Биология"}
 ]
 const FEATURE_TILES: Array[Dictionary] = [
-	{"title":"Олимпиады и соревнования", "action":"Олимпиады", "color":Color("#9024F5")},
-	{"title":"Игровые задания", "action":"Игровые задания", "color":Color("#09A64A")},
-	{"title":"Развивающие игры", "action":"Развивающие игры", "color":Color("#F47B00")}
+	{"title":"Олимпиады и соревнования", "icon":"res://assets/images/banner_olympiad.svg", "action":"Олимпиады", "color":Color("#9024F5")},
+	{"title":"Игровые задания", "icon":"res://assets/images/banner_game_tasks.svg", "action":"Игровые задания", "color":Color("#09A64A")},
+	{"title":"Развивающие игры", "icon":"res://assets/images/banner_development_games.svg", "action":"Развивающие игры", "color":Color("#F47B00")}
 ]
 const AGE_GROUPS: Array[Dictionary] = [
 	{"title":"Дошкольники", "action":"age:preschool", "color":Color("#F7C96A")},
@@ -463,7 +463,7 @@ func _build_landscape() -> void:
 	_text("ЗНАЙКА", Vector3(-w * 0.405, h * 0.405, 0.55), 0.54, Color("#124A91"), 40)
 	_text("Учись и открывай новое", Vector3(-w * 0.405, h * 0.355, 0.55), 0.18, Color("#416B92"), 16)
 	for index in range(NAV_ITEMS.size()):
-		var y: float = h * 0.265 - float(index) * h * 0.078
+		var y: float = h * 0.265 - float(index) * h * 0.071
 		var active: bool = index == 0
 		_button3d("side_%d" % index, NAV_ITEMS[index], Vector3(-w * 0.405, y, 0.9), Vector2(side_width * 0.88, h * 0.061), Color("#0878F5") if active else Color("#F8FCFF"), Color("#FFFFFF") if active else Color("#071B70"), "nav:" + NAV_ITEMS[index], 20)
 	_button3d("sidebar_bonus", "Бонусы и награды!", Vector3(-w * 0.405, -h * 0.405, 0.95), Vector2(side_width * 0.88, h * 0.070), Color("#9024F5"), Color("#FFFFFF"), "Бонусы и награды", 18)
@@ -492,7 +492,16 @@ func _build_landscape() -> void:
 
 func _feature_card(tile: Dictionary, position_3d: Vector3, size: Vector2) -> void:
 	var area := _interactive_card("Feature_" + str(tile.action).replace(" ", "_"), position_3d, size, tile.color, str(tile.action))
-	_text_child(area, str(tile.title), Vector3(0.0, 0.0, 0.28), 0.28, Color("#FFFFFF"), _fit_font(str(tile.title), 22))
+	var icon_path: String = str(tile.get("icon", ""))
+	if not icon_path.is_empty() and ResourceLoader.exists(icon_path):
+		var sprite := Sprite3D.new()
+		sprite.name = "Feature_Art"
+		sprite.texture = load(icon_path) as Texture2D
+		sprite.pixel_size = 0.018
+		sprite.position = Vector3(-size.x * 0.30, 0.0, 0.30)
+		sprite.scale = Vector3.ONE * 0.72
+		area.add_child(sprite)
+	_text_child(area, str(tile.title), Vector3(size.x * 0.13, 0.0, 0.30), 0.28, Color("#FFFFFF"), _fit_font(str(tile.title), 22))
 
 
 func _category_card(tile: Dictionary, position_3d: Vector3, size: Vector2) -> void:
