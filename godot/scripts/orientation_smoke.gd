@@ -13,6 +13,24 @@ func _count_render_meshes(node: Node) -> int:
 		count += _count_render_meshes(child)
 	return count
 
+func _check_visual_quality(menu: Node) -> bool:
+	var anisotropic_level := int(ProjectSettings.get_setting("rendering/textures/default_filters/anisotropic_filtering_level", 0))
+	if anisotropic_level != 8:
+		_fail("Texture filtering should use 8x anisotropic filtering; found %d" % anisotropic_level)
+		return false
+	var glossy := menu._mat(Color.WHITE, 0.0, 0.30) as StandardMaterial3D
+	var matte := menu._mat(Color.WHITE, 0.0, 0.80) as StandardMaterial3D
+	if glossy == null or matte == null:
+		_fail("3D material factory did not return StandardMaterial3D")
+		return false
+	if not is_equal_approx(glossy.clearcoat, 0.42) or not is_equal_approx(matte.clearcoat, 0.18):
+		_fail("3D material clearcoat is not balanced for glossy and matte surfaces")
+		return false
+	if glossy.roughness < 0.18 or matte.roughness > 0.88:
+		_fail("3D material roughness is outside the supported visual range")
+		return false
+	return true
+
 func _check_mascots(menu: Node) -> bool:
 	for mascot_name in ["Schoolboy", "TinToyRobot"]:
 		var mascot := menu.get_node_or_null("UI3D_Mascot_" + mascot_name) as Node3D
@@ -203,6 +221,8 @@ func _run_orientation_checks() -> void:
 	if menu.is_landscape:
 		_fail("Portrait layout was not selected")
 		return
+	if not _check_visual_quality(menu):
+		return
 	if not _check_city_world(menu):
 		return
 	if not _check_schoolyard(menu):
@@ -235,5 +255,5 @@ func _run_orientation_checks() -> void:
 		_fail("3D kitten is missing from the right profile panel")
 		return
 	menu._play_mascot_action(kitten)
-	print("PASS: global Noto Sans Tatar glyphs, 10 PNG subject tiles, 4 feature cards, 9 navigation items, learning CTA, section actions, saved progress, animated student and robot, procedural 3D kitten, and both orientations")
+	print("PASS: Noto Sans Tatar glyphs, 8x anisotropic texture filtering, balanced glossy/matte 3D materials, 10 PNG subject tiles, navigation, saved progress, animated mascots, and both orientations")
 	quit(0)
