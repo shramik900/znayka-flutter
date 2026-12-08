@@ -13,6 +13,24 @@ func _count_render_meshes(node: Node) -> int:
 		count += _count_render_meshes(child)
 	return count
 
+func _check_visual_quality(menu: Node) -> bool:
+	var anisotropic_level := int(ProjectSettings.get_setting("rendering/textures/default_filters/anisotropic_filtering_level", 0))
+	if anisotropic_level != 8:
+		_fail("Texture filtering should use 8x anisotropic filtering; found %d" % anisotropic_level)
+		return false
+	var glossy := menu._mat(Color.WHITE, 0.0, 0.30) as StandardMaterial3D
+	var matte := menu._mat(Color.WHITE, 0.0, 0.80) as StandardMaterial3D
+	if glossy == null or matte == null:
+		_fail("3D material factory did not return StandardMaterial3D")
+		return false
+	if not is_equal_approx(glossy.clearcoat, 0.42) or not is_equal_approx(matte.clearcoat, 0.18):
+		_fail("3D material clearcoat is not balanced for glossy and matte surfaces")
+		return false
+	if glossy.roughness < 0.18 or matte.roughness > 0.88:
+		_fail("3D material roughness is outside the supported visual range")
+		return false
+	return true
+
 func _check_mascots(menu: Node) -> bool:
 	for mascot_name in ["Schoolboy", "TinToyRobot"]:
 		var mascot := menu.get_node_or_null("UI3D_Mascot_" + mascot_name) as Node3D
@@ -55,6 +73,80 @@ func _check_mascots(menu: Node) -> bool:
 				return false
 	if menu.is_landscape and menu.get_node_or_null("UI3D_Mascot_Kitten") == null:
 		_fail("Profile panel is missing the 3D kitten")
+	return true
+
+func _check_city_world(menu: Node) -> bool:
+	for required_name in [
+		"World_City_Ground", "World_City_Road",
+		"World_City_Bench_Left", "World_City_Bench_Right",
+		"World_City_Light_Left", "World_City_Light_Right",
+		"World_City_Car_Sedan", "World_City_Car_Taxi"
+	]:
+		if menu.get_node_or_null(required_name) == null:
+			_fail("3D city is missing required object: " + required_name)
+			return false
+
+	var sidewalk_count := 0
+	var marking_count := 0
+	var building_count := 0
+	var tree_count := 0
+	var bush_count := 0
+	for child in menu.get_children():
+		var child_name := str(child.name)
+		if child_name.begins_with("World_City_Sidewalk"):
+			sidewalk_count += 1
+		elif child_name.begins_with("World_City_Road_Marking_"):
+			marking_count += 1
+		elif child_name.begins_with("World_City_Building_"):
+			building_count += 1
+		elif child_name.begins_with("World_City_Tree_"):
+			tree_count += 1
+		elif child_name.begins_with("World_City_Bush_"):
+			bush_count += 1
+	if sidewalk_count != 2 or marking_count != 9:
+		_fail("City road layout incomplete: %d sidewalks, %d markings" % [sidewalk_count, marking_count])
+		return false
+	if building_count != 7 or tree_count != 4 or bush_count != 4:
+		_fail("City scenery incomplete: %d buildings, %d trees, %d bushes" % [building_count, tree_count, bush_count])
+		return false
+
+	# Presence-only checks missed the original bug: the city existed behind the
+	# lower UI cards. Verify that road, cars and skyline occupy the visible hero band.
+	var road := menu.get_node("World_City_Road") as MeshInstance3D
+	var sedan := menu.get_node("World_City_Car_Sedan") as Node3D
+	var taxi := menu.get_node("World_City_Car_Taxi") as Node3D
+	var skyline := menu.get_node("World_City_Building_03") as Node3D
+	var half_width: float = menu.camera.size * menu.last_size.x / menu.last_size.y * 0.5
+	if road.position.y < 2.0 or road.position.y > 4.0:
+		_fail("City road is outside the visible hero band: y=%s" % road.position.y)
+		return false
+	if absf(sedan.position.x) < half_width * 0.48 or absf(taxi.position.x) < half_width * 0.65:
+		_fail("City vehicles are too close to the center and can be covered by the learning CTA")
+		return false
+	if absf(sedan.position.x) > half_width or absf(taxi.position.x) > half_width:
+		_fail("City vehicles are outside the visible viewport")
+		return false
+	if skyline.position.y < 5.0:
+		_fail("City skyline is hidden below the hero area")
+		return false
+	return true
+
+func _check_schoolyard(menu: Node) -> bool:
+	for required_name in [
+		"World_Schoolyard_Ground", "World_Schoolyard_Court",
+		"World_Schoolyard_Hoop_Pole", "World_Schoolyard_Hoop_Backboard",
+		"World_Schoolyard_Hoop_Rim", "World_Schoolyard_Bench"
+	]:
+		if menu.get_node_or_null(required_name) == null:
+			_fail("Schoolyard is missing required 3D object: " + required_name)
+			return false
+	var line_count := 0
+	for child in menu.get_children():
+		if str(child.name).begins_with("World_Schoolyard_Line_"):
+			line_count += 1
+	if line_count != 4:
+		_fail("Schoolyard court markings are incomplete: %d of 4" % line_count)
+		return false
 	return true
 
 func _check_main_menu(menu: Node) -> bool:
@@ -149,6 +241,12 @@ func _run_orientation_checks() -> void:
 	if menu.is_landscape:
 		_fail("Portrait layout was not selected")
 		return
+	if not _check_visual_quality(menu):
+		return
+	if not _check_city_world(menu):
+		return
+	if not _check_schoolyard(menu):
+		return
 	if not _check_mascots(menu):
 		return
 	if not _check_main_menu(menu):
@@ -177,5 +275,5 @@ func _run_orientation_checks() -> void:
 		_fail("3D kitten is missing from the right profile panel")
 		return
 	menu._play_mascot_action(kitten)
-	print("PASS: global Noto Sans Tatar glyphs, 10 PNG subject tiles, 4 feature cards, 9 navigation items, learning CTA, section actions, saved progress, animated student and robot, procedural 3D kitten, and both orientations")
+	print("PASS: Noto Sans Tatar glyphs, 8x anisotropic texture filtering, balanced glossy/matte 3D materials, 10 PNG subject tiles, navigation, saved progress, animated mascots, and both orientations")
 	quit(0)

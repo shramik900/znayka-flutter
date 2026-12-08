@@ -1,0 +1,48 @@
+name: Import Znayka city assets
+
+on:
+  push:
+    branches:
+      - feature/godot-font-hitbox-ci-fix
+    paths:
+      - "godot/incoming/znayka-city-assets.zip"
+      - ".github/workflows/godot-import-city-assets.yml"
+      - "godot/scripts/import_city_assets.py"
+
+permissions:
+  contents: write
+
+jobs:
+  import-city-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Safely extract and validate CC0 city assets
+        run: python3 godot/scripts/import_city_assets.py
+
+      - name: Download Godot 4.7.2
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q Godot_v4.7.2-stable_linux.x86_64.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+
+      - name: Download verified Noto Sans font
+        run: bash godot/scripts/download_noto_font.sh
+
+      - name: Import project and city models
+        run: bash godot/scripts/import_project_ci.sh ./Godot_v4.7.2-stable_linux.x86_64 godot
+
+      - name: Commit imported assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- godot/assets/city
+          if git diff --cached --quiet; then
+            echo "No city asset changes to commit"
+          else
+            git commit -m "assets(godot): import CC0 city starter kits"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

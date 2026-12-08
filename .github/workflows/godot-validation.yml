@@ -20,14 +20,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extract and validate CC0 city assets
+        run: python3 godot/scripts/import_city_assets.py
       - name: Download Godot 4.7.2
         run: |
           wget -q https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
           unzip -q Godot_v4.7.2-stable_linux.x86_64.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
+      - name: Download and normalize CC0 animated mascots
+        run: bash godot/scripts/download_cc0_models.sh
       - name: Download verified Noto Sans font (Cyrillic and Tatar)
         run: bash godot/scripts/download_noto_font.sh
       - name: Import and parse Godot project
-        run: ./Godot_v4.7.2-stable_linux.x86_64 --headless --path godot --import --quit
+        run: bash godot/scripts/import_project_ci.sh ./Godot_v4.7.2-stable_linux.x86_64 godot
       - name: Launch main scene headlessly
         run: ./Godot_v4.7.2-stable_linux.x86_64 --headless --path godot --quit-after 3

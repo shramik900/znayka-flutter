@@ -160,24 +160,265 @@ func _build_world() -> void:
 	add_child(camera)
 	camera.current = true
 
-	_build_floating_island(-8.5, 8.0, -5.0, 1.0)
-	_build_floating_island(8.0, 8.8, -7.0, 0.82)
-	_build_floating_island(0.0, -10.0, -9.0, 0.72)
+	_build_city_world()
+	_build_schoolyard()
 	for index in range(7):
 		var cloud := _world_sphere(Color("#FFFFFF"), Vector3(1.25 + float(index % 3) * 0.35, 0.30, 0.52))
 		cloud.name = "World_Cloud_%d" % index
 		cloud.position = Vector3(-12.0 + float(index) * 4.0, 9.0 + sin(float(index)) * 0.8, -12.0)
+
+func _build_city_world() -> void:
+	# A distant 3D skyline gives the menu a real city-world backdrop.
+	var ground_mesh := BoxMesh.new()
+	ground_mesh.size = Vector3(34.0, 0.34, 5.0)
+	var ground := MeshInstance3D.new()
+	ground.name = "World_City_Ground"
+	ground.mesh = ground_mesh
+	ground.position = Vector3(0.0, -9.05, -14.0)
+	ground.material_override = _mat(Color("#72B98A"), 0.0, 0.92)
+	add_child(ground)
+	_build_city_street()
+
+	var buildings: Array[Dictionary] = [
+		{"path":"res://assets/city/Suburban/Models/building-type-a.glb", "x":-12.0, "scale":0.78},
+		{"path":"res://assets/city/Commercial/Models/building-b.glb", "x":-8.0, "scale":0.78},
+		{"path":"res://assets/city/Commercial/Models/building-skyscraper-a.glb", "x":-4.0, "scale":0.62},
+		{"path":"res://assets/city/Suburban/Models/building-type-h.glb", "x":0.0, "scale":0.78},
+		{"path":"res://assets/city/Commercial/Models/building-f.glb", "x":4.0, "scale":0.78},
+		{"path":"res://assets/city/Commercial/Models/building-skyscraper-c.glb", "x":8.0, "scale":0.60},
+		{"path":"res://assets/city/Suburban/Models/building-type-p.glb", "x":12.0, "scale":0.78}
+	]
+	for index in range(buildings.size()):
+		var entry: Dictionary = buildings[index]
+		var model_path := str(entry.path)
+		var packed := load(model_path) as PackedScene
+		if packed == null:
+			push_warning("Не удалось загрузить городскую модель: %s" % model_path)
+			continue
+		var building := packed.instantiate() as Node3D
+		if building == null:
+			push_warning("Городская модель не является Node3D: %s" % model_path)
+			continue
+		building.name = "World_City_Building_%02d" % index
+		building.position = Vector3(float(entry.x), -8.86, -13.2 - float(index % 2) * 0.25)
+		building.rotation_degrees.y = -8.0 if index % 2 == 0 else 8.0
+		var scale_value := float(entry.scale)
+		building.scale = Vector3.ONE * scale_value
+		add_child(building)
+
+	var tree_paths := [
+		"res://assets/city/Suburban/Models/tree-large.glb",
+		"res://assets/city/Suburban/Models/tree-small.glb"
+	]
+	for index in range(4):
+		var tree_path: String = tree_paths[index % tree_paths.size()]
+		var tree_scene := load(tree_path) as PackedScene
+		if tree_scene == null:
+			push_warning("Не удалось загрузить дерево: %s" % tree_path)
+			continue
+		var tree := tree_scene.instantiate() as Node3D
+		if tree == null:
+			continue
+		tree.name = "World_City_Tree_%02d" % index
+		tree.position = Vector3(-14.0 + float(index) * 9.3, -8.9, -12.2)
+		tree.scale = Vector3.ONE * (0.72 if index % 2 == 0 else 0.58)
+		add_child(tree)
+
+func _build_schoolyard() -> void:
+	# A compact sports yard sits beside the street, built from native 3D meshes.
+	var yard := MeshInstance3D.new()
+	yard.name = "World_Schoolyard_Ground"
+	var yard_mesh := BoxMesh.new()
+	yard_mesh.size = Vector3(7.8, 0.18, 5.2)
+	yard.mesh = yard_mesh
+	yard.position = Vector3(9.2, -8.72, -6.8)
+	yard.material_override = _mat(Color("#72B98A"), 0.0, 0.88)
+	add_child(yard)
+
+	var court := MeshInstance3D.new()
+	court.name = "World_Schoolyard_Court"
+	var court_mesh := BoxMesh.new()
+	court_mesh.size = Vector3(5.8, 0.08, 3.65)
+	court.mesh = court_mesh
+	court.position = Vector3(9.2, -8.60, -6.8)
+	court.material_override = _mat(Color("#4F9FD4"), 0.0, 0.62)
+	add_child(court)
+
+	for line_data in [
+		{"name":"World_Schoolyard_Line_Top", "size":Vector3(5.55, 0.025, 0.055), "pos":Vector3(9.2, -8.545, -8.52)},
+		{"name":"World_Schoolyard_Line_Bottom", "size":Vector3(5.55, 0.025, 0.055), "pos":Vector3(9.2, -8.545, -5.08)},
+		{"name":"World_Schoolyard_Line_Left", "size":Vector3(0.055, 0.025, 3.45), "pos":Vector3(6.48, -8.545, -6.8)},
+		{"name":"World_Schoolyard_Line_Right", "size":Vector3(0.055, 0.025, 3.45), "pos":Vector3(11.92, -8.545, -6.8)}
+	]:
+		var court_line := MeshInstance3D.new()
+		court_line.name = str(line_data.name)
+		var line_mesh := BoxMesh.new()
+		line_mesh.size = line_data.size
+		court_line.mesh = line_mesh
+		court_line.position = line_data.pos
+		court_line.material_override = _mat(Color("#F8F5E8"), 0.0, 0.7)
+		add_child(court_line)
+
+	var pole := MeshInstance3D.new()
+	pole.name = "World_Schoolyard_Hoop_Pole"
+	var pole_mesh := CylinderMesh.new()
+	pole_mesh.top_radius = 0.075
+	pole_mesh.bottom_radius = 0.11
+	pole_mesh.height = 1.65
+	pole.mesh = pole_mesh
+	pole.position = Vector3(11.55, -7.72, -6.65)
+	pole.material_override = _mat(Color("#E9EEF4"), 0.35, 0.28)
+	add_child(pole)
+
+	var backboard := MeshInstance3D.new()
+	backboard.name = "World_Schoolyard_Hoop_Backboard"
+	var board_mesh := BoxMesh.new()
+	board_mesh.size = Vector3(0.95, 0.68, 0.10)
+	backboard.mesh = board_mesh
+	backboard.position = Vector3(11.55, -6.95, -6.65)
+	backboard.material_override = _mat(Color("#FFFFFF"), 0.0, 0.32)
+	add_child(backboard)
+
+	var rim := MeshInstance3D.new()
+	rim.name = "World_Schoolyard_Hoop_Rim"
+	var rim_mesh := TorusMesh.new()
+	rim_mesh.inner_radius = 0.19
+	rim_mesh.outer_radius = 0.235
+	rim_mesh.rings = 12
+	rim_mesh.ring_segments = 16
+	rim.mesh = rim_mesh
+	rim.position = Vector3(11.55, -7.23, -6.38)
+	rim.material_override = _mat(Color("#F08B45"), 0.2, 0.3)
+	add_child(rim)
+
+	_spawn_city_prop("res://assets/city/KayKit/gltf/bench.gltf", Vector3(7.0, -7.88, -4.15), 0.58, "World_Schoolyard_Bench")
+	_spawn_city_prop("res://assets/city/KayKit/gltf/bush.gltf", Vector3(6.0, -7.90, -8.95), 0.52, "World_Schoolyard_Bush_Left")
+	_spawn_city_prop("res://assets/city/KayKit/gltf/bush.gltf", Vector3(12.4, -7.90, -8.95), 0.52, "World_Schoolyard_Bush_Right")
+
+func _build_city_street() -> void:
+	# Layered street and sidewalks add depth without covering the learning cards.
+	var road := MeshInstance3D.new()
+	road.name = "World_City_Road"
+	var road_mesh := BoxMesh.new()
+	road_mesh.size = Vector3(30.0, 0.12, 1.65)
+	road.mesh = road_mesh
+	road.position = Vector3(0.0, -8.15, -10.6)
+	road.material_override = _mat(Color("#52677A"), 0.0, 0.94)
+	add_child(road)
+
+	for side in [-1.0, 1.0]:
+		var sidewalk := MeshInstance3D.new()
+		sidewalk.name = "World_City_Sidewalk_Left" if side < 0.0 else "World_City_Sidewalk_Right"
+		var sidewalk_mesh := BoxMesh.new()
+		sidewalk_mesh.size = Vector3(30.0, 0.18, 0.42)
+		sidewalk.mesh = sidewalk_mesh
+		sidewalk.position = Vector3(0.0, -8.02, -10.6 + side * 1.02)
+		sidewalk.material_override = _mat(Color("#D8E3E9"), 0.0, 0.88)
+		add_child(sidewalk)
+
+	for index in range(9):
+		var marking := MeshInstance3D.new()
+		marking.name = "World_City_Road_Marking_%02d" % index
+		var marking_mesh := BoxMesh.new()
+		marking_mesh.size = Vector3(1.35, 0.025, 0.075)
+		marking.mesh = marking_mesh
+		marking.position = Vector3(-12.0 + float(index) * 3.0, -8.075, -10.6)
+		marking.material_override = _mat(Color("#F8F3D7"), 0.0, 0.72)
+		add_child(marking)
+
+	_spawn_city_prop("res://assets/city/KayKit/gltf/bench.gltf", Vector3(-7.0, -7.88, -9.45), 0.72, "World_City_Bench_Left")
+	_spawn_city_prop("res://assets/city/KayKit/gltf/bench.gltf", Vector3(7.0, -7.88, -9.45), 0.72, "World_City_Bench_Right")
+	_spawn_city_prop("res://assets/city/KayKit/gltf/streetlight.gltf", Vector3(-11.0, -7.90, -9.45), 0.72, "World_City_Light_Left")
+	_spawn_city_prop("res://assets/city/KayKit/gltf/streetlight.gltf", Vector3(11.0, -7.90, -9.45), 0.72, "World_City_Light_Right")
+	# Existing KayKit vehicles make the street feel lived-in while staying within the road bounds.
+	_spawn_city_prop("res://assets/city/KayKit/gltf/car_sedan.gltf", Vector3(-4.6, -7.98, -10.58), 0.58, "World_City_Car_Sedan")
+	_spawn_city_prop("res://assets/city/KayKit/gltf/car_taxi.gltf", Vector3(5.2, -7.98, -10.58), 0.58, "World_City_Car_Taxi")
+	for index in range(4):
+		var x := -10.0 + float(index) * 6.7
+		_spawn_city_prop("res://assets/city/KayKit/gltf/bush.gltf", Vector3(x, -7.90, -11.65), 0.62, "World_City_Bush_%02d" % index)
+
+func _spawn_city_prop(resource_path: String, position_3d: Vector3, scale_value: float, node_name: String) -> void:
+	if not ResourceLoader.exists(resource_path):
+		push_warning("Не найден городской объект: %s" % resource_path)
+		return
+	var packed := load(resource_path) as PackedScene
+	if packed == null:
+		push_warning("Не удалось импортировать городской объект: %s" % resource_path)
+		return
+	var prop := packed.instantiate() as Node3D
+	if prop == null:
+		push_warning("Городской объект не является Node3D: %s" % resource_path)
+		return
+	prop.name = node_name
+	prop.position = position_3d
+	prop.scale = Vector3.ONE * scale_value
+	add_child(prop)
 
 func _on_viewport_changed() -> void:
 	var size: Vector2 = get_viewport().get_visible_rect().size
 	if size != last_size:
 		_layout_scene()
 
+func _layout_city_world() -> void:
+	# Keep the city in the visible hero band instead of hiding it beneath the
+	# subject and feature cards at the bottom of the screen.
+	var side_x: float = 5.65 if not is_landscape else 8.0
+	var road_y: float = 3.10 if not is_landscape else 2.05
+	var road_width: float = 13.0 if not is_landscape else 20.0
+	var road := get_node_or_null("World_City_Road") as MeshInstance3D
+	if road != null:
+		road.position = Vector3(0.0, road_y, -10.6)
+		var road_mesh := road.mesh as BoxMesh
+		if road_mesh != null:
+			road_mesh.size.x = road_width
+	var ground := get_node_or_null("World_City_Ground") as MeshInstance3D
+	if ground != null:
+		ground.position = Vector3(0.0, road_y - 0.55, -14.0)
+	for side in [-1.0, 1.0]:
+		var side_name := "World_City_Sidewalk_Left" if side < 0.0 else "World_City_Sidewalk_Right"
+		var sidewalk := get_node_or_null(side_name) as MeshInstance3D
+		if sidewalk != null:
+			sidewalk.position = Vector3(0.0, road_y + side * 0.72, -10.6)
+	for index in range(9):
+		var marking := get_node_or_null("World_City_Road_Marking_%02d" % index) as MeshInstance3D
+		if marking != null:
+			marking.position = Vector3(-road_width * 0.43 + float(index) * road_width * 0.1075, road_y + 0.07, -10.58)
+	var sedan := get_node_or_null("World_City_Car_Sedan") as Node3D
+	if sedan != null:
+		sedan.position = Vector3(-side_x, road_y + 0.10, -9.55)
+	var taxi := get_node_or_null("World_City_Car_Taxi") as Node3D
+	if taxi != null:
+		taxi.position = Vector3(side_x, road_y + 0.10, -9.55)
+	for index in range(7):
+		var building := get_node_or_null("World_City_Building_%02d" % index) as Node3D
+		if building != null:
+			var x_step: float = 1.85 if not is_landscape else 2.35
+			building.position = Vector3((float(index) - 3.0) * x_step, 6.55 if not is_landscape else 5.35, -13.2)
+	for index in range(4):
+		var tree := get_node_or_null("World_City_Tree_%02d" % index) as Node3D
+		if tree != null:
+			var x := (-1.0 if index < 2 else 1.0) * (4.8 if index % 2 == 0 else 6.15)
+			tree.position = Vector3(x, 4.55 if not is_landscape else 3.75, -12.2)
+	for name_and_x in [
+		["World_City_Bench_Left", -side_x * 0.82],
+		["World_City_Bench_Right", side_x * 0.82],
+		["World_City_Light_Left", -side_x * 1.04],
+		["World_City_Light_Right", side_x * 1.04]
+	]:
+		var prop := get_node_or_null(str(name_and_x[0])) as Node3D
+		if prop != null:
+			prop.position = Vector3(float(name_and_x[1]), road_y + 0.72, -9.45)
+	for index in range(4):
+		var bush := get_node_or_null("World_City_Bush_%02d" % index) as Node3D
+		if bush != null:
+			bush.position = Vector3(-side_x + float(index) * (side_x * 0.66), road_y - 0.15, -11.65)
+
 func _layout_scene() -> void:
 	last_size = get_viewport().get_visible_rect().size
 	is_landscape = last_size.x > last_size.y
 	camera.size = 16.0 if is_landscape else 24.0
 	camera.position = Vector3(0.0, 0.0, 30.0)
+	_layout_city_world()
 	for child in get_children():
 		if child.name.begins_with("UI3D_"):
 			child.free()
@@ -620,6 +861,7 @@ func _spawn_mascot(path: String, position_3d: Vector3, model_scale: float, masco
 	var hit_area := Area3D.new()
 	hit_area.name = "Mascot_Tap_Area"
 	var hit_shape := CollisionShape3D.new()
+	hit_shape.name = "CollisionShape3D"
 	var sphere := SphereShape3D.new()
 	sphere.radius = 0.92
 	hit_shape.shape = sphere
@@ -672,6 +914,7 @@ func _spawn_kitten(position_3d: Vector3, model_scale: float) -> void:
 	var hit_area := Area3D.new()
 	hit_area.name = "Mascot_Tap_Area"
 	var hit_shape := CollisionShape3D.new()
+	hit_shape.name = "CollisionShape3D"
 	var sphere := SphereShape3D.new()
 	sphere.radius = 0.48
 	hit_shape.shape = sphere
@@ -751,13 +994,15 @@ func _press_feedback(node: Node3D) -> void:
 	tween.tween_property(node, "scale", Vector3.ONE, 0.17).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _mat(color: Color, metallic: float, roughness: float) -> StandardMaterial3D:
+	# Use a restrained clear coat so each surface keeps its own material character:
+	# glossy paint and plastic stay tactile, while roads, grass and concrete remain crisp.
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
-	material.metallic = metallic
-	material.roughness = clampf(roughness, 0.12, 0.94)
+	material.metallic = clampf(metallic, 0.0, 0.72)
+	material.roughness = clampf(roughness, 0.18, 0.88)
 	material.clearcoat_enabled = true
-	material.clearcoat = 0.78
-	material.clearcoat_roughness = 0.18
+	material.clearcoat = 0.42 if roughness < 0.48 else 0.18
+	material.clearcoat_roughness = 0.24
 	if color.a < 1.0:
 		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	return material
