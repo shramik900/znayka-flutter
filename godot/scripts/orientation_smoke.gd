@@ -109,6 +109,26 @@ func _check_city_world(menu: Node) -> bool:
 	if building_count != 7 or tree_count != 4 or bush_count != 4:
 		_fail("City scenery incomplete: %d buildings, %d trees, %d bushes" % [building_count, tree_count, bush_count])
 		return false
+
+	# Presence-only checks missed the original bug: the city existed behind the
+	# lower UI cards. Verify that road, cars and skyline occupy the visible hero band.
+	var road := menu.get_node("World_City_Road") as MeshInstance3D
+	var sedan := menu.get_node("World_City_Car_Sedan") as Node3D
+	var taxi := menu.get_node("World_City_Car_Taxi") as Node3D
+	var skyline := menu.get_node("World_City_Building_03") as Node3D
+	var half_width: float = menu.camera.size * menu.last_size.x / menu.last_size.y * 0.5
+	if road.position.y < 2.0 or road.position.y > 4.0:
+		_fail("City road is outside the visible hero band: y=%s" % road.position.y)
+		return false
+	if absf(sedan.position.x) < half_width * 0.65 or absf(taxi.position.x) < half_width * 0.65:
+		_fail("City vehicles are too close to the center and can be covered by the learning CTA")
+		return false
+	if absf(sedan.position.x) > half_width or absf(taxi.position.x) > half_width:
+		_fail("City vehicles are outside the visible viewport")
+		return false
+	if skyline.position.y < 5.0:
+		_fail("City skyline is hidden below the hero area")
+		return false
 	return true
 
 func _check_schoolyard(menu: Node) -> bool:
