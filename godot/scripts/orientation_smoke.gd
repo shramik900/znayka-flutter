@@ -177,18 +177,6 @@ func _check_main_menu(menu: Node) -> bool:
 			_fail("Bottom feature card is missing or not clickable: " + feature_name)
 			return false
 
-	var bonus_card := menu.get_node_or_null("UI3D_sidebar_bonus") as Area3D
-	if bonus_card == null or str(bonus_card.get_meta("action", "")) != "Бонусы и награды":
-		_fail("Sidebar bonus card is missing or has no working action")
-		return false
-	var geography := menu.get_node_or_null("UI3D_Category_География") as Area3D
-	var history := menu.get_node_or_null("UI3D_Category_История") as Area3D
-	if geography == null or history == null or geography.position.y <= history.position.y:
-		_fail("Subject cards do not follow the approved 5-by-2 reading order")
-		return false
-	if menu.get_node_or_null("UI3D_side_6") == null or str(menu.get_node("UI3D_side_6").get_meta("action", "")) != "nav:Мир открытий":
-		_fail("The seventh sidebar entry must be Мир открытий")
-
 	var start_button := menu.get_node_or_null("UI3D_start_learning") as Area3D
 	if start_button == null or str(start_button.get_meta("action", "")) != "nav:Школа":
 		_fail("Start learning CTA is missing or has no school navigation action")
@@ -280,6 +268,18 @@ func _run_orientation_checks() -> void:
 		return
 	if menu.get_node_or_null("UI3D_Category_Математика") == null:
 		_fail("Landscape main category layout is missing")
+		return
+	var bonus_card := menu.get_node_or_null("UI3D_sidebar_bonus") as Area3D
+	if bonus_card == null or str(bonus_card.get_meta("action", "")) != "Бонусы и награды":
+		_fail("Sidebar bonus card is missing or has no working action")
+		return
+	var geography := menu.get_node_or_null("UI3D_Category_География") as Area3D
+	var history := menu.get_node_or_null("UI3D_Category_История") as Area3D
+	if geography == null or history == null or geography.position.y <= history.position.y:
+		_fail("Subject cards do not follow the approved 5-by-2 reading order")
+		return
+	if menu.get_node_or_null("UI3D_side_6") == null or str(menu.get_node("UI3D_side_6").get_meta("action", "")) != "nav:Мир открытий":
+		_fail("The seventh sidebar entry must be Мир открытий")
 		return
 	var kitten := menu.get_node_or_null("UI3D_Mascot_Kitten") as Node3D
 	if kitten == null:
