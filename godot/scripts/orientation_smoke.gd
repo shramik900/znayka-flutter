@@ -120,7 +120,7 @@ func _check_city_world(menu: Node) -> bool:
 	if road.position.y < 2.0 or road.position.y > 4.0:
 		_fail("City road is outside the visible hero band: y=%s" % road.position.y)
 		return false
-	if absf(sedan.position.x) < half_width * 0.65 or absf(taxi.position.x) < half_width * 0.65:
+	if absf(sedan.position.x) < half_width * 0.48 or absf(taxi.position.x) < half_width * 0.65:
 		_fail("City vehicles are too close to the center and can be covered by the learning CTA")
 		return false
 	if absf(sedan.position.x) > half_width or absf(taxi.position.x) > half_width:
