@@ -330,6 +330,9 @@ func _build_city_street() -> void:
 	_spawn_city_prop("res://assets/city/KayKit/gltf/bench.gltf", Vector3(7.0, -7.88, -9.45), 0.72, "World_City_Bench_Right")
 	_spawn_city_prop("res://assets/city/KayKit/gltf/streetlight.gltf", Vector3(-11.0, -7.90, -9.45), 0.72, "World_City_Light_Left")
 	_spawn_city_prop("res://assets/city/KayKit/gltf/streetlight.gltf", Vector3(11.0, -7.90, -9.45), 0.72, "World_City_Light_Right")
+	# Existing KayKit vehicles make the street feel lived-in while staying within the road bounds.
+	_spawn_city_prop("res://assets/city/KayKit/gltf/car_sedan.gltf", Vector3(-4.6, -7.98, -10.58), 0.58, "World_City_Car_Sedan")
+	_spawn_city_prop("res://assets/city/KayKit/gltf/car_taxi.gltf", Vector3(5.2, -7.98, -10.58), 0.58, "World_City_Car_Taxi")
 	for index in range(4):
 		var x := -10.0 + float(index) * 6.7
 		_spawn_city_prop("res://assets/city/KayKit/gltf/bush.gltf", Vector3(x, -7.90, -11.65), 0.62, "World_City_Bush_%02d" % index)
