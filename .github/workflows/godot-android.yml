@@ -45,7 +45,7 @@ jobs:
         run: bash godot/scripts/download_noto_font.sh
       # Required: Godot must import every project asset/resource before layout checks or APK export.
       - name: Import assets (Godot project import)
-        run: ./Godot_v4.7.2-stable_linux.x86_64 --headless --path godot --import --quit
+        run: bash godot/scripts/import_project_ci.sh ./Godot_v4.7.2-stable_linux.x86_64 godot
       - name: Check portrait and landscape layouts
         run: ./Godot_v4.7.2-stable_linux.x86_64 --headless --path godot --script res://scripts/orientation_smoke.gd
       - name: Export Android debug APK
