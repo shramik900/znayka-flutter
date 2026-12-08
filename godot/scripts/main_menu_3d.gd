@@ -236,7 +236,7 @@ func _build_city_street() -> void:
 
 	for side in [-1.0, 1.0]:
 		var sidewalk := MeshInstance3D.new()
-		sidewalk.name = "World_City_Sidewalk"
+		sidewalk.name = "World_City_Sidewalk_Left" if side < 0.0 else "World_City_Sidewalk_Right"
 		var sidewalk_mesh := BoxMesh.new()
 		sidewalk_mesh.size = Vector3(30.0, 0.18, 0.42)
 		sidewalk.mesh = sidewalk_mesh
