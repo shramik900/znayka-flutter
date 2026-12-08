@@ -701,6 +701,8 @@ func _handle_menu_item(item: String) -> void:
 		_open_section("Экзамены")
 	elif item == "Игры":
 		_open_section("Развивающие игры")
+	elif item == "Мир открытий":
+		_open_section("3D-мир")
 	elif item == "Достижения":
 		_open_section("Достижения")
 	elif item == "Помощь":
