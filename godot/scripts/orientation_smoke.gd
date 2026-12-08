@@ -92,6 +92,24 @@ func _check_city_world(menu: Node) -> bool:
 		return false
 	return true
 
+func _check_schoolyard(menu: Node) -> bool:
+	for required_name in [
+		"World_Schoolyard_Ground", "World_Schoolyard_Court",
+		"World_Schoolyard_Hoop_Pole", "World_Schoolyard_Hoop_Backboard",
+		"World_Schoolyard_Hoop_Rim", "World_Schoolyard_Bench"
+	]:
+		if menu.get_node_or_null(required_name) == null:
+			_fail("Schoolyard is missing required 3D object: " + required_name)
+			return false
+	var line_count := 0
+	for child in menu.get_children():
+		if str(child.name).begins_with("World_Schoolyard_Line_"):
+			line_count += 1
+	if line_count != 4:
+		_fail("Schoolyard court markings are incomplete: %d of 4" % line_count)
+		return false
+	return true
+
 func _check_main_menu(menu: Node) -> bool:
 	var expected_subjects := [
 		"Математика", "Русский язык", "Физика", "Химия", "Биология",
@@ -185,6 +203,8 @@ func _run_orientation_checks() -> void:
 		_fail("Portrait layout was not selected")
 		return
 	if not _check_city_world(menu):
+		return
+	if not _check_schoolyard(menu):
 		return
 	if not _check_mascots(menu):
 		return
