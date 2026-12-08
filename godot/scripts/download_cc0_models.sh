@@ -8,16 +8,10 @@ mkdir -p "$ROOT"
 curl --fail --location --retry 3 "https://gobkit.com/freebies/human019/Schoolboy.glb" -o "$ROOT/Schoolboy.glb"
 curl --fail --location --retry 3 "https://gobkit.com/freebies/human018/TinToyRobot.glb" -o "$ROOT/TinToyRobot.glb"
 
-# Re-serialize the source GLBs before Godot imports them. The upstream
-# Schoolboy file currently triggers repeated sparse-accessor size errors in
-# Godot 4.7.2. glTF Transform's copy command performs a minimal GLB rewrite;
-# this is not a lossy optimization and keeps the named animation clips.
-for model in "$ROOT/Schoolboy.glb" "$ROOT/TinToyRobot.glb"; do
-  normalized="${model%.glb}.normalized.glb"
-  npx --yes @gltf-transform/cli@4.5.1 copy "$model" "$normalized"
-  test -s "$normalized"
-  mv "$normalized" "$model"
-done
+# Godot 4.7.2 requires sparse-index buffer views to end exactly after the
+# last index. Some valid GLBs share those views with trailing bytes, so split
+# the sparse index views without modifying the underlying geometry or rig.
+python3 godot/scripts/normalize_glb_sparse_views.py "$ROOT/Schoolboy.glb" "$ROOT/TinToyRobot.glb"
 
 python3 - <<'PY'
 import json, pathlib, struct
