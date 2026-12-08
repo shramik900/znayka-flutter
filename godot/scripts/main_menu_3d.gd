@@ -620,6 +620,7 @@ func _spawn_mascot(path: String, position_3d: Vector3, model_scale: float, masco
 	var hit_area := Area3D.new()
 	hit_area.name = "Mascot_Tap_Area"
 	var hit_shape := CollisionShape3D.new()
+	hit_shape.name = "CollisionShape3D"
 	var sphere := SphereShape3D.new()
 	sphere.radius = 0.92
 	hit_shape.shape = sphere
@@ -672,6 +673,7 @@ func _spawn_kitten(position_3d: Vector3, model_scale: float) -> void:
 	var hit_area := Area3D.new()
 	hit_area.name = "Mascot_Tap_Area"
 	var hit_shape := CollisionShape3D.new()
+	hit_shape.name = "CollisionShape3D"
 	var sphere := SphereShape3D.new()
 	sphere.radius = 0.48
 	hit_shape.shape = sphere
