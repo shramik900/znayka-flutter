@@ -61,7 +61,8 @@ func _check_city_world(menu: Node) -> bool:
 	for required_name in [
 		"World_City_Ground", "World_City_Road",
 		"World_City_Bench_Left", "World_City_Bench_Right",
-		"World_City_Light_Left", "World_City_Light_Right"
+		"World_City_Light_Left", "World_City_Light_Right",
+		"World_City_Car_Sedan", "World_City_Car_Taxi"
 	]:
 		if menu.get_node_or_null(required_name) == null:
 			_fail("3D city is missing required object: " + required_name)
