@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   import-city-assets:
+    if: contains(github.event.head_commit.added, 'godot/incoming/znayka-city-assets.zip') || contains(github.event.head_commit.modified, 'godot/incoming/znayka-city-assets.zip')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
