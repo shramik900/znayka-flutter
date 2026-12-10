@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/save_manager.dart';
 import '../../data/subjects.dart';
 import '../../models/subject.dart';
@@ -69,7 +68,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
             colors: [Color(0xFFF8FCFF), Color(0xFFEAF5FF), Color(0xFFD9E6F7)],
           )),
           child: Stack(children: [
-            Positioned.fill(child: Image.asset('assets/images/bg.png', fit: BoxFit.cover,
+            Positioned.fill(child: Image.asset('assets/images/bg_sky.png', fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => const SizedBox.shrink())),
             const Positioned.fill(child: CustomPaint(painter: _SkyPainter())),
             if (wide)
@@ -138,16 +137,16 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
 
   (String, List<Color>) _subjectTile(String title) {
     const tiles = <String, (String, List<Color>)>{
-      'Математика': ('icon_07.png', [Color(0xFF4A9BFA), Color(0xFF1768D8)]),
-      'Русский язык': ('icon_08.png', [Color(0xFF9B75D7), Color(0xFF6943B9)]),
-      'Физика': ('icon_09.png', [Color(0xFF65C98C), Color(0xFF258A56)]),
-      'Химия': ('icon_10.png', [Color(0xFFFFB45D), Color(0xFFE97825)]),
-      'Биология': ('icon_11.png', [Color(0xFF50CDBB), Color(0xFF168D83)]),
-      'История': ('icon_12.png', [Color(0xFFFFCB63), Color(0xFFE98B27)]),
-      'География': ('icon_13.png', [Color(0xFFB8DB65), Color(0xFF6DAD38)]),
-      'Информатика': ('icon_14.png', [Color(0xFF579EF5), Color(0xFF245FCB)]),
-      'Татарский язык': ('icon_15.png', [Color(0xFFE45A91), Color(0xFFB92F70)]),
-      'Татарская литература': ('icon_16.png', [Color(0xFFA982E2), Color(0xFF7650BE)]),
+      'Математика': ('subj_math.png', [Color(0xFF4A9BFA), Color(0xFF1768D8)]),
+      'Русский язык': ('subj_rus.png', [Color(0xFF9B75D7), Color(0xFF6943B9)]),
+      'Физика': ('subj_phys.png', [Color(0xFF65C98C), Color(0xFF258A56)]),
+      'Химия': ('subj_chem.png', [Color(0xFFFFB45D), Color(0xFFE97825)]),
+      'Биология': ('subj_bio.png', [Color(0xFF50CDBB), Color(0xFF168D83)]),
+      'История': ('subj_hist.png', [Color(0xFFFFCB63), Color(0xFFE98B27)]),
+      'География': ('subj_geo.png', [Color(0xFFB8DB65), Color(0xFF6DAD38)]),
+      'Информатика': ('subj_it.png', [Color(0xFF579EF5), Color(0xFF245FCB)]),
+      'Татарский язык': ('subj_tat.png', [Color(0xFFE45A91), Color(0xFFB92F70)]),
+      'Татарская литература': ('subj_tatlit.png', [Color(0xFFA982E2), Color(0xFF7650BE)]),
     };
     return tiles[title]!;
   }
@@ -190,7 +189,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         )),
       )),
       Positioned(right: -2, bottom: -2, width: compact ? 190 : 240, height: compact ? 238 : 265,
-        child: Image.asset('assets/images/heroes.png', fit: BoxFit.contain,
+        child: Image.asset('assets/images/mascot_boy_robot.png', fit: BoxFit.contain,
           errorBuilder: (_, __, ___) => const SizedBox.shrink())),
       Positioned(right: 12, top: 10, child: Icon(Icons.auto_awesome, color: Colors.white.withOpacity(.8), size: 28)),
     ]));
@@ -260,7 +259,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       Container(width: double.infinity, padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFFE5F3FF), Color(0xFFF1ECFF)]), borderRadius: BorderRadius.circular(22)),
         child: Column(children: [
-          SizedBox(width: 65, height: 65, child: SvgPicture.asset('assets/images/brand_cap.svg')),
+          SizedBox(width: 65, height: 65, child: Image.asset('assets/images/logo_book.png', fit: BoxFit.contain)),
           const SizedBox(height: 6),
           const Text('Знайка', style: TextStyle(fontSize: 32, fontWeight: FontWeight.w900, color: _navy)),
           const Text('Учись. Играй. Развивайся!', style: TextStyle(fontSize: 10, color: Color(0xFF6882A5), fontWeight: FontWeight.w800)),
@@ -313,9 +312,9 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   ]));
 
   Widget _portraitStatusStrip() => Row(children: [
-    Expanded(child: _imageStatusCard('r2_clean.png', 'Профиль')),
+    Expanded(child: _imageStatusCard('avatar_boy.png', 'Профиль')),
     const SizedBox(width: 10),
-    Expanded(child: _imageStatusCard('r3_clean.png', 'Прогресс и достижения')),
+    Expanded(child: _imageStatusCard('banner_cup.png', 'Прогресс и достижения')),
   ]);
 
   Widget _imageStatusCard(String asset, String label) => Container(
@@ -344,7 +343,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     return _glassPanel(child: Column(children: [
       Container(width: 76, height: 76, padding: const EdgeInsets.all(5),
         decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFFFFE4A3)),
-        child: SvgPicture.asset('assets/images/profile_child.svg')),
+        child: Image.asset('assets/images/avatar_boy.png', fit: BoxFit.contain)),
       const SizedBox(height: 8),
       const Text('Мой профиль', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: _navy)),
       const SizedBox(height: 3),
@@ -411,8 +410,8 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   Widget _portraitBottomButtons() {
     Widget imageButton(String asset, int tab) {
       final label = switch (asset) {
-        'F3_clean.png' => 'Олимпиады и соревнования. Покажи свои знания!',
-        'F2_clean.png' => 'Игровые задания. Учись играя!',
+        'banner_cup.png' => 'Олимпиады и соревнования. Покажи свои знания!',
+        'banner_gamepad.png' => 'Игровые задания. Учись играя!',
         _ => 'Развивающие игры. Весело и полезно!',
       };
       return Padding(
@@ -451,19 +450,19 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       );
     }
     return Column(children: [
-      imageButton('F3_clean.png', 1),
-      imageButton('F2_clean.png', 2),
-      imageButton('F1_clean.png', 2),
+      imageButton('banner_cup.png', 1),
+      imageButton('banner_gamepad.png', 2),
+      imageButton('banner_chest.png', 2),
     ]);
   }
 
   Widget _featureBanners(bool wide) {
     final cards = [
-      _banner('Олимпиады и соревнования', 'Покажи свои знания!', 'assets/images/F3_clean.png',
+      _banner('Олимпиады и соревнования', 'Покажи свои знания!', 'assets/images/banner_cup.png',
         const [Color(0xFF6514D7), Color(0xFFB33BFF)], () => setState(() => _tab = 1)),
-      _banner('Игровые задания', 'Учись играя!', 'assets/images/F2_clean.png',
+      _banner('Игровые задания', 'Учись играя!', 'assets/images/banner_gamepad.png',
         const [Color(0xFF00A64B), Color(0xFF58E52E)], () => setState(() => _tab = 2)),
-      _banner('Развивающие игры', 'Весело и полезно!', 'assets/images/F1_clean.png',
+      _banner('Развивающие игры', 'Весело и полезно!', 'assets/images/banner_chest.png',
         const [Color(0xFFF47B00), Color(0xFFFFC52A)], () => setState(() => _tab = 2)),
     ];
     return wide ? Row(children: [for (int i = 0; i < cards.length; i++) Expanded(child: Padding(
@@ -501,7 +500,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   Widget _mobileDrawer() => Drawer(backgroundColor: const Color(0xFFF2F7FF), child: SafeArea(child: ListView(
     padding: const EdgeInsets.only(top: 16, bottom: 14),
     children: [
-      SizedBox(width: 82, height: 62, child: SvgPicture.asset('assets/images/brand_cap.svg')),
+      SizedBox(width: 82, height: 62, child: Image.asset('assets/images/logo_book.png', fit: BoxFit.contain)),
       const Center(child: Text('Знайка', style: TextStyle(fontSize: 34, fontWeight: FontWeight.w900, color: Color(0xFF1267F3)))),
       const Center(child: Text('Учись. Играй. Развивайся!', style: TextStyle(color: Color(0xFF6882A5), fontWeight: FontWeight.w800))),
       const SizedBox(height: 14),
