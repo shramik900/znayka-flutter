@@ -248,72 +248,208 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
     final isLast = _questionIndex == widget.activity.questions.length - 1;
     return SafeArea(
       child: Container(
-        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.82),
-        padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
-        decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-        child: SingleChildScrollView(
-          child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(children: [
-              Text(widget.activity.emoji, style: const TextStyle(fontSize: 30)),
-              const SizedBox(width: 10),
-              Expanded(child: Text(widget.activity.title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900))),
-              IconButton(onPressed: () => Navigator.pop(context, _correct == widget.activity.questions.length), icon: const Icon(Icons.close)),
-            ]),
-            Text('Задание ${_questionIndex + 1} из ${widget.activity.questions.length}', style: const TextStyle(color: Colors.blueGrey)),
-            const SizedBox(height: 14),
-            Row(children: [
-              Expanded(child: Text(question.prompt, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800))),
-              IconButton(tooltip: 'Послушать задание', onPressed: () => VoiceManager.instance.speak(question.prompt), icon: const Icon(Icons.volume_up_rounded, size: 30)),
-            ]),
-            const SizedBox(height: 12),
-            ...List.generate(question.answers.length, (index) => Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: OutlinedButton(
-                key: ValueKey('preschool-answer-$index'),
-                onPressed: _checked ? null : () => setState(() => _selected = index),
-                style: OutlinedButton.styleFrom(
-                  backgroundColor: _selected == index ? const Color(0xFFEAF3FF) : Colors.white,
-                  side: BorderSide(color: _selected == index ? const Color(0xFF2785DF) : const Color(0xFFD6E0ED), width: 1.5),
-                  padding: const EdgeInsets.symmetric(vertical: 13),
-                ),
-                child: Text(widget.pictureMode ? _answerPicture(question.answers[index]) : question.answers[index], style: TextStyle(fontSize: widget.pictureMode ? 34 : 17, fontWeight: FontWeight.w800)),
-              ),
-            )),
-            if (_checked) Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text(
-                '${isCorrect ? 'Молодец! Верно! ⭐' : 'Попробуем ещё раз в следующий раз.'} ${question.explanation}',
-                key: const ValueKey('preschool-feedback'),
-                style: TextStyle(fontWeight: FontWeight.w700, color: isCorrect ? Colors.green.shade700 : Colors.deepOrange.shade700),
-              ),
-            ),
-            FilledButton(
-              onPressed: _selected == null ? null : () {
-                if (!_checked) {
-                  setState(() {
-                    _checked = true;
-                    if (isCorrect) _correct++;
-                  });
-                } else if (isLast) {
-                  Navigator.pop(context, _correct == widget.activity.questions.length);
-                } else {
-                  setState(() {
-                    _questionIndex++;
-                    _selected = null;
-                    _checked = false;
-                  });
-                  VoiceManager.instance.speak(widget.activity.questions[_questionIndex].prompt);
-                }
-              },
-              child: Text(!_checked ? 'Проверить' : isLast ? 'Завершить' : 'Дальше'),
-            ),
-          ],
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.88),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFE7F5FF), Color(0xFFF7FAFF), Color(0xFFFFFFFF)],
+          ),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
         ),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(18, 14, 18, 20 + MediaQuery.viewInsetsOf(context).bottom),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 42, height: 5,
+                  decoration: BoxDecoration(color: const Color(0xFFB7D7F5), borderRadius: BorderRadius.circular(9)),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Container(
+                    width: 48, height: 48,
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(colors: [Color(0xFFFFD75E), Color(0xFFFFA91F)]),
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: const [BoxShadow(color: Color(0x33A96A00), blurRadius: 8, offset: Offset(0, 4))],
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(widget.activity.emoji, style: const TextStyle(fontSize: 27)),
+                  ),
+                  const SizedBox(width: 11),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(widget.activity.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFF123B78))),
+                      Text('Задание ${_questionIndex + 1} из ${widget.activity.questions.length}', style: const TextStyle(fontSize: 12, color: Color(0xFF55749A), fontWeight: FontWeight.w700)),
+                    ]),
+                  ),
+                  Row(children: [
+                    const Icon(Icons.star_rounded, color: Color(0xFFFFB928), size: 25),
+                    Text(' $_correct', style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF17447E))),
+                  ]),
+                  IconButton(onPressed: () => Navigator.pop(context, _correct == widget.activity.questions.length), icon: const Icon(Icons.close_rounded, color: Color(0xFF315D91))),
+                ],
+              ),
+              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: LinearProgressIndicator(
+                  value: (_questionIndex + (_checked ? 1 : 0)) / widget.activity.questions.length,
+                  minHeight: 8,
+                  backgroundColor: const Color(0xFFD8EAFE),
+                  valueColor: const AlwaysStoppedAnimation(Color(0xFF1689F5)),
+                ),
+              ),
+              const SizedBox(height: 18),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 17),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(23),
+                  border: Border.all(color: const Color(0xFFD6E9FF), width: 2),
+                  boxShadow: const [BoxShadow(color: Color(0x18315D91), blurRadius: 15, offset: Offset(0, 6))],
+                ),
+                child: Row(children: [
+                  Expanded(child: Text(question.prompt, textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, height: 1.2, fontWeight: FontWeight.w900, color: Color(0xFF123B78)))),
+                  IconButton(
+                    tooltip: 'Послушать задание',
+                    onPressed: () => VoiceManager.instance.speak(question.prompt),
+                    icon: const Icon(Icons.volume_up_rounded, size: 30, color: Color(0xFF087CE0)),
+                  ),
+                ]),
+              ),
+              const SizedBox(height: 15),
+              LayoutBuilder(builder: (context, constraints) {
+                final columns = constraints.maxWidth > 520 ? 3 : question.answers.length == 4 ? 2 : 1;
+                return GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: question.answers.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
+                    childAspectRatio: columns == 1 ? 3.2 : 1.12,
+                  ),
+                  itemBuilder: (context, index) {
+                    final selected = _selected == index;
+                    final correctChoice = _checked && index == question.correctIndex;
+                    final wrongChoice = _checked && selected && !isCorrect;
+                    final picture = _answerPicture(question.answers[index]);
+                    return InkWell(
+                      key: ValueKey('preschool-answer-$index'),
+                      onTap: _checked ? null : () => setState(() => _selected = index),
+                      borderRadius: BorderRadius.circular(21),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 180),
+                        padding: const EdgeInsets.all(9),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: correctChoice
+                                ? [const Color(0xFFE0FFE8), const Color(0xFFB8F4C8)]
+                                : wrongChoice
+                                    ? [const Color(0xFFFFE6E6), const Color(0xFFFFD1D1)]
+                                    : selected
+                                        ? [const Color(0xFFDDF0FF), const Color(0xFFB9DDFF)]
+                                        : [Colors.white, const Color(0xFFF0F7FF)],
+                          ),
+                          borderRadius: BorderRadius.circular(21),
+                          border: Border.all(
+                            color: correctChoice ? const Color(0xFF38B85C) : wrongChoice ? const Color(0xFFE56B6B) : selected ? const Color(0xFF1689F5) : const Color(0xFF9BCBFA),
+                            width: selected || correctChoice ? 3 : 2,
+                          ),
+                          boxShadow: const [BoxShadow(color: Color(0x1C285B91), blurRadius: 9, offset: Offset(0, 4))],
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Expanded(child: FittedBox(fit: BoxFit.contain, child: Text(picture, style: const TextStyle(fontSize: 46)))),
+                            const SizedBox(height: 4),
+                            Text(
+                              widget.pictureMode ? '' : question.answers[index],
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: Color(0xFF234B7A)),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                );
+              }),
+              if (_checked)
+                Container(
+                  margin: const EdgeInsets.only(top: 14),
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: isCorrect ? const Color(0xFFE5F9EA) : const Color(0xFFFFF1E8),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: isCorrect ? const Color(0xFF91D9A4) : const Color(0xFFFFC49E)),
+                  ),
+                  child: Text(
+                    '${isCorrect ? 'Молодец! Верно! ⭐' : 'Попробуем ещё раз в следующий раз.'} ${question.explanation}',
+                    key: const ValueKey('preschool-feedback'),
+                    style: TextStyle(fontWeight: FontWeight.w800, color: isCorrect ? Colors.green.shade800 : Colors.deepOrange.shade800),
+                  ),
+                ),
+              const SizedBox(height: 14),
+              Row(children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => VoiceManager.instance.speak(question.prompt),
+                    icon: const Icon(Icons.volume_up_rounded),
+                    label: const Text('Слушать'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF087CE0),
+                      side: const BorderSide(color: Color(0xFF8DC6FF), width: 2),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: _selected == null ? null : () {
+                      if (!_checked) {
+                        setState(() {
+                          _checked = true;
+                          if (isCorrect) _correct++;
+                        });
+                      } else if (isLast) {
+                        Navigator.pop(context, _correct == widget.activity.questions.length);
+                      } else {
+                        setState(() {
+                          _questionIndex++;
+                          _selected = null;
+                          _checked = false;
+                        });
+                        VoiceManager.instance.speak(widget.activity.questions[_questionIndex].prompt);
+                      }
+                    },
+                    icon: Icon(_checked && isLast ? Icons.emoji_events_rounded : Icons.check_circle_rounded),
+                    label: Text(!_checked ? 'Ответить' : isLast ? 'Завершить' : 'Дальше'),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFF14B84A),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                      textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
+                    ),
+                  ),
+                ),
+              ]),
+            ],
+          ),
         ),
       ),
     );
-  }
-}
+  }}
