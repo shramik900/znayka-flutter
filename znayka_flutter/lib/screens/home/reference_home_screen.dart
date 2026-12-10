@@ -182,7 +182,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         )),
       )),
       Positioned(right: compact ? -5 : 0, bottom: -3,
-        width: compact ? (narrowPhone ? 156 : 176) : 245,
+        width: compact ? (narrowPhone ? 156.0 : 176.0) : 245.0,
         height: compact ? heroHeight * .94 : heroHeight * 1.02,
         child: Image.asset('assets/images/mascot_boy_robot.png', fit: BoxFit.contain,
           alignment: Alignment.bottomRight, errorBuilder: (_, __, ___) => const SizedBox.shrink())),
@@ -415,52 +415,53 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     child: Icon(icon, color: unlocked ? Colors.white : const Color(0xFF8A9AAF), size: 27));
 
   Widget _portraitBottomButtons() {
-    Widget imageButton(String asset, int tab) {
-      final label = switch (asset) {
-        'banner_cup.png' => 'Олимпиады и соревнования. Покажи свои знания!',
-        'banner_gamepad.png' => 'Игровые задания. Учись играя!',
-        _ => 'Развивающие игры. Весело и полезно!',
-      };
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Semantics(
-          label: label,
-          button: true,
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(16),
-              onTap: () => setState(() => _tab = tab),
-              child: Ink(
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(.42),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.white.withOpacity(.88)),
-                  boxShadow: const [
-                    BoxShadow(color: Color(0x26345B91), blurRadius: 0, offset: Offset(0, 5)),
-                    BoxShadow(color: Color(0x18345B91), blurRadius: 10, offset: Offset(0, 7)),
-                  ],
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(15),
-                  child: SizedBox(
-                    width: double.infinity,
-                    height: 112,
-                    child: Image.asset('assets/images/$asset', fit: BoxFit.contain,
-                      errorBuilder: (_, __, ___) => const SizedBox.shrink()),
-                  ),
-                ),
+    final cards = [
+      ('banner_cup.png', 'Олимпиады', 'Покажи свои знания!', 1,
+        const [Color(0xFF7020D8), Color(0xFFB13BFF)]),
+      ('banner_gamepad.png', 'Игровые задания', 'Учись играя!', 2,
+        const [Color(0xFF00A64B), Color(0xFF58D934)]),
+      ('banner_chest.png', 'Развивающие игры', 'Весело и полезно!', 2,
+        const [Color(0xFFFF9800), Color(0xFFFFC32A)]),
+    ];
+    return SizedBox(height: 112, child: ListView.separated(
+      scrollDirection: Axis.horizontal,
+      itemCount: cards.length,
+      separatorBuilder: (_, __) => const SizedBox(width: 10),
+      itemBuilder: (context, index) {
+        final item = cards[index];
+        return SizedBox(width: 226, child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () => setState(() => _tab = item.$4),
+            child: Ink(
+              padding: const EdgeInsets.all(9),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: item.$5),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.white, width: 1.6),
+                boxShadow: const [BoxShadow(color: Color(0x33345B91), blurRadius: 9, offset: Offset(0, 4))],
               ),
+              child: Row(children: [
+                SizedBox(width: 82, height: 88,
+                  child: Image.asset('assets/images/${item.$1}', fit: BoxFit.contain,
+                    errorBuilder: (_, __, ___) => const Icon(Icons.auto_awesome, color: Colors.white, size: 42))),
+                const SizedBox(width: 7),
+                Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(item.$2, maxLines: 2, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.05, fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 5),
+                  Text(item.$3, maxLines: 2, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 4),
+                  const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 17),
+                ])),
+              ]),
             ),
           ),
-        ),
-      );
-    }
-    return Column(children: [
-      imageButton('banner_cup.png', 1),
-      imageButton('banner_gamepad.png', 2),
-      imageButton('banner_chest.png', 2),
-    ]);
+        ));
+      },
+    ));
   }
 
   Widget _featureBanners(bool wide) {
