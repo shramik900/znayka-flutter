@@ -630,8 +630,8 @@ void main() {
     expect(find.byKey(const ValueKey('preschool-stars')), findsOneWidget);
     expect(find.text('3–4 года'), findsOneWidget);
     expect(find.text('4–5 лет'), findsOneWidget);
-    expect(find.text('5–7 лет'), findsOneWidget);
-    await tester.tap(find.text('5–7 лет'));
+    expect(find.text('5–6 лет'), findsOneWidget);
+    await tester.tap(find.text('5–6 лет'));
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(
@@ -709,7 +709,7 @@ void main() {
     await tester.tap(find.text('Дошкольникам'));
     await tester.pumpAndSettle();
 
-    expect(find.text('2–3 года'), findsOneWidget);
+    expect(find.text('3–4 года'), findsOneWidget);
     expect(find.text('Я пока не читаю'), findsOneWidget);
     await tester.tap(find.text('Я пока не читаю'));
     await tester.pumpAndSettle();
