@@ -1,7 +1,6 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/save_manager.dart';
 import '../../data/subjects.dart';
 import '../../models/subject.dart';
@@ -28,16 +27,16 @@ class _HomeScreenState extends State<HomeScreen> {
   int _tab = 0;
 
   static const _tiles = <_SubjectTileData>[
-    _SubjectTileData('Математика', 'icon_07.png', [Color(0xFF4A9BFA), Color(0xFF1768D8)]),
-    _SubjectTileData('Русский язык', 'icon_08.png', [Color(0xFF9B75D7), Color(0xFF6943B9)]),
-    _SubjectTileData('Физика', 'icon_09.png', [Color(0xFF65C98C), Color(0xFF258A56)]),
-    _SubjectTileData('Химия', 'icon_10.png', [Color(0xFFFFB45D), Color(0xFFE97825)]),
-    _SubjectTileData('Биология', 'icon_11.png', [Color(0xFF50CDBB), Color(0xFF168D83)]),
-    _SubjectTileData('История', 'icon_12.png', [Color(0xFFFFCB63), Color(0xFFE98B27)]),
-    _SubjectTileData('География', 'icon_13.png', [Color(0xFFB8DB65), Color(0xFF6DAD38)]),
-    _SubjectTileData('Информатика', 'icon_14.png', [Color(0xFF579EF5), Color(0xFF245FCB)]),
-    _SubjectTileData('Татарский язык', 'icon_15.png', [Color(0xFFE45A91), Color(0xFFB92F70)]),
-    _SubjectTileData('Татарская литература', 'icon_16.png', [Color(0xFFA982E2), Color(0xFF7650BE)]),
+    _SubjectTileData('Математика', 'subj_math.png', [Color(0xFF4A9BFA), Color(0xFF1768D8)]),
+    _SubjectTileData('Русский язык', 'subj_rus.png', [Color(0xFF9B75D7), Color(0xFF6943B9)]),
+    _SubjectTileData('Физика', 'subj_phys.png', [Color(0xFF65C98C), Color(0xFF258A56)]),
+    _SubjectTileData('Химия', 'subj_chem.png', [Color(0xFFFFB45D), Color(0xFFE97825)]),
+    _SubjectTileData('Биология', 'subj_bio.png', [Color(0xFF50CDBB), Color(0xFF168D83)]),
+    _SubjectTileData('История', 'subj_hist.png', [Color(0xFFFFCB63), Color(0xFFE98B27)]),
+    _SubjectTileData('География', 'subj_geo.png', [Color(0xFFB8DB65), Color(0xFF6DAD38)]),
+    _SubjectTileData('Информатика', 'subj_it.png', [Color(0xFF579EF5), Color(0xFF245FCB)]),
+    _SubjectTileData('Татарский язык', 'subj_tat.png', [Color(0xFFE45A91), Color(0xFFB92F70)]),
+    _SubjectTileData('Татарская литература', 'subj_tatlit.png', [Color(0xFFA982E2), Color(0xFF7650BE)]),
   ];
 
   @override
@@ -77,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
           return Stack(
             fit: StackFit.expand,
             children: [
-              Positioned.fill(child: _assetImage('bg.png', fit: BoxFit.cover)),
+              Positioned.fill(child: _assetImage('bg_sky.png', fit: BoxFit.cover)),
               SafeArea(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -130,7 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           child: Column(
             children: [
-              SizedBox(width: 58, height: 48, child: SvgPicture.asset('assets/images/brand_cap.svg')),
+              SizedBox(width: 58, height: 48, child: Image.asset('assets/images/logo_book.png', fit: BoxFit.contain)),
               const SizedBox(height: 2),
               const FittedBox(fit: BoxFit.scaleDown, child: Text('Знайка', maxLines: 1,
                 style: TextStyle(fontSize: 31, fontWeight: FontWeight.w900, color: Color(0xFF0877F9), letterSpacing: -.8))),
@@ -268,7 +267,7 @@ class _HomeScreenState extends State<HomeScreen> {
       )),
       Positioned(right: -5, bottom: -4, width: MediaQuery.sizeOf(context).width * .34,
         height: screenHeight * .45,
-        child: Image.asset('assets/images/heroes.png', fit: BoxFit.contain,
+        child: Image.asset('assets/images/mascot_boy_robot.png', fit: BoxFit.contain,
           errorBuilder: (_, __, ___) => const SizedBox.shrink())),
     ]);
   }
@@ -336,11 +335,11 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _bottomBanners() {
     return Row(
       children: [
-        Expanded(child: _imageButton('F3_clean.png', 'Олимпиады', () => _selectTab(1))),
+        Expanded(child: _imageButton('banner_cup.png', 'Олимпиады', () => _selectTab(1))),
         const SizedBox(width: 7),
-        Expanded(child: _imageButton('F2_clean.png', 'Игровые задания', () => _selectTab(2))),
+        Expanded(child: _imageButton('banner_gamepad.png', 'Игровые задания', () => _selectTab(2))),
         const SizedBox(width: 7),
-        Expanded(child: _imageButton('F1_clean.png', 'Развивающие игры', () => _selectTab(2))),
+        Expanded(child: _imageButton('banner_chest.png', 'Развивающие игры', () => _selectTab(2))),
       ],
     );
   }
@@ -371,9 +370,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _rightPanel() {
     return Column(
       children: [
-        Expanded(flex: 46, child: _rightImageCard('r2_clean.png', 'Профиль')),
+        Expanded(flex: 46, child: _rightImageCard('avatar_boy.png', 'Профиль')),
         const SizedBox(height: 8),
-        Expanded(flex: 54, child: _rightImageCard('r3_clean.png', 'Прогресс и достижения')),
+        Expanded(flex: 54, child: _rightImageCard('banner_cup.png', 'Прогресс и достижения')),
       ],
     );
   }
