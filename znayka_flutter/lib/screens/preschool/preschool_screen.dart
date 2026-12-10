@@ -325,7 +325,7 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
               ),
               const SizedBox(height: 15),
               LayoutBuilder(builder: (context, constraints) {
-                final columns = constraints.maxWidth > 520 ? 3 : question.answers.length == 4 ? 2 : 1;
+                final columns = constraints.maxWidth > 520 ? question.answers.length : 2;
                 return GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -452,4 +452,5 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
         ),
       ),
     );
-  }}
+  }
+}
