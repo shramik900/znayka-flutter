@@ -155,7 +155,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   Widget _hero(bool compact) {
     // Keep the hero copy and CTA inside the card on very narrow phones.
     final narrowPhone = MediaQuery.sizeOf(context).width <= 360;
-    final heroHeight = compact ? (narrowPhone ? 310.0 : 270.0) : 280.0;
+    final heroHeight = compact ? (narrowPhone ? 300.0 : 270.0) : 280.0;
     return SizedBox(height: heroHeight, child: Stack(clipBehavior: Clip.none, children: [
       Positioned.fill(child: Container(
         padding: const EdgeInsets.fromLTRB(17, 16, 17, 16),
@@ -166,7 +166,14 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
           boxShadow: const [BoxShadow(color: Color(0x33306AC2), blurRadius: 24, offset: Offset(0, 9))],
         ),
         child: Align(alignment: Alignment.centerLeft, child: FractionallySizedBox(widthFactor: .61,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
             Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(color: const Color(0xFFE4F2FF), borderRadius: BorderRadius.circular(20)),
               child: const Text('✦  ТВОЯ УЧЕБНАЯ ВСЕЛЕННАЯ', style: TextStyle(fontSize: 9, letterSpacing: 1, fontWeight: FontWeight.w900, color: Color(0xFF4778AD)))),
@@ -177,8 +184,9 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
             Text('Сегодня отличный день для новых открытий! 🚀',
               style: TextStyle(fontSize: compact ? 11 : 14, height: 1.35, fontWeight: FontWeight.w700, color: const Color(0xFF547397))),
             const SizedBox(height: 14),
-            FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: _startButton()),
+            _startButton(),
           ]),
+          ),
         )),
       )),
       Positioned(right: -2, bottom: -2, width: compact ? 190 : 240, height: compact ? 238 : 265,
