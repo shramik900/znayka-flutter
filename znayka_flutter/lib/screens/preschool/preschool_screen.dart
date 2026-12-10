@@ -38,6 +38,8 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
     _PreschoolActivity('Мир вокруг нас', '🌱', Color(0xFFDDF2F7), [
       _PreschoolQuestion('Что нужно растению, чтобы расти?', ['Вода и свет', 'Игрушки', 'Телефон'], 0, 'Растениям нужны вода, свет, воздух и подходящая почва.'),
       _PreschoolQuestion('Кто из этих животных живёт в воде?', ['Лиса', 'Рыба', 'Заяц'], 1, 'Рыбы живут в воде и дышат с помощью жабр.'),
+      _PreschoolQuestion('Какое животное можно встретить на ферме?', ['Белка', 'Лиса', 'Корова', 'Медведь'], 2, 'Корова — домашнее животное, которое живёт на ферме.'),
+      _PreschoolQuestion('Найди лебедя среди птиц', ['Лебедь', 'Утка', 'Гусь', 'Цапля'], 0, 'Лебедь — крупная водоплавающая птица с длинной шеей.'),
     ]),
     _PreschoolActivity('Цвета и формы', '🎨', Color(0xFFFFE1E5), [
       _PreschoolQuestion('Какого цвета обычно спелый банан?', ['Синий', 'Жёлтый', 'Фиолетовый'], 1, 'Спелый банан обычно жёлтый.'),
@@ -226,6 +228,14 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
     };
     return pictures[answer] ?? '✨';
   }
+  int? _answerImageIndex(String answer) {
+    const indices = <String, int>{
+      'Белка': 0, 'Лиса': 1, 'Корова': 2, 'Медведь': 3,
+      'Лебедь': 4, 'Утка': 5, 'Гусь': 6, 'Цапля': 7,
+    };
+    return indices[answer];
+  }
+
   int _questionIndex = 0;
   int? _selected;
   bool _checked = false;
@@ -340,7 +350,9 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                     final selected = _selected == index;
                     final correctChoice = _checked && index == question.correctIndex;
                     final wrongChoice = _checked && selected && !isCorrect;
-                    final picture = _answerPicture(question.answers[index]);
+                    final answer = question.answers[index];
+                    final picture = _answerPicture(answer);
+                    final animalImageIndex = _answerImageIndex(answer);
                     return InkWell(
                       key: ValueKey('preschool-answer-$index'),
                       onTap: _checked ? null : () => setState(() => _selected = index),
@@ -370,7 +382,11 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Expanded(child: FittedBox(fit: BoxFit.contain, child: Text(picture, style: const TextStyle(fontSize: 46)))),
+                            Expanded(
+                              child: animalImageIndex == null
+                                  ? FittedBox(fit: BoxFit.contain, child: Text(picture, style: const TextStyle(fontSize: 46)))
+                                  : _AnimalAtlasTile(index: animalImageIndex),
+                            ),
                             const SizedBox(height: 4),
                             Text(
                               widget.pictureMode ? '' : question.answers[index],
@@ -452,5 +468,44 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
         ),
       ),
     );
+  }
+}
+
+
+class _AnimalAtlasTile extends StatelessWidget {
+  const _AnimalAtlasTile({required this.index});
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, constraints) {
+      final width = constraints.maxWidth;
+      final height = constraints.maxHeight;
+      final column = index % 4;
+      final row = index ~/ 4;
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(13),
+        child: SizedBox(
+          width: width,
+          height: height,
+          child: Stack(
+            clipBehavior: Clip.hardEdge,
+            children: [
+              Positioned(
+                left: -column * width,
+                top: -row * height,
+                width: width * 4,
+                height: height * 2,
+                child: Image.asset(
+                  'assets/images/task_animals_atlas.jpg',
+                  fit: BoxFit.fill,
+                  errorBuilder: (_, __, ___) => const ColoredBox(color: Color(0xFFEAF5FF)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    });
   }
 }
