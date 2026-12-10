@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:znayka/core/widgets/toy_subject_card.dart';
 
 void main() {
-  test('subject themes use existing SVG art and provide fallbacks', () {
+  test('subject themes use supplied PNG art and provide fallbacks', () {
     final math = ToySubjectTheme.forTitle('Математика');
-    expect(math.assetPath, 'assets/images/subject_math.svg');
+    expect(math.assetPath, 'assets/images/subj_math.png');
     expect(math.emoji, '📐');
 
     final technology = ToySubjectTheme.forTitle('Труд (технология)');
