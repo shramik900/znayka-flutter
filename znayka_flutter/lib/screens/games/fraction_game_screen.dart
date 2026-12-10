@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'arcade_sessions_screen.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
@@ -12,14 +11,14 @@ class GamesScreen extends StatelessWidget {
  const GamesScreen({super.key});
  @override Widget build(BuildContext context) {
   final games = <(String, String, String, Color)>[
-   ('Дробный Слайсер','Разрезай пиццу и собирай доли','game_pizza.svg',Color(0xFF368EE8)),
-   ('Алхимик Элементов','Смешивай реагенты в лаборатории','game_alchemy.svg',Color(0xFF48B98A)),
-   ('Словесный Паркур','Беги и собирай буквы','game_parkour.svg',Color(0xFFFF9B45)),
-   ('Машина Времени','Собирай события на шкале времени','game_time.svg',Color(0xFF9278DE)),
-   ('Код Робота','Программируй маршрут робота','game_robot.svg',Color(0xFF36AFC0)),
-   ('Атомная лаборатория','Собирай атом и исследуй заряд','game_alchemy.svg',Color(0xFF477DC5)),
-   ('Вращаемые 3D-модели','Атом, молекула и глобус — вращай пальцем','game_robot.svg',Color(0xFF536FCB)),
-   ('Физическая лаборатория','Опыт с маятником и формулой периода','game_time.svg',Color(0xFF247FA5)),
+   ('Дробный Слайсер','Разрезай пиццу и собирай доли','banner_gamepad.png',Color(0xFF368EE8)),
+   ('Алхимик Элементов','Смешивай реагенты в лаборатории','subj_chem.png',Color(0xFF48B98A)),
+   ('Словесный Паркур','Беги и собирай буквы','mascot_cat.png',Color(0xFFFF9B45)),
+   ('Машина Времени','Собирай события на шкале времени','banner_cup.png',Color(0xFF9278DE)),
+   ('Код Робота','Программируй маршрут робота','mascot_boy_robot.png',Color(0xFF36AFC0)),
+   ('Атомная лаборатория','Собирай атом и исследуй заряд','subj_chem.png',Color(0xFF477DC5)),
+   ('Вращаемые 3D-модели','Атом, молекула и глобус — вращай пальцем','mascot_boy_robot.png',Color(0xFF536FCB)),
+   ('Физическая лаборатория','Опыт с маятником и формулой периода','banner_cup.png',Color(0xFF247FA5)),
   ];
   return ListView(padding:const EdgeInsets.all(16),children:[
    Padding(padding:const EdgeInsets.only(bottom:14),child:Material(color:Colors.transparent,child:InkWell(
@@ -37,7 +36,7 @@ class GamesScreen extends StatelessWidget {
     ),
    )),
    ClayCard(color:const Color(0xFF287FC4),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    SizedBox(width:58,height:58,child:SvgPicture.asset('assets/images/game_robot.svg')),SizedBox(height:8),
+    SizedBox(width:58,height:58,child:Image.asset('assets/images/mascot_boy_robot.png', fit: BoxFit.contain)),SizedBox(height:8),
     Text('Большая игровая площадка',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900)),
     Text('Восемь интерактивных занятий: играй, вращай 3D-модели и проводи опыты.',style:TextStyle(color:Colors.white)),
    ])),
@@ -50,7 +49,7 @@ class GamesScreen extends StatelessWidget {
     else if(i==7){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const PhysicsLabScreen()));}
     else{Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>ArcadeGameScreen(gameIndex:i)));}
    },child:Row(children:[
-    Container(width:62,height:62,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(19),border:Border.all(color:Colors.white70,width:1.5)),child:Padding(padding:const EdgeInsets.all(4),child:SvgPicture.asset('assets/images/'+games[i].$3,fit:BoxFit.contain))),
+    Container(width:62,height:62,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(19),border:Border.all(color:Colors.white70,width:1.5)),child:Padding(padding:const EdgeInsets.all(4),child:Image.asset('assets/images/'+games[i].$3,fit:BoxFit.contain))),
     const SizedBox(width:13),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
      Text(games[i].$1,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:17)),
      Text(games[i].$2,style:const TextStyle(color:Colors.white,fontSize:12)),
