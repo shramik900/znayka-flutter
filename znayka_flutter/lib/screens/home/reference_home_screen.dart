@@ -155,7 +155,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   Widget _hero(bool compact) {
     // Keep the hero copy and CTA inside the card on very narrow phones.
     final narrowPhone = MediaQuery.sizeOf(context).width <= 360;
-    final heroHeight = compact ? (narrowPhone ? 310.0 : 250.0) : 280.0;
+    final heroHeight = compact ? (narrowPhone ? 310.0 : 270.0) : 280.0;
     return SizedBox(height: heroHeight, child: Stack(clipBehavior: Clip.none, children: [
       Positioned.fill(child: Container(
         padding: const EdgeInsets.fromLTRB(17, 16, 17, 16),
@@ -217,19 +217,30 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     padding: const EdgeInsets.symmetric(horizontal: 9),
     decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16),
       border: Border.all(color: const Color(0xFFBDE5FF)), boxShadow: const [BoxShadow(color: Color(0x10345B91), blurRadius: 8, offset: Offset(0, 3))]),
-    child: DropdownButton<int>(
-      value: _grade, underline: const SizedBox.shrink(), borderRadius: BorderRadius.circular(14),
-      items: [
-        const DropdownMenuItem(value: 0, child: Text('Дошкольники 3–6 лет')),
-        for (var g = 1; g <= 11; g++) DropdownMenuItem(value: g, child: Text('$g класс')),
-      ],
-      onChanged: (value) {
-        if (value == 0) {
-          setState(() => _tab = 7);
-        } else {
-          _setGrade(value);
-        }
-      },
+    child: SizedBox(
+      width: MediaQuery.sizeOf(context).width < 380 ? 205 : 230,
+      child: DropdownButton<int>(
+        isExpanded: true,
+        value: _grade,
+        underline: const SizedBox.shrink(),
+        borderRadius: BorderRadius.circular(14),
+        selectedItemBuilder: (context) => [
+          const Align(alignment: Alignment.centerLeft, child: Text('Дошкольники', overflow: TextOverflow.ellipsis)),
+          for (var g = 1; g <= 11; g++)
+            Align(alignment: Alignment.centerLeft, child: Text('$g класс')),
+        ],
+        items: [
+          const DropdownMenuItem(value: 0, child: Text('Дошкольники 3–6 лет')),
+          for (var g = 1; g <= 11; g++) DropdownMenuItem(value: g, child: Text('$g класс')),
+        ],
+        onChanged: (value) {
+          if (value == 0) {
+            setState(() => _tab = 7);
+          } else {
+            _setGrade(value);
+          }
+        },
+      ),
     ),
   );
 
@@ -390,36 +401,47 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     child: Icon(icon, color: unlocked ? Colors.white : const Color(0xFF8A9AAF), size: 27));
 
   Widget _portraitBottomButtons() {
-    Widget imageButton(String asset, int tab) => Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () => setState(() => _tab = tab),
-          child: Ink(
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(.42),
+    Widget imageButton(String asset, int tab) {
+      final label = switch (asset) {
+        'F3_clean.png' => 'Олимпиады и соревнования. Покажи свои знания!',
+        'F2_clean.png' => 'Игровые задания. Учись играя!',
+        _ => 'Развивающие игры. Весело и полезно!',
+      };
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Semantics(
+          label: label,
+          button: true,
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withOpacity(.88)),
-              boxShadow: const [
-                BoxShadow(color: Color(0x26345B91), blurRadius: 0, offset: Offset(0, 5)),
-                BoxShadow(color: Color(0x18345B91), blurRadius: 10, offset: Offset(0, 7)),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(15),
-              child: SizedBox(
-                width: double.infinity,
-                height: 112,
-                child: Image.asset('assets/images/$asset', fit: BoxFit.contain,
-                  errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+              onTap: () => setState(() => _tab = tab),
+              child: Ink(
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(.42),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: Colors.white.withOpacity(.88)),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0x26345B91), blurRadius: 0, offset: Offset(0, 5)),
+                    BoxShadow(color: Color(0x18345B91), blurRadius: 10, offset: Offset(0, 7)),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(15),
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 112,
+                    child: Image.asset('assets/images/$asset', fit: BoxFit.contain,
+                      errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+                  ),
+                ),
               ),
             ),
           ),
         ),
-      ),
-    );
+      );
+    }
     return Column(children: [
       imageButton('F3_clean.png', 1),
       imageButton('F2_clean.png', 2),
