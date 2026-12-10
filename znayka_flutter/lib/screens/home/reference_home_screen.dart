@@ -152,46 +152,41 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   }
 
   Widget _hero(bool compact) {
-    // Keep the hero copy and CTA inside the card on very narrow phones.
-    final narrowPhone = MediaQuery.sizeOf(context).width <= 360;
-    final heroHeight = compact ? (narrowPhone ? 300.0 : 270.0) : 280.0;
-    return SizedBox(height: heroHeight, child: Stack(clipBehavior: Clip.none, children: [
+    final narrowPhone = MediaQuery.sizeOf(context).width <= 380;
+    final heroHeight = compact ? (narrowPhone ? 218.0 : 204.0) : 252.0;
+    return SizedBox(height: heroHeight, child: Stack(clipBehavior: Clip.hardEdge, children: [
       Positioned.fill(child: Container(
-        padding: const EdgeInsets.fromLTRB(17, 16, 17, 16),
+        padding: EdgeInsets.fromLTRB(compact ? 15 : 22, 14, compact ? 12 : 20, 14),
         decoration: BoxDecoration(
           gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight,
             colors: [Color(0xFFFFFFFF), Color(0xFFDCEEFF), Color(0xFFE9E5FF)]),
-          borderRadius: BorderRadius.circular(30), border: Border.all(color: Colors.white, width: 2),
-          boxShadow: const [BoxShadow(color: Color(0x33306AC2), blurRadius: 24, offset: Offset(0, 9))],
+          borderRadius: BorderRadius.circular(26), border: Border.all(color: Colors.white, width: 2),
+          boxShadow: const [BoxShadow(color: Color(0x33306AC2), blurRadius: 20, offset: Offset(0, 7))],
         ),
-        child: Align(alignment: Alignment.centerLeft, child: FractionallySizedBox(widthFactor: .61,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-            Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        child: Align(alignment: Alignment.centerLeft, child: FractionallySizedBox(widthFactor: compact ? .67 : .58,
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
               decoration: BoxDecoration(color: const Color(0xFFE4F2FF), borderRadius: BorderRadius.circular(20)),
-              child: const Text('✦  ТВОЯ УЧЕБНАЯ ВСЕЛЕННАЯ', style: TextStyle(fontSize: 9, letterSpacing: 1, fontWeight: FontWeight.w900, color: Color(0xFF4778AD)))),
-            const SizedBox(height: 11),
-            Text(_grade <= 7 ? 'Привет, Знайка!' : _grade <= 9 ? 'Твоя территория знаний' : 'Персональный учебный центр',
-              style: TextStyle(fontSize: compact ? 23 : 32, height: 1.05, fontWeight: FontWeight.w900, color: _navy)),
+              child: const Text('✦  ТВОЯ УЧЕБНАЯ ВСЕЛЕННАЯ', maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 8, letterSpacing: .5, fontWeight: FontWeight.w900, color: Color(0xFF4778AD)))),
             const SizedBox(height: 8),
-            Text('Сегодня отличный день для новых открытий! 🚀',
-              style: TextStyle(fontSize: compact ? 11 : 14, height: 1.35, fontWeight: FontWeight.w700, color: const Color(0xFF547397))),
-            const SizedBox(height: 14),
+            Text(_grade <= 7 ? 'Привет, Знайка!' : _grade <= 9 ? 'Твоя территория знаний' : 'Персональный учебный центр',
+              maxLines: 2, overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: compact ? 20 : 29, height: 1.04, fontWeight: FontWeight.w900, color: _navy)),
+            const SizedBox(height: 6),
+            Text('Сегодня отличный день для новых открытий! 🚀', maxLines: 2, overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: compact ? 10 : 13, height: 1.3, fontWeight: FontWeight.w700, color: const Color(0xFF547397))),
+            const SizedBox(height: 10),
             _startButton(),
           ]),
-          ),
         )),
       )),
-      Positioned(right: -2, bottom: -2, width: compact ? 190 : 240, height: compact ? 238 : 265,
+      Positioned(right: compact ? -5 : 0, bottom: -3,
+        width: compact ? (narrowPhone ? 156 : 176) : 245,
+        height: compact ? heroHeight * .94 : heroHeight * 1.02,
         child: Image.asset('assets/images/mascot_boy_robot.png', fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => const SizedBox.shrink())),
-      Positioned(right: 12, top: 10, child: Icon(Icons.auto_awesome, color: Colors.white.withOpacity(.8), size: 28)),
+          alignment: Alignment.bottomRight, errorBuilder: (_, __, ___) => const SizedBox.shrink())),
+      Positioned(right: 10, top: 8, child: Icon(Icons.auto_awesome, color: Colors.white.withOpacity(.8), size: 22)),
     ]));
   }
 
@@ -311,30 +306,42 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     const SizedBox(height: 12),
   ]));
 
-  Widget _portraitStatusStrip() => Row(children: [
-    Expanded(child: _imageStatusCard('avatar_boy.png', 'Профиль')),
-    const SizedBox(width: 10),
-    Expanded(child: _imageStatusCard('banner_cup.png', 'Прогресс и достижения')),
-  ]);
-
-  Widget _imageStatusCard(String asset, String label) => Container(
-    height: 82,
-    padding: const EdgeInsets.all(5),
-    decoration: BoxDecoration(
-      color: Colors.white.withOpacity(.88),
-      borderRadius: BorderRadius.circular(18),
-      border: Border.all(color: Colors.white, width: 1.5),
-      boxShadow: const [BoxShadow(color: Color(0x22345B91), blurRadius: 10, offset: Offset(0, 4))],
-    ),
-    child: Semantics(
-      label: label,
-      image: true,
-      child: Image.asset('assets/images/$asset', fit: BoxFit.contain,
-        errorBuilder: (_, __, ___) => Center(child: Text(label,
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontWeight: FontWeight.w900, color: _navy)))),
-    ),
-  );
+  Widget _portraitStatusStrip() {
+    final saves = SaveManager.instance;
+    final progress = saves.learningAccuracyForGrade(_grade);
+    final percent = (progress * 100).round();
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: BoxDecoration(color: Colors.white.withOpacity(.91),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFBDE5FF), width: 1.4),
+        boxShadow: const [BoxShadow(color: Color(0x22345B91), blurRadius: 12, offset: Offset(0, 4))]),
+      child: Row(children: [
+        Container(width: 48, height: 48, padding: const EdgeInsets.all(2),
+          decoration: const BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(
+            colors: [Color(0xFFFFD66B), Color(0xFFFF9E16)])),
+          child: ClipOval(child: Image.asset('assets/images/avatar_boy.png', fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => const Icon(Icons.person_rounded, color: _blue)))),
+        const SizedBox(width: 9),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          const Text('Мой профиль', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: _navy)),
+          Text('$_grade класс  •  ${saves.stars} ⭐',
+            style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF607895))),
+          const SizedBox(height: 5),
+          ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(
+            value: progress, minHeight: 6, backgroundColor: const Color(0xFFDBEAFE),
+            valueColor: const AlwaysStoppedAnimation(Color(0xFFFFB000)))),
+        ])),
+        const SizedBox(width: 10),
+        SizedBox(width: 47, height: 47, child: Stack(alignment: Alignment.center, children: [
+          CircularProgressIndicator(value: progress, strokeWidth: 5,
+            backgroundColor: const Color(0xFFE5EFFB),
+            valueColor: const AlwaysStoppedAnimation(Color(0xFF09A9F5))),
+          Text('$percent%', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: _navy)),
+        ])),
+      ]),
+    );
+  }
 
   Widget _profileCard() {
     final saves = SaveManager.instance;
