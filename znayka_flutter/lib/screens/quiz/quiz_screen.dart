@@ -247,24 +247,73 @@ class _QuizScreenState extends State<QuizScreen> {
             const SizedBox(height: 16),
             for (var i = 0; i < question.options.length; i++)
               Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.all(16),
-                    backgroundColor: _checked && i == question.correctIndex
-                        ? Colors.green.shade100
-                        : _checked && i == _answer
-                            ? Colors.red.shade100
-                            : _answer == i
-                                ? const Color(0xFFEAF4FF)
-                                : null,
-                    side: BorderSide(
-                      color: _answer == i ? Colors.blue : Colors.blueGrey.shade200,
-                      width: _answer == i ? 2 : 1,
+                padding: const EdgeInsets.only(bottom: 11),
+                child: Material(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(20),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(20),
+                    onTap: _checked ? null : () => setState(() => _answer = i),
+                    child: Ink(
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 17),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: _checked && i == question.correctIndex
+                              ? [const Color(0xFFE0FFE8), const Color(0xFFB8F4C8)]
+                              : _checked && i == _answer
+                                  ? [const Color(0xFFFFE6E6), const Color(0xFFFFD1D1)]
+                                  : _answer == i
+                                      ? [const Color(0xFFDDF0FF), const Color(0xFFB9DDFF)]
+                                      : [Colors.white, const Color(0xFFF0F7FF)],
+                        ),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: _checked && i == question.correctIndex
+                              ? const Color(0xFF38B85C)
+                              : _checked && i == _answer
+                                  ? const Color(0xFFE56B6B)
+                                  : _answer == i
+                                      ? const Color(0xFF1689F5)
+                                      : const Color(0xFF9BCBFA),
+                          width: _answer == i || (_checked && i == question.correctIndex) ? 3 : 2,
+                        ),
+                        boxShadow: const [
+                          BoxShadow(color: Color(0x1C285B91), blurRadius: 9, offset: Offset(0, 4)),
+                        ],
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 34,
+                            height: 34,
+                            alignment: Alignment.center,
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: LinearGradient(colors: [Color(0xFF43B7FF), Color(0xFF1678E8)]),
+                            ),
+                            child: Text(
+                              String.fromCharCode(65 + i),
+                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900),
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Text(
+                              question.options[i],
+                              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: Color(0xFF173E78)),
+                            ),
+                          ),
+                          if (_checked && i == question.correctIndex)
+                            const Icon(Icons.check_circle_rounded, color: Color(0xFF27A84A))
+                          else if (_checked && i == _answer)
+                            const Icon(Icons.cancel_rounded, color: Color(0xFFE05C5C),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                  onPressed: _checked ? null : () => setState(() => _answer = i),
-                  child: Text(question.options[i], style: const TextStyle(fontSize: 18)),
                 ),
               ),
             if (_checked) ...[
@@ -325,7 +374,16 @@ class _QuizScreenState extends State<QuizScreen> {
                         Navigator.pop(context);
                       }
                     },
-              child: Text(_checked ? 'Завершить' : 'Проверить ответ'),
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF16B83A),
+                foregroundColor: Colors.white,
+                disabledBackgroundColor: const Color(0xFFB8C7D8),
+                minimumSize: const Size.fromHeight(58),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: const BorderSide(color: Colors.white, width: 3)),
+                textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+                elevation: 5,
+              ),
+              child: Text(_checked ? 'Завершить' : 'Ответить'),
             ),
           ],
         ),
