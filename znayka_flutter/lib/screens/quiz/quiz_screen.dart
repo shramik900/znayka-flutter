@@ -309,7 +309,6 @@ class _QuizScreenState extends State<QuizScreen> {
                             const Icon(Icons.check_circle_rounded, color: Color(0xFF27A84A))
                           else if (_checked && i == _answer)
                             const Icon(Icons.cancel_rounded, color: Color(0xFFE05C5C)),
-                          ),
                         ],
                       ),
                     ),
