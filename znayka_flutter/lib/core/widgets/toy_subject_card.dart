@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 /// Palette and artwork for the playful, dimensional subject tiles.
 class ToySubjectTheme {
@@ -25,55 +24,55 @@ class ToySubjectTheme {
 
   factory ToySubjectTheme.forTitle(String title) {
     if (title.contains('Математика') || title.contains('Геометрия')) {
-      return _theme(title, '📐', 'subject_math.svg',
+      return _theme(title, '📐', 'subj_math.png',
           0xFFB8E4FF, 0xFF58B4FF, 0xFF287EC7, 0xFF1D6FD8, 0xFFFFD43B);
     }
     if (title.contains('Русский')) {
-      return _theme(title, '📖', 'subject_russian.svg',
+      return _theme(title, '📖', 'subj_rus.png',
           0xFFE5C6FF, 0xFFA56EF5, 0xFF6E3BC2, 0xFF7038CC, 0xFFFF922B);
     }
     if (title.contains('Татарский язык')) {
-      return _theme(title, '🌺', 'subject_tatar.svg',
+      return _theme(title, '🌺', 'subj_tat.png',
           0xFFFCC2D7, 0xFFF06595, 0xFFB82C5D, 0xFFD63B70, 0xFF69DB7C);
     }
     if (title.contains('Литератур') || title.contains('Татарская')) {
-      return _theme(title, '🪶', 'subject_literature.svg',
+      return _theme(title, '🪶', 'subj_tatlit.png',
           0xFFD0BFFF, 0xFF845EF7, 0xFF5432BF, 0xFF5F38DB, 0xFFFFD43B);
     }
     if (title.contains('Физика')) {
-      return _theme(title, '⚛️', 'subject_physics.svg',
+      return _theme(title, '⚛️', 'subj_phys.png',
           0xFFB2F5EA, 0xFF38D9A9, 0xFF1B9C75, 0xFF12946E, 0xFF4DABF7);
     }
     if (title.contains('Химия')) {
-      return _theme(title, '🧪', 'subject_chemistry.svg',
+      return _theme(title, '🧪', 'subj_chem.png',
           0xFFFFE0B2, 0xFFFF922B, 0xFFC95F08, 0xFFE86600, 0xFFFFD43B);
     }
     if (title.contains('Биология')) {
-      return _theme(title, '🔬', 'subject_biology.svg',
+      return _theme(title, '🔬', 'subj_bio.png',
           0xFF99E9F2, 0xFF22B8CF, 0xFF107E91, 0xFF0E8C9E, 0xFF69DB7C);
     }
     if (title.contains('История') || title.contains('Обществознание')) {
-      return _theme(title, '🏛️', 'subject_history.svg',
+      return _theme(title, '🏛️', 'subj_hist.png',
           0xFFFFEC99, 0xFFFCC419, 0xFFC28804, 0xFFE08E00, 0xFFFFA94D);
     }
     if (title.contains('География') || title.contains('Окружающий')) {
-      return _theme(title, '🌍', 'subject_geography.svg',
+      return _theme(title, '🌍', 'subj_geo.png',
           0xFFC0EB75, 0xFF74B816, 0xFF4C8008, 0xFF56940B, 0xFF3BC9DB);
     }
     if (title.contains('Информатика') || title.contains('Иностранный')) {
-      return _theme(title, '💻', 'subject_computer.svg',
+      return _theme(title, '💻', 'subj_it.png',
           0xFFBAC8FF, 0xFF4C6EF5, 0xFF2B44B5, 0xFF3451C9, 0xFF4DABF7);
     }
     if (title.contains('Музыка')) {
-      return _theme(title, '🎵', 'subject_literature.svg',
+      return _theme(title, '🎵', 'subj_tatlit.png',
           0xFFFCC2D7, 0xFFDA8AB0, 0xFFB82C5D, 0xFFD63B70, 0xFFFFD43B);
     }
     if (title.contains('Изобраз')) {
-      return _theme(title, '🎨', 'subject_literature.svg',
+      return _theme(title, '🎨', 'subj_tatlit.png',
           0xFFFFD8A8, 0xFFFFA94D, 0xFFC77724, 0xFFE87920, 0xFFB197FC);
     }
     if (title.contains('Физическая')) {
-      return _theme(title, '⚽', 'subject_physics.svg',
+      return _theme(title, '⚽', 'subj_phys.png',
           0xFFB2F2BB, 0xFF69DB7C, 0xFF2B9A49, 0xFF2F9E44, 0xFF4DABF7);
     }
     if (title.contains('Труд')) {
@@ -252,17 +251,6 @@ class _ToySubjectCardState extends State<ToySubjectCard> {
     final path = s.assetPath;
     if (path == null || path.isEmpty) {
       return Text(s.emoji, style: TextStyle(fontSize: compact ? 34 : 42));
-    }
-    if (path.toLowerCase().endsWith('.svg')) {
-      return SvgPicture.asset(
-        path,
-        width: size,
-        height: size,
-        fit: BoxFit.contain,
-        placeholderBuilder: (_) => Text(
-          s.emoji, style: TextStyle(fontSize: compact ? 34 : 42),
-        ),
-      );
     }
     return Image.asset(
       path,
