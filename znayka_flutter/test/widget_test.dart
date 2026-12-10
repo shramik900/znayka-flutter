@@ -669,7 +669,7 @@ void main() {
     await tester.ensureVisible(secondAnswer);
     await tester.tap(secondAnswer);
     await tester.pumpAndSettle();
-    final secondCheck = find.text('Проверить');
+    final secondCheck = find.text('Ответить');
     await tester.ensureVisible(secondCheck);
     await tester.tap(secondCheck);
     await tester.pumpAndSettle();
