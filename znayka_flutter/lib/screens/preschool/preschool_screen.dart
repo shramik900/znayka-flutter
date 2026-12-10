@@ -73,7 +73,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
               ),
               child: Row(
                 children: [
-                  const Text('🤖', style: TextStyle(fontSize: 54)),
+                  Image.asset('assets/images/mascot_cat.png', width: 64, height: 64, fit: BoxFit.contain),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
