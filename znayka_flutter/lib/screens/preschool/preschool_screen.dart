@@ -230,6 +230,7 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
   }
   int? _answerImageIndex(String answer) {
     const indices = <String, int>{
+      'А': 4, // Буква А сопровождается реалистичным изображением лебедя из атласа.
       'Белка': 0, 'Лиса': 1, 'Корова': 2, 'Медведь': 3,
       'Лебедь': 4, 'Утка': 5, 'Гусь': 6, 'Цапля': 7,
     };

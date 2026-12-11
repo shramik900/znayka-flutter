@@ -717,7 +717,8 @@ void main() {
     await tester.scrollUntilVisible(letters, 240, scrollable: find.byType(Scrollable).last);
     await tester.tap(letters);
     await tester.pumpAndSettle();
-    expect(find.text('🦢'), findsOneWidget);
+    expect(find.byType(Image), findsWidgets);
+    expect(find.image(const AssetImage('assets/images/task_animals_atlas.jpg')), findsWidgets);
     expect(find.text('🐙'), findsOneWidget);
     expect(find.text('☂️'), findsOneWidget);
   });
