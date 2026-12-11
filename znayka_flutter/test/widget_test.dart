@@ -759,7 +759,10 @@ void main() {
     for (final viewport in viewports) {
       tester.view.physicalSize = viewport;
       await tester.pumpWidget(const ZnaykaApp());
-      await tester.pumpAndSettle();
+      // The wide-screen world background intentionally has an infinite
+      // animation. Pump a frame for layout instead of waiting for all tickers
+      // to settle; the latter can never complete while the scene is moving.
+      await tester.pump(const Duration(milliseconds: 100));
 
       expect(find.text('Школьные предметы'), findsNothing,
         reason: 'Лишний заголовок не должен отображаться при размере $viewport');
