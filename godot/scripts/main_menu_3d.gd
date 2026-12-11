@@ -292,6 +292,17 @@ func _build_schoolyard() -> void:
 	rim.material_override = _mat(Color("#F08B45"), 0.2, 0.3)
 	add_child(rim)
 
+	var hoop_hit_area := Area3D.new()
+	hoop_hit_area.name = "World_Schoolyard_Hoop_HitArea"
+	hoop_hit_area.position = Vector3(11.55, -7.18, -6.38)
+	hoop_hit_area.set_meta("action", "world:hoop")
+	var hoop_hit_shape := CollisionShape3D.new()
+	var hoop_sphere := SphereShape3D.new()
+	hoop_sphere.radius = 0.78
+	hoop_hit_shape.shape = hoop_sphere
+	hoop_hit_area.add_child(hoop_hit_shape)
+	add_child(hoop_hit_area)
+
 	_spawn_city_prop("res://assets/city/KayKit/gltf/bench.gltf", Vector3(7.0, -7.88, -4.15), 0.58, "World_Schoolyard_Bench")
 	_spawn_city_prop("res://assets/city/KayKit/gltf/bush.gltf", Vector3(6.0, -7.90, -8.95), 0.52, "World_Schoolyard_Bush_Left")
 	_spawn_city_prop("res://assets/city/KayKit/gltf/bush.gltf", Vector3(12.4, -7.90, -8.95), 0.52, "World_Schoolyard_Bush_Right")
@@ -698,8 +709,33 @@ func _activate(action: String, area: Area3D = null) -> void:
 		_handle_menu_item(action.trim_prefix("item:"))
 	elif action == "mascot":
 		return
+	elif action == "world:hoop":
+		_animate_hoop_shot()
 	else:
 		_open_section(action)
+
+func _animate_hoop_shot() -> void:
+	var ball := get_node_or_null("World_Schoolyard_Basketball") as Node3D
+	if ball == null:
+		var ball_mesh := SphereMesh.new()
+		ball_mesh.radius = 0.34
+		ball_mesh.height = 0.68
+		ball = MeshInstance3D.new()
+		ball.name = "World_Schoolyard_Basketball"
+		(ball as MeshInstance3D).mesh = ball_mesh
+		(ball as MeshInstance3D).material_override = _mat(Color("#F28A35"), 0.0, 0.42)
+		add_child(ball)
+	ball.position = Vector3(9.45, -7.88, -6.25)
+	ball.scale = Vector3.ONE
+	var shot := create_tween()
+	shot.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	shot.tween_property(ball, "position", Vector3(11.55, -6.92, -6.38), 0.48)
+	shot.tween_property(ball, "position", Vector3(11.55, -7.66, -6.38), 0.30)
+	shot.parallel().tween_property(ball, "rotation", Vector3(0.0, 0.0, TAU * 1.5), 0.78)
+	shot.tween_property(ball, "position", Vector3(9.45, -7.88, -6.25), 0.0)
+	var rewards := get_node_or_null("/root/ZnaykaRewards")
+	if rewards != null and rewards.has_method("record_activity"):
+		rewards.call("record_activity", "game")
 
 func _handle_menu_item(item: String) -> void:
 	if item == "Главная":
