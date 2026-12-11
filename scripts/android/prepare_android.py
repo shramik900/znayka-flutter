@@ -56,8 +56,8 @@ if gradle is None:
     raise SystemExit("Generated Android app Gradle file not found")
 gradle_source = gradle.read_text(encoding="utf-8")
 patterns = [
-    (r"(\bminSdk\s*=\s*)(?:flutter\.minSdkVersion|\d+)", r"\g<1>23"),
-    (r"(\bminSdkVersion\s+)(?:flutter\.minSdkVersion|\d+)", r"\g<1>23"),
+    (r"(\bminSdk\s*=\s*)(?:flutter\.minSdkVersion|\d+)", r"\g<1>29"),
+    (r"(\bminSdkVersion\s+)(?:flutter\.minSdkVersion|\d+)", r"\g<1>29"),
 ]
 total = 0
 for pattern, replacement in patterns:
