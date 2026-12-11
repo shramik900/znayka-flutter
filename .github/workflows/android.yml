@@ -195,7 +195,7 @@ jobs:
           cache: true
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.znaika --project-name znayka .
-      - name: Configure Android orientation, hardware acceleration and API 23
+      - name: Configure Android orientation, hardware acceleration and API 29
         run: python3 ../scripts/android/prepare_android.py
       - run: flutter pub get
       - name: Patch legacy Android ProGuard filename in transitive plugin
@@ -239,7 +239,7 @@ jobs:
           cache: true
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.znaika --project-name znayka .
-      - name: Configure Android orientation, hardware acceleration and API 23
+      - name: Configure Android orientation, hardware acceleration and API 29
         run: python3 ../scripts/android/prepare_android.py
       - run: flutter pub get
       - name: Patch legacy Android ProGuard filename in transitive plugin
