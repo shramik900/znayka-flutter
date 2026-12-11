@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/godot-full-migration
+      - feature/animated-3d-world-pass
     paths:
       - "godot/**"
       - ".github/workflows/godot-validation.yml"
