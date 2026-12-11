@@ -48,7 +48,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       // Landscape uses a fixed design coordinate system scaled uniformly to the
       // available viewport. This keeps the reference composition proportional on
       // phones and tablets instead of rendering desktop-sized panels on a phone.
-      final wide = orientation == Orientation.landscape && constraints.maxWidth >= 700;
+      final wide = orientation == Orientation.landscape;
       final content = _tab == 0 ? _dashboard(wide) : _otherPage();
       return Scaffold(
         backgroundColor: _sky,
@@ -76,7 +76,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
             const Positioned.fill(child: CustomPaint(painter: _SkyPainter())),
             if (wide)
               LayoutBuilder(builder: (context, viewport) {
-                const designWidth = 1672.0;
+                const designWidth = 1648.0;
                 final designHeight = designWidth * viewport.maxHeight / viewport.maxWidth;
                 return ClipRect(
                   child: FittedBox(
@@ -110,7 +110,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(child: _mainColumn(list, true)),
             const SizedBox(width: 16),
-            SizedBox(width: 226, child: _rightRail()),
+            SizedBox(width: 268, child: _rightRail()),
           ])
         : _mainColumn(list, false),
     );
@@ -186,7 +186,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
               decoration: BoxDecoration(color: const Color(0xFFE4F2FF), borderRadius: BorderRadius.circular(20)),
-              child: const Text('✦  ТВОЯ УЧЕБНАЯ ВСЕЛЕННАЯ', maxLines: 1, overflow: TextOverflow.ellipsis,
+              child: const Text('⭐  ПРИВЕТ, ЗНАЙКА!', maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 8, letterSpacing: .5, fontWeight: FontWeight.w900, color: Color(0xFF4778AD)))),
             const SizedBox(height: 8),
             Text(_grade <= 7 ? 'Привет, Знайка!' : _grade <= 9 ? 'Твоя территория знаний' : 'Персональный учебный центр',
@@ -228,7 +228,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         child: const Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: 25),
           SizedBox(width: 9),
-          Text('Начать', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w900)),
+          Text('Начать обучение', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w900)),
         ]),
       ),
     ),
@@ -266,7 +266,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   );
 
   Widget _sidebar() => Container(
-    width: 216, margin: const EdgeInsets.fromLTRB(10, 10, 0, 10), padding: const EdgeInsets.all(10),
+    width: 262, margin: const EdgeInsets.fromLTRB(10, 10, 0, 10), padding: const EdgeInsets.all(10),
     decoration: BoxDecoration(color: const Color(0xF5FFFFFF), borderRadius: BorderRadius.circular(29),
       border: Border.all(color: const Color(0xFFBDE5FF)), boxShadow: const [BoxShadow(color: Color(0x18345D91), blurRadius: 24, offset: Offset(0, 9))]),
     child: Column(children: [
@@ -318,12 +318,35 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     ));
   }
 
-  Widget _rightRail() => SingleChildScrollView(child: Column(children: [
-    _profileCard(),
-    const SizedBox(height: 12),
-    _progressPanel(),
-    const SizedBox(height: 12),
-  ]));
+  Widget _rightRail() => SingleChildScrollView(
+    child: Column(children: [
+      _profileCard(),
+      const SizedBox(height: 12),
+      _progressPanel(),
+      const SizedBox(height: 10),
+      _catCard(),
+    ]),
+  );
+
+  Widget _catCard() => Container(
+    height: 118,
+    width: double.infinity,
+    padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+    decoration: BoxDecoration(
+      color: const Color(0xDDF4FAFF),
+      borderRadius: BorderRadius.circular(22),
+      border: Border.all(color: Colors.white, width: 1.6),
+      boxShadow: const [BoxShadow(color: Color(0x22345B91), blurRadius: 12, offset: Offset(0, 4))],
+    ),
+    child: Row(children: [
+      SizedBox(width: 104, height: 106,
+        child: Image.asset('assets/images/mascot_cat.png', fit: BoxFit.contain,
+          errorBuilder: (_, __, ___) => const Icon(Icons.pets_rounded, color: _blue, size: 48))),
+      const Expanded(child: Text('💛 Ты можешь больше!',
+        textAlign: TextAlign.center,
+        style: TextStyle(color: _navy, fontSize: 15, height: 1.1, fontWeight: FontWeight.w900))),
+    ]),
+  );
 
   Widget _portraitStatusStrip() {
     final saves = SaveManager.instance;
@@ -367,27 +390,38 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     final progress = saves.learningAccuracyForGrade(_grade);
     final percent = (progress * 100).round();
     return _glassPanel(child: Column(children: [
-      Container(width: 76, height: 76, padding: const EdgeInsets.all(5),
-        decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFFFFE4A3)),
-        child: Image.asset('assets/images/avatar_boy.png', fit: BoxFit.contain)),
-      const SizedBox(height: 8),
-      const Text('Мой профиль', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: _navy)),
-      const SizedBox(height: 3),
-      const Text('Накоплено звёзд', style: TextStyle(fontSize: 10, color: Color(0xFF71829B), fontWeight: FontWeight.w700)),
-      Text('$_grade класс • Знайка', style: const TextStyle(fontSize: 11, color: Color(0xFF71829B), fontWeight: FontWeight.w700)),
+      Row(children: [
+        Container(width: 62, height: 62, padding: const EdgeInsets.all(3),
+          decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFFFFD98A)),
+          child: ClipOval(child: Image.asset('assets/images/avatar_boy.png', fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => const Icon(Icons.person_rounded, color: _blue)))),
+        const SizedBox(width: 10),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('Иван', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: _navy)),
+          Text('$_grade класс', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFF526D94))),
+        ])),
+        const Icon(Icons.notifications_active_rounded, color: _blue, size: 22),
+      ]),
       const SizedBox(height: 12),
       Row(children: [
         const Icon(Icons.workspace_premium_rounded, color: Color(0xFFFFB800), size: 27),
-        const SizedBox(width: 8),
-        const Expanded(child: Text('Мои звёзды', style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF79551D)))),
-        Text('${saves.stars}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF9A6418))),
+        const SizedBox(width: 7),
+        Text('${saves.stars}', style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: _navy)),
+        const Spacer(),
+        Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(color: const Color(0xFFD8F8E3), borderRadius: BorderRadius.circular(16)),
+          child: const Text('+50', style: TextStyle(color: Color(0xFF168A45), fontWeight: FontWeight.w900))),
       ]),
-      const SizedBox(height: 12),
-      ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(value: progress, minHeight: 11,
-        backgroundColor: const Color(0xFFBBD5F7), valueColor: const AlwaysStoppedAnimation(Color(0xFFFFB000)))),
-      const SizedBox(height: 5),
-      Align(alignment: Alignment.centerRight, child: Text('$percent% точность ответов',
-        style: const TextStyle(color: _navy, fontWeight: FontWeight.w800, fontSize: 10))),
+      const SizedBox(height: 8),
+      Row(children: [
+        const Icon(Icons.star_rounded, color: Color(0xFFFFB800), size: 23),
+        const SizedBox(width: 7),
+        Expanded(child: ClipRRect(borderRadius: BorderRadius.circular(12), child: LinearProgressIndicator(
+          value: progress, minHeight: 10, backgroundColor: const Color(0xFFBBD5F7),
+          valueColor: const AlwaysStoppedAnimation(Color(0xFFFFB000))))),
+        const SizedBox(width: 8),
+        Text('$percent%', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: _navy)),
+      ]),
     ]));
   }
 
