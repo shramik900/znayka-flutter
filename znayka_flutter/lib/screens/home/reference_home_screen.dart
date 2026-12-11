@@ -325,7 +325,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         const SizedBox(width: 9),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
           const Text('Мой профиль', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: _navy)),
-          Text('$_grade класс  •  ${saves.stars} ⭐',
+          Text('$_grade класс',
             style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF607895))),
           const SizedBox(height: 5),
           ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(
