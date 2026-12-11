@@ -45,7 +45,10 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   Widget build(BuildContext context) {
     return OrientationBuilder(builder: (context, orientation) {
       return LayoutBuilder(builder: (context, constraints) {
-      final wide = orientation == Orientation.landscape && constraints.maxWidth >= 1120;
+      // Landscape uses a fixed design coordinate system scaled uniformly to the
+      // available viewport. This keeps the reference composition proportional on
+      // phones and tablets instead of rendering desktop-sized panels on a phone.
+      final wide = orientation == Orientation.landscape && constraints.maxWidth >= 700;
       final content = _tab == 0 ? _dashboard(wide) : _otherPage();
       return Scaffold(
         backgroundColor: _sky,
@@ -72,10 +75,24 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
               errorBuilder: (_, __, ___) => const SizedBox.shrink())),
             const Positioned.fill(child: CustomPaint(painter: _SkyPainter())),
             if (wide)
-              Row(children: [
-                _sidebar(),
-                Expanded(child: content),
-              ])
+              LayoutBuilder(builder: (context, viewport) {
+                const designWidth = 1672.0;
+                final designHeight = designWidth * viewport.maxHeight / viewport.maxWidth;
+                return ClipRect(
+                  child: FittedBox(
+                    fit: BoxFit.fill,
+                    alignment: Alignment.topLeft,
+                    child: SizedBox(
+                      width: designWidth,
+                      height: designHeight,
+                      child: Row(children: [
+                        _sidebar(),
+                        Expanded(child: content),
+                      ]),
+                    ),
+                  ),
+                );
+              })
             else
               content,
           ]),
@@ -113,7 +130,9 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         itemCount: 10,
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: columns, crossAxisSpacing: 11, mainAxisSpacing: 12,
-          childAspectRatio: wide ? 1.05 : 1.18,
+          // Wide landscape tiles are intentionally wider and shorter so both
+          // subject rows and the action cards fit below the hero.
+          childAspectRatio: wide ? 1.40 : 1.18,
         ),
         itemBuilder: (context, index) {
           final subject = list[index];
@@ -153,7 +172,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
 
   Widget _hero(bool compact) {
     final narrowPhone = MediaQuery.sizeOf(context).width <= 380;
-    final heroHeight = compact ? (narrowPhone ? 218.0 : 204.0) : 252.0;
+    final heroHeight = compact ? (narrowPhone ? 218.0 : 204.0) : 215.0;
     return SizedBox(height: heroHeight, child: Stack(clipBehavior: Clip.hardEdge, children: [
       Positioned.fill(child: Container(
         padding: EdgeInsets.fromLTRB(compact ? 15 : 22, 14, compact ? 12 : 20, 14),
