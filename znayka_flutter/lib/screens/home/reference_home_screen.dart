@@ -278,29 +278,35 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     );
   }
 
-  Widget _startButton() => Material(
-    color: Colors.transparent,
-    child: InkWell(
-      borderRadius: BorderRadius.circular(28),
-      onTap: () {
-        final available = subjects.where((s) => s.isAvailableFor(_grade)).toList();
-        if (available.isNotEmpty) _open(SubjectScreen(subject: available.first, schoolClass: _grade));
-      },
-      child: Ink(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [Color(0xFFFFB52B), Color(0xFFFF9000), Color(0xFFED6900)]),
+  Widget _startButton() => LayoutBuilder(
+    builder: (context, constraints) {
+      final compact = constraints.maxWidth < 230;
+      return Material(
+        color: Colors.transparent,
+        child: InkWell(
           borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: const Color(0xFFFFE4A1), width: 1.4),
-          boxShadow: const [BoxShadow(color: Color(0x66F97316), blurRadius: 15, offset: Offset(0, 6))],
+          onTap: () {
+            final available = subjects.where((s) => s.isAvailableFor(_grade)).toList();
+            if (available.isNotEmpty) _open(SubjectScreen(subject: available.first, schoolClass: _grade));
+          },
+          child: Ink(
+            padding: EdgeInsets.symmetric(horizontal: compact ? 11 : 20, vertical: compact ? 9 : 12),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [Color(0xFFFFB52B), Color(0xFFFF9000), Color(0xFFED6900)]),
+              borderRadius: BorderRadius.circular(28),
+              border: Border.all(color: const Color(0xFFFFE4A1), width: 1.4),
+              boxShadow: const [BoxShadow(color: Color(0x66F97316), blurRadius: 15, offset: Offset(0, 6))],
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: compact ? 20 : 25),
+              SizedBox(width: compact ? 5 : 9),
+              Text(compact ? 'Начать' : 'Начать обучение',
+                style: TextStyle(color: Colors.white, fontSize: compact ? 12 : 14, fontWeight: FontWeight.w900)),
+            ]),
+          ),
         ),
-        child: const Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: 25),
-          SizedBox(width: 9),
-          Text('Начать обучение', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w900)),
-        ]),
-      ),
-    ),
+      );
+    },
   );
 
   Widget _gradePicker() => Container(
