@@ -11,6 +11,7 @@ import '../mistakes/mistakes_screen.dart';
 import '../settings/settings_screen.dart';
 import '../discovery/discovery_screen.dart';
 import '../preschool/preschool_screen.dart';
+import '../achievements/achievements_screen.dart';
 
 const _navy = Color(0xFF071B70);
 const _blue = Color(0xFF1267F3);
@@ -378,7 +379,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         _navItem('Игры', Icons.sports_esports_rounded, 2),
         _navItem('Работа над ошибками', Icons.assignment_late_rounded, 3),
         _navItem('Мир открытий', Icons.explore_rounded, 6),
-        _navItem('Достижения', Icons.workspace_premium_rounded, 0, onTap: _notice),
+        _navItem('Достижения', Icons.workspace_premium_rounded, 8),
         _navItem('Настройки', Icons.settings_rounded, 4),
         _navItem('Помощь', Icons.help_rounded, 5),
       ])),
@@ -674,7 +675,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       _mobileNav('Игры', Icons.sports_esports_rounded, 2),
       _mobileNav('Работа над ошибками', Icons.assignment_late_rounded, 3),
       _mobileNav('Мир открытий', Icons.explore_rounded, 6),
-      ListTile(leading: const Icon(Icons.workspace_premium_rounded, color: _blue), title: const Text('Достижения'), onTap: () { Navigator.pop(context); _notice(); }),
+      _mobileNav('Достижения', Icons.workspace_premium_rounded, 8),
       _mobileNav('Настройки', Icons.settings_rounded, 4),
       _mobileNav('Помощь', Icons.help_rounded, 5),
       Padding(padding: const EdgeInsets.all(14), child: Container(width: double.infinity,
@@ -713,6 +714,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       case 5: return _helpHub();
       case 6: return const DiscoveryScreen();
       case 7: return const PreschoolScreen();
+      case 8: return const AchievementsScreen();
       default: return const DiscoveryScreen();
     }
   }
