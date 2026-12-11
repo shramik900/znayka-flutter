@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import 'animated_world_background.dart';
 import '../../core/services/save_manager.dart';
 import '../../data/subjects.dart';
 import '../../models/subject.dart';
@@ -71,9 +73,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
             colors: [Color(0xFFF8FCFF), Color(0xFFEAF5FF), Color(0xFFD9E6F7)],
           )),
           child: Stack(children: [
-            Positioned.fill(child: Image.asset('assets/images/bg_sky.png', fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink())),
-            const Positioned.fill(child: CustomPaint(painter: _SkyPainter())),
+            const Positioned.fill(child: AnimatedWorldBackground()),
             if (wide)
               LayoutBuilder(builder: (context, viewport) {
                 const designWidth = 1648.0;
@@ -173,40 +173,109 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   Widget _hero(bool compact) {
     final narrowPhone = MediaQuery.sizeOf(context).width <= 380;
     final heroHeight = compact ? (narrowPhone ? 218.0 : 204.0) : 172.0;
-    return SizedBox(height: heroHeight, child: Stack(clipBehavior: Clip.hardEdge, children: [
-      Positioned.fill(child: Container(
-        padding: EdgeInsets.fromLTRB(compact ? 15 : 22, 14, compact ? 12 : 20, 14),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight,
-            colors: [Color(0xFFFFFFFF), Color(0xFFDCEEFF), Color(0xFFE9E5FF)]),
-          borderRadius: BorderRadius.circular(26), border: Border.all(color: Colors.white, width: 2),
-          boxShadow: const [BoxShadow(color: Color(0x33306AC2), blurRadius: 20, offset: Offset(0, 7))],
-        ),
-        child: Align(alignment: Alignment.centerLeft, child: FractionallySizedBox(widthFactor: compact ? .67 : .58,
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-              decoration: BoxDecoration(color: const Color(0xFFE4F2FF), borderRadius: BorderRadius.circular(20)),
-              child: const Text('⭐  ПРИВЕТ, ЗНАЙКА!', maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 8, letterSpacing: .5, fontWeight: FontWeight.w900, color: Color(0xFF4778AD)))),
-            const SizedBox(height: 8),
-            Text(_grade <= 7 ? 'Привет, Знайка!' : _grade <= 9 ? 'Твоя территория знаний' : 'Персональный учебный центр',
-              maxLines: 2, overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: compact ? 20 : 29, height: 1.04, fontWeight: FontWeight.w900, color: _navy)),
-            const SizedBox(height: 6),
-            Text('Сегодня отличный день для новых открытий! 🚀', maxLines: 2, overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: compact ? 10 : 13, height: 1.3, fontWeight: FontWeight.w700, color: const Color(0xFF547397))),
-            const SizedBox(height: 10),
-            _startButton(),
-          ]),
-        )),
-      )),
-      Positioned(right: compact ? -5 : 0, bottom: -3,
-        width: compact ? (narrowPhone ? 156.0 : 176.0) : 208.0,
-        height: compact ? heroHeight * .94 : heroHeight * 1.02,
-        child: Image.asset('assets/images/mascot_boy_robot.png', fit: BoxFit.contain,
-          alignment: Alignment.bottomRight, errorBuilder: (_, __, ___) => const SizedBox.shrink())),
-      Positioned(right: 10, top: 8, child: Icon(Icons.auto_awesome, color: Colors.white.withOpacity(.8), size: 22)),
-    ]));
+    return SizedBox(
+      height: heroHeight,
+      child: Stack(
+        clipBehavior: Clip.hardEdge,
+        children: [
+          // No separate rounded hero panel: the world image continues behind
+          // the boy, robot, cards and navigation as one continuous scene.
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  stops: const [0, .52, 1],
+                  colors: [
+                    Colors.white.withOpacity(.84),
+                    Colors.white.withOpacity(.43),
+                    Colors.white.withOpacity(0),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: compact ? 15 : 22,
+            top: 14,
+            bottom: 14,
+            width: compact ? (narrowPhone ? 220 : 250) : 310,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: const Color(0xDDE4F2FF),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Text(
+                      '⭐  ПРИВЕТ, ЗНАЙКА!',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 8,
+                        letterSpacing: .5,
+                        fontWeight: FontWeight.w900,
+                        color: Color(0xFF4778AD),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    _grade <= 7
+                        ? 'Привет, Знайка!'
+                        : _grade <= 9
+                            ? 'Твоя территория знаний'
+                            : 'Персональный учебный центр',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: compact ? 20 : 29,
+                      height: 1.04,
+                      fontWeight: FontWeight.w900,
+                      color: _navy,
+                      shadows: const [Shadow(color: Colors.white, blurRadius: 8)],
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Сегодня отличный день для новых открытий!',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: compact ? 10 : 13,
+                      height: 1.3,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF385C83),
+                      shadows: const [Shadow(color: Colors.white, blurRadius: 6)],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  _startButton(),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            right: compact ? -5 : 0,
+            bottom: -3,
+            width: compact ? (narrowPhone ? 156.0 : 176.0) : 208.0,
+            height: compact ? heroHeight * .94 : heroHeight * 1.02,
+            child: const FloatingMascot(image: 'assets/images/mascot_boy_robot.png'),
+          ),
+          Positioned(
+            right: compact ? 8 : 20,
+            top: 8,
+            child: Icon(Icons.auto_awesome, color: Colors.white.withOpacity(.9), size: 22),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _startButton() => Material(
@@ -648,29 +717,6 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
 
   void _notice() => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Новых уведомлений пока нет')));
 }
-
-class _SkyPainter extends CustomPainter {
-  const _SkyPainter();
-  @override
-  void paint(Canvas canvas, Size size) {
-    final p = Paint()..color = Colors.white.withOpacity(.26);
-    void cloud(double x, double y, double scale) {
-      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x, y, 110 * scale, 34 * scale), Radius.circular(22 * scale)), p);
-      canvas.drawCircle(Offset(x + 29 * scale, y + 3 * scale), 22 * scale, p);
-      canvas.drawCircle(Offset(x + 58 * scale, y - 8 * scale), 29 * scale, p);
-      canvas.drawCircle(Offset(x + 86 * scale, y + 3 * scale), 20 * scale, p);
-    }
-    cloud(size.width - 100, 10, .9); cloud(-45, size.height * .35, 1); cloud(size.width - 70, size.height * .72, .7);
-    final star = Paint()..color = Colors.white.withOpacity(.65);
-    for (final point in [Offset(size.width * .18, size.height * .12), Offset(size.width * .81, size.height * .43),
-      Offset(size.width * .34, size.height * .81), Offset(size.width * .91, size.height * .9)]) {
-      canvas.drawCircle(point, 2.2, star);
-    }
-  }
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
 
 class _PixarSubjectCard extends StatefulWidget {
   const _PixarSubjectCard({required this.title, required this.image, required this.colors, required this.onTap});
