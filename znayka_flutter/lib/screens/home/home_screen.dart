@@ -84,7 +84,7 @@ class _HomeScreenState extends State<HomeScreen>{
   );
  }
  Widget _desktopSidebar()=>Container(
-  width:260,
+  width:280,
   margin:const EdgeInsets.fromLTRB(14,14,0,14),
   padding:const EdgeInsets.all(14),
   decoration:BoxDecoration(
