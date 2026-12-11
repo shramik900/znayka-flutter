@@ -376,6 +376,8 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         _navItem('Олимпиады', Icons.emoji_events_rounded, 1),
         _navItem('Экзамены', Icons.assignment_rounded, 1),
         _navItem('Игры', Icons.sports_esports_rounded, 2),
+        _navItem('Работа над ошибками', Icons.assignment_late_rounded, 3),
+        _navItem('Мир открытий', Icons.explore_rounded, 6),
         _navItem('Достижения', Icons.workspace_premium_rounded, 0, onTap: _notice),
         _navItem('Настройки', Icons.settings_rounded, 4),
         _navItem('Помощь', Icons.help_rounded, 5),
@@ -391,7 +393,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   );
 
   Widget _navItem(String title, IconData icon, int tab, {VoidCallback? onTap}) {
-    final active = _tab == tab && (title == 'Главная' || title == 'Олимпиады' || title == 'Игры' || title == 'Работа над ошибками' || title == 'Настройки' || title == 'Мир открытий');
+    final active = _tab == tab && title != 'Школа' && title != 'Классы' && title != 'Достижения';
     return Padding(padding: const EdgeInsets.only(bottom: 6), child: Material(
       color: active ? _blue : Colors.transparent, borderRadius: BorderRadius.circular(16),
       child: InkWell(borderRadius: BorderRadius.circular(16), onTap: onTap ?? () => setState(() => _tab = tab),
@@ -670,6 +672,8 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       _mobileNav('Олимпиады', Icons.emoji_events_rounded, 1),
       _mobileNav('Экзамены', Icons.assignment_rounded, 1),
       _mobileNav('Игры', Icons.sports_esports_rounded, 2),
+      _mobileNav('Работа над ошибками', Icons.assignment_late_rounded, 3),
+      _mobileNav('Мир открытий', Icons.explore_rounded, 6),
       ListTile(leading: const Icon(Icons.workspace_premium_rounded, color: _blue), title: const Text('Достижения'), onTap: () { Navigator.pop(context); _notice(); }),
       _mobileNav('Настройки', Icons.settings_rounded, 4),
       _mobileNav('Помощь', Icons.help_rounded, 5),
@@ -686,15 +690,15 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   Widget _mobileNav(String label, IconData icon, int tab) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
     child: Material(
-      color: _tab == tab && label == 'Главная' ? _blue : Colors.transparent,
+      color: _tab == tab && label != 'Школа' ? _blue : Colors.transparent,
       borderRadius: BorderRadius.circular(14),
       child: ListTile(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        selected: _tab == tab && label == 'Главная',
+        selected: _tab == tab && label != 'Школа',
         selectedTileColor: _blue,
-        leading: Icon(icon, color: _tab == tab && label == 'Главная' ? Colors.white : _blue),
+        leading: Icon(icon, color: _tab == tab && label != 'Школа' ? Colors.white : _blue),
         title: Text(label, style: TextStyle(fontWeight: FontWeight.w800,
-          color: _tab == tab && label == 'Главная' ? Colors.white : _navy)),
+          color: _tab == tab && label != 'Школа' ? Colors.white : _navy)),
         onTap: () { setState(() => _tab = tab); Navigator.pop(context); },
       ),
     ),
