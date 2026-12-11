@@ -465,7 +465,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
             ),
           ),
           ),
-        )));
+        ));
       },
     ));
   }
