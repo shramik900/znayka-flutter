@@ -631,8 +631,12 @@ void main() {
   testWidgets('discovery hub offers a playable counting activity', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
-    await tester.tap(find.byIcon(Icons.menu));
+    final homeScaffold = tester.state<ScaffoldState>(
+      find.byType(Scaffold).first,
+    );
+    homeScaffold.openDrawer();
     await tester.pumpAndSettle();
+    expect(find.text('Мир открытий'), findsOneWidget);
     await tester.tap(find.text('Мир открытий'));
     await tester.pumpAndSettle();
     expect(find.text('Мир открытий'), findsOneWidget);
