@@ -1016,7 +1016,7 @@ func _update_world_animations(delta: float) -> void:
 	for car_name in ["World_City_Car_Sedan", "World_City_Car_Taxi"]:
 		var car := get_node_or_null(car_name) as Node3D
 		if car != null:
-			car.position.y += sin(world_elapsed * 2.2 + (0.0 if car_name.ends_with("Sedan") else 1.5)) * 0.0015
+			car.position.y = (3.20 if not is_landscape else 2.15) + sin(world_elapsed * 2.2 + (0.0 if car_name.ends_with("Sedan") else 1.5)) * 0.015
 
 func _animate_ui_entry(node: Node3D, delay: float = 0.0) -> void:
 	node.scale = Vector3.ONE * 0.001
