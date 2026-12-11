@@ -229,7 +229,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: const Text(
-                      '⭐  ПРИВЕТ, ЗНАЙКА!',
+                      'ПРИВЕТ, ЗНАЙКА!',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -312,12 +312,16 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
               border: Border.all(color: const Color(0xFFFFE4A1), width: 1.4),
               boxShadow: const [BoxShadow(color: Color(0x66F97316), blurRadius: 15, offset: Offset(0, 6))],
             ),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: compact ? 20 : 25),
-              SizedBox(width: compact ? 5 : 9),
-              Text(compact ? 'Начать' : 'Начать обучение',
-                style: TextStyle(color: Colors.white, fontSize: compact ? 12 : 14, fontWeight: FontWeight.w900)),
-            ]),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: compact ? 20 : 25),
+                SizedBox(width: compact ? 5 : 9),
+                Text(compact ? 'Начать' : 'Начать обучение',
+                  style: TextStyle(color: Colors.white, fontSize: compact ? 12 : 14, fontWeight: FontWeight.w900)),
+              ]),
+            ),
           ),
         ),
       );
