@@ -95,6 +95,22 @@ jobs:
           flutter test --reporter expanded > /tmp/tests.log 2>&1
           T=$?
           if [ "$C" -eq 0 ]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          import os
+          cache = Path(os.environ.get('PUB_CACHE', str(Path.home() / '.pub-cache')))
+          matches = list(cache.glob('hosted/pub.dev/flutter_inappwebview_android-*/android/build.gradle'))
+          if not matches:
+              raise SystemExit('flutter_inappwebview_android Gradle file not found in pub cache')
+          for path in matches:
+              source = path.read_text()
+              legacy = "getDefaultProguardFile('proguard-android.txt')"
+              if legacy in source:
+                  path.write_text(source.replace(legacy, "getDefaultProguardFile('proguard-android-optimize.txt')"))
+                  print(f'Patched {path}')
+              else:
+                  print(f'No legacy ProGuard filename in {path}; leaving unchanged')
+          PY
             flutter build apk --debug > /tmp/build.log 2>&1
             B=$?
           else
