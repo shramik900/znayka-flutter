@@ -434,6 +434,8 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
               ? 'Олимпиады и соревнования. ${item.$3}'
               : '${item.$2}. ${item.$3}',
           button: true,
+          container: true,
+          excludeSemantics: true,
           child: Material(
           color: Colors.transparent,
           child: InkWell(
