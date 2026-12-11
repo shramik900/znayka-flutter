@@ -50,8 +50,11 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       // Landscape uses a fixed design coordinate system scaled uniformly to the
       // available viewport. This keeps the reference composition proportional on
       // phones and tablets instead of rendering desktop-sized panels on a phone.
-      final wide = orientation == Orientation.landscape;
-      final content = _tab == 0 ? _dashboard(wide) : _otherPage();
+      final compactLandscape = orientation == Orientation.landscape && constraints.maxWidth < 1024;
+      final wide = orientation == Orientation.landscape && constraints.maxWidth >= 1024;
+      final content = _tab == 0
+          ? _dashboard(wide, compactLandscape)
+          : _otherPage();
       return Scaffold(
         backgroundColor: _sky,
         drawer: wide ? null : _mobileDrawer(),
@@ -102,7 +105,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
     });
   }
 
-  Widget _dashboard(bool wide) {
+  Widget _dashboard(bool wide, bool compactLandscape) {
     final list = _featuredSubjects();
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(wide ? 14 : 16, wide ? 10 : 12, wide ? 14 : 16, wide ? 12 : 28),
@@ -112,13 +115,13 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
             const SizedBox(width: 16),
             SizedBox(width: 268, child: _rightRail()),
           ])
-        : _mainColumn(list, false),
+        : _mainColumn(list, false, compactLandscape: compactLandscape),
     );
   }
 
-  Widget _mainColumn(List<Subject> list, bool wide) {
+  Widget _mainColumn(List<Subject> list, bool wide, {bool compactLandscape = false}) {
     final compact = !wide;
-    final columns = wide ? 5 : 2;
+    final columns = wide ? 5 : compactLandscape ? 3 : 2;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (!wide) ...[_portraitStatusStrip(), const SizedBox(height: 12)],
       _hero(compact),
@@ -132,7 +135,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
           crossAxisCount: columns, crossAxisSpacing: 11, mainAxisSpacing: 12,
           // Wide landscape tiles are intentionally wider and shorter so both
           // subject rows and the action cards fit below the hero.
-          childAspectRatio: wide ? 1.72 : 1.18,
+          childAspectRatio: wide ? 1.72 : compactLandscape ? 1.0 : 1.18,
         ),
         itemBuilder: (context, index) {
           final subject = list[index];
