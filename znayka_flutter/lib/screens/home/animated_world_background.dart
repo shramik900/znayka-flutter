@@ -167,33 +167,11 @@ class FloatingMascot extends StatefulWidget {
   State<FloatingMascot> createState() => _FloatingMascotState();
 }
 
-class _FloatingMascotState extends State<FloatingMascot> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 3600),
-  )..repeat(reverse: true);
-
+class _FloatingMascotState extends State<FloatingMascot> {
   @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-        animation: _controller,
-        child: Image.asset(widget.image, fit: widget.fit,
-            errorBuilder: (_, __, ___) => const SizedBox.shrink()),
-        builder: (context, child) {
-          final phase = Curves.easeInOutSine.transform(_controller.value);
-          return Transform.translate(
-            offset: Offset(0, -3.5 * phase),
-            child: Transform.rotate(
-              angle: (phase - .5) * .012,
-              alignment: Alignment.bottomCenter,
-              child: child,
-            ),
-          );
-        },
+  Widget build(BuildContext context) => Image.asset(
+        widget.image,
+        fit: widget.fit,
+        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
       );
 }
