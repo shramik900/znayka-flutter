@@ -716,7 +716,7 @@ class _ZnaykaSkyPainter extends CustomPainter {
    final phase=progress*math.pi*2+i*.9;
    final p=points[i]+Offset(math.sin(phase)*4,math.cos(phase*1.2)*3);
    final r=i.isEven?2.8:1.8;
-   final twinkle=(.58+.42*math.sin(phase)).clamp(0.0,1.0);
+   final twinkle=(.58+.42*math.sin(phase)).clamp(0.0,1.0).toDouble();
    final star=Paint()..color=const Color(0xCCFFFFFF).withOpacity(twinkle);
    canvas.drawCircle(p,r,star);
    if(i%3==0){
