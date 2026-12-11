@@ -31,7 +31,12 @@ class _HomeScreenState extends State<HomeScreen>{
    canPop:false,
    onPopInvokedWithResult:(didPop,result){if(!didPop)_confirmExit();},
    child:LayoutBuilder(builder:(context,viewport){
-    final wide=viewport.maxWidth>=1100;
+    final orientation = MediaQuery.of(context).orientation;
+    final phoneLandscape = orientation == Orientation.landscape &&
+        viewport.maxHeight <= 500 && viewport.maxWidth < 1024;
+    final wide = phoneLandscape ||
+        viewport.maxWidth >= 1100 ||
+        (viewport.maxWidth >= 768 && orientation == Orientation.landscape);
     final background=BoxDecoration(
      gradient:LinearGradient(
       begin:Alignment.topLeft,end:Alignment.bottomRight,
@@ -57,24 +62,21 @@ class _HomeScreenState extends State<HomeScreen>{
       decoration:background,
       child:wide
        ?Row(children:[
-         _desktopSidebar(),
+         phoneLandscape ? _compactSidebar() : _desktopSidebar(),
          Expanded(child:Column(children:[
-          _wideTopBar(),
+          _wideTopBar(compact: phoneLandscape),
           Expanded(child:pages[_tab]),
          ])),
         ])
        :pages[_tab],
      ),
      bottomNavigationBar:wide?null:NavigationBar(
-      selectedIndex:_tab,
+      selectedIndex:_tab <= 2 ? _tab : 0,
       onDestinationSelected:(v)=>setState(()=>_tab=v),
       destinations:const[
-       NavigationDestination(icon:Icon(Icons.school_outlined),label:'Школа'),
+       NavigationDestination(icon:Icon(Icons.school_outlined),label:'Начать обучение'),
        NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),
        NavigationDestination(icon:Icon(Icons.sports_esports_outlined),label:'Игры'),
-       NavigationDestination(icon:Icon(Icons.assignment_late_outlined),label:'Ошибки'),
-       NavigationDestination(icon:Icon(Icons.settings_outlined),label:'Настройки'),
-       NavigationDestination(icon:Icon(Icons.explore_outlined),label:'Открытия'),
       ],
      ),
     );
@@ -134,6 +136,40 @@ class _HomeScreenState extends State<HomeScreen>{
    ),
   ]),
  );
+ Widget _compactSidebar()=>Container(
+  width:64,
+  margin:const EdgeInsets.fromLTRB(6,8,0,8),
+  decoration:BoxDecoration(
+   color:Colors.white.withOpacity(.92),
+   borderRadius:BorderRadius.circular(22),
+   border:Border.all(color:Colors.white,width:1.5),
+   boxShadow:const[BoxShadow(color:Color(0x18345D91),blurRadius:14,offset:Offset(0,5))],
+  ),
+  child:SafeArea(
+   child:Column(children:[
+    const Padding(
+     padding:EdgeInsets.symmetric(vertical:10),
+     child:Icon(Icons.school_rounded,color:Color(0xFF1689F5),size:27),
+    ),
+    Expanded(child:NavigationRail(
+     minWidth:64,
+     groupAlignment:-0.85,
+     labelType:NavigationRailLabelType.none,
+     backgroundColor:Colors.transparent,
+     selectedIndex:_tab,
+     onDestinationSelected:(value)=>setState(()=>_tab=value),
+     destinations:const[
+      NavigationRailDestination(icon:Icon(Icons.home_outlined),selectedIcon:Icon(Icons.home_rounded),label:Text('Главная')),
+      NavigationRailDestination(icon:Icon(Icons.emoji_events_outlined),selectedIcon:Icon(Icons.emoji_events_rounded),label:Text('Олимпиады')),
+      NavigationRailDestination(icon:Icon(Icons.sports_esports_outlined),selectedIcon:Icon(Icons.sports_esports_rounded),label:Text('Игры')),
+      NavigationRailDestination(icon:Icon(Icons.assignment_late_outlined),selectedIcon:Icon(Icons.assignment_late_rounded),label:Text('Ошибки')),
+      NavigationRailDestination(icon:Icon(Icons.settings_outlined),selectedIcon:Icon(Icons.settings_rounded),label:Text('Настройки')),
+      NavigationRailDestination(icon:Icon(Icons.explore_outlined),selectedIcon:Icon(Icons.explore_rounded),label:Text('Открытия')),
+     ],
+    )),
+   ]),
+  ),
+ );
  Widget _desktopClassSelector()=>Material(
   color:const Color(0xFFEAF4FF),
   borderRadius:BorderRadius.circular(17),
@@ -186,13 +222,13 @@ class _HomeScreenState extends State<HomeScreen>{
    ),
   );
  }
- Widget _wideTopBar()=>Padding(
-  padding:const EdgeInsets.fromLTRB(24,18,26,8),
+ Widget _wideTopBar({bool compact=false})=>Padding(
+  padding:EdgeInsets.fromLTRB(compact?12:24,compact?7:18,compact?12:26,compact?4:8),
   child:Row(children:[
    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Text(['ТВОЯ УЧЕБНАЯ ВСЕЛЕННАЯ','ОЛИМПИАДЫ И ПОБЕДЫ','ВРЕМЯ ИГРАТЬ И УЧИТЬСЯ','РАБОТАЕМ НАД ОШИБКАМИ','НАСТРОЙКИ','МИР ОТКРЫТИЙ'][_tab],style:const TextStyle(fontSize:12,fontWeight:FontWeight.w900,letterSpacing:1.1,color:Color(0xFF6480A4))),
     const SizedBox(height:3),
-    Text(['Привет, Знайка!','Покажи, на что ты способен!','Прокачай свои навыки!','Каждая ошибка — шаг вперёд!','Всё под твоим контролем','Исследуй новое каждый день'][_tab],style:const TextStyle(fontSize:24,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+    Text(['Привет, Знайка!','Покажи, на что ты способен!','Прокачай свои навыки!','Каждая ошибка — шаг вперёд!','Всё под твоим контролем','Исследуй новое каждый день'][_tab],maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?17:24,fontWeight:FontWeight.w900,color:const Color(0xFF173B70))),
    ])),
    Container(
     padding:const EdgeInsets.symmetric(horizontal:13,vertical:7),
@@ -296,7 +332,11 @@ class _HomeScreenState extends State<HomeScreen>{
  Widget _schoolMain(double width){
   final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
   final compact=width<560;
-  final columns=width>780?5:width>560?3:2;
+  final screenWidth=MediaQuery.of(context).size.width;
+  final landscapePhone=MediaQuery.of(context).orientation==Orientation.landscape &&
+      MediaQuery.of(context).size.height<=500;
+  final columns=landscapePhone?3:screenWidth>=1200?5:screenWidth>=768?3:screenWidth>=480?2:1;
+  final gridSpacing=landscapePhone?12:compact?12:24;
   return SingleChildScrollView(
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -325,8 +365,8 @@ class _HomeScreenState extends State<HomeScreen>{
     GridView.builder(
      shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),
      gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(
-      crossAxisCount:columns,crossAxisSpacing:compact?11:14,mainAxisSpacing:compact?12:14,
-      childAspectRatio:width>780 ? .88 : width>560 ? 1.0 : .94,
+      crossAxisCount:columns,crossAxisSpacing:gridSpacing,mainAxisSpacing:gridSpacing,
+      childAspectRatio:landscapePhone?1.0:(1/1.2),
      ),
      itemCount:available.length,
      itemBuilder:(ctx,i){
