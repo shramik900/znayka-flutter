@@ -216,64 +216,76 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
             top: 14,
             bottom: 14,
             width: compact ? (narrowPhone ? 220 : 250) : 310,
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                    decoration: BoxDecoration(
-                      color: const Color(0xDDE4F2FF),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: const Text(
-                      'ПРИВЕТ, ЗНАЙКА!',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 8,
-                        letterSpacing: .5,
-                        fontWeight: FontWeight.w900,
-                        color: Color(0xFF4778AD),
+            child: LayoutBuilder(
+              builder: (context, heroConstraints) {
+                // Short landscape/tablet viewports need a condensed text stack;
+                // keep the call-to-action visible without overflowing the hero.
+                final shortHero = heroConstraints.maxHeight < 170;
+                return Align(
+                  alignment: Alignment.centerLeft,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (!shortHero) ...[
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                          decoration: BoxDecoration(
+                            color: const Color(0xDDE4F2FF),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Text(
+                            'ПРИВЕТ, ЗНАЙКА!',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 8,
+                              letterSpacing: .5,
+                              fontWeight: FontWeight.w900,
+                              color: Color(0xFF4778AD),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                      ],
+                      Text(
+                        _grade <= 7
+                            ? 'Привет, Знайка!'
+                            : _grade <= 9
+                                ? 'Твоя территория знаний'
+                                : 'Персональный учебный центр',
+                        maxLines: shortHero ? 1 : 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: shortHero ? 19 : compact ? 20 : 29,
+                          height: 1.04,
+                          fontWeight: FontWeight.w900,
+                          color: _navy,
+                          shadows: const [Shadow(color: Colors.white, blurRadius: 8)],
+                        ),
                       ),
-                    ),
+                      if (!shortHero) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          'Сегодня отличный день для новых открытий!',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: compact ? 10 : 13,
+                            height: 1.3,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF385C83),
+                            shadows: const [Shadow(color: Colors.white, blurRadius: 6)],
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                      ] else
+                        const SizedBox(height: 6),
+                      _startButton(),
+                    ],
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    _grade <= 7
-                        ? 'Привет, Знайка!'
-                        : _grade <= 9
-                            ? 'Твоя территория знаний'
-                            : 'Персональный учебный центр',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: compact ? 20 : 29,
-                      height: 1.04,
-                      fontWeight: FontWeight.w900,
-                      color: _navy,
-                      shadows: const [Shadow(color: Colors.white, blurRadius: 8)],
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Сегодня отличный день для новых открытий!',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: compact ? 10 : 13,
-                      height: 1.3,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFF385C83),
-                      shadows: const [Shadow(color: Colors.white, blurRadius: 6)],
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  _startButton(),
-                ],
-              ),
+                );
+              },
             ),
           ),
           Positioned(
