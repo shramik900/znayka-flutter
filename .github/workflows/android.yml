@@ -260,7 +260,21 @@ jobs:
               else:
                   print(f'No legacy ProGuard filename in {path}; leaving unchanged')
           PY
-      - run: flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols
+      - name: Build release APKs with retry for transient Maven rate limits
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            echo "Release build attempt $attempt/3"
+            if flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Build failed; waiting 30 seconds before retry."
+              sleep 30
+            fi
+          done
+          exit 1
       - name: Report APK sizes
         run: |
           python3 - <<'PY'
