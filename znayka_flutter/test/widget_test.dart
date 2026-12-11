@@ -631,7 +631,9 @@ void main() {
   testWidgets('discovery hub offers a playable counting activity', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
-    await tester.tap(find.text('Открытия'));
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Мир открытий'));
     await tester.pumpAndSettle();
     expect(find.text('Мир открытий'), findsOneWidget);
     expect(find.textContaining('читать необязательно!'), findsOneWidget);
