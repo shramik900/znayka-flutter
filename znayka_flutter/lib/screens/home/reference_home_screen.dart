@@ -105,12 +105,12 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   Widget _dashboard(bool wide) {
     final list = _featuredSubjects();
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(wide ? 22 : 16, wide ? 18 : 12, wide ? 22 : 16, 28),
+      padding: EdgeInsets.fromLTRB(wide ? 14 : 16, wide ? 10 : 12, wide ? 14 : 16, wide ? 12 : 28),
       child: wide
         ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(child: _mainColumn(list, true)),
             const SizedBox(width: 16),
-            SizedBox(width: 258, child: _rightRail()),
+            SizedBox(width: 226, child: _rightRail()),
           ])
         : _mainColumn(list, false),
     );
@@ -132,7 +132,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
           crossAxisCount: columns, crossAxisSpacing: 11, mainAxisSpacing: 12,
           // Wide landscape tiles are intentionally wider and shorter so both
           // subject rows and the action cards fit below the hero.
-          childAspectRatio: wide ? 1.40 : 1.18,
+          childAspectRatio: wide ? 1.72 : 1.18,
         ),
         itemBuilder: (context, index) {
           final subject = list[index];
@@ -172,7 +172,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
 
   Widget _hero(bool compact) {
     final narrowPhone = MediaQuery.sizeOf(context).width <= 380;
-    final heroHeight = compact ? (narrowPhone ? 218.0 : 204.0) : 215.0;
+    final heroHeight = compact ? (narrowPhone ? 218.0 : 204.0) : 172.0;
     return SizedBox(height: heroHeight, child: Stack(clipBehavior: Clip.hardEdge, children: [
       Positioned.fill(child: Container(
         padding: EdgeInsets.fromLTRB(compact ? 15 : 22, 14, compact ? 12 : 20, 14),
@@ -201,7 +201,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         )),
       )),
       Positioned(right: compact ? -5 : 0, bottom: -3,
-        width: compact ? (narrowPhone ? 156.0 : 176.0) : 245.0,
+        width: compact ? (narrowPhone ? 156.0 : 176.0) : 208.0,
         height: compact ? heroHeight * .94 : heroHeight * 1.02,
         child: Image.asset('assets/images/mascot_boy_robot.png', fit: BoxFit.contain,
           alignment: Alignment.bottomRight, errorBuilder: (_, __, ___) => const SizedBox.shrink())),
@@ -266,7 +266,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   );
 
   Widget _sidebar() => Container(
-    width: 246, margin: const EdgeInsets.fromLTRB(14, 14, 0, 14), padding: const EdgeInsets.all(13),
+    width: 216, margin: const EdgeInsets.fromLTRB(10, 10, 0, 10), padding: const EdgeInsets.all(10),
     decoration: BoxDecoration(color: const Color(0xF5FFFFFF), borderRadius: BorderRadius.circular(29),
       border: Border.all(color: const Color(0xFFBDE5FF)), boxShadow: const [BoxShadow(color: Color(0x18345D91), blurRadius: 24, offset: Offset(0, 9))]),
     child: Column(children: [
@@ -494,11 +494,11 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   Widget _featureBanners(bool wide) {
     final cards = [
       _banner('Олимпиады и соревнования', 'Покажи свои знания!', 'assets/images/banner_cup.png',
-        const [Color(0xFF6514D7), Color(0xFFB33BFF)], () => setState(() => _tab = 1)),
+        const [Color(0xFF6514D7), Color(0xFFB33BFF)], () => setState(() => _tab = 1), height: wide ? 84 : 116),
       _banner('Игровые задания', 'Учись играя!', 'assets/images/banner_gamepad.png',
-        const [Color(0xFF00A64B), Color(0xFF58E52E)], () => setState(() => _tab = 2)),
+        const [Color(0xFF00A64B), Color(0xFF58E52E)], () => setState(() => _tab = 2), height: wide ? 84 : 116),
       _banner('Развивающие игры', 'Весело и полезно!', 'assets/images/banner_chest.png',
-        const [Color(0xFFF47B00), Color(0xFFFFC52A)], () => setState(() => _tab = 2)),
+        const [Color(0xFFF47B00), Color(0xFFFFC52A)], () => setState(() => _tab = 2), height: wide ? 84 : 116),
     ];
     return wide ? Row(children: [for (int i = 0; i < cards.length; i++) Expanded(child: Padding(
       padding: EdgeInsets.only(right: i == 2 ? 0 : 9), child: cards[i]))])
@@ -506,7 +506,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         padding: EdgeInsets.only(bottom: i == 2 ? 0 : 10), child: cards[i])]);
   }
 
-  Widget _banner(String title, String subtitle, String illustration, List<Color> colors, VoidCallback onTap) => Material(
+  Widget _banner(String title, String subtitle, String illustration, List<Color> colors, VoidCallback onTap, {double height = 116}) => Material(
     color: Colors.transparent, child: InkWell(onTap: onTap, borderRadius: BorderRadius.circular(23),
       child: Ink(padding: const EdgeInsets.all(14), decoration: BoxDecoration(
         gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors),
@@ -514,7 +514,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         boxShadow: const [BoxShadow(color: Color(0x283D4D9A), blurRadius: 13, offset: Offset(0, 6))]),
         child: SizedBox(
           width: double.infinity,
-          height: 116,
+          height: height,
           child: Semantics(
             label: '$title. $subtitle',
             button: true,
