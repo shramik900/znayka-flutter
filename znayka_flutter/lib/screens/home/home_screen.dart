@@ -334,7 +334,7 @@ class _HomeScreenState extends State<HomeScreen>{
   final landscapePhone=MediaQuery.of(context).orientation==Orientation.landscape &&
       MediaQuery.of(context).size.height<=500;
   final columns=landscapePhone?3:screenWidth>=1200?5:screenWidth>=768?3:screenWidth>=480?2:1;
-  final gridSpacing=landscapePhone?12:compact?12:24;
+  final double gridSpacing=landscapePhone?12.0:compact?12.0:24.0;
   return SingleChildScrollView(
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
