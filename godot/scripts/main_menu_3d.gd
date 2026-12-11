@@ -733,9 +733,6 @@ func _animate_hoop_shot() -> void:
 	shot.tween_property(ball, "position", Vector3(11.55, -7.66, -6.38), 0.30)
 	shot.parallel().tween_property(ball, "rotation", Vector3(0.0, 0.0, TAU * 1.5), 0.78)
 	shot.tween_property(ball, "position", Vector3(9.45, -7.88, -6.25), 0.0)
-	var rewards := get_node_or_null("/root/ZnaykaRewards")
-	if rewards != null and rewards.has_method("record_activity"):
-		rewards.call("record_activity", "game")
 
 func _handle_menu_item(item: String) -> void:
 	if item == "Главная":
