@@ -149,10 +149,6 @@ class _HomeScreenState extends State<HomeScreen>{
   ),
   child:SafeArea(
    child:Column(children:[
-    const Padding(
-     padding:EdgeInsets.symmetric(vertical:10),
-     child:Icon(Icons.school_rounded,color:Color(0xFF1689F5),size:27),
-    ),
     Expanded(child:NavigationRail(
      minWidth:64,
      groupAlignment:-0.85,
