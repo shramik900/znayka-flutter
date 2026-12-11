@@ -85,7 +85,7 @@ class _WorldMotionPainter extends CustomPainter {
       canvas,
       Offset(size.width * ((t * 1.12 + .04) % 1.16) - size.width * .08,
           size.height * (.22 + math.sin(t * math.pi * 2) * .018)),
-      math.max(22, size.shortestSide * .045),
+      math.max(22.0, size.shortestSide * .045),
     );
   }
 
