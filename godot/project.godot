@@ -27,3 +27,6 @@ environment/defaults/default_clear_color=Color(0.91, 0.96, 1, 1)
 
 [gui]
 theme/custom="res://resources/default_theme.tres"
+
+[autoload]
+ZnaykaRewards="*res://scripts/reward_manager.gd"
