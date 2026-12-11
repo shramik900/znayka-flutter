@@ -11,6 +11,7 @@ on:
     branches:
       - feature/godot-full-migration
       - feature/godot-font-hitbox-ci-fix
+      - feature/nadia-reference-home-menu
     paths:
       - "godot/**"
       - ".github/workflows/godot-android.yml"
