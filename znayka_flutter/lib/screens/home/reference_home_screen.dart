@@ -394,7 +394,7 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
   );
 
   Widget _navItem(String title, IconData icon, int tab, {VoidCallback? onTap}) {
-    final active = _tab == tab && title != 'Школа' && title != 'Классы' && title != 'Достижения';
+    final active = _tab == tab && title != 'Школа' && title != 'Классы';
     return Padding(padding: const EdgeInsets.only(bottom: 6), child: Material(
       color: active ? _blue : Colors.transparent, borderRadius: BorderRadius.circular(16),
       child: InkWell(borderRadius: BorderRadius.circular(16), onTap: onTap ?? () => setState(() => _tab = tab),
