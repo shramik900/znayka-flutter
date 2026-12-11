@@ -704,7 +704,12 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
         leading: Icon(icon, color: _tab == tab && label != 'Школа' ? Colors.white : _blue),
         title: Text(label, style: TextStyle(fontWeight: FontWeight.w800,
           color: _tab == tab && label != 'Школа' ? Colors.white : _navy)),
-        onTap: () { setState(() => _tab = tab); Navigator.pop(context); },
+        onTap: () {
+           // Close the drawer route before replacing its underlying page.
+           // This avoids a drawer transition racing the body rebuild on compact screens.
+           Navigator.of(context).pop();
+           if (mounted) setState(() => _tab = tab);
+         },
       ),
     ),
   );
