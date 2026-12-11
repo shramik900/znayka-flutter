@@ -51,6 +51,7 @@ var total_lessons: int = 24
 var clickable: Array[Area3D] = []
 var mascot_animations: Array[Dictionary] = []
 var active_panel: String = ""
+var world_elapsed: float = 0.0
 
 func _ready() -> void:
 	_load_progress()
@@ -60,6 +61,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_update_mascot_animations(delta)
+	_update_world_animations(delta)
 
 func _unhandled_input(event: InputEvent) -> void:
 	var screen_position: Vector2 = Vector2.ZERO
@@ -993,6 +995,28 @@ func _update_mascot_animations(delta: float) -> void:
 			mascot.position.y = float(entry["base_y"]) + sin(phase * 1.65) * (0.055 if entry.get("procedural_idle", false) else 0.055)
 			if entry.get("procedural_idle", false):
 				mascot.rotation_degrees.y = float(entry["base_yaw"]) + sin(phase * 0.82) * 4.0
+
+func _update_world_animations(delta: float) -> void:
+	# Lightweight procedural motion keeps the 3D backdrop alive without extra assets or physics.
+	world_elapsed += delta
+	for index in range(7):
+		var cloud := get_node_or_null("World_Cloud_%d" % index) as Node3D
+		if cloud != null:
+			var base_x := -12.0 + float(index) * 4.0
+			cloud.position.x = base_x + sin(world_elapsed * 0.16 + float(index)) * 0.42
+			cloud.position.y = 9.0 + sin(world_elapsed * 0.42 + float(index) * 0.7) * 0.18
+	for index in range(4):
+		var tree := get_node_or_null("World_City_Tree_%02d" % index) as Node3D
+		if tree != null:
+			tree.rotation_degrees.z = sin(world_elapsed * 0.72 + float(index) * 1.4) * 1.8
+	for index in range(4):
+		var bush := get_node_or_null("World_City_Bush_%02d" % index) as Node3D
+		if bush != null:
+			bush.rotation_degrees.y = sin(world_elapsed * 0.48 + float(index)) * 3.0
+	for car_name in ["World_City_Car_Sedan", "World_City_Car_Taxi"]:
+		var car := get_node_or_null(car_name) as Node3D
+		if car != null:
+			car.position.y += sin(world_elapsed * 2.2 + (0.0 if car_name.ends_with("Sedan") else 1.5)) * 0.0015
 
 func _animate_ui_entry(node: Node3D, delay: float = 0.0) -> void:
 	node.scale = Vector3.ONE * 0.001
