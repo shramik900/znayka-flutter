@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'arcade_sessions_screen.dart';
 import '../../core/services/voice_manager.dart';
+import '../../core/services/save_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import 'arcade_game_screen.dart';
 import 'atom_lab_screen.dart';
@@ -104,9 +105,15 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
   setState((){cuts.add(angle);message=cuts.length>=requiredCuts?'Готово! Перетащи долю $fraction на тарелку.':'Отлично! Повтори движение по следующей пунктирной линии.';});
   if(cuts.length>=requiredCuts)VoiceManager.instance.speak('Отлично! Пицца разделена. Перетащи одну долю на тарелку.',character:VoiceCharacter.owl);
  }
- void drop(String value){
+ Future<void> drop(String value) async {
   if(value!=fraction||cuts.length<requiredCuts||done){setState((){wrong=true;message='Почти! Сначала сделай нужные равные части.';});Future<void>.delayed(const Duration(milliseconds:600),(){if(mounted)setState(()=>wrong=false);});return;}
-  setState((){done=true;score+=10+combo*5;combo++;message='Молодец! Ты собрал долю $fraction!';});
+  final levelScore=10+combo*5;
+  setState((){done=true;score+=levelScore;combo++;message='Молодец! Ты собрал долю $fraction!';});
+  await SaveManager.instance.recordGameLevelCompletion(
+    gameId:'fraction_slicer',
+    level:level+1,
+    score:score,
+  );
   VoiceManager.instance.speak('Молодец! Отличная работа!',character:VoiceCharacter.owl);
  }
  void reset(){cuts.clear();trail.clear();start=null;last=null;done=false;wrong=false;message='Проведи ножом через центр пиццы от края до края!';}
