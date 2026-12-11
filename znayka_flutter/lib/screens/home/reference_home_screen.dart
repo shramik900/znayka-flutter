@@ -121,7 +121,18 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
 
   Widget _mainColumn(List<Subject> list, bool wide, {bool compactLandscape = false}) {
     final compact = !wide;
-    final columns = wide ? 5 : compactLandscape ? 3 : 2;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final columns = wide
+        ? 5
+        : compactLandscape
+            ? 3
+            : screenWidth >= 1200
+                ? 5
+                : screenWidth >= 768
+                    ? 3
+                    : screenWidth >= 480
+                        ? 2
+                        : 1;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (!wide) ...[_portraitStatusStrip(), const SizedBox(height: 12)],
       _hero(compact),
