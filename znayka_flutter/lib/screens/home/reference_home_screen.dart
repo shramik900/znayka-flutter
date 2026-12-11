@@ -429,7 +429,12 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
       separatorBuilder: (_, __) => const SizedBox(width: 10),
       itemBuilder: (context, index) {
         final item = cards[index];
-        return SizedBox(width: 226, child: Material(
+        return SizedBox(width: 226, child: Semantics(
+          label: index == 0
+              ? 'Олимпиады и соревнования. ${item.$3}'
+              : '${item.$2}. ${item.$3}',
+          button: true,
+          child: Material(
           color: Colors.transparent,
           child: InkWell(
             borderRadius: BorderRadius.circular(20),
@@ -459,7 +464,8 @@ class _ReferenceHomeScreenState extends State<ReferenceHomeScreen> {
               ]),
             ),
           ),
-        ));
+          ),
+        )));
       },
     ));
   }
