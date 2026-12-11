@@ -48,7 +48,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
 
     expect(find.text('Знайка'), findsOneWidget);
     expect(find.text('Школьные предметы'), findsNothing);
@@ -65,7 +65,7 @@ void main() {
 
   testWidgets('subject list respects the selected school class', (tester) async {
     await SaveManager.instance.setSchoolClass(3);
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
 
     expect(find.text('Математика'), findsOneWidget);
     expect(find.text('Русский язык'), findsOneWidget);
@@ -76,7 +76,7 @@ void main() {
 
   testWidgets('math lesson shows a topic-specific explanation', (tester) async {
     await SaveManager.instance.setSchoolClass(3);
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
 
     await tester.ensureVisible(find.text('Математика'));
     await tester.pumpAndSettle();
@@ -103,7 +103,7 @@ void main() {
 
   testWidgets('olympiads show Everest and class-specific subjects', (tester) async {
     await SaveManager.instance.setSchoolClass(7);
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
 
     await openDrawerSection(tester, 'Олимпиады');
     await tester.pumpAndSettle();
@@ -158,7 +158,7 @@ void main() {
   });
 
   testWidgets('fraction slicer arcade cuts pizza and drags a fraction to the plate', (tester) async {
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
 
     await openDrawerSection(tester, 'Игры');
     await tester.pumpAndSettle();
@@ -188,7 +188,7 @@ void main() {
   });
 
   testWidgets('drawer navigation opens olympiads section', (tester) async {
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
 
     await openDrawerSection(tester, 'Олимпиады');
     await tester.pumpAndSettle();
@@ -198,7 +198,7 @@ void main() {
     expect(find.text('Эверест'), findsOneWidget);
   });
   testWidgets('all five games are available from the game hub', (tester) async {
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
     await openDrawerSection(tester, 'Игры');
     await tester.pumpAndSettle();
 
@@ -221,7 +221,7 @@ void main() {
   });
 
   testWidgets('element alchemist teaches atom structure with particle counters', (tester) async {
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
     await openDrawerSection(tester, 'Игры');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Алхимик Элементов'));
@@ -236,7 +236,7 @@ void main() {
   });
 
   testWidgets('word parkour builds words across levels and awards progress', (tester) async {
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
     await openDrawerSection(tester, 'Игры');
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
@@ -270,7 +270,7 @@ void main() {
   });
 
   testWidgets('olympiad subject opens interactive practice and checks answers', (tester) async {
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
     await openDrawerSection(tester, 'Олимпиады');
     await tester.pumpAndSettle();
 
@@ -301,7 +301,7 @@ void main() {
 
 
   testWidgets('history olympiad practice accepts the correctly spelled veche answer', (tester) async {
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
     await openDrawerSection(tester, 'Олимпиады');
     await tester.pumpAndSettle();
 
@@ -346,7 +346,7 @@ void main() {
 
   testWidgets('biology lesson opens its own knowledge check', (tester) async {
     await SaveManager.instance.setSchoolClass(5);
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
 
     await tester.ensureVisible(find.text('Биология'));
     await tester.tap(find.text('Биология'));
@@ -398,7 +398,7 @@ void main() {
 
   testWidgets('Tatar language lesson opens its matching knowledge check', (tester) async {
     await SaveManager.instance.setSchoolClass(1);
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
 
     await tester.ensureVisible(find.text('Татарский язык'));
     await tester.tap(find.text('Татарский язык'));
@@ -424,7 +424,7 @@ void main() {
 
   testWidgets('Tatar literature lesson opens its matching knowledge check', (tester) async {
     await SaveManager.instance.setSchoolClass(1);
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
 
     await tester.ensureVisible(find.text('Татарская литература'));
     await tester.tap(find.text('Татарская литература'));
@@ -575,7 +575,7 @@ void main() {
 
   testWidgets('biology food-chain lesson lets a learner assemble and check a chain', (tester) async {
     await SaveManager.instance.setSchoolClass(5);
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
 
     await tester.scrollUntilVisible(
       find.text('Биология'),
@@ -620,7 +620,7 @@ void main() {
   });
   
   testWidgets('preschool section is accessible and contains age-based learning games', (tester) async {
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
     await openDrawerSection(tester, 'Помощь');
     await tester.tap(find.text('Дошкольникам'));
     await tester.pumpAndSettle();
@@ -683,7 +683,7 @@ void main() {
   });
 
   testWidgets('discovery hub offers a playable counting activity', (tester) async {
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
 
     await openDrawerSection(tester, 'Помощь');
     await tester.tap(find.text('Мир открытий'));
@@ -704,7 +704,7 @@ void main() {
   });
 
   testWidgets('preschool offers a no-reading picture mode', (tester) async {
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
     await openDrawerSection(tester, 'Помощь');
     await tester.tap(find.text('Дошкольникам'));
     await tester.pumpAndSettle();
@@ -731,7 +731,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
     await tester.pumpAndSettle();
 
     expect(find.text('Начать'), findsOneWidget);
@@ -758,7 +758,7 @@ void main() {
 
     for (final viewport in viewports) {
       tester.view.physicalSize = viewport;
-      await tester.pumpWidget(const ZnaykaApp());
+      await tester.pumpWidget(const TickerMode(enabled: false, child: ZnaykaApp()));
       await tester.pumpAndSettle();
 
       expect(find.text('Школьные предметы'), findsNothing,
