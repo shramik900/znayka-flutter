@@ -26,6 +26,38 @@ class SaveManager {
 
   int get stars => _prefs.getInt('stars') ?? 0;
 
+  int gameBestScore(String gameId) =>
+      _prefs.getInt('game_best_${Uri.encodeComponent(gameId)}') ?? 0;
+
+  int gameCompletedLevels(String gameId) =>
+      (_prefs.getStringList('game_levels_${Uri.encodeComponent(gameId)}') ?? <String>[]).length;
+
+  /// Awards one star the first time a level is completed; repeated plays do not farm stars.
+  Future<bool> recordGameLevelCompletion({
+    required String gameId,
+    required int level,
+    required int score,
+  }) async {
+    if (gameId.trim().isEmpty || level < 1 || score < 0) {
+      throw ArgumentError('Некорректный результат игры');
+    }
+    final id = Uri.encodeComponent(gameId);
+    final key = 'game_levels_$id';
+    final completed = _prefs.getStringList(key) ?? <String>[];
+    final levelId = level.toString();
+    final isFirstCompletion = !completed.contains(levelId);
+    if (isFirstCompletion) {
+      completed.add(levelId);
+      await _prefs.setStringList(key, completed);
+      await addStars(1);
+    }
+    final bestKey = 'game_best_$id';
+    if (score > (_prefs.getInt(bestKey) ?? 0)) {
+      await _prefs.setInt(bestKey, score);
+    }
+    return isFirstCompletion;
+  }
+
   Future<void> addStars(int value) async {
     if (value < 0) throw ArgumentError.value(value, 'value');
     await _prefs.setInt('stars', stars + value);
@@ -182,7 +214,9 @@ class SaveManager {
         key.startsWith('questions_') ||
         key.startsWith('correct_questions_') ||
         key.startsWith('review_due_') ||
-        key.startsWith('ticket_progress_');
+        key.startsWith('ticket_progress_') ||
+        key.startsWith('game_best_') ||
+        key.startsWith('game_levels_');
   }
 
   Map<String, Object> _backupValues() {
