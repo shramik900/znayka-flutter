@@ -19,6 +19,22 @@ class _AnimatedWorldBackgroundState extends State<AnimatedWorldBackground>
     duration: const Duration(seconds: 38),
   )..repeat();
 
+  bool _motionEnabled = true;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final enabled = MediaQuery.sizeOf(context).width >= 1024;
+    if (enabled == _motionEnabled) return;
+    _motionEnabled = enabled;
+    if (enabled) {
+      _controller.repeat();
+    } else {
+      _controller.stop();
+      _controller.value = 0;
+    }
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -26,28 +42,34 @@ class _AnimatedWorldBackgroundState extends State<AnimatedWorldBackground>
   }
 
   @override
-  Widget build(BuildContext context) => Stack(
-        fit: StackFit.expand,
-        children: [
-          Image.asset(
-            'assets/images/bg_sky.png',
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0xFF63B8FF), Color(0xFFD8F1FF), Color(0xFFB5D9A2)],
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, constraints) {
+          final motionEnabled = constraints.maxWidth >= 1024;
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(
+                'assets/images/bg_sky.png',
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0xFF63B8FF), Color(0xFFD8F1FF), Color(0xFFB5D9A2)],
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
-          Positioned.fill(
-            child: IgnorePointer(
-              child: CustomPaint(painter: _WorldMotionPainter(_controller)),
-            ),
-          ),
-        ],
+              if (motionEnabled)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(painter: _WorldMotionPainter(_controller)),
+                  ),
+                ),
+            ],
+          );
+        },
       );
 }
 
