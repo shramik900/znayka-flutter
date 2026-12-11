@@ -659,11 +659,23 @@ void main() {
     expect(find.byType(NavigationRail), findsNothing);
     final portraitNav = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(portraitNav.destinations.length, 3);
+    final portraitGrid = tester.widget<GridView>(find.byType(GridView).first);
+    expect(
+      (portraitGrid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount)
+          .crossAxisCount,
+      1,
+    );
 
     tester.view.physicalSize = const Size(873, 393);
     await tester.pumpAndSettle();
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
+    final landscapeGrid = tester.widget<GridView>(find.byType(GridView).first);
+    expect(
+      (landscapeGrid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount)
+          .crossAxisCount,
+      3,
+    );
   });
 
   testWidgets('preschool offers a no-reading picture mode', (tester) async {
