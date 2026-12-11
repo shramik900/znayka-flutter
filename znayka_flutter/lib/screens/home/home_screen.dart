@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -553,7 +555,11 @@ class _HomeScreenState extends State<HomeScreen>{
    child:ClipRRect(
     borderRadius:BorderRadius.circular(28),
     child:Stack(children:[
-     Positioned.fill(child:CustomPaint(painter:_ZnaykaSkyPainter())),
+     Positioned.fill(
+      child:MediaQuery.of(context).size.width>=1024
+       ?const _AnimatedSky()
+       :const CustomPaint(painter:_ZnaykaSkyPainter()),
+     ),
      Positioned(right:compact?-28:-2,bottom:compact?-12:-20,width:compact?205:width<800?250:330,height:compact?230:width<800?275:330,
       child:younger
        ?TweenAnimationBuilder<double>(
@@ -627,7 +633,44 @@ class _HomeScreenState extends State<HomeScreen>{
  );
 }
 
+class _AnimatedSky extends StatefulWidget {
+ const _AnimatedSky();
+ @override
+ State<_AnimatedSky> createState() => _AnimatedSkyState();
+}
+
+class _AnimatedSkyState extends State<_AnimatedSky>
+    with SingleTickerProviderStateMixin {
+ late final AnimationController _controller;
+
+ @override
+ void initState() {
+  super.initState();
+  _controller = AnimationController(
+   vsync: this,
+   duration: const Duration(seconds: 28),
+  )..repeat();
+ }
+
+ @override
+ void dispose() {
+  _controller.dispose();
+  super.dispose();
+ }
+
+ @override
+ Widget build(BuildContext context) => AnimatedBuilder(
+  animation: _controller,
+  builder: (context, child) => CustomPaint(
+   painter: _ZnaykaSkyPainter(progress: _controller.value),
+  ),
+ );
+}
+
 class _ZnaykaSkyPainter extends CustomPainter {
+ const _ZnaykaSkyPainter({this.progress = 0});
+ final double progress;
+
  @override
  void paint(Canvas canvas,Size size){
   // Floating islands and a distant fairytale castle echo the approved Znayka world.
@@ -639,8 +682,9 @@ class _ZnaykaSkyPainter extends CustomPainter {
    canvas.drawOval(Rect.fromCenter(center:Offset(x,y),width:w,height:h*.35),islandTop);
    canvas.drawCircle(Offset(x-w*.22,y-h*.04),h*.07,Paint()..color=const Color(0xFFFFE08A));
   }
-  island(size.width*.17,size.height*.60,size.width*.20,size.height*.20);
-  island(size.width*.83,size.height*.64,size.width*.17,size.height*.18);
+  final islandDrift = math.sin(progress * math.pi * 2) * 5;
+  island(size.width*.17,size.height*.60+islandDrift,size.width*.20,size.height*.20);
+  island(size.width*.83,size.height*.64-islandDrift*.7,size.width*.17,size.height*.18);
   final castle=Paint()..color=const Color(0x99FFF0D5);
   final castleEdge=Paint()..color=const Color(0x88FFFFFF)..style=PaintingStyle.stroke..strokeWidth=1.4;
   final cx=size.width*.69, cy=size.height*.36;
@@ -662,7 +706,6 @@ class _ZnaykaSkyPainter extends CustomPainter {
   }
   final glow=Paint()..shader=const RadialGradient(colors:[Color(0x66FFFFFF),Color(0x00FFFFFF)]).createShader(Rect.fromCircle(center:Offset(size.width*.78,size.height*.22),radius:size.width*.34));
   canvas.drawCircle(Offset(size.width*.78,size.height*.22),size.width*.34,glow);
-  final star=Paint()..color=const Color(0xCCFFFFFF);
   final points=<Offset>[
    Offset(size.width*.08,size.height*.18),Offset(size.width*.42,size.height*.12),
    Offset(size.width*.62,size.height*.30),Offset(size.width*.91,size.height*.44),
@@ -670,7 +713,11 @@ class _ZnaykaSkyPainter extends CustomPainter {
    Offset(size.width*.72,size.height*.88),Offset(size.width*.31,size.height*.42),
   ];
   for(var i=0;i<points.length;i++){
-   final p=points[i];final r=i.isEven?2.8:1.8;
+   final phase=progress*math.pi*2+i*.9;
+   final p=points[i]+Offset(math.sin(phase)*4,math.cos(phase*1.2)*3);
+   final r=i.isEven?2.8:1.8;
+   final twinkle=(.58+.42*math.sin(phase)).clamp(0.0,1.0);
+   final star=Paint()..color=const Color(0xCCFFFFFF).withOpacity(twinkle);
    canvas.drawCircle(p,r,star);
    if(i%3==0){
     final shine=Paint()..color=const Color(0x77FFFFFF)..strokeWidth=1.2;
@@ -679,12 +726,17 @@ class _ZnaykaSkyPainter extends CustomPainter {
    }
   }
   final planet=Paint()..color=const Color(0x55FFC8F2);
-  canvas.drawCircle(Offset(size.width*.88,size.height*.17),size.height*.055,planet);
   final orbit=Paint()..color=const Color(0x88FFFFFF)..style=PaintingStyle.stroke..strokeWidth=2;
-  canvas.drawOval(Rect.fromCenter(center:Offset(size.width*.88,size.height*.17),width:size.height*.20,height:size.height*.065),orbit);
+  final planetCenter=Offset(size.width*.88,size.height*.17);
+  canvas.save();
+  canvas.translate(planetCenter.dx,planetCenter.dy);
+  canvas.rotate(progress*math.pi*2);
+  canvas.drawCircle(Offset.zero,size.height*.055,planet);
+  canvas.drawOval(Rect.fromCenter(center:Offset.zero,width:size.height*.20,height:size.height*.065),orbit);
+  canvas.restore();
  }
  @override
- bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
+ bool shouldRepaint(covariant _ZnaykaSkyPainter oldDelegate)=>oldDelegate.progress!=progress;
 }
 
 
