@@ -190,7 +190,7 @@ class _HomeScreenState extends State<HomeScreen>{
   padding:const EdgeInsets.symmetric(horizontal:10,vertical:9),
   decoration:BoxDecoration(color:const Color(0xFFF4F7FC),borderRadius:BorderRadius.circular(17),border:Border.all(color:const Color(0xFFE1EAF6))),
   child:Row(children:[
-   const CircleAvatar(radius:18,backgroundColor:Color(0xFFFFE7AE),child:Icon(Icons.face_rounded,color:Color(0xFFB97828),size:23)),
+   ClipOval(child:Image.asset('assets/images/avatar_boy.png',width:38,height:38,fit:BoxFit.cover)),
    const SizedBox(width:9),
    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     const Text('Мой профиль',style:TextStyle(fontSize:11,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68))),
@@ -203,18 +203,29 @@ class _HomeScreenState extends State<HomeScreen>{
   return Padding(
    padding:const EdgeInsets.only(bottom:7),
    child:Material(
-    color:active?const Color(0xFF1689F5):Colors.transparent,
-    borderRadius:BorderRadius.circular(17),
+    color:active?const Color(0xFF0557FF):Colors.transparent,
+    borderRadius:BorderRadius.circular(20),
+    elevation:active?7:0,
+    shadowColor:const Color(0x99088CFF),
     child:InkWell(
      borderRadius:BorderRadius.circular(17),
      onTap:onTap??()=>setState(()=>_tab=tab),
      child:Padding(
-      padding:const EdgeInsets.symmetric(horizontal:11,vertical:11),
+      padding:const EdgeInsets.symmetric(horizontal:10,vertical:8),
       child:Row(children:[
-       Icon(icon,color:active?Colors.white:const Color(0xFF3676B8),size:22),
-       const SizedBox(width:11),
-       Expanded(child:Text(title,style:TextStyle(color:active?Colors.white:const Color(0xFF1C3D68),fontSize:12,fontWeight:FontWeight.w900))),
-       if(active)const Icon(Icons.chevron_right_rounded,color:Colors.white,size:19),
+       Container(
+        width:42,height:42,
+        decoration:BoxDecoration(
+         gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:active?[const Color(0xFFFFFFFF),const Color(0xFFD8ECFF)]:[const Color(0xFFFFFFFF),const Color(0xFFE8F2FF)]),
+         borderRadius:BorderRadius.circular(14),
+         border:Border.all(color:active?const Color(0xFFBDEAFF):const Color(0xFFDCEBFA),width:1.2),
+         boxShadow:[BoxShadow(color:active?const Color(0x5530B8FF):const Color(0x18345D91),blurRadius:active?12:6,offset:const Offset(0,3))],
+        ),
+        child:Icon(icon,color:active?const Color(0xFF0875E8):const Color(0xFF3676B8),size:24),
+       ),
+       const SizedBox(width:12),
+       Expanded(child:Text(title,style:TextStyle(color:active?Colors.white:const Color(0xFF0A1F6B),fontSize:15,fontWeight:FontWeight.w900))),
+       if(active)const Icon(Icons.chevron_right_rounded,color:Colors.white,size:21),
       ]),
      ),
     ),
@@ -286,7 +297,7 @@ class _HomeScreenState extends State<HomeScreen>{
     padding:const EdgeInsets.all(12),
     decoration:BoxDecoration(color:Colors.white.withOpacity(.86),borderRadius:BorderRadius.circular(20)),
     child:Row(children:[
-     const CircleAvatar(radius:21,backgroundColor:Color(0xFFFFE7AE),child:Icon(Icons.face_rounded,color:Color(0xFFB97828))),
+     ClipOval(child:Image.asset('assets/images/avatar_boy.png',width:42,height:42,fit:BoxFit.cover)),
      const SizedBox(width:10),
      Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       const Text('Мой профиль',style:TextStyle(fontSize:13,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68))),
