@@ -1042,7 +1042,7 @@ class _HomeScreenState extends State<HomeScreen>{
   final landscape=MediaQuery.orientationOf(context)==Orientation.landscape;
   final screenHeight=MediaQuery.sizeOf(context).height;
   final heroHeight=landscape
-   ?(screenHeight*.36).clamp(160.0,240.0).toDouble()
+   ?(screenHeight*.34).clamp(112.0,240.0).toDouble()
    :(compact?300.0:(width>=560?432.0:380.0));
   final younger=_class<=7;
   final title=younger?'Привет, Знайка!':_class<=9?'Твоя территория знаний':'Персональный учебный центр';
@@ -1084,8 +1084,8 @@ class _HomeScreenState extends State<HomeScreen>{
       Positioned(
        right:compact?-12:-8,
        bottom:compact?-8:-12,
-       width:compact?205:width<760?280:350,
-       height:compact?205:width<760?300:heroHeight+18,
+       width:compact?(landscape?heroHeight*1.12:205):width<760?280:350,
+       height:compact?(landscape?heroHeight*1.12:205):width<760?300:heroHeight+18,
        child:IgnorePointer(
         child:Image.asset(
          'assets/images/mascot_boy_robot.png',
