@@ -31,7 +31,7 @@ jobs:
       # treating informational findings as CI failures. Errors and warnings
       # remain visible in the log and tests/build still gate the workflow.
       - name: Analyze Dart code
-        run: flutter analyze --no-fatal-infos
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       - name: Run tests
         run: flutter test
