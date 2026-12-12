@@ -505,8 +505,8 @@ class _HomeScreenState extends State<HomeScreen>{
      Positioned(
       right:compact?-30:width<800?-8:0,
       bottom:compact?-18:-24,
-      width:compact?250:width<800?310:390,
-      height:compact?250:width<800?310:390,
+      width:mascotSize,
+      height:mascotSize,
       child:younger
        ?TweenAnimationBuilder<double>(
         tween:Tween(begin:0,end:1),
@@ -587,6 +587,8 @@ class _HomeScreenState extends State<HomeScreen>{
 }
 
 class _ZnaykaWorldBackgroundPainter extends CustomPainter {
+ const _ZnaykaWorldBackgroundPainter();
+
  @override
  void paint(Canvas canvas,Size size){
   final w=size.width,h=size.height;
