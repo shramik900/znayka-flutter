@@ -3,10 +3,11 @@ import 'package:znayka/core/layout/app_breakpoints.dart';
 
 void main() {
   group('AppBreakpoints', () {
-    test('selects one, two, three and five subject columns', () {
+    test('selects responsive subject columns including landscape tablets', () {
       expect(AppBreakpoints.subjectColumns(320), 1);
       expect(AppBreakpoints.subjectColumns(600), 2);
-      expect(AppBreakpoints.subjectColumns(900), 3);
+      expect(AppBreakpoints.subjectColumns(820), 3);
+      expect(AppBreakpoints.subjectColumns(900), 4);
       expect(AppBreakpoints.subjectColumns(1280), 5);
     });
 
@@ -14,6 +15,7 @@ void main() {
       expect(AppBreakpoints.subjectCardAspectRatio(1), 1.85);
       expect(AppBreakpoints.subjectCardAspectRatio(2), 1.18);
       expect(AppBreakpoints.subjectCardAspectRatio(3), 1.14);
+      expect(AppBreakpoints.subjectCardAspectRatio(4), 1.12);
       expect(AppBreakpoints.subjectCardAspectRatio(5), 1.12);
     });
 
