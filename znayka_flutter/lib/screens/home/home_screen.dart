@@ -350,12 +350,14 @@ class _HomeScreenState extends State<HomeScreen>{
   if(exit==true)await SystemNavigator.pop();
  }
  Widget _school()=>LayoutBuilder(builder:(context,c){
-  if(c.maxWidth>=1050){
+  if(c.maxWidth>=AppBreakpoints.desktop){
    return Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Expanded(child:_schoolMain(c.maxWidth-310)),
     SizedBox(width:286,child:_rightDashboard()),
    ]);
   }
+  // On phones and tablets the profile is part of the scrollable page,
+  // so it never gets squeezed into an unusably narrow side column.
   return _schoolMain(c.maxWidth);
  });
  Widget _schoolMain(double width){
@@ -394,7 +396,10 @@ class _HomeScreenState extends State<HomeScreen>{
     _olympiadBanner(),
     const SizedBox(height:13),
     _featureCards(),
-    if(compact)...[const SizedBox(height:13),_progressCard()],
+    if(width<AppBreakpoints.desktop)...[
+     const SizedBox(height:16),
+     _compactDashboard(width),
+    ],
    ]),
   );
  }
@@ -479,6 +484,60 @@ class _HomeScreenState extends State<HomeScreen>{
    ),
   ]),
  );
+ Widget _compactDashboard(double width){
+  final columns=width>=AppBreakpoints.tablet?3:2;
+  final gap=8.0;
+  final itemWidth=(width- (columns-1)*gap).clamp(120.0,900.0)/columns;
+  return Container(
+   width:double.infinity,
+   padding:EdgeInsets.all(width<560?13:17),
+   decoration:BoxDecoration(
+    color:Colors.white.withOpacity(.96),
+    borderRadius:BorderRadius.circular(25),
+    border:Border.all(color:const Color(0xFFDCE9F8)),
+    boxShadow:const[BoxShadow(color:Color(0x18345B91),blurRadius:16,offset:Offset(0,6))],
+   ),
+   child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    Row(children:[
+     Container(
+      width:width<560?52:62,height:width<560?52:62,
+      decoration:BoxDecoration(
+       shape:BoxShape.circle,
+       gradient:const LinearGradient(colors:[Color(0xFFFFF0C9),Color(0xFFFFD98B)]),
+       border:Border.all(color:Colors.white,width:3),
+       boxShadow:const[BoxShadow(color:Color(0x22345B91),blurRadius:9,offset:Offset(0,3))],
+      ),
+      child:ClipOval(child:Image.asset('assets/images/avatar_boy.png',fit:BoxFit.cover,errorBuilder:(_,__,___)=>const Icon(Icons.face_rounded,color:Color(0xFFB97828),size:30))),
+     ),
+     const SizedBox(width:12),
+     Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      const Text('Мой профиль',style:TextStyle(fontSize:16,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+      Text('$_class класс • Знайка',style:const TextStyle(fontSize:11,fontWeight:FontWeight.w700,color:Color(0xFF71829B))),
+      const SizedBox(height:4),
+      Text('⭐ ${SaveManager.instance.stars} звёзд',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w900,color:Color(0xFF94651D))),
+     ])),
+     Container(
+      padding:const EdgeInsets.symmetric(horizontal:10,vertical:8),
+      decoration:BoxDecoration(color:const Color(0xFFEAF4FF),borderRadius:BorderRadius.circular(14)),
+      child:const Icon(Icons.person_rounded,color:Color(0xFF347BC0),size:21),
+     ),
+    ]),
+    const SizedBox(height:14),
+    Wrap(spacing:gap,runSpacing:gap,children:[
+     SizedBox(width:itemWidth,child:_activityMetric(Icons.stars_rounded,'Звёзды',SaveManager.instance.stars.toString(),const Color(0xFFFFB82E))),
+     SizedBox(width:itemWidth,child:_activityMetric(Icons.replay_rounded,'На повторение',SaveManager.instance.mistakes.length.toString(),const Color(0xFF4C9BE8))),
+    ]),
+    const SizedBox(height:16),
+    const Text('Быстрый доступ',style:TextStyle(fontSize:16,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+    const SizedBox(height:10),
+    Wrap(spacing:gap,runSpacing:gap,children:[
+     SizedBox(width:itemWidth,child:_quickAction('Олимпиады','Проверь знания',Icons.emoji_events_rounded,const Color(0xFF9460D8),()=>setState(()=>_tab=1))),
+     SizedBox(width:itemWidth,child:_quickAction('Игры','Учись играя',Icons.sports_esports_rounded,const Color(0xFF22A77B),()=>setState(()=>_tab=2))),
+     SizedBox(width:itemWidth,child:_quickAction('Мои ошибки','Повтори задания',Icons.auto_fix_high_rounded,const Color(0xFFE39A35),()=>setState(()=>_tab=3))),
+    ]),
+   ]),
+  );
+ }
  Widget _activityMetric(IconData icon,String label,String value,Color accent)=>Row(children:[
   Container(width:37,height:37,decoration:BoxDecoration(color:accent.withOpacity(.14),borderRadius:BorderRadius.circular(12)),child:Icon(icon,color:accent,size:22)),
   const SizedBox(width:10),
