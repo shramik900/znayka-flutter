@@ -18,9 +18,9 @@ abstract final class AppBreakpoints {
   /// Keeps subject cards readable across one-, two-, three- and five-column grids.
   static double subjectCardAspectRatio(int columns) {
     if (columns <= 1) return 1.85;
-    if (columns == 2) return 1.35;
-    if (columns == 3) return 1.15;
-    return 1.08;
+    if (columns == 2) return 1.18;
+    if (columns == 3) return 1.14;
+    return 1.12;
   }
 
   static double contentWidth(double availableWidth) =>
