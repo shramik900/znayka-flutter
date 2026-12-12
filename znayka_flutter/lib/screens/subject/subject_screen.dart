@@ -1,21 +1,44 @@
 import 'package:flutter/material.dart';
 import '../../models/subject.dart';
+import '../../core/services/save_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../data/curriculum.dart';
 import '../lesson/lesson_screen.dart';
 
-class SubjectScreen extends StatelessWidget {
+class SubjectScreen extends StatefulWidget {
   const SubjectScreen({super.key, required this.subject, required this.schoolClass});
 
   final Subject subject;
   final int schoolClass;
 
   @override
+  State<SubjectScreen> createState() => _SubjectScreenState();
+}
+
+class _SubjectScreenState extends State<SubjectScreen> {
+  @override
   Widget build(BuildContext context) {
+    final subject = widget.subject;
+    final schoolClass = widget.schoolClass;
     final topics = topicsFor(subject.title, schoolClass);
 
     return Scaffold(
-      appBar: AppBar(title: Text(subject.title)),
+      appBar: AppBar(
+        title: Text(subject.title),
+        actions: [
+          IconButton(
+            tooltip: SaveManager.instance.isFavoriteSubject(subject.title) ? 'Убрать из избранного' : 'Добавить в избранное',
+            onPressed: () async {
+              await SaveManager.instance.toggleFavoriteSubject(subject.title);
+              if (mounted) setState(() {});
+            },
+            icon: Icon(
+              SaveManager.instance.isFavoriteSubject(subject.title) ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+              color: SaveManager.instance.isFavoriteSubject(subject.title) ? const Color(0xFFE95D85) : null,
+            ),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
