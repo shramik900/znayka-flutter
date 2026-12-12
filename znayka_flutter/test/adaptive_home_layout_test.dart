@@ -77,6 +77,9 @@ void main() {
     expect(find.text('Твоя учебная активность'), findsOneWidget);
     expect(find.text('78%'), findsNothing, reason: 'Dashboard must not invent a completion percentage');
     expect(find.text('Предметы для 7 класса'), findsOneWidget);
+    await tester.drag(find.descendant(of: find.byKey(const ValueKey('desktop-sidebar')), matching: find.byType(SingleChildScrollView)), const Offset(0, -420));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Помощь').last);
     await tester.tap(find.text('Помощь').last);
     await tester.pumpAndSettle();
     expect(find.text('Как пользоваться Знайкой'), findsOneWidget);
@@ -224,7 +227,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
-    await tester.drag(find.byType(ListView).last, const Offset(0, -420));
+    await tester.drag(find.descendant(of: find.byType(Drawer), matching: find.byType(ListView)), const Offset(0, -420));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Быстрый доступ').last);
     await tester.pumpAndSettle();
