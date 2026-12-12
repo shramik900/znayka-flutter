@@ -81,6 +81,40 @@ class _HomeScreenState extends State<HomeScreen>{
    }),
   );
  }
+
+ Widget _figmaWideHome()=>LayoutBuilder(builder:(context,constraints){
+  const designWidth=1600.0, designHeight=900.0;
+  return SizedBox.expand(child:FittedBox(
+   fit:BoxFit.fill,
+   child:SizedBox(width:designWidth,height:designHeight,child:Stack(children:[
+    Positioned.fill(child:Image.asset('assets/images/figma_home_reference.png',fit:BoxFit.fill,filterQuality:FilterQuality.high)),
+    // Invisible, accurately aligned hit areas preserve the existing Flutter routes.
+    _figmaHit(20,207,254,57,()=>setState(()=>_tab=0)),
+    _figmaHit(20,272,254,56,()=>setState(()=>_tab=0)),
+    _figmaHit(20,333,254,56,_chooseClass),
+    _figmaHit(20,397,254,56,()=>setState(()=>_tab=1)),
+    _figmaHit(20,461,254,56,()=>setState(()=>_tab=1)),
+    _figmaHit(20,526,254,56,()=>setState(()=>_tab=2)),
+    _figmaHit(20,590,254,56,()=>setState(()=>_tab=5)),
+    _figmaHit(20,654,254,56,()=>setState(()=>_tab=4)),
+    _figmaHit(20,718,254,56,()=>setState(()=>_tab=5)),
+    _figmaHit(378,260,345,84,()=>_open(SubjectScreen(subject:subjects.firstWhere((s)=>s.isAvailableFor(_class)),schoolClass:_class))),
+    _figmaHit(291,350,1017,354,()=>setState(()=>_tab=0)),
+    _figmaHit(292,730,1013,143,()=>setState(()=>_tab=1)),
+    _figmaHit(1320,40,260,250,()=>setState(()=>_tab=4)),
+    _figmaHit(1320,310,260,320,()=>setState(()=>_tab=5)),
+   ]))),
+  ));
+ });
+ Widget _figmaHit(double left,double top,double width,double height,VoidCallback onTap)=>Positioned(
+  left:left,top:top,width:width,height:height,
+  child:Material(color:Colors.transparent,child:InkWell(
+   onTap:onTap,
+   splashColor:const Color(0x332B82FF),
+   highlightColor:const Color(0x110A55CC),
+   borderRadius:BorderRadius.circular(18),
+  )),
+ );
  Widget _desktopSidebar()=>Container(
   width:260,
   margin:const EdgeInsets.fromLTRB(14,14,0,14),
