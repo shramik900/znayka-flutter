@@ -103,7 +103,7 @@ class _HomeScreenState extends State<HomeScreen>{
          ])
         else if(tablet)
          Row(children:[
-          _tabletNavigationRail(),
+          viewport.maxHeight < 500 ? _compactTabletNavigationRail() : _tabletNavigationRail(),
           Expanded(child:pages[_tab]),
          ])
         else
@@ -194,7 +194,7 @@ class _HomeScreenState extends State<HomeScreen>{
      _desktopNavItem('Олимпиады','assets/images/icon_14.png',Icons.emoji_events_rounded,1),
      _desktopNavItem('Экзамены','assets/images/icon_15.png',Icons.assignment_rounded,1,onTap:_openExams),
      _desktopNavItem('Игры','assets/images/icon_16.png',Icons.sports_esports_rounded,2),
-     _desktopNavItem('Достижения','assets/images/icon_17.png',Icons.workspace_premium_rounded,5),
+     _desktopNavItem('Достижения','assets/images/icon_17.png',Icons.workspace_premium_rounded,0,onTap:_openProfileAchievements),
      _desktopNavItem('Настройки','assets/images/icon_18.png',Icons.settings_rounded,4),
      _desktopNavItem('Помощь','assets/images/icon_01.png',Icons.support_agent_rounded,5,
       onTap:_showHelp),
@@ -375,13 +375,13 @@ class _HomeScreenState extends State<HomeScreen>{
    _drawerItem('Олимпиады','🏆',1),
    _drawerItem('Экзамены','📝',-1,onTap:(){Navigator.pop(context);_openExams();}),
    _drawerItem('Игры','🎮',2),
-   _drawerItem('Мир открытий','🌈',5),
+   _drawerItem('Мир открытий','🌈',5,onTap:(){Navigator.pop(context);_open(const DiscoveryScreen());}),
    _drawerItem('Настройки','⚙️',4),
    _drawerItem('Работа над ошибками','🎯',3),
    const SizedBox(height:10),
    _drawerItem('Избранное','💙',0),
-   _drawerItem('Быстрый доступ','⚡',5),
-   _drawerItem('Профиль и достижения','🏅',5),
+   _drawerItem('Быстрый доступ','⚡',0,onTap:(){Navigator.pop(context);_open(const _QuickAccessScreen());}),
+   _drawerItem('Профиль и достижения','🏅',0,onTap:(){Navigator.pop(context);_openProfileAchievements();}),
    const SizedBox(height:10),
    Container(
     padding:const EdgeInsets.all(12),
@@ -397,7 +397,7 @@ class _HomeScreenState extends State<HomeScreen>{
    ),
   ]))));
  Widget _drawerItem(String title,String emoji,int tab,{VoidCallback? onTap}){
-  final active=_tab==tab;
+  final active=_tab==tab && !const {'Классы','Дошкольникам','Экзамены','Мир открытий','Избранное','Быстрый доступ','Профиль и достижения'}.contains(title);
   final artwork=switch(title){
    'Школа'=>'assets/images/icon_12.png',
    'Классы'=>'assets/images/icon_13.png',
@@ -440,6 +440,49 @@ class _HomeScreenState extends State<HomeScreen>{
    ),
   );
  }
+ void _openProfileAchievements()=>_open(_ProfileAchievementsScreen(stars:SaveManager.instance.stars,mistakes:SaveManager.instance.mistakes.length));
+
+ Widget _compactTabletNavigationRail()=>Container(
+  width:76,
+  margin:const EdgeInsets.fromLTRB(8,8,0,8),
+  decoration:BoxDecoration(color:Colors.white.withOpacity(.96),borderRadius:BorderRadius.circular(22),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x18345D91),blurRadius:14,offset:Offset(0,5))]),
+  child:ClipRRect(
+   borderRadius:BorderRadius.circular(20),
+   child:SingleChildScrollView(
+    padding:const EdgeInsets.symmetric(vertical:8),
+    child:Column(children:[
+     for(final item in <({String title,String asset,int tab})>[
+      (title:'Школа',asset:'assets/images/icon_12.png',tab:0),
+      (title:'Олимпиады',asset:'assets/images/icon_14.png',tab:1),
+      (title:'Игры',asset:'assets/images/icon_16.png',tab:2),
+      (title:'Ошибки',asset:'assets/images/icon_17.png',tab:3),
+      (title:'Настройки',asset:'assets/images/icon_18.png',tab:4),
+      (title:'Открытия',asset:'assets/images/icon_11.png',tab:5),
+     ])
+      Padding(
+       padding:const EdgeInsets.symmetric(horizontal:5,vertical:3),
+       child:Material(
+        color:_tab==item.tab?const Color(0xFFDCEBFF):Colors.transparent,
+        borderRadius:BorderRadius.circular(14),
+        child:InkWell(
+         borderRadius:BorderRadius.circular(14),
+         onTap:()=>setState(()=>_tab=item.tab),
+         child:Padding(
+          padding:const EdgeInsets.symmetric(vertical:7,horizontal:2),
+          child:Column(children:[
+           Image.asset(item.asset,width:30,height:30,fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.auto_awesome_rounded,size:25,color:Color(0xFF347BC0))),
+           const SizedBox(height:2),
+           Text(item.title, maxLines:1,overflow:TextOverflow.clip,style:TextStyle(fontSize:8,fontWeight:FontWeight.w800,color:_tab==item.tab?const Color(0xFF245A9C):const Color(0xFF7186A2))),
+          ]),
+         ),
+        ),
+       ),
+      ),
+    ]),
+   ),
+  ),
+ );
+
  Future<void> _chooseClass()async{
   if(Scaffold.maybeOf(context)?.isDrawerOpen??false)Navigator.pop(context);
   final selected=await showModalBottomSheet<int>(context:context,backgroundColor:Colors.transparent,builder:(ctx)=>Container(padding:const EdgeInsets.all(20),decoration:const BoxDecoration(color:Color(0xFFF3F8FF),borderRadius:BorderRadius.vertical(top:Radius.circular(28))),
@@ -1427,4 +1470,44 @@ class _ZnaykaRobotState extends State<_ZnaykaRobot>
    ),
   ]),
  );
+}
+
+
+class _QuickAccessScreen extends StatelessWidget {
+ const _QuickAccessScreen();
+ @override Widget build(BuildContext context)=>Scaffold(
+  appBar:AppBar(title:const Text('Быстрый доступ')),
+  body:Container(
+   decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFEAF5FF),Color(0xFFF3F0FF)])),
+   child:GridView.count(padding:const EdgeInsets.all(18),crossAxisCount:MediaQuery.sizeOf(context).width>650?3:2,crossAxisSpacing:14,mainAxisSpacing:14,childAspectRatio:1.15,children:[
+    _quickTile(context,'Школа',Icons.school_rounded),_quickTile(context,'Олимпиады',Icons.emoji_events_rounded),_quickTile(context,'Игры',Icons.sports_esports_rounded),_quickTile(context,'Мир открытий',Icons.explore_rounded),_quickTile(context,'Мои ошибки',Icons.replay_rounded),_quickTile(context,'Настройки',Icons.settings_rounded),
+   ]),
+  ),
+ );
+ Widget _quickTile(BuildContext context,String title,IconData icon)=>Material(
+  color:Colors.white,borderRadius:BorderRadius.circular(24),elevation:4,
+  child:InkWell(borderRadius:BorderRadius.circular(24),onTap:()=>Navigator.pop(context),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(icon,size:42,color:const Color(0xFF287BD0)),const SizedBox(height:10),Text(title,style:const TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF1C3D68)))])),
+ );
+}
+
+class _ProfileAchievementsScreen extends StatelessWidget {
+ const _ProfileAchievementsScreen({required this.stars,required this.mistakes});
+ final int stars; final int mistakes;
+ @override Widget build(BuildContext context)=>Scaffold(
+  appBar:AppBar(title:const Text('Профиль и достижения')),
+  body:Container(
+   decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFEAF5FF),Color(0xFFF3F0FF)])),
+   child:ListView(padding:const EdgeInsets.all(20),children:[
+    Container(padding:const EdgeInsets.all(22),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(28),boxShadow:const[BoxShadow(color:Color(0x22345B91),blurRadius:18,offset:Offset(0,7))]),child:Column(children:[
+     Image.asset('assets/images/avatar_boy.png',width:104,height:104,fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.face_rounded,size:90,color:Color(0xFF347BC0))),
+     const SizedBox(height:8),const Text('Мой профиль',style:TextStyle(fontSize:24,fontWeight:FontWeight.w900,color:Color(0xFF17345F))),
+     const SizedBox(height:14),
+     Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[_metric('⭐','$stars','Звёзды'),_metric('📚','$mistakes','На повторение')]),
+    ])),
+    const SizedBox(height:18),
+    Container(padding:const EdgeInsets.all(18),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(24)),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('Твои достижения',style:TextStyle(fontSize:20,fontWeight:FontWeight.w900,color:Color(0xFF17345F))),SizedBox(height:8),Text('Новые награды будут появляться здесь по мере прохождения уроков и игровых заданий.',style:TextStyle(color:Color(0xFF60789E),height:1.4))])),
+   ]),
+  ),
+ );
+ Widget _metric(String icon,String value,String label)=>Column(children:[Text(icon,style:const TextStyle(fontSize:28)),Text(value,style:const TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF17345F))),Text(label,style:const TextStyle(fontSize:12,color:Color(0xFF60789E))) ]);
 }
