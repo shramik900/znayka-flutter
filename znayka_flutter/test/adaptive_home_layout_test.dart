@@ -90,4 +90,18 @@ void main() {
     expect(find.byType(NavigationBar), findsNothing);
     expect(tester.takeException(), isNull);
   });
+  testWidgets('short desktop viewport keeps the sidebar scrollable without overflow', (tester) async {
+    tester.view.physicalSize = const Size(1440, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Главная'), findsWidgets);
+    expect(find.text('Бонусы и награды'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
 }
