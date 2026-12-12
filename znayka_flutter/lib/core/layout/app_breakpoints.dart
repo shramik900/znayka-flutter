@@ -1,0 +1,30 @@
+import 'package:flutter/widgets.dart';
+
+/// Shared layout thresholds for phone, tablet and desktop layouts.
+abstract final class AppBreakpoints {
+  static const double phone = 480;
+  static const double tablet = 768;
+  static const double desktop = 1200;
+  static const double wide = 1920;
+  static const double maxContentWidth = 1600;
+
+  static int subjectColumns(double width) {
+    if (width >= desktop) return 5;
+    if (width >= tablet) return 3;
+    if (width >= phone) return 2;
+    return 1;
+  }
+
+  static double contentWidth(double availableWidth) =>
+      availableWidth.clamp(0, maxContentWidth).toDouble();
+
+  static EdgeInsets pagePadding(double width) {
+    if (width >= desktop) {
+      return const EdgeInsets.symmetric(horizontal: 28, vertical: 22);
+    }
+    if (width >= tablet) {
+      return const EdgeInsets.symmetric(horizontal: 20, vertical: 18);
+    }
+    return const EdgeInsets.symmetric(horizontal: 14, vertical: 12);
+  }
+}
