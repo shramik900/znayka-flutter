@@ -111,7 +111,9 @@ class _HomeScreenState extends State<HomeScreen>{
        ],
       ),
      ),
-     bottomNavigationBar:(wide||tablet)?null:NavigationBar(
+     // The compact bottom bar has four destinations; settings and discovery live in the drawer/rail.
+      // Hide it on those pages so selectedIndex can never exceed destinations.length - 1.
+      bottomNavigationBar:(wide||tablet||_tab>=4)?null:NavigationBar(
       height:72,
       elevation:12,
       backgroundColor:Colors.white.withOpacity(.97),
