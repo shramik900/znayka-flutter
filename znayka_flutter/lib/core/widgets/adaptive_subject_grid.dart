@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/subject.dart';
 import '../layout/app_breakpoints.dart';
+import '../theme/design_tokens.dart';
 
 /// Responsive subject grid with the approved Znayka 3D subject artwork.
 class AdaptiveSubjectGrid extends StatelessWidget {
@@ -53,8 +54,8 @@ class AdaptiveSubjectGrid extends StatelessWidget {
           itemCount: subjects.length,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: columns,
-            crossAxisSpacing: compact ? 10 : 14,
-            mainAxisSpacing: compact ? 10 : 14,
+            crossAxisSpacing: compact ? ZnaykaTokens.space8 : ZnaykaTokens.space12,
+            mainAxisSpacing: compact ? ZnaykaTokens.space8 : ZnaykaTokens.space12,
             childAspectRatio: AppBreakpoints.subjectCardAspectRatio(columns),
           ),
           itemBuilder: (context, index) {
@@ -114,9 +115,9 @@ class _AdaptiveSubjectCardState extends State<_AdaptiveSubjectCard> {
           duration: const Duration(milliseconds: 180),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(23),
+            borderRadius: BorderRadius.circular(ZnaykaTokens.radiusLarge),
             border: Border.all(
-              color: _hovered ? const Color(0xFF77D8FF) : const Color(0xFFD9ECFF),
+              color: _hovered ? ZnaykaTokens.brandBlue : ZnaykaTokens.borderSubtle,
               width: _hovered ? 2.2 : 1.6,
             ),
             boxShadow: [
@@ -133,7 +134,7 @@ class _AdaptiveSubjectCardState extends State<_AdaptiveSubjectCard> {
             ],
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(21),
+            borderRadius: BorderRadius.circular(ZnaykaTokens.radiusLarge - 3),
             child: Material(
               color: Colors.transparent,
               child: InkWell(
@@ -154,7 +155,7 @@ class _AdaptiveSubjectCardState extends State<_AdaptiveSubjectCard> {
                                 Color.lerp(color, Colors.white, .96)!,
                               ],
                             ),
-                            borderRadius: BorderRadius.circular(17),
+                            borderRadius: BorderRadius.circular(ZnaykaTokens.radiusMedium),
                           ),
                           child: Stack(
                             fit: StackFit.expand,
