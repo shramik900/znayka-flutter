@@ -74,6 +74,9 @@ void main() {
     }
     expect(find.text('Привет, Знайка!'), findsOneWidget);
     expect(find.text('Открой свой предмет'), findsOneWidget);
+    expect(find.text('Твоя учебная активность'), findsOneWidget);
+    expect(find.text('78%'), findsNothing, reason: 'Dashboard must not invent a completion percentage');
+    expect(find.text('Предметы для 7 класса'), findsOneWidget);
         final layoutException = tester.takeException();
     if (layoutException != null) {
       debugDumpRenderTree();
