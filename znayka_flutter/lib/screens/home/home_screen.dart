@@ -25,6 +25,14 @@ class _HomeScreenState extends State<HomeScreen>{
  @override void initState(){super.initState();_class=SaveManager.instance.schoolClass;}
  void _open(Widget page)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>page)).then((_){if(mounted)setState((){});});
  void _openExams()=>_open(ExamsScreen(schoolClass:_class,onClassChanged:(value){if(mounted)setState(()=>_class=value);}));
+ void _startLearning(){
+  final available=subjects.where((subject)=>subject.isAvailableFor(_class)).toList();
+  if(available.isEmpty){
+   ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Для выбранного класса учебные предметы пока не добавлены.')));
+   return;
+  }
+  _open(SubjectScreen(subject:available.first,schoolClass:_class));
+ }
  @override Widget build(BuildContext context){
   final pages=<Widget>[
    _school(),
@@ -505,7 +513,7 @@ class _HomeScreenState extends State<HomeScreen>{
   color:Colors.transparent,
   child:InkWell(
    borderRadius:BorderRadius.circular(42),
-   onTap:()=>_open(SubjectScreen(subject:subjects.firstWhere((s)=>s.isAvailableFor(_class)),schoolClass:_class)),
+   onTap:_startLearning,
    child:Ink(
     padding:const EdgeInsets.symmetric(horizontal:20,vertical:15),
     decoration:BoxDecoration(
@@ -1017,7 +1025,7 @@ class _HomeScreenState extends State<HomeScreen>{
        color:Colors.transparent,
        child:InkWell(
         borderRadius:BorderRadius.circular(30),
-        onTap:()=>_open(SubjectScreen(subject:subjects.firstWhere((s)=>s.isAvailableFor(_class)),schoolClass:_class)),
+        onTap:_startLearning,
         child:Ink(
          padding:EdgeInsets.symmetric(horizontal:compact?15:22,vertical:compact?11:14),
          decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFFFC52F),Color(0xFFFF8517)]),borderRadius:BorderRadius.circular(30),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x663C4B8A),blurRadius:12,offset:Offset(0,5))]),
