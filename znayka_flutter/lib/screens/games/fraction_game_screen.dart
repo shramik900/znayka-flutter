@@ -15,27 +15,85 @@ class GamesScreen extends StatelessWidget {
    ('Машина Времени','Собирай события на шкале времени','game_time.svg',Color(0xFF9278DE)),
    ('Код Робота','Программируй маршрут робота','game_robot.svg',Color(0xFF36AFC0)),
   ];
-  return ListView(padding:const EdgeInsets.all(16),children:[
-   ClayCard(color:const Color(0xFF287FC4),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    SizedBox(width:58,height:58,child:SvgPicture.asset('assets/images/game_robot.svg')),SizedBox(height:8),
-    Text('Большая игровая площадка',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900)),
-    Text('Все пять приключений открыты! Играй, экспериментируй и собирай звёзды.',style:TextStyle(color:Colors.white)),
-   ])),
-   const SizedBox(height:18),const Text('ВЫБИРАЙ ПРИКЛЮЧЕНИЕ',style:TextStyle(fontSize:19,fontWeight:FontWeight.w900)),
-   const SizedBox(height:12),
-   for(var i=0;i<games.length;i++) Padding(padding:const EdgeInsets.only(bottom:13),child:ClayCard(color:games[i].$4,onTap:(){
-    if(i==0){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const FractionGameScreen()));}
-    else{Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>ArcadeGameScreen(gameIndex:i)));}
-   },child:Row(children:[
-    Container(width:62,height:62,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(19),border:Border.all(color:Colors.white70,width:1.5)),child:Padding(padding:const EdgeInsets.all(4),child:SvgPicture.asset('assets/images/'+games[i].$3,fit:BoxFit.contain))),
-    const SizedBox(width:13),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-     Text(games[i].$1,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:17)),
-     Text(games[i].$2,style:const TextStyle(color:Colors.white,fontSize:12)),
-     const SizedBox(height:5),const Text('Карта уровней • звёзды • награды',style:TextStyle(color:Colors.white70,fontSize:10,fontWeight:FontWeight.w700)),
-    ])),const Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:32),
-   ]))),
-  ]);
+  return LayoutBuilder(builder:(context,constraints){
+   final columns=constraints.maxWidth>=1000?3:constraints.maxWidth>=620?2:1;
+   return Container(
+    decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFEAF5FF),Color(0xFFF2F1FF),Color(0xFFFFF3E9)])),
+    child:CustomScrollView(slivers:[
+     SliverToBoxAdapter(child:Padding(
+      padding:const EdgeInsets.fromLTRB(16,16,16,18),
+      child:Container(
+       height:constraints.maxWidth<560?176:205,
+       decoration:BoxDecoration(borderRadius:BorderRadius.circular(30),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x44345B91),blurRadius:22,offset:Offset(0,9))]),
+       child:ClipRRect(
+        borderRadius:BorderRadius.circular(28),
+        child:Stack(fit:StackFit.expand,children:[
+         Image.asset('assets/images/bg_sky.png',fit:BoxFit.cover,alignment:Alignment.centerRight,errorBuilder:(_,__,___)=>const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(colors:[Color(0xFF1688F4),Color(0xFF705BE7)])))),
+         const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.centerLeft,end:Alignment.centerRight,colors:[Color(0xE0174B9D),Color(0x9A2459B5),Colors.transparent],stops:[0,.58,1]))),
+         Positioned(right:-8,bottom:-20,width:constraints.maxWidth<560?175:235,height:constraints.maxWidth<560?185:225,child:Image.asset('assets/images/mascot_boy_robot.png',fit:BoxFit.contain,alignment:Alignment.bottomRight,errorBuilder:(_,__,___)=>const SizedBox.shrink())),
+         Positioned(left:20,top:20,right:constraints.maxWidth<560?130:190,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          const Text('Большая игровая площадка',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(color:Colors.white,fontSize:constraints.maxWidth<560?20:26,fontWeight:FontWeight.w900,height:1.05,shadows:[Shadow(color:Color(0x66304C83),blurRadius:8,offset:Offset(0,2))])),
+          const SizedBox(height:8),
+          const Text('Пять приключений: экспериментируй, решай задачи и собирай звёзды!',maxLines:3,overflow:TextOverflow.ellipsis,style:TextStyle(color:Color(0xFFF0F7FF),fontSize:12,fontWeight:FontWeight.w800,height:1.3)),
+          const SizedBox(height:10),
+          Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:7),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFFFD34D),Color(0xFFFF941C)]),borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x663D4B8A),blurRadius:8,offset:Offset(0,4))]),child:const Text('Выбирай игру  →',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w900))),
+         ])),
+        ]),
+       ),
+      ),
+     )),
+     SliverPadding(
+      padding:const EdgeInsets.fromLTRB(16,0,16,24),
+      sliver:SliverGrid(
+       gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:columns,mainAxisSpacing:14,crossAxisSpacing:14,childAspectRatio:columns==1?2.75:1.55),
+       delegate:SliverChildBuilderDelegate((context,index)=>_gameCard(context,games,index),childCount:games.length),
+      ),
+     ),
+    ]),
+   );
+  });
  }
+ Widget _gameCard(BuildContext context,List<(String,String,String,Color)> games,int index){
+  final game=games[index];
+  final color=game.$4;
+  return Material(
+   color:Colors.transparent,
+   elevation:8,
+   shadowColor:color.withOpacity(.34),
+   borderRadius:BorderRadius.circular(27),
+   child:InkWell(
+    borderRadius:BorderRadius.circular(27),
+    onTap:(){
+     if(index==0){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const FractionGameScreen()));}
+     else{Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>ArcadeGameScreen(gameIndex:index)));}
+    },
+    child:Ink(
+     decoration:BoxDecoration(
+      gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color.lerp(color,Colors.white,.12)!,Color.lerp(color,Colors.black,.12)!]),
+      borderRadius:BorderRadius.circular(27),
+      border:Border.all(color:Colors.white,width:2),
+      boxShadow:const[BoxShadow(color:Color(0x22FFFFFF),blurRadius:5,offset:Offset(-2,-2))],
+     ),
+     child:Padding(
+      padding:const EdgeInsets.all(14),
+      child:Row(children:[
+       Container(width:columnsFor(context)<2?70:78,height:70,padding:const EdgeInsets.all(7),decoration:BoxDecoration(color:Colors.white.withOpacity(.96),borderRadius:BorderRadius.circular(21),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x33304C83),blurRadius:10,offset:Offset(0,5))]),child:SvgPicture.asset('assets/images/'+game.$3,fit:BoxFit.contain)),
+       const SizedBox(width:13),
+       Expanded(child:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Text(game.$1,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:16,shadows:[Shadow(color:Color(0x66304C83),blurRadius:6,offset:Offset(0,2))])),
+        const SizedBox(height:4),
+        Text(game.$2,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontSize:11,fontWeight:FontWeight.w700)),
+        const SizedBox(height:5),
+        const Text('Уровни • звёзды • награды',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(color:Colors.white70,fontSize:9,fontWeight:FontWeight.w800)),
+       ])),
+       const Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:31),
+      ]),
+     ),
+    ),
+   ),
+  );
+ }
+ int columnsFor(BuildContext context)=>MediaQuery.sizeOf(context).width>=620?2:1;
 }
 
 class FractionGameScreen extends StatefulWidget {
