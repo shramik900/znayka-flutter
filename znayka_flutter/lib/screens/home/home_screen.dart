@@ -194,6 +194,7 @@ class _HomeScreenState extends State<HomeScreen>{
      _desktopNavItem('Олимпиады','assets/images/icon_14.png',Icons.emoji_events_rounded,1),
      _desktopNavItem('Экзамены','assets/images/icon_15.png',Icons.assignment_rounded,1,onTap:_openExams),
      _desktopNavItem('Игры','assets/images/icon_16.png',Icons.sports_esports_rounded,2),
+     _desktopNavItem('Избранное','assets/images/icon_12.png',Icons.favorite_rounded,0,onTap:()=>_open(_FavoritesScreen(schoolClass:_class))),
      _desktopNavItem('Быстрый доступ','assets/images/icon_14.png',Icons.bolt_rounded,0,onTap:()=>_open(const _QuickAccessScreen())),
      _desktopNavItem('Достижения','assets/images/icon_17.png',Icons.workspace_premium_rounded,0,onTap:_openProfileAchievements),
      _desktopNavItem('Профиль','assets/images/avatar_boy.png',Icons.person_rounded,0,onTap:_openProfileAchievements),
@@ -381,7 +382,7 @@ class _HomeScreenState extends State<HomeScreen>{
    _drawerItem('Настройки','⚙️',4),
    _drawerItem('Работа над ошибками','🎯',3),
    const SizedBox(height:10),
-   _drawerItem('Избранное','💙',0),
+   _drawerItem('Избранное','💙',0,onTap:()=>_openFromDrawer(_FavoritesScreen(schoolClass:_class))),
    _drawerItem('Быстрый доступ','⚡',0,onTap:()=>_openFromDrawer(const _QuickAccessScreen())),
    _drawerItem('Профиль и достижения','🏅',0,onTap:()=>_openFromDrawer(_ProfileAchievementsScreen(stars:SaveManager.instance.stars,mistakes:SaveManager.instance.mistakes.length))),
    const SizedBox(height:10),
@@ -1486,6 +1487,7 @@ class _QuickAccessScreen extends StatelessWidget {
   body:Container(
    decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFEAF5FF),Color(0xFFF3F0FF)])),
    child:GridView.count(padding:const EdgeInsets.all(18),crossAxisCount:MediaQuery.sizeOf(context).width>650?3:2,crossAxisSpacing:14,mainAxisSpacing:14,childAspectRatio:1.15,children:[
+    _quickTile(context,'Избранное',Icons.favorite_rounded,_FavoritesScreen(schoolClass:SaveManager.instance.schoolClass)),
     _quickTile(context,'Олимпиады',Icons.emoji_events_rounded,OlympiadsScreen(schoolClass:SaveManager.instance.schoolClass,onClassChanged:(_){ })),
     _quickTile(context,'Экзамены',Icons.assignment_rounded,ExamsScreen(schoolClass:SaveManager.instance.schoolClass,onClassChanged:(_){ })),
     _quickTile(context,'Игры',Icons.sports_esports_rounded,const GamesScreen()),
@@ -1521,4 +1523,30 @@ class _ProfileAchievementsScreen extends StatelessWidget {
   ),
  );
  Widget _metric(String icon,String value,String label)=>Column(children:[Text(icon,style:const TextStyle(fontSize:28)),Text(value,style:const TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF17345F))),Text(label,style:const TextStyle(fontSize:12,color:Color(0xFF60789E))) ]);
+}
+
+
+class _FavoritesScreen extends StatelessWidget {
+ const _FavoritesScreen({required this.schoolClass});
+ final int schoolClass;
+ @override Widget build(BuildContext context){
+  final favorites=subjects.where((subject)=>SaveManager.instance.isFavoriteSubject(subject.title)).toList();
+  return Scaffold(
+   appBar:AppBar(title:const Text('Избранные предметы')),
+   body:Container(
+    decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFEAF5FF),Color(0xFFF3F0FF)])),
+    child:favorites.isEmpty
+     ?Center(child:Padding(padding:const EdgeInsets.all(24),child:Container(padding:const EdgeInsets.all(24),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(28),boxShadow:const[BoxShadow(color:Color(0x22345B91),blurRadius:18,offset:Offset(0,7))]),child:const Column(mainAxisSize:MainAxisSize.min,children:[Icon(Icons.favorite_border_rounded,size:58,color:Color(0xFFE8799B)),SizedBox(height:12),Text('Пока нет избранных предметов',textAlign:TextAlign.center,style:TextStyle(fontSize:20,fontWeight:FontWeight.w900,color:Color(0xFF17345F))),SizedBox(height:8),Text('Открой предмет и нажми на сердечко вверху, чтобы добавить его сюда.',textAlign:TextAlign.center,style:TextStyle(color:Color(0xFF60789E),height:1.4))]))))
+     :ListView.separated(
+      padding:const EdgeInsets.all(18),
+      itemCount:favorites.length,
+      separatorBuilder:(_,__)=>const SizedBox(height:12),
+      itemBuilder:(context,index){
+       final subject=favorites[index];
+       return Material(color:Colors.white,borderRadius:BorderRadius.circular(24),elevation:4,child:InkWell(borderRadius:BorderRadius.circular(24),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>SubjectScreen(subject:subject,schoolClass:schoolClass))),child:Padding(padding:const EdgeInsets.all(16),child:Row(children:[Container(width:58,height:58,decoration:BoxDecoration(color:subject.color.withOpacity(.16),borderRadius:BorderRadius.circular(18)),child:Icon(subject.icon,color:subject.color,size:31)),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(subject.title,style:const TextStyle(fontSize:16,fontWeight:FontWeight.w900,color:Color(0xFF17345F))),const SizedBox(height:4),Text(subject.description,style:const TextStyle(fontSize:12,color:Color(0xFF60789E)))])),const Icon(Icons.arrow_forward_ios_rounded,size:17,color:Color(0xFF60789E))]))));
+      },
+     ),
+   ),
+  );
+ }
 }
