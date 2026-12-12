@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/theme/design_tokens.dart';
 import '../../core/layout/app_breakpoints.dart';
@@ -453,8 +452,9 @@ class _HomeScreenState extends State<HomeScreen>{
  Widget _schoolMain(double width){
   final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
   final compact=width<560;
-  final desktopComposition=width>=900;
-  final sideWidth=desktopComposition?(width*.36).clamp(300.0,360.0).toDouble():0.0;
+  final contentWidth=width-(compact?28.0:44.0);
+  final desktopComposition=contentWidth>=900;
+  final sideWidth=desktopComposition?(contentWidth*.36).clamp(300.0,360.0).toDouble():0.0;
   return SingleChildScrollView(
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -462,7 +462,7 @@ class _HomeScreenState extends State<HomeScreen>{
      Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
       SizedBox(width:sideWidth,child:_welcomePanel()),
       const SizedBox(width:14),
-      Expanded(child:_hero(width-sideWidth-14,showGreeting:false)),
+      Expanded(child:_hero(contentWidth-sideWidth-14,showGreeting:false)),
      ])
     else
      _hero(width),
