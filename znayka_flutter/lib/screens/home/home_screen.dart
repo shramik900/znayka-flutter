@@ -557,7 +557,7 @@ class _HomeScreenState extends State<HomeScreen>{
   padding:const EdgeInsets.fromLTRB(8,42,20,24),
   child:Column(children:[
    Container(
-    width:double.infinity,height:252,padding:const EdgeInsets.all(16),
+    width:double.infinity,constraints:const BoxConstraints(minHeight:252),padding:const EdgeInsets.all(16),
     decoration:BoxDecoration(
      color:const Color(0xFFE5F5FF),
      borderRadius:BorderRadius.circular(27),
@@ -587,7 +587,7 @@ class _HomeScreenState extends State<HomeScreen>{
    ),
    const SizedBox(height:22),
    Container(
-    width:double.infinity,height:328,padding:const EdgeInsets.fromLTRB(14,17,14,13),
+    width:double.infinity,constraints:const BoxConstraints(minHeight:328),padding:const EdgeInsets.fromLTRB(14,17,14,13),
     decoration:BoxDecoration(
      color:const Color(0xFFE5F5FF),borderRadius:BorderRadius.circular(27),
      border:Border.all(color:const Color(0xFFB8E3FF),width:2),
@@ -613,10 +613,10 @@ class _HomeScreenState extends State<HomeScreen>{
    ),
    const SizedBox(height:20),
    Container(
-    width:double.infinity,height:228,
+    width:double.infinity,constraints:const BoxConstraints(minHeight:228),
     decoration:BoxDecoration(color:const Color(0xFFE5F5FF),borderRadius:BorderRadius.circular(27),border:Border.all(color:const Color(0xFFB8E3FF),width:2),boxShadow:const[BoxShadow(color:Color(0x22345B91),blurRadius:13,offset:Offset(0,5))]),
     child:Column(children:[
-     Expanded(child:Padding(padding:const EdgeInsets.all(8),child:Image.asset('assets/images/mascot_cat.png',fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.pets_rounded,size:72,color:Color(0xFF347BC0))))),
+     SizedBox(height:130,child:Padding(padding:const EdgeInsets.all(8),child:Image.asset('assets/images/mascot_cat.png',fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.pets_rounded,size:72,color:Color(0xFF347BC0))))),
      Container(width:double.infinity,padding:const EdgeInsets.symmetric(vertical:12),decoration:const BoxDecoration(color:Color(0xFFEAF5FF),borderRadius:BorderRadius.vertical(bottom:Radius.circular(25))),child:const Text('Ты можешь больше!',textAlign:TextAlign.center,style:TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B)))),
     ]),
    ),
