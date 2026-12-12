@@ -27,8 +27,11 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      # Existing codebase has info-level lints; keep analysis running without
+      # treating informational findings as CI failures. Errors and warnings
+      # remain visible in the log and tests/build still gate the workflow.
       - name: Analyze Dart code
-        run: flutter analyze --no-fatal-warnings
+        run: flutter analyze --no-fatal-infos
 
       - name: Run tests
         run: flutter test
