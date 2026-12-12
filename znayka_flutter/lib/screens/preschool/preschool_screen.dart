@@ -22,27 +22,27 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
 
   static const _ages = ['2–3 года', '3–4 года', '4–5 лет', '5–7 лет'];
   static const _activities = <_PreschoolActivity>[
-    _PreschoolActivity('Буквы и звуки', '🔤', Color(0xFFFFE7A8), [
+    _PreschoolActivity('Буквы и звуки', '🔤', 'assets/images/icon_11.png', Color(0xFFFFE7A8), [
       _PreschoolQuestion('На какую букву начинается слово «Аист»?', ['А', 'О', 'У'], 0, 'Аист начинается со звука [а].'),
       _PreschoolQuestion('Найди букву, с которой начинается слово «Мама»', ['С', 'М', 'Т'], 1, 'Мама начинается с буквы М.'),
     ]),
-    _PreschoolActivity('Считаем вместе', '🔢', Color(0xFFDDF4E5), [
+    _PreschoolActivity('Считаем вместе', '🔢', 'assets/images/icon_12.png', Color(0xFFDDF4E5), [
       _PreschoolQuestion('Сколько будет 2 яблока и ещё 1 яблоко?', ['2', '3', '4'], 1, 'Два и ещё одно — всего три яблока.'),
       _PreschoolQuestion('Какое число идёт после 4?', ['3', '5', '7'], 1, 'После четырёх идёт пять.'),
     ]),
-    _PreschoolActivity('Логика и внимание', '🧩', Color(0xFFE9DFFF), [
+    _PreschoolActivity('Логика и внимание', '🧩', 'assets/images/icon_13.png', Color(0xFFE9DFFF), [
       _PreschoolQuestion('Что лишнее: кошка, собака, морковь?', ['Кошка', 'Собака', 'Морковь'], 2, 'Кошка и собака — животные, морковь — овощ.'),
       _PreschoolQuestion('Продолжи ряд: круг, квадрат, круг, ...', ['Круг', 'Квадрат', 'Треугольник'], 1, 'Фигуры чередуются: круг, квадрат.'),
     ]),
-    _PreschoolActivity('Мир вокруг нас', '🌱', Color(0xFFDDF2F7), [
+    _PreschoolActivity('Мир вокруг нас', '🌱', 'assets/images/icon_14.png', Color(0xFFDDF2F7), [
       _PreschoolQuestion('Что нужно растению, чтобы расти?', ['Вода и свет', 'Игрушки', 'Телефон'], 0, 'Растениям нужны вода, свет, воздух и подходящая почва.'),
       _PreschoolQuestion('Кто из этих животных живёт в воде?', ['Лиса', 'Рыба', 'Заяц'], 1, 'Рыбы живут в воде и дышат с помощью жабр.'),
     ]),
-    _PreschoolActivity('Цвета и формы', '🎨', Color(0xFFFFE1E5), [
+    _PreschoolActivity('Цвета и формы', '🎨', 'assets/images/icon_15.png', Color(0xFFFFE1E5), [
       _PreschoolQuestion('Какого цвета обычно спелый банан?', ['Синий', 'Жёлтый', 'Фиолетовый'], 1, 'Спелый банан обычно жёлтый.'),
       _PreschoolQuestion('У какой фигуры три угла?', ['Круг', 'Квадрат', 'Треугольник'], 2, 'У треугольника три угла и три стороны.'),
     ]),
-    _PreschoolActivity('Татарский язык', '🌺', Color(0xFFFFEAD8), [
+    _PreschoolActivity('Татарский язык', '🌺', 'assets/images/icon_18.png', Color(0xFFFFEAD8), [
       _PreschoolQuestion('Как по-татарски сказать «мама»?', ['әни', 'су', 'мәктәп'], 0, '«Әни» означает «мама».'),
       _PreschoolQuestion('Как звучит приветствие «Здравствуйте» по-татарски?', ['Сау бул', 'Исәнмесез', 'Рәхмәт'], 1, '«Исәнмесез» — вежливое приветствие.'),
     ]),
@@ -66,13 +66,14 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(26),
-                boxShadow: const [BoxShadow(color: Color(0x18345B91), blurRadius: 18, offset: Offset(0, 7))],
+                gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFFFFFFF), Color(0xFFE8F5FF), Color(0xFFECEBFF)]),
+                borderRadius: BorderRadius.circular(28),
+                border: Border.all(color: Colors.white, width: 2),
+                boxShadow: const [BoxShadow(color: Color(0x30345B91), blurRadius: 20, offset: Offset(0, 8))],
               ),
               child: Row(
                 children: [
-                  const Text('🤖', style: TextStyle(fontSize: 54)),
+                  Image.asset('assets/images/mascot_cat.png', width: 92, height: 92, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const Icon(Icons.smart_toy_rounded, size: 72, color: Color(0xFF347BC0))),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -114,17 +115,24 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
             ..._activities.map((activity) => Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Material(
-                color: activity.color,
-                borderRadius: BorderRadius.circular(22),
+                color: Colors.white,
+                elevation: 5,
+                shadowColor: const Color(0x33345B91),
+                borderRadius: BorderRadius.circular(24),
                 child: InkWell(
                   key: ValueKey('preschool-${activity.title}'),
                   borderRadius: BorderRadius.circular(22),
                   onTap: () => _openActivity(activity, pictureMode: _pictureMode),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+                  child: Ink(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Colors.white, activity.color.withOpacity(.78)]),
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(color: Colors.white, width: 2),
+                    ),
                     child: Row(
                       children: [
-                        Text(activity.emoji, style: const TextStyle(fontSize: 34)),
+                        Container(width: 76, height: 76, padding: const EdgeInsets.all(5), decoration: BoxDecoration(color: Colors.white.withOpacity(.88), borderRadius: BorderRadius.circular(20), boxShadow: const [BoxShadow(color: Color(0x22345B91), blurRadius: 8, offset: Offset(0, 3))]), child: Image.asset(activity.image, fit: BoxFit.contain, filterQuality: FilterQuality.high, errorBuilder: (_, __, ___) => Center(child: Text(activity.emoji, style: const TextStyle(fontSize: 34))))),
                         const SizedBox(width: 14),
                         Expanded(child: Text(activity.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF243B5C)))),
                         const Icon(Icons.arrow_forward_ios_rounded, size: 17, color: Color(0xFF536A89)),
@@ -157,9 +165,10 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
 }
 
 class _PreschoolActivity {
-  const _PreschoolActivity(this.title, this.emoji, this.color, this.questions);
+  const _PreschoolActivity(this.title, this.emoji, this.image, this.color, this.questions);
   final String title;
   final String emoji;
+  final String image;
   final Color color;
   final List<_PreschoolQuestion> questions;
 }
