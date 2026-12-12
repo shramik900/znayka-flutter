@@ -100,6 +100,22 @@ void main() {
 
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
+
+    // The landscape tablet has enough width for the approved split welcome/hero
+    // header; it must not fall back to the tall phone composition.
+    final welcomeLogo = find.byWidgetPredicate(
+      (widget) => widget is Image &&
+          widget.image is AssetImage &&
+          (widget.image as AssetImage).assetName == 'assets/images/logo_book.png',
+    );
+    final heroBackground = find.byWidgetPredicate(
+      (widget) => widget is Image &&
+          widget.image is AssetImage &&
+          (widget.image as AssetImage).assetName == 'assets/images/bg_sky.png',
+    );
+    expect(welcomeLogo, findsOneWidget);
+    expect(heroBackground, findsOneWidget);
+    expect(tester.getTopLeft(heroBackground).dx, greaterThan(tester.getTopLeft(welcomeLogo).dx));
     expect(tester.takeException(), isNull);
   });
   testWidgets('short desktop viewport keeps the sidebar scrollable without overflow', (tester) async {
