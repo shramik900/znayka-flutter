@@ -442,6 +442,10 @@ class _HomeScreenState extends State<HomeScreen>{
    ),
   );
  }
+ void _openFromDrawer(Widget page){
+  Navigator.pop(context);
+  WidgetsBinding.instance.addPostFrameCallback((_) { if(mounted) _open(page); });
+ }
  void _openProfileAchievements()=>_open(_ProfileAchievementsScreen(stars:SaveManager.instance.stars,mistakes:SaveManager.instance.mistakes.length));
 
  Widget _compactTabletNavigationRail()=>Container(
