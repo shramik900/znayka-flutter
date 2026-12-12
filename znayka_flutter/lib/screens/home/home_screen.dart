@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/save_manager.dart';
+import '../../core/theme/design_tokens.dart';
 import '../../core/services/voice_manager.dart';
 import '../../data/subjects.dart';
 import '../../core/widgets/clay_card.dart';
@@ -483,18 +484,27 @@ class _HomeScreenState extends State<HomeScreen>{
    ),
   ),
  );
- Widget _progressCard()=>Container(
-  padding:const EdgeInsets.all(17),
-  decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(24),border:Border.all(color:const Color(0xFFE2EAF4)),boxShadow:const[BoxShadow(color:Color(0x10345B91),blurRadius:15,offset:Offset(0,5))]),
+ Widget _progressCard()=>ClayCard(
+  padding:const EdgeInsets.all(ZnaykaTokens.space16),
+  radius:ZnaykaTokens.radiusLarge,
+  depth:6,
+  animate:false,
   child:Row(children:[
-   Container(width:48,height:48,decoration:BoxDecoration(color:const Color(0xFFEAF4FF),borderRadius:BorderRadius.circular(16)),child:const Icon(Icons.insights_rounded,color:Color(0xFF2688E8),size:27)),
-   const SizedBox(width:13),
+   Container(
+    width:48,height:48,
+    decoration:BoxDecoration(
+     color:const Color(0xFFEAF4FF),
+     borderRadius:BorderRadius.circular(ZnaykaTokens.radiusMedium),
+    ),
+    child:const Icon(Icons.insights_rounded,color:ZnaykaTokens.brandBlue,size:27),
+   ),
+   const SizedBox(width:ZnaykaTokens.space12),
    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    const Text('Твой прогресс',style:TextStyle(fontWeight:FontWeight.w900,fontSize:15,color:Color(0xFF203B61))),
-    const SizedBox(height:3),
-    Text('⭐ ${SaveManager.instance.stars} звёзд  •  $_class класс',style:const TextStyle(fontWeight:FontWeight.w700,fontSize:12,color:Color(0xFF71829B))),
+    const Text('Твои достижения',style:TextStyle(fontWeight:FontWeight.w900,fontSize:15,color:ZnaykaTokens.textPrimary)),
+    const SizedBox(height:ZnaykaTokens.space4),
+    Text('${SaveManager.instance.stars} звёзд  •  $_class класс',style:const TextStyle(fontWeight:FontWeight.w700,fontSize:12,color:ZnaykaTokens.textSecondary)),
    ])),
-   const Icon(Icons.chevron_right_rounded,color:Color(0xFF9BAEC5),size:25),
+   const Icon(Icons.chevron_right_rounded,color:ZnaykaTokens.textSecondary,size:25),
   ]),
  );
  Widget _hero(double width){
