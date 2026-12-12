@@ -59,7 +59,25 @@ class _HomeScreenState extends State<HomeScreen>{
       child:Stack(
        fit:StackFit.expand,
        children:[
-        const Positioned.fill(child:CustomPaint(painter:_ZnaykaWorldBackgroundPainter())),
+        Positioned.fill(
+         child:Image.asset(
+          'assets/images/bg.png',
+          fit:BoxFit.cover,
+          alignment:Alignment.center,
+          filterQuality:FilterQuality.high,
+          errorBuilder:(_,__,___)=>CustomPaint(painter:_ZnaykaWorldBackgroundPainter()),
+         ),
+        ),
+        Positioned.fill(
+         child:DecoratedBox(
+          decoration:BoxDecoration(
+           gradient:LinearGradient(
+            begin:Alignment.topCenter,end:Alignment.bottomCenter,
+            colors:[Colors.white.withOpacity(.04),Colors.white.withOpacity(.10),Colors.white.withOpacity(.04)],
+           ),
+          ),
+         ),
+        ),
         wide
          ?Row(children:[
           _desktopSidebar(),
@@ -406,19 +424,19 @@ class _HomeScreenState extends State<HomeScreen>{
  Widget _featureCards()=>LayoutBuilder(builder:(context,c){
   final compact=c.maxWidth<560;
   final cards=<Widget>[
-   _featureCard('Олимпиады и соревнования','Покажи свои знания!',Icons.emoji_events_rounded,[const Color(0xFF9B4DE8),const Color(0xFF5424B9)],()=>setState(()=>_tab=1)),
-   _featureCard('Игровые задания','Учись, играя!',Icons.sports_esports_rounded,[const Color(0xFF24C77A),const Color(0xFF078A68)],()=>setState(()=>_tab=2)),
-   _featureCard('Развивающие игры','Весело и полезно!',Icons.card_giftcard_rounded,[const Color(0xFFFFA51E),const Color(0xFFE66B13)],()=>setState(()=>_tab=2)),
+   _featureCard('Олимпиады и соревнования','Покажи свои знания!','assets/images/banner_cup.png',[const Color(0xFF9B4DE8),const Color(0xFF5424B9)],()=>setState(()=>_tab=1)),
+   _featureCard('Игровые задания','Учись, играя!','assets/images/banner_gamepad.png',[const Color(0xFF24C77A),const Color(0xFF078A68)],()=>setState(()=>_tab=2)),
+   _featureCard('Развивающие игры','Весело и полезно!','assets/images/banner_chest.png',[const Color(0xFFFFA51E),const Color(0xFFE66B13)],()=>setState(()=>_tab=2)),
   ];
   return compact?Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[for(var i=0;i<cards.length;i++)Padding(padding:EdgeInsets.only(bottom:i==cards.length-1?0:10),child:cards[i])]):Row(crossAxisAlignment:CrossAxisAlignment.start,children:[for(var i=0;i<cards.length;i++)Expanded(child:Padding(padding:EdgeInsets.only(right:i==cards.length-1?0:10),child:cards[i]))]);
  });
- Widget _featureCard(String title,String subtitle,IconData icon,List<Color> colors,VoidCallback onTap)=>Material(
+ Widget _featureCard(String title,String subtitle,String artwork,List<Color> colors,VoidCallback onTap)=>Material(
   color:Colors.transparent,
   child:InkWell(onTap:onTap,borderRadius:BorderRadius.circular(23),child:Ink(
    padding:const EdgeInsets.all(15),
    decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:colors),borderRadius:BorderRadius.circular(23),boxShadow:const[BoxShadow(color:Color(0x283D4D9A),blurRadius:13,offset:Offset(0,6))]),
    child:Row(children:[
-    Container(width:49,height:49,decoration:BoxDecoration(color:Colors.white.withOpacity(.18),borderRadius:BorderRadius.circular(16)),child:Icon(icon,color:Colors.white,size:27)),
+    Container(width:58,height:58,padding:const EdgeInsets.all(2),decoration:BoxDecoration(color:Colors.white.withOpacity(.18),borderRadius:BorderRadius.circular(16),border:Border.all(color:Colors.white.withOpacity(.25))),child:Image.asset(artwork,fit:BoxFit.contain,filterQuality:FilterQuality.high)),
     const SizedBox(width:11),
     Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
      Text(title,style:const TextStyle(color:Colors.white,fontSize:13,fontWeight:FontWeight.w900)),
@@ -484,9 +502,8 @@ class _HomeScreenState extends State<HomeScreen>{
   final landscape=MediaQuery.orientationOf(context)==Orientation.landscape;
   final screenHeight=MediaQuery.sizeOf(context).height;
   final heroHeight=landscape
-   ?(screenHeight*.52).clamp(210.0,290.0).toDouble()
-   :(compact?280.0:350.0);
-  final mascotSize=compact?250.0:(landscape?heroHeight*1.08:(width<800?310.0:390.0));
+   ?(screenHeight*.50).clamp(230.0,330.0).toDouble()
+   :(compact?300.0:380.0);
   final younger=_class<=7;
   final title=younger?'Привет, Знайка!':_class<=9?'Твоя территория знаний':'Персональный учебный центр';
   final subtitle=younger?'Сегодня отличный день для новых открытий! 🚀':_class<=9?'Исследуй темы, тренируйся и достигай целей':'Планируй подготовку и отслеживай результат';
@@ -501,29 +518,27 @@ class _HomeScreenState extends State<HomeScreen>{
    child:ClipRRect(
     borderRadius:BorderRadius.circular(28),
     child:Stack(children:[
-     Positioned.fill(child:CustomPaint(painter:_ZnaykaSkyPainter())),
-     Positioned(
-      right:compact?-30:width<800?-8:0,
-      bottom:compact?-18:-24,
-      width:mascotSize,
-      height:mascotSize,
+     Positioned.fill(
       child:younger
-       ?TweenAnimationBuilder<double>(
-        tween:Tween(begin:0,end:1),
-        duration:const Duration(milliseconds:950),
-        curve:Curves.elasticOut,
-        builder:(context,value,child)=>Transform.translate(
-         offset:Offset(0,-12*(1-value)),
-         child:Transform.scale(scale:.90+.10*value,child:child),
+       ?Image.asset(
+        'assets/images/bg_sky.png',
+        fit:BoxFit.cover,
+        alignment:Alignment.centerRight,
+        filterQuality:FilterQuality.high,
+        errorBuilder:(_,__,___)=>CustomPaint(painter:_ZnaykaSkyPainter()),
+       )
+       :CustomPaint(painter:_ZnaykaSkyPainter()),
+     ),
+     Positioned.fill(
+      child:DecoratedBox(
+       decoration:BoxDecoration(
+        gradient:LinearGradient(
+         begin:Alignment.centerLeft,end:Alignment.centerRight,
+         colors:[const Color(0x66305EB8),Colors.transparent,Colors.transparent],
+         stops:const[0,.48,1],
         ),
-        child:Image.asset(
-         'assets/images/mascot_boy_robot.png',
-         fit:BoxFit.contain,
-         alignment:Alignment.bottomRight,
-         filterQuality:FilterQuality.high,
        ),
-      )
-       :const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220),
+      ),
      ),
      Positioned(left:compact?13:22,top:compact?14:20,right:compact?100:width<760?130:190,
       child:Container(
