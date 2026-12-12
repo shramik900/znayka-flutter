@@ -30,11 +30,7 @@ void main() {
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
     expect(find.text('Дошкольникам'), findsOneWidget);
-    final layoutException = tester.takeException();
-    if (layoutException != null) {
-      debugDumpRenderTree();
-    }
-    expect(layoutException, isNull);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('tablet portrait uses the compact vertical navigation rail', (tester) async {
@@ -78,7 +74,11 @@ void main() {
     }
     expect(find.text('Привет, Знайка!'), findsOneWidget);
     expect(find.text('Открой свой предмет'), findsOneWidget);
-    expect(tester.takeException(), isNull);
+        final layoutException = tester.takeException();
+    if (layoutException != null) {
+      debugDumpRenderTree();
+    }
+    expect(layoutException, isNull);
   });
 
   testWidgets('landscape tablet keeps vertical navigation without horizontal overflow', (tester) async {
@@ -105,7 +105,11 @@ void main() {
 
     expect(find.text('Главная'), findsWidgets);
     expect(find.text('Бонусы и награды'), findsOneWidget);
-    expect(tester.takeException(), isNull);
+        final layoutException = tester.takeException();
+    if (layoutException != null) {
+      debugDumpRenderTree();
+    }
+    expect(layoutException, isNull);
   });
 
 }
