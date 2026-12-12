@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import '../../models/subject.dart';
 import '../layout/app_breakpoints.dart';
 
-/// Responsive subject grid. It uses the existing Subject model and does not
-/// replace the app's navigation or curriculum logic.
+/// Responsive subject grid with the approved Znayka 3D subject artwork.
 class AdaptiveSubjectGrid extends StatelessWidget {
   const AdaptiveSubjectGrid({
     super.key,
@@ -19,13 +18,35 @@ class AdaptiveSubjectGrid extends StatelessWidget {
   final ScrollPhysics physics;
   final bool shrinkWrap;
 
+  static const Map<String, String> _artwork = {
+    'Математика': 'assets/images/icon_07.png',
+    'Русский язык': 'assets/images/icon_08.png',
+    'Литературное чтение': 'assets/images/icon_08.png',
+    'Литература': 'assets/images/icon_17.png',
+    'Окружающий мир': 'assets/images/icon_11.png',
+    'Иностранный язык': 'assets/images/icon_16.png',
+    'Татарский язык': 'assets/images/icon_16.png',
+    'Татарская литература': 'assets/images/icon_17.png',
+    'История': 'assets/images/icon_13.png',
+    'Обществознание': 'assets/images/icon_18.png',
+    'География': 'assets/images/icon_14.png',
+    'Биология': 'assets/images/icon_11.png',
+    'Физика': 'assets/images/icon_09.png',
+    'Геометрия': 'assets/images/icon_07.png',
+    'Информатика': 'assets/images/icon_15.png',
+    'Химия': 'assets/images/icon_10.png',
+    'Труд (технология)': 'assets/images/icon_07.png',
+    'Музыка': 'assets/images/icon_16.png',
+    'Изобразительное искусство': 'assets/images/icon_08.png',
+    'Физическая культура': 'assets/images/icon_14.png',
+  };
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        final columns = AppBreakpoints.subjectColumns(width);
-        final compact = width < AppBreakpoints.phone;
+        final columns = AppBreakpoints.subjectColumns(constraints.maxWidth);
+        final compact = constraints.maxWidth < AppBreakpoints.phone;
         return GridView.builder(
           shrinkWrap: shrinkWrap,
           physics: physics,
@@ -41,6 +62,7 @@ class AdaptiveSubjectGrid extends StatelessWidget {
             return _AdaptiveSubjectCard(
               key: ValueKey(subject.title),
               subject: subject,
+              artwork: _artwork[subject.title],
               onTap: () => onSubjectTap(subject),
             );
           },
@@ -54,10 +76,12 @@ class _AdaptiveSubjectCard extends StatefulWidget {
   const _AdaptiveSubjectCard({
     super.key,
     required this.subject,
+    required this.artwork,
     required this.onTap,
   });
 
   final Subject subject;
+  final String? artwork;
   final VoidCallback onTap;
 
   @override
@@ -71,6 +95,11 @@ class _AdaptiveSubjectCardState extends State<_AdaptiveSubjectCard> {
   @override
   Widget build(BuildContext context) {
     final color = widget.subject.color;
+    final titleSize = widget.subject.title.length > 17
+        ? 10.5
+        : widget.subject.title.length > 12
+            ? 11.5
+            : 13.5;
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() {
@@ -78,89 +107,127 @@ class _AdaptiveSubjectCardState extends State<_AdaptiveSubjectCard> {
         _pressed = false;
       }),
       child: AnimatedScale(
-        scale: _pressed ? 0.975 : (_hovered ? 1.025 : 1),
+        scale: _pressed ? .975 : (_hovered ? 1.025 : 1),
         duration: const Duration(milliseconds: 150),
         curve: Curves.easeOutCubic,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [color, Color.lerp(color, Colors.black, 0.12)!],
-            ),
-            borderRadius: BorderRadius.circular(24),
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(23),
             border: Border.all(
-              color: Colors.white.withOpacity(_hovered ? 0.95 : 0.55),
-              width: _hovered ? 2 : 1.2,
+              color: _hovered ? const Color(0xFF77D8FF) : const Color(0xFFD9ECFF),
+              width: _hovered ? 2.2 : 1.6,
             ),
             boxShadow: [
               BoxShadow(
-                color: color.withOpacity(_hovered ? 0.30 : 0.18),
-                blurRadius: _hovered ? 22 : 12,
+                color: color.withOpacity(_hovered ? .30 : .20),
+                blurRadius: _hovered ? 22 : 13,
                 offset: Offset(0, _hovered ? 9 : 5),
+              ),
+              const BoxShadow(
+                color: Color(0x55FFFFFF),
+                blurRadius: 5,
+                offset: Offset(0, -2),
               ),
             ],
           ),
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(24),
-              onTap: widget.onTap,
-              onHighlightChanged: (value) => setState(() => _pressed = value),
-              child: Padding(
-                padding: const EdgeInsets.all(14),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(21),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: widget.onTap,
+                onHighlightChanged: (value) => setState(() => _pressed = value),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 48,
-                          height: 48,
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(7, 7, 7, 3),
+                        child: DecoratedBox(
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.22),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                              color: Colors.white.withOpacity(0.45),
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                Color.lerp(color, Colors.white, .86)!,
+                                Color.lerp(color, Colors.white, .96)!,
+                              ],
                             ),
+                            borderRadius: BorderRadius.circular(17),
                           ),
-                          child: Icon(
-                            widget.subject.icon,
-                            color: Colors.white,
-                            size: 27,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              if (widget.artwork != null)
+                                Padding(
+                                  padding: const EdgeInsets.all(3),
+                                  child: Image.asset(
+                                    widget.artwork!,
+                                    fit: BoxFit.contain,
+                                    filterQuality: FilterQuality.high,
+                                    errorBuilder: (_, __, ___) => Icon(
+                                      widget.subject.icon,
+                                      color: color,
+                                      size: 54,
+                                    ),
+                                  ),
+                                )
+                              else
+                                Icon(widget.subject.icon, color: color, size: 54),
+                              Positioned(
+                                top: 5,
+                                left: 7,
+                                child: Container(
+                                  width: 18,
+                                  height: 5,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withOpacity(.75),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        const Spacer(),
-                        Icon(
-                          Icons.arrow_outward_rounded,
-                          color: Colors.white.withOpacity(0.9),
-                          size: 19,
-                        ),
-                      ],
-                    ),
-                    const Spacer(),
-                    Text(
-                      widget.subject.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 15,
-                        height: 1.12,
-                        fontWeight: FontWeight.w900,
                       ),
                     ),
-                    const SizedBox(height: 5),
-                    Text(
-                      widget.subject.description,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: Colors.white.withOpacity(0.88),
-                        fontSize: 10,
-                        height: 1.25,
-                        fontWeight: FontWeight.w600,
+                    Container(
+                      width: double.infinity,
+                      constraints: const BoxConstraints(minHeight: 37),
+                      margin: const EdgeInsets.fromLTRB(7, 2, 7, 7),
+                      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [color, Color.lerp(color, Colors.black, .13)!],
+                        ),
+                        borderRadius: BorderRadius.circular(15),
+                        boxShadow: [
+                          BoxShadow(
+                            color: color.withOpacity(.24),
+                            blurRadius: 5,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: Center(
+                        child: Text(
+                          widget.subject.title,
+                          maxLines: 2,
+                          textAlign: TextAlign.center,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: titleSize,
+                            height: 1.02,
+                            fontWeight: FontWeight.w900,
+                            shadows: const [
+                              Shadow(color: Color(0x55333333), blurRadius: 2, offset: Offset(0, 1)),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ],
