@@ -56,7 +56,7 @@ class AdaptiveSubjectGrid extends StatelessWidget {
             crossAxisCount: columns,
             crossAxisSpacing: compact ? ZnaykaTokens.space8 : ZnaykaTokens.space12,
             mainAxisSpacing: compact ? ZnaykaTokens.space8 : ZnaykaTokens.space12,
-            childAspectRatio: AppBreakpoints.subjectCardAspectRatio(columns),
+            childAspectRatio: AppBreakpoints.subjectCardAspectRatio(columns, compact: compact),
           ),
           itemBuilder: (context, index) {
             final subject = subjects[index];
@@ -64,11 +64,64 @@ class AdaptiveSubjectGrid extends StatelessWidget {
               key: ValueKey(subject.title),
               subject: subject,
               artwork: _artwork[subject.title],
+              compactLayout: compact,
               onTap: () => onSubjectTap(subject),
             );
           },
         );
       },
+    );
+  }
+
+  Widget _buildCompactCard(Color color, double titleSize) {
+    return Padding(
+      padding: const EdgeInsets.all(7),
+      child: Row(
+        children: [
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color.lerp(color, Colors.white, .72)!,
+                  Color.lerp(color, Colors.white, .92)!,
+                ],
+              ),
+              borderRadius: BorderRadius.circular(17),
+              border: Border.all(color: Colors.white.withOpacity(.9), width: 1.2),
+            ),
+            child: widget.artwork != null
+                ? Padding(
+                    padding: const EdgeInsets.all(2),
+                    child: Image.asset(
+                      widget.artwork!,
+                      fit: BoxFit.contain,
+                      filterQuality: FilterQuality.high,
+                      errorBuilder: (_, __, ___) => Icon(widget.subject.icon, color: color, size: 34),
+                    ),
+                  )
+                : Icon(widget.subject.icon, color: color, size: 34),
+          ),
+          const SizedBox(width: 7),
+          Expanded(
+            child: Text(
+              widget.subject.title,
+              maxLines: 3,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: color,
+                fontSize: titleSize,
+                height: 1.08,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -78,11 +131,13 @@ class _AdaptiveSubjectCard extends StatefulWidget {
     super.key,
     required this.subject,
     required this.artwork,
+    required this.compactLayout,
     required this.onTap,
   });
 
   final Subject subject;
   final String? artwork;
+  final bool compactLayout;
   final VoidCallback onTap;
 
   @override
@@ -140,7 +195,9 @@ class _AdaptiveSubjectCardState extends State<_AdaptiveSubjectCard> {
               child: InkWell(
                 onTap: widget.onTap,
                 onHighlightChanged: (value) => setState(() => _pressed = value),
-                child: Column(
+                child: compactLayout
+                    ? _buildCompactCard(color, titleSize)
+                    : Column(
                   children: [
                     Expanded(
                       child: Padding(
