@@ -12,9 +12,9 @@ void main() {
 
     test('uses compact card proportions for each responsive column count', () {
       expect(AppBreakpoints.subjectCardAspectRatio(1), 1.85);
-      expect(AppBreakpoints.subjectCardAspectRatio(2), 1.35);
-      expect(AppBreakpoints.subjectCardAspectRatio(3), 1.15);
-      expect(AppBreakpoints.subjectCardAspectRatio(5), 1.08);
+      expect(AppBreakpoints.subjectCardAspectRatio(2), 1.18);
+      expect(AppBreakpoints.subjectCardAspectRatio(3), 1.14);
+      expect(AppBreakpoints.subjectCardAspectRatio(5), 1.12);
     });
 
     test('caps content width on ultra-wide displays', () {
