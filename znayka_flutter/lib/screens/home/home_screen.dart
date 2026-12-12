@@ -371,7 +371,7 @@ class _HomeScreenState extends State<HomeScreen>{
   final screenWidth=MediaQuery.of(context).size.width;
   final landscapePhone=MediaQuery.of(context).orientation==Orientation.landscape &&
       MediaQuery.of(context).size.height<=500;
-  final columns=landscapePhone?3:screenWidth>=1200?5:screenWidth>=768?3:screenWidth>=480?2:1;
+  final columns=landscapePhone?3:screenWidth>=1200?5:screenWidth>=768?3:screenWidth>=360?2:1;
   final double gridSpacing=landscapePhone?12.0:compact?12.0:24.0;
   return SingleChildScrollView(
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
@@ -402,28 +402,12 @@ class _HomeScreenState extends State<HomeScreen>{
      shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),
      gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(
       crossAxisCount:columns,crossAxisSpacing:gridSpacing,mainAxisSpacing:gridSpacing,
-      childAspectRatio:landscapePhone?1.0:(1/1.2),
+      childAspectRatio:landscapePhone?1.12:1.08,
      ),
      itemCount:available.length,
      itemBuilder:(ctx,i){
       final subject=available[i];
-      return ClayCard(
-       color:subject.color,
-       padding:const EdgeInsets.fromLTRB(12,13,12,11),
-       onTap:()=>_open(SubjectScreen(subject:subject,schoolClass:_class)),
-       child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
-        Row(children:[
-         Container(width:47,height:47,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(16),border:Border.all(color:Colors.white.withOpacity(.4))),child:_subjectArtwork(subject)),
-         const Spacer(),
-         Icon(Icons.arrow_outward_rounded,color:Colors.white.withOpacity(.9),size:18),
-        ]),
-        Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-         Text(subject.title,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:14,height:1.08)),
-         const SizedBox(height:4),
-         Text(subject.description,maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(color:Colors.white.withOpacity(.94),fontWeight:FontWeight.w600,fontSize:10,height:1.15)),
-        ]),
-       ]),
-      );
+      return _subjectCard(subject);
      },
     ),
     const SizedBox(height:18),
@@ -432,6 +416,62 @@ class _HomeScreenState extends State<HomeScreen>{
     _featureCards(),
     if(compact)...[const SizedBox(height:13),_progressCard()],
    ]),
+  );
+ }
+ Widget _subjectCard(Subject subject){
+  final asset=switch(subject.title){
+   'Математика'=>'assets/images/subj_math.png',
+   'Русский язык'=>'assets/images/subj_rus.png',
+   'Татарский язык'=>'assets/images/subj_tat.png',
+   'Татарская литература'=>'assets/images/subj_tatlit.png',
+   'История'=>'assets/images/subj_hist.png',
+   'География'=>'assets/images/subj_geo.png',
+   'Биология'=>'assets/images/subj_bio.png',
+   'Физика'=>'assets/images/subj_phys.png',
+   'Химия'=>'assets/images/subj_chem.png',
+   'Информатика'=>'assets/images/subj_it.png',
+   _=>null,
+  };
+  return Material(
+   color:Colors.white,
+   borderRadius:BorderRadius.circular(25),
+   elevation:5,
+   shadowColor:const Color(0x44052980),
+   child:InkWell(
+    borderRadius:BorderRadius.circular(25),
+    onTap:()=>_open(SubjectScreen(subject:subject,schoolClass:_class)),
+    child:Container(
+     padding:const EdgeInsets.all(6),
+     decoration:BoxDecoration(
+      color:Colors.white,
+      borderRadius:BorderRadius.circular(25),
+      border:Border.all(color:const Color(0xFFB8E3FF),width:2),
+     ),
+     child:Column(children:[
+      Expanded(
+       child:ClipRRect(
+        borderRadius:BorderRadius.circular(19),
+        child:Container(
+         width:double.infinity,
+         color:subject.color.withOpacity(.12),
+         child:asset==null
+          ?Center(child:Icon(subject.icon,size:58,color:subject.color))
+          :Image.asset(asset,fit:BoxFit.cover,errorBuilder:(context,error,stack)=>Center(child:Icon(subject.icon,size:58,color:subject.color))),
+        ),
+       ),
+      ),
+      const SizedBox(height:6),
+      Container(
+       width:double.infinity,
+       height:39,
+       alignment:Alignment.center,
+       decoration:BoxDecoration(color:subject.color,borderRadius:BorderRadius.circular(17)),
+       padding:const EdgeInsets.symmetric(horizontal:5),
+       child:Text(subject.title,maxLines:2,textAlign:TextAlign.center,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontSize:13,fontWeight:FontWeight.w900,height:1.0)),
+      ),
+     ]),
+    ),
+   ),
   );
  }
  Widget _subjectArtwork(Subject subject){
