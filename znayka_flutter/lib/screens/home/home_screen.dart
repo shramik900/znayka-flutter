@@ -680,7 +680,7 @@ class _HomeScreenState extends State<HomeScreen>{
   );
  }
  Widget _welcomePanel()=>Container(
-  height:142,
+  constraints:const BoxConstraints(minHeight:142),
   width:double.infinity,
   padding:const EdgeInsets.fromLTRB(20,17,18,14),
   decoration:BoxDecoration(
@@ -689,7 +689,7 @@ class _HomeScreenState extends State<HomeScreen>{
    border:Border.all(color:const Color(0xFFB8E3FF),width:1.8),
    boxShadow:const[BoxShadow(color:Color(0x33052980),blurRadius:13,offset:Offset(0,5))],
   ),
-  child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+  child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
    Row(children:[const Expanded(child:Text('Привет, Знайка!',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:26,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B)))),const SizedBox(width:7),Image.asset('assets/images/logo_book.png',width:42,height:42,fit:BoxFit.contain)],),
    const SizedBox(height:8),
    const Text('Сегодня отличный день для новых открытий!',maxLines:3,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:15,height:1.25,fontWeight:FontWeight.w800,color:Color(0xFF183D7A))),
