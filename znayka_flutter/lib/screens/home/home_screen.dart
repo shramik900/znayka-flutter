@@ -112,8 +112,6 @@ class _HomeScreenState extends State<HomeScreen>{
        NavigationDestination(icon:Icon(Icons.emoji_events_outlined),selectedIcon:Icon(Icons.emoji_events_rounded),label:'Олимпиады'),
        NavigationDestination(icon:Icon(Icons.sports_esports_outlined),selectedIcon:Icon(Icons.sports_esports_rounded),label:'Игры'),
        NavigationDestination(icon:Icon(Icons.assignment_late_outlined),selectedIcon:Icon(Icons.assignment_turned_in_rounded),label:'Ошибки'),
-       NavigationDestination(icon:Icon(Icons.settings_outlined),selectedIcon:Icon(Icons.settings_rounded),label:'Настройки'),
-       NavigationDestination(icon:Icon(Icons.explore_outlined),selectedIcon:Icon(Icons.explore_rounded),label:'Открытия'),
       ],
      ),
     );
