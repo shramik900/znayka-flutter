@@ -130,8 +130,10 @@ class _HomeScreenState extends State<HomeScreen>{
    }),
   );
  }
- Widget _tabletNavigationRail()=>Container(
-  width:88,
+ Widget _tabletNavigationRail(){
+  final landscape=MediaQuery.orientationOf(context)==Orientation.landscape;
+  return Container(
+  width:landscape?108:88,
   margin:const EdgeInsets.fromLTRB(12,12,0,12),
   decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(ZnaykaTokens.radiusLarge),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x18345D91),blurRadius:20,offset:Offset(0,7))]),
   child:ClipRRect(
@@ -142,8 +144,8 @@ class _HomeScreenState extends State<HomeScreen>{
     labelType:NavigationRailLabelType.all,indicatorColor:const Color(0xFFDCEBFF),
     selectedIconTheme:const IconThemeData(color:Color(0xFF216FD0),size:25),
     unselectedIconTheme:const IconThemeData(color:Color(0xFF7190B5),size:23),
-    selectedLabelTextStyle:const TextStyle(fontSize:10,fontWeight:FontWeight.w900,color:Color(0xFF245A9C)),
-    unselectedLabelTextStyle:const TextStyle(fontSize:10,fontWeight:FontWeight.w700,color:Color(0xFF7186A2)),
+    selectedLabelTextStyle:TextStyle(fontSize:landscape?9:10,fontWeight:FontWeight.w900,color:const Color(0xFF245A9C)),
+    unselectedLabelTextStyle:TextStyle(fontSize:landscape?9:10,fontWeight:FontWeight.w700,color:const Color(0xFF7186A2)),
     leading:Padding(padding:const EdgeInsets.only(top:14,bottom:18),child:Tooltip(message:'Знайка — главная',child:Material(color:const Color(0xFFEAF4FF),borderRadius:BorderRadius.circular(18),child:InkWell(borderRadius:BorderRadius.circular(18),onTap:()=>setState(()=>_tab=0),child:const SizedBox(width:54,height:54,child:Icon(Icons.auto_awesome_rounded,color:Color(0xFF347DE0),size:29)))))),
     destinations:const[
      NavigationRailDestination(icon:Image(image:AssetImage('assets/images/icon_12.png'),width:29,height:29),selectedIcon:Image(image:AssetImage('assets/images/icon_12.png'),width:31,height:31),label:Text('Школа')),
@@ -156,6 +158,7 @@ class _HomeScreenState extends State<HomeScreen>{
    ),
   ),
  );
+ }
  Widget _desktopSidebar()=>Container(
   width:262,
   margin:const EdgeInsets.fromLTRB(14,14,0,14),
@@ -499,6 +502,10 @@ class _HomeScreenState extends State<HomeScreen>{
       Positioned(left:10,top:28,width:370,child:_welcomePanel()),
       Positioned(left:404,top:4,width:heroWidth,height:432,child:_figmaHeroScene(heroWidth)),
       Positioned(left:90,top:270,child:_figmaStartButton()),
+      const Positioned(
+       left:0,top:316,
+       child:Text('Открой свой предмет',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF17345F))),
+      ),
       if(available.isNotEmpty)Positioned(left:0,right:0,top:cardTop,height:gridHeight,child:
        AdaptiveSubjectGrid(
         subjects:available,
@@ -985,7 +992,7 @@ class _HomeScreenState extends State<HomeScreen>{
   final landscape=MediaQuery.orientationOf(context)==Orientation.landscape;
   final screenHeight=MediaQuery.sizeOf(context).height;
   final heroHeight=landscape
-   ?(screenHeight*.50).clamp(230.0,330.0).toDouble()
+   ?(screenHeight*.36).clamp(160.0,240.0).toDouble()
    :(compact?300.0:(width>=560?432.0:380.0));
   final younger=_class<=7;
   final title=younger?'Привет, Знайка!':_class<=9?'Твоя территория знаний':'Персональный учебный центр';
