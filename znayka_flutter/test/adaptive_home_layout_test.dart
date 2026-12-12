@@ -163,4 +163,63 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('short landscape phone uses scrollable compact navigation without overflow', (tester) async {
+    tester.view.physicalSize = const Size(873, 393);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NavigationRail), findsNothing);
+    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.text('Открытия'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('discovery and profile open as distinct destinations', (tester) async {
+    tester.view.physicalSize = const Size(393, 873);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Мир открытий').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Выбери приключение'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Профиль и достижения').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Твои достижения'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('quick access opens functional section shortcuts', (tester) async {
+    tester.view.physicalSize = const Size(393, 873);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Быстрый доступ').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Быстрый доступ'), findsOneWidget);
+    await tester.tap(find.text('Мир открытий'));
+    await tester.pumpAndSettle();
+    expect(find.text('Выбери приключение'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
 }
