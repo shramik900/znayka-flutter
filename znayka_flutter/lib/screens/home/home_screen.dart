@@ -269,7 +269,7 @@ class _HomeScreenState extends State<HomeScreen>{
   padding:const EdgeInsets.symmetric(horizontal:10,vertical:9),
   decoration:BoxDecoration(color:const Color(0xFFF4F7FC),borderRadius:BorderRadius.circular(17),border:Border.all(color:const Color(0xFFE1EAF6))),
   child:Row(children:[
-   const CircleAvatar(radius:18,backgroundColor:Color(0xFFFFE7AE),child:Icon(Icons.face_rounded,color:Color(0xFFB97828),size:23)),
+   ClipOval(child:Image.asset('assets/images/avatar_boy.png',width:38,height:38,fit:BoxFit.cover,errorBuilder:(_,__,___)=>const Icon(Icons.face_rounded,color:Color(0xFFB97828),size:23))),
    const SizedBox(width:9),
    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     const Text('Мой профиль',style:TextStyle(fontSize:11,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68))),
@@ -691,7 +691,7 @@ class _HomeScreenState extends State<HomeScreen>{
    boxShadow:const[BoxShadow(color:Color(0x33052980),blurRadius:13,offset:Offset(0,5))],
   ),
   child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-   const Text('Привет, Знайка!',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:26,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
+   Row(children:[const Expanded(child:Text('Привет, Знайка!',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:26,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B)))),const SizedBox(width:7),Image.asset('assets/images/logo_book.png',width:42,height:42,fit:BoxFit.contain)],),
    const SizedBox(height:8),
    const Text('Сегодня отличный день для новых открытий!',maxLines:3,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:15,height:1.25,fontWeight:FontWeight.w800,color:Color(0xFF183D7A))),
   ]),
@@ -903,7 +903,7 @@ class _HomeScreenState extends State<HomeScreen>{
        Container(
         width:58,height:58,
         decoration:BoxDecoration(color:Colors.white.withOpacity(.16),borderRadius:BorderRadius.circular(19),border:Border.all(color:Colors.white.withOpacity(.22))),
-        child:const Icon(Icons.emoji_events_rounded,color:Color(0xFFFFD76A),size:34),
+        child:Padding(padding:const EdgeInsets.all(3),child:Image.asset('assets/images/banner_cup.png',fit:BoxFit.contain,filterQuality:FilterQuality.high)),
        ),
        const SizedBox(width:14),
        const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
