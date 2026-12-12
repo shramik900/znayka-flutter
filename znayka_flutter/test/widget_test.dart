@@ -631,11 +631,8 @@ void main() {
   testWidgets('discovery hub offers a playable counting activity', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
-    final homeScaffoldFinder = find.byWidgetPredicate(
-      (widget) => widget is Scaffold && widget.drawer != null,
-    );
-    expect(homeScaffoldFinder, findsOneWidget);
-    tester.state<ScaffoldState>(homeScaffoldFinder).openDrawer();
+    // Open the drawer through the same hamburger control used by learners.
+    await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
     expect(find.text('Мир открытий'), findsOneWidget);
     await tester.tap(find.text('Мир открытий'));
