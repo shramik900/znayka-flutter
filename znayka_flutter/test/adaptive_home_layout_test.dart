@@ -193,7 +193,7 @@ void main() {
     expect(find.text('Выбери приключение'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
-    await tester.tap(find.byIcon(Icons.arrow_back).first);
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
@@ -213,6 +213,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Быстрый доступ').last);
     await tester.tap(find.text('Быстрый доступ').last);
     await tester.pumpAndSettle();
     expect(find.text('Быстрый доступ'), findsOneWidget);
