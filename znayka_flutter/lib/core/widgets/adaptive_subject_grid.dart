@@ -72,8 +72,7 @@ class AdaptiveSubjectGrid extends StatelessWidget {
       },
     );
   }
-
-
+}
 
 class _AdaptiveSubjectCard extends StatefulWidget {
   const _AdaptiveSubjectCard({
