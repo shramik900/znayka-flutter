@@ -148,58 +148,107 @@ class _HomeScreenState extends State<HomeScreen>{
   ),
  );
  Widget _desktopSidebar()=>Container(
-  width:260,
+  width:262,
   margin:const EdgeInsets.fromLTRB(14,14,0,14),
-  padding:const EdgeInsets.all(14),
+  padding:const EdgeInsets.fromLTRB(8,8,8,10),
   decoration:BoxDecoration(
-   color:Colors.white.withOpacity(.88),
+   color:const Color(0xE0DEF2FF),
    borderRadius:BorderRadius.circular(30),
-   border:Border.all(color:Colors.white,width:2),
-   boxShadow:const[BoxShadow(color:Color(0x18345D91),blurRadius:22,offset:Offset(0,8))],
+   border:Border.all(color:const Color(0xFF8CD6FF),width:2.2),
+   boxShadow:const[
+    BoxShadow(color:Color(0x57052E9E),blurRadius:20,offset:Offset(0,8)),
+    BoxShadow(color:Color(0x88FFFFFF),blurRadius:4,offset:Offset(0,-1),spreadRadius:-1),
+   ],
   ),
   child:Column(children:[
-   Container(
-    padding:const EdgeInsets.symmetric(vertical:14),
-    decoration:BoxDecoration(
-     gradient:const LinearGradient(colors:[Color(0xFFEAF5FF),Color(0xFFF3EDFF)]),
-     borderRadius:BorderRadius.circular(23),
-    ),
+   SizedBox(
+    height:126,
     child:Column(children:[
-     SizedBox(height:65,child:SvgPicture.asset('assets/images/brand_cap.svg')),
-     const Text('Знайка',style:TextStyle(fontSize:28,fontWeight:FontWeight.w900,color:Color(0xFF123A80))),
-     const Text('Учись. Играй. Развивайся!',style:TextStyle(fontSize:10,color:Color(0xFF60789E),fontWeight:FontWeight.w700)),
+     SizedBox(height:68,width:82,child:Image.asset('assets/images/logo_book.png',fit:BoxFit.contain)),
+     const SizedBox(height:1),
+     const Text('Знайка',style:TextStyle(fontSize:30,fontWeight:FontWeight.w900,color:Color(0xFF0D59F5),height:1.0)),
+     const SizedBox(height:5),
+     const Text('Учись. Играй. Развивайся!',style:TextStyle(fontSize:11,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
     ]),
    ),
-   const SizedBox(height:18),
-   _sideItem('Главная',Icons.home_rounded,0),
-   _sideItem('Школа',Icons.menu_book_rounded,0),
-   _sideItem('Классы',Icons.grid_view_rounded,0,onTap:_chooseClass),
-   _sideItem('Олимпиады',Icons.emoji_events_rounded,1),
-   _sideItem('Экзамены',Icons.assignment_rounded,1),
-   _sideItem('Игры',Icons.sports_esports_rounded,2),
-   _sideItem('Достижения',Icons.workspace_premium_rounded,5),
-   _sideItem('Настройки',Icons.settings_rounded,4),
-   _sideItem('Помощь',Icons.support_agent_rounded,5,onTap:()=>ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Раздел помощи скоро откроется')))),
-   const Spacer(),
+   const SizedBox(height:8),
+   Expanded(child:ListView(
+    padding:EdgeInsets.zero,
+    children:[
+     _desktopNavItem('Главная','assets/images/icon_11.png',Icons.home_rounded,0,active:_tab==0),
+     _desktopNavItem('Школа','assets/images/icon_12.png',Icons.menu_book_rounded,0),
+     _desktopNavItem('Классы','assets/images/icon_13.png',Icons.grid_view_rounded,0,onTap:_chooseClass),
+     _desktopNavItem('Олимпиады','assets/images/icon_14.png',Icons.emoji_events_rounded,1),
+     _desktopNavItem('Экзамены','assets/images/icon_15.png',Icons.assignment_rounded,1),
+     _desktopNavItem('Игры','assets/images/icon_16.png',Icons.sports_esports_rounded,2),
+     _desktopNavItem('Достижения','assets/images/icon_17.png',Icons.workspace_premium_rounded,5),
+     _desktopNavItem('Настройки','assets/images/icon_18.png',Icons.settings_rounded,4),
+     _desktopNavItem('Помощь','assets/images/icon_01.png',Icons.support_agent_rounded,5,
+      onTap:()=>ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Раздел помощи скоро откроется')))),
+    ],
+   )),
+   const SizedBox(height:8),
    Material(
     color:Colors.transparent,
     child:InkWell(
-     borderRadius:BorderRadius.circular(20),
+     borderRadius:BorderRadius.circular(24),
      onTap:()=>ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Бонусы и награды скоро появятся'))),
      child:Ink(
-      padding:const EdgeInsets.all(12),
-      decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF4A8FFF),Color(0xFF7654E8)]),borderRadius:BorderRadius.circular(20),boxShadow:const[BoxShadow(color:Color(0x443C70D2),blurRadius:12,offset:Offset(0,5))]),
+      height:66,
+      padding:const EdgeInsets.symmetric(horizontal:12),
+      decoration:BoxDecoration(
+       gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFF5736E8),Color(0xFF3521C9)]),
+       borderRadius:BorderRadius.circular(24),
+       border:Border.all(color:const Color(0xFF8CD9FF),width:1.8),
+       boxShadow:const[BoxShadow(color:Color(0x55051F85),blurRadius:10,offset:Offset(0,5))],
+      ),
       child:const Row(children:[
        Icon(Icons.card_giftcard_rounded,color:Color(0xFFFFE18A),size:29),
        SizedBox(width:9),
-       Expanded(child:Text('Бонусы и награды',style:TextStyle(color:Colors.white,fontSize:12,fontWeight:FontWeight.w900))),
-       Icon(Icons.chevron_right_rounded,color:Colors.white),
+       Expanded(child:Text('Бонусы и награды',style:TextStyle(color:Colors.white,fontSize:14,fontWeight:FontWeight.w900))),
+       Icon(Icons.chevron_right_rounded,color:Colors.white,size:22),
       ]),
      ),
     ),
    ),
   ]),
  );
+ Widget _desktopNavItem(String title,String artwork,IconData fallback,int tab,{bool active=false,VoidCallback? onTap}){
+  return Padding(
+   padding:const EdgeInsets.only(bottom:7),
+   child:Material(
+    color:active?const Color(0xFF0557FF):Colors.transparent,
+    borderRadius:BorderRadius.circular(23),
+    child:InkWell(
+     borderRadius:BorderRadius.circular(23),
+     onTap:onTap??()=>setState(()=>_tab=tab),
+     child:Container(
+      height:58,
+      padding:const EdgeInsets.symmetric(horizontal:10),
+      decoration:BoxDecoration(
+       borderRadius:BorderRadius.circular(23),
+       border:active?Border.all(color:const Color(0xFF57E5FF),width:2):null,
+       boxShadow:active?const[
+        BoxShadow(color:Color(0x4D051F85),blurRadius:8,offset:Offset(0,5)),
+        BoxShadow(color:Color(0x66088CFF),blurRadius:18,spreadRadius:-3),
+       ]:null,
+      ),
+      child:Row(children:[
+       SizedBox(
+        width:40,height:40,
+        child:Image.asset(artwork,fit:BoxFit.contain,filterQuality:FilterQuality.high,
+         errorBuilder:(_,__,___)=>Icon(fallback,color:active?Colors.white:const Color(0xFF0A1F6B),size:28)),
+       ),
+       const SizedBox(width:12),
+       Expanded(child:Text(title,maxLines:1,overflow:TextOverflow.ellipsis,
+        style:TextStyle(color:active?Colors.white:const Color(0xFF0A1F6B),fontSize:17,fontWeight:FontWeight.w900))),
+       if(active)const Icon(Icons.chevron_right_rounded,color:Colors.white,size:21),
+      ]),
+     ),
+    ),
+   ),
+  );
+ }
  Widget _desktopClassSelector()=>Material(
   color:const Color(0xFFEAF4FF),
   borderRadius:BorderRadius.circular(17),
