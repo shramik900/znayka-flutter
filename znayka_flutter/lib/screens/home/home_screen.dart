@@ -422,7 +422,7 @@ class _HomeScreenState extends State<HomeScreen>{
   final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
   final compact=width<560;
   final desktopComposition=width>=900;
-  final sideWidth=desktopComposition?Math.min(360.0,width*.36):0.0;
+  final sideWidth=desktopComposition?(width*.36).clamp(300.0,360.0).toDouble():0.0;
   return SingleChildScrollView(
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
