@@ -441,14 +441,186 @@ class _HomeScreenState extends State<HomeScreen>{
  Widget _school()=>LayoutBuilder(builder:(context,c){
   if(c.maxWidth>=AppBreakpoints.desktop){
    return Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Expanded(child:_schoolMain(c.maxWidth-310)),
-    SizedBox(width:286,child:_rightDashboard()),
+    Expanded(child:_figmaDesktopMain(c.maxWidth-310)),
+    SizedBox(width:286,child:_figmaRightDashboard()),
    ]);
   }
-  // On phones and tablets the profile is part of the scrollable page,
-  // so it never gets squeezed into an unusably narrow side column.
   return _schoolMain(c.maxWidth);
  });
+ Widget _figmaDesktopMain(double width){
+  final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
+  return LayoutBuilder(builder:(context,constraints){
+   final w=constraints.maxWidth;
+   final heroWidth=(w-404).clamp(430.0,600.0).toDouble();
+   final cardTop=360.0;
+   return SingleChildScrollView(
+    padding:const EdgeInsets.fromLTRB(0,0,0,24),
+    child:SizedBox(
+     height:920,
+     width:w,
+     child:Stack(clipBehavior:Clip.none,children:[
+      Positioned(left:10,top:28,width:370,child:_welcomePanel()),
+      Positioned(left:404,top:4,width:heroWidth,height:432,child:_figmaHeroScene(heroWidth)),
+      Positioned(left:90,top:270,child:_figmaStartButton()),
+      Positioned(left:0,right:0,top:cardTop,height:370,child:
+       AdaptiveSubjectGrid(
+        subjects:available,
+        onSubjectTap:(subject)=>_open(SubjectScreen(subject:subject,schoolClass:_class)),
+       ),
+      ),
+      Positioned(left:0,right:0,top:752,child:_figmaFeatureCards()),
+     ]),
+    ),
+   );
+  });
+ }
+ Widget _figmaHeroScene(double width)=>Container(
+  height:432,
+  decoration:BoxDecoration(
+   borderRadius:BorderRadius.circular(54),
+   border:Border.all(color:const Color(0xFF8CDBFF),width:3),
+   boxShadow:const[BoxShadow(color:Color(0x44306AC2),blurRadius:20,offset:Offset(0,8))],
+  ),
+  child:ClipRRect(
+   borderRadius:BorderRadius.circular(51),
+   child:Stack(fit:StackFit.expand,children:[
+    Image.asset('assets/images/bg_sky.png',fit:BoxFit.cover,alignment:Alignment.centerRight,
+     errorBuilder:(_,__,___)=>Image.asset('assets/images/bg.png',fit:BoxFit.cover)),
+    Positioned(
+     right:-8,bottom:-10,width:width*.72,height:445,
+     child:Image.asset('assets/images/mascot_boy_robot.png',fit:BoxFit.contain,alignment:Alignment.bottomRight,
+      filterQuality:FilterQuality.high,errorBuilder:(_,__,___)=>const SizedBox.shrink()),
+    ),
+   ]),
+  ),
+ );
+ Widget _figmaStartButton()=>Material(
+  color:Colors.transparent,
+  child:InkWell(
+   borderRadius:BorderRadius.circular(42),
+   onTap:()=>_open(SubjectScreen(subject:subjects.firstWhere((s)=>s.isAvailableFor(_class)),schoolClass:_class)),
+   child:Ink(
+    padding:const EdgeInsets.symmetric(horizontal:20,vertical:15),
+    decoration:BoxDecoration(
+     gradient:const LinearGradient(colors:[Color(0xFFFFC12B),Color(0xFFFF8A12)]),
+     borderRadius:BorderRadius.circular(42),
+     border:Border.all(color:const Color(0xFFFFE59E),width:2),
+     boxShadow:const[BoxShadow(color:Color(0x55051F61),blurRadius:12,offset:Offset(0,5))],
+    ),
+    child:const Row(mainAxisSize:MainAxisSize.min,children:[
+     Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:34),
+     SizedBox(width:10),
+     Text('Начать обучение  →',style:TextStyle(color:Colors.white,fontSize:22,fontWeight:FontWeight.w900)),
+    ]),
+   ),
+  ),
+ );
+ Widget _figmaFeatureCards()=>LayoutBuilder(builder:(context,c){
+  final gap=12.0;
+  final itemWidth=(c.maxWidth-gap*2)/3;
+  final entries=<({String title,String subtitle,String image,List<Color> colors,VoidCallback tap})>[
+   (title:'Олимпиады и соревнования',subtitle:'Покажи свои знания!',image:'assets/images/banner_cup.png',colors:[const Color(0xFF8C2BE7),const Color(0xFF6325C9)],tap:()=>setState(()=>_tab=1)),
+   (title:'Игровые задания',subtitle:'Учись играя!',image:'assets/images/banner_gamepad.png',colors:[const Color(0xFF20B83F),const Color(0xFF159A38)],tap:()=>setState(()=>_tab=2)),
+   (title:'Развивающие игры',subtitle:'Весело и полезно!',image:'assets/images/banner_chest.png',colors:[const Color(0xFFFF7416),const Color(0xFFE95B0B)],tap:()=>setState(()=>_tab=2)),
+  ];
+  return Row(children:[for(var i=0;i<entries.length;i++)Padding(
+   padding:EdgeInsets.only(right:i==2?0:gap),
+   child:SizedBox(width:itemWidth,height:146,child:Material(
+    color:Colors.transparent,
+    child:InkWell(onTap:entries[i].tap,borderRadius:BorderRadius.circular(28),child:Ink(
+     padding:const EdgeInsets.all(13),
+     decoration:BoxDecoration(
+      gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:entries[i].colors),
+      borderRadius:BorderRadius.circular(28),
+      border:Border.all(color:Colors.white,width:2),
+      boxShadow:const[BoxShadow(color:Color(0x332D5CA4),blurRadius:12,offset:Offset(0,5))],
+     ),
+     child:Row(children:[
+      SizedBox(width:88,height:112,child:Image.asset(entries[i].image,fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.auto_awesome,color:Colors.white,size:44))),
+      const SizedBox(width:9),
+      Expanded(child:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.start,children:[
+       Text(entries[i].title,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w900,height:1.12)),
+       const SizedBox(height:8),
+       Text(entries[i].subtitle,style:const TextStyle(color:Colors.white,fontSize:11,fontWeight:FontWeight.w700)),
+      ])),
+     ]),
+    )),
+   )),
+  )]);
+ });
+ Widget _figmaRightDashboard()=>SingleChildScrollView(
+  padding:const EdgeInsets.fromLTRB(8,42,20,24),
+  child:Column(children:[
+   Container(
+    width:double.infinity,height:252,padding:const EdgeInsets.all(16),
+    decoration:BoxDecoration(
+     color:const Color(0xFFE5F5FF),
+     borderRadius:BorderRadius.circular(27),
+     border:Border.all(color:const Color(0xFFB8E3FF),width:2),
+     boxShadow:const[BoxShadow(color:Color(0x22345B91),blurRadius:13,offset:Offset(0,5))],
+    ),
+    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+     Row(children:[
+      ClipOval(child:Image.asset('assets/images/avatar_boy.png',width:62,height:62,fit:BoxFit.cover,errorBuilder:(_,__,___)=>const CircleAvatar(radius:31,child:Icon(Icons.face_rounded)))),
+      const SizedBox(width:11),
+      Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+       const Text('Мой профиль',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
+       Text('$_class класс',style:const TextStyle(fontSize:14,fontWeight:FontWeight.w700,color:Color(0xFF183D7A))),
+      ])),
+     ]),
+     const SizedBox(height:18),
+     Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
+      const Text('Мои звёзды',style:TextStyle(fontSize:13,fontWeight:FontWeight.w800,color:Color(0xFF183D7A))),
+      Text('⭐ ${SaveManager.instance.stars}',style:const TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
+     ]),
+     const SizedBox(height:10),
+     Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
+      const Text('На повторение',style:TextStyle(fontSize:12,fontWeight:FontWeight.w700,color:Color(0xFF526C91))),
+      Text('${SaveManager.instance.mistakes.length}',style:const TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
+     ]),
+    ]),
+   ),
+   const SizedBox(height:22),
+   Container(
+    width:double.infinity,height:328,padding:const EdgeInsets.fromLTRB(14,17,14,13),
+    decoration:BoxDecoration(
+     color:const Color(0xFFE5F5FF),borderRadius:BorderRadius.circular(27),
+     border:Border.all(color:const Color(0xFFB8E3FF),width:2),
+     boxShadow:const[BoxShadow(color:Color(0x22345B91),blurRadius:13,offset:Offset(0,5))],
+    ),
+    child:Column(children:[
+     const Text('Твой прогресс',style:TextStyle(fontSize:20,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
+     const SizedBox(height:20),
+     SizedBox(width:112,height:112,child:Stack(alignment:Alignment.center,children:[
+      const SizedBox.expand(child:CircularProgressIndicator(value:1,strokeWidth:9,backgroundColor:Color(0xFFD2E7F8),valueColor:AlwaysStoppedAnimation(Color(0xFFD2E7F8)))),
+      const SizedBox(width:100,height:100,child:CircularProgressIndicator(value:.78,strokeWidth:9,strokeCap:StrokeCap.round,backgroundColor:Colors.transparent,valueColor:AlwaysStoppedAnimation(Color(0xFF16B84A)))),
+      const Text('78%',style:TextStyle(fontSize:24,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
+     ])),
+     const SizedBox(height:20),
+     const Text('Твои достижения',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
+     const SizedBox(height:13),
+     Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[
+      _figmaMedal(const Color(0xFFFFB21D),Icons.star_rounded),
+      _figmaMedal(const Color(0xFF1768F5),Icons.auto_awesome_rounded),
+      _figmaMedal(const Color(0xFF842CE6),Icons.workspace_premium_rounded),
+     ]),
+    ]),
+   ),
+   const SizedBox(height:20),
+   Container(
+    width:double.infinity,height:228,
+    decoration:BoxDecoration(color:const Color(0xFFE5F5FF),borderRadius:BorderRadius.circular(27),border:Border.all(color:const Color(0xFFB8E3FF),width:2),boxShadow:const[BoxShadow(color:Color(0x22345B91),blurRadius:13,offset:Offset(0,5))]),
+    child:Column(children:[
+     Expanded(child:Padding(padding:const EdgeInsets.all(8),child:Image.asset('assets/images/mascot_cat.png',fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.pets_rounded,size:72,color:Color(0xFF347BC0))))),
+     Container(width:double.infinity,padding:const EdgeInsets.symmetric(vertical:12),decoration:const BoxDecoration(color:Color(0xFFEAF5FF),borderRadius:BorderRadius.vertical(bottom:Radius.circular(25))),child:const Text('Ты можешь больше!',textAlign:TextAlign.center,style:TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B)))),
+    ]),
+   ),
+  ]),
+ );
+ Widget _figmaMedal(Color color,IconData icon)=>Container(
+  width:52,height:52,decoration:BoxDecoration(color:color,shape:BoxShape.circle,boxShadow:[BoxShadow(color:color.withOpacity(.25),blurRadius:8,offset:const Offset(0,3))]),
+  child:Icon(icon,color:Colors.white,size:30),
+ );
  Widget _schoolMain(double width){
   final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
   final compact=width<560;
