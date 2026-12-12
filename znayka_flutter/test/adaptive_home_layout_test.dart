@@ -129,6 +129,13 @@ void main() {
 
     expect(find.text('Подготовка к контрольным и экзаменам'), findsOneWidget);
     expect(find.text('Олимпиады России и Татарстана'), findsNothing);
+
+    await tester.tap(find.byType(DropdownButton<int>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('3 класс').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Предметы для 3 класса'), findsOneWidget);
+    expect(SaveManager.instance.schoolClass, 3);
     expect(tester.takeException(), isNull);
   });
 
