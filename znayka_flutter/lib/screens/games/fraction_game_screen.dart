@@ -32,7 +32,7 @@ class GamesScreen extends StatelessWidget {
          const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.centerLeft,end:Alignment.centerRight,colors:[Color(0xE0174B9D),Color(0x9A2459B5),Colors.transparent],stops:[0,.58,1]))),
          Positioned(right:-8,bottom:-20,width:constraints.maxWidth<560?175:235,height:constraints.maxWidth<560?185:225,child:Image.asset('assets/images/mascot_boy_robot.png',fit:BoxFit.contain,alignment:Alignment.bottomRight,errorBuilder:(_,__,___)=>const SizedBox.shrink())),
          Positioned(left:20,top:20,right:constraints.maxWidth<560?130:190,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          const Text('Большая игровая площадка',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(color:Colors.white,fontSize:constraints.maxWidth<560?20:26,fontWeight:FontWeight.w900,height:1.05,shadows:[Shadow(color:Color(0x66304C83),blurRadius:8,offset:Offset(0,2))])),
+          Text('Большая игровая площадка',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(color:Colors.white,fontSize:constraints.maxWidth<560?20:26,fontWeight:FontWeight.w900,height:1.05,shadows:const[Shadow(color:Color(0x66304C83),blurRadius:8,offset:Offset(0,2))])),
           const SizedBox(height:8),
           const Text('Пять приключений: экспериментируй, решай задачи и собирай звёзды!',maxLines:3,overflow:TextOverflow.ellipsis,style:TextStyle(color:Color(0xFFF0F7FF),fontSize:12,fontWeight:FontWeight.w800,height:1.3)),
           const SizedBox(height:10),
