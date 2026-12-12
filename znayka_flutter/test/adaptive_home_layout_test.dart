@@ -112,4 +112,24 @@ void main() {
     expect(layoutException, isNull);
   });
 
+
+  testWidgets('drawer Exams opens exam preparation instead of Olympiads', (tester) async {
+    tester.view.physicalSize = const Size(393, 873);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Экзамены').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Подготовка к контрольным и экзаменам'), findsOneWidget);
+    expect(find.text('Олимпиады России и Татарстана'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
 }
