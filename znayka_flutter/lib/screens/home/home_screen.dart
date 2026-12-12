@@ -192,14 +192,14 @@ class _HomeScreenState extends State<HomeScreen>{
      _desktopNavItem('Достижения','assets/images/icon_17.png',Icons.workspace_premium_rounded,5),
      _desktopNavItem('Настройки','assets/images/icon_18.png',Icons.settings_rounded,4),
      _desktopNavItem('Помощь','assets/images/icon_01.png',Icons.support_agent_rounded,5,
-      onTap:()=>ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Раздел помощи скоро откроется')))),
+      onTap:_showHelp),
     ]),
     const SizedBox(height:8),
     Material(
      color:Colors.transparent,
      child:InkWell(
       borderRadius:BorderRadius.circular(24),
-      onTap:()=>ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Бонусы и награды скоро появятся'))),
+      onTap:_showRewards,
       child:Ink(
        height:66,
        padding:const EdgeInsets.symmetric(horizontal:12),
@@ -441,6 +441,26 @@ class _HomeScreenState extends State<HomeScreen>{
    child:Column(mainAxisSize:MainAxisSize.min,children:[const Text('Выбери класс',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900)),const SizedBox(height:14),Wrap(spacing:9,runSpacing:9,children:[for(var g=1;g<=11;g++)ChoiceChip(label:Text('$g класс'),selected:_class==g,onSelected:(_)=>Navigator.pop(ctx,g))])])));
   if(selected!=null){await SaveManager.instance.setSchoolClass(selected);if(mounted)setState(()=>_class=selected);}
  }
+ void _showHelp(){
+  showDialog<void>(
+   context:context,
+   builder:(dialogContext)=>AlertDialog(
+    title:const Text('Как пользоваться Знайкой'),
+    content:const Text('Выбери класс, открой нужный предмет и проходи темы по порядку. В разделе «Игры» можно тренироваться, а в «Работе над ошибками» — повторять задания, которые вызвали трудности.'),
+    actions:[TextButton(onPressed:()=>Navigator.pop(dialogContext),child:const Text('Понятно'))],
+   ),
+  );
+ }
+ void _showRewards(){
+  showDialog<void>(
+   context:context,
+   builder:(dialogContext)=>AlertDialog(
+    title:const Text('Твои звёзды'),
+    content:Text('Сейчас у тебя ${SaveManager.instance.stars} звёзд. Звёзды начисляются за выполненные задания. Продолжай учиться и открывай новые темы!'),
+    actions:[TextButton(onPressed:()=>Navigator.pop(dialogContext),child:const Text('Продолжить'))],
+   ),
+  );
+ }
  Future<void> _confirmExit()async{
   final exit=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Выйти из Знайки?'),content:const Text('Ты можешь вернуться к занятиям в любое время.'),actions:[
    TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('Остаться')),
@@ -597,28 +617,32 @@ class _HomeScreenState extends State<HomeScreen>{
    ),
    const SizedBox(height:22),
    Container(
-    width:double.infinity,constraints:const BoxConstraints(minHeight:328),padding:const EdgeInsets.fromLTRB(14,17,14,13),
+    width:double.infinity,constraints:const BoxConstraints(minHeight:300),padding:const EdgeInsets.fromLTRB(16,18,16,16),
     decoration:BoxDecoration(
      color:const Color(0xFFE5F5FF),borderRadius:BorderRadius.circular(27),
      border:Border.all(color:const Color(0xFFB8E3FF),width:2),
      boxShadow:const[BoxShadow(color:Color(0x22345B91),blurRadius:13,offset:Offset(0,5))],
     ),
-    child:Column(children:[
-     const Text('Твой прогресс',style:TextStyle(fontSize:20,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
-     const SizedBox(height:20),
-     SizedBox(width:112,height:112,child:Stack(alignment:Alignment.center,children:[
-      const SizedBox.expand(child:CircularProgressIndicator(value:1,strokeWidth:9,backgroundColor:Color(0xFFD2E7F8),valueColor:AlwaysStoppedAnimation(Color(0xFFD2E7F8)))),
-      const SizedBox(width:100,height:100,child:CircularProgressIndicator(value:.78,strokeWidth:9,strokeCap:StrokeCap.round,backgroundColor:Colors.transparent,valueColor:AlwaysStoppedAnimation(Color(0xFF16B84A)))),
-      const Text('78%',style:TextStyle(fontSize:24,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
-     ])),
-     const SizedBox(height:20),
-     const Text('Твои достижения',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
-     const SizedBox(height:13),
-     Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[
-      _figmaMedal(const Color(0xFFFFB21D),Icons.star_rounded),
-      _figmaMedal(const Color(0xFF1768F5),Icons.auto_awesome_rounded),
-      _figmaMedal(const Color(0xFF842CE6),Icons.workspace_premium_rounded),
-     ]),
+    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+     const Text('Твоя учебная активность',style:TextStyle(fontSize:19,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
+     const SizedBox(height:16),
+     _dashboardMetric(Icons.menu_book_rounded,'Предметы для $_class класса','${subjects.where((subject)=>subject.isAvailableFor(_class)).length}'),
+     const SizedBox(height:12),
+     _dashboardMetric(Icons.stars_rounded,'Заработано звёзд','${SaveManager.instance.stars}'),
+     const SizedBox(height:12),
+     _dashboardMetric(Icons.replay_rounded,'Задания на повторение','${SaveManager.instance.mistakes.length}'),
+     const SizedBox(height:18),
+     SizedBox(width:double.infinity,child:FilledButton.icon(
+      onPressed:_startLearning,
+      icon:const Icon(Icons.play_arrow_rounded),
+      label:const Text('Продолжить обучение'),
+     )),
+     const SizedBox(height:8),
+     SizedBox(width:double.infinity,child:OutlinedButton.icon(
+      onPressed:()=>setState(()=>_tab=3),
+      icon:const Icon(Icons.refresh_rounded),
+      label:const Text('Повторить ошибки'),
+     )),
     ]),
    ),
    const SizedBox(height:20),
@@ -632,10 +656,12 @@ class _HomeScreenState extends State<HomeScreen>{
    ),
   ]),
  );
- Widget _figmaMedal(Color color,IconData icon)=>Container(
-  width:52,height:52,decoration:BoxDecoration(color:color,shape:BoxShape.circle,boxShadow:[BoxShadow(color:color.withOpacity(.25),blurRadius:8,offset:const Offset(0,3))]),
-  child:Icon(icon,color:Colors.white,size:30),
- );
+ Widget _dashboardMetric(IconData icon,String label,String value)=>Row(children:[
+  Container(width:38,height:38,decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(13)),child:Icon(icon,color:const Color(0xFF347BC0),size:21)),
+  const SizedBox(width:10),
+  Expanded(child:Text(label,style:const TextStyle(fontSize:12,fontWeight:FontWeight.w700,color:Color(0xFF526C91)))),
+  Text(value,style:const TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
+ ]);
  Widget _schoolMain(double width){
   final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
   final compact=width<560;
