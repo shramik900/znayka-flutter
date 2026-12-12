@@ -34,6 +34,20 @@ class SaveManager {
     await _prefs.setStringList('mistakes', items);
   }
 
+  List<String> get favoriteSubjects => _prefs.getStringList('favorite_subjects') ?? <String>[];
+
+  bool isFavoriteSubject(String title) => favoriteSubjects.contains(title);
+
+  Future<void> toggleFavoriteSubject(String title) async {
+    final items = favoriteSubjects;
+    if (items.contains(title)) {
+      items.remove(title);
+    } else {
+      items.add(title);
+    }
+    await _prefs.setStringList('favorite_subjects', items);
+  }
+
   bool get voiceEnabled => _prefs.getBool('voice_enabled') ?? true;
 
   Future<void> setVoiceEnabled(bool value) async {
