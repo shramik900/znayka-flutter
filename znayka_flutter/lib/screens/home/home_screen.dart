@@ -194,7 +194,9 @@ class _HomeScreenState extends State<HomeScreen>{
      _desktopNavItem('Олимпиады','assets/images/icon_14.png',Icons.emoji_events_rounded,1),
      _desktopNavItem('Экзамены','assets/images/icon_15.png',Icons.assignment_rounded,1,onTap:_openExams),
      _desktopNavItem('Игры','assets/images/icon_16.png',Icons.sports_esports_rounded,2),
+     _desktopNavItem('Быстрый доступ','assets/images/icon_14.png',Icons.bolt_rounded,0,onTap:()=>_open(const _QuickAccessScreen())),
      _desktopNavItem('Достижения','assets/images/icon_17.png',Icons.workspace_premium_rounded,0,onTap:_openProfileAchievements),
+     _desktopNavItem('Профиль','assets/images/avatar_boy.png',Icons.person_rounded,0,onTap:_openProfileAchievements),
      _desktopNavItem('Настройки','assets/images/icon_18.png',Icons.settings_rounded,4),
      _desktopNavItem('Помощь','assets/images/icon_01.png',Icons.support_agent_rounded,5,
       onTap:_showHelp),
@@ -1480,13 +1482,18 @@ class _QuickAccessScreen extends StatelessWidget {
   body:Container(
    decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFEAF5FF),Color(0xFFF3F0FF)])),
    child:GridView.count(padding:const EdgeInsets.all(18),crossAxisCount:MediaQuery.sizeOf(context).width>650?3:2,crossAxisSpacing:14,mainAxisSpacing:14,childAspectRatio:1.15,children:[
-    _quickTile(context,'Школа',Icons.school_rounded),_quickTile(context,'Олимпиады',Icons.emoji_events_rounded),_quickTile(context,'Игры',Icons.sports_esports_rounded),_quickTile(context,'Мир открытий',Icons.explore_rounded),_quickTile(context,'Мои ошибки',Icons.replay_rounded),_quickTile(context,'Настройки',Icons.settings_rounded),
+    _quickTile(context,'Олимпиады',Icons.emoji_events_rounded,OlympiadsScreen(schoolClass:SaveManager.instance.schoolClass,onClassChanged:(_){ })),
+    _quickTile(context,'Экзамены',Icons.assignment_rounded,ExamsScreen(schoolClass:SaveManager.instance.schoolClass,onClassChanged:(_){ })),
+    _quickTile(context,'Игры',Icons.sports_esports_rounded,const GamesScreen()),
+    _quickTile(context,'Мир открытий',Icons.explore_rounded,const DiscoveryScreen()),
+    _quickTile(context,'Мои ошибки',Icons.replay_rounded,const MistakesScreen()),
+    _quickTile(context,'Настройки',Icons.settings_rounded,const SettingsScreen()),
    ]),
   ),
  );
- Widget _quickTile(BuildContext context,String title,IconData icon)=>Material(
+ Widget _quickTile(BuildContext context,String title,IconData icon,Widget page)=>Material(
   color:Colors.white,borderRadius:BorderRadius.circular(24),elevation:4,
-  child:InkWell(borderRadius:BorderRadius.circular(24),onTap:()=>Navigator.pop(context),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(icon,size:42,color:const Color(0xFF287BD0)),const SizedBox(height:10),Text(title,style:const TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF1C3D68)))])),
+  child:InkWell(borderRadius:BorderRadius.circular(24),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>page)),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(icon,size:42,color:const Color(0xFF287BD0)),const SizedBox(height:10),Text(title,style:const TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF1C3D68)))])),
  );
 }
 
