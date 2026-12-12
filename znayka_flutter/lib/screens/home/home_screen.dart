@@ -5,6 +5,7 @@ import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../data/subjects.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/adaptive_subject_grid.dart';
 import '../subject/subject_screen.dart';
 import '../olympiads/olympiads_screen.dart';
 import '../games/games_screen.dart';
@@ -296,7 +297,6 @@ class _HomeScreenState extends State<HomeScreen>{
  Widget _schoolMain(double width){
   final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
   final compact=width<560;
-  final columns=width>780?5:width>560?3:2;
   return SingleChildScrollView(
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -322,33 +322,9 @@ class _HomeScreenState extends State<HomeScreen>{
      ),
     ]),
     const SizedBox(height:14),
-    GridView.builder(
-     shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),
-     gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(
-      crossAxisCount:columns,crossAxisSpacing:compact?11:14,mainAxisSpacing:compact?12:14,
-      childAspectRatio:width>780 ? .88 : width>560 ? 1.0 : .94,
-     ),
-     itemCount:available.length,
-     itemBuilder:(ctx,i){
-      final subject=available[i];
-      return ClayCard(
-       color:subject.color,
-       padding:const EdgeInsets.fromLTRB(12,13,12,11),
-       onTap:()=>_open(SubjectScreen(subject:subject,schoolClass:_class)),
-       child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
-        Row(children:[
-         Container(width:47,height:47,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(16),border:Border.all(color:Colors.white.withOpacity(.4))),child:Icon(subject.icon,color:Colors.white,size:27)),
-         const Spacer(),
-         Icon(Icons.arrow_outward_rounded,color:Colors.white.withOpacity(.9),size:18),
-        ]),
-        Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-         Text(subject.title,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:14,height:1.08)),
-         const SizedBox(height:4),
-         Text(subject.description,maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(color:Colors.white.withOpacity(.94),fontWeight:FontWeight.w600,fontSize:10,height:1.15)),
-        ]),
-       ]),
-      );
-     },
+    AdaptiveSubjectGrid(
+     subjects:available,
+     onSubjectTap:(subject)=>_open(SubjectScreen(subject:subject,schoolClass:_class)),
     ),
     const SizedBox(height:18),
     _olympiadBanner(),
