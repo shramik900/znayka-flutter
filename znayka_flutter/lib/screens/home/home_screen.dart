@@ -509,7 +509,7 @@ class _HomeScreenState extends State<HomeScreen>{
       const SizedBox(height:4),
       const Text('Продолжай открывать новое каждый день',style:TextStyle(fontSize:11,fontWeight:FontWeight.w700,color:Color(0xFF946B31))),
      ])),
-     const SizedBox(width:62,height:62,child:Center(child:Text('🐱',style:TextStyle(fontSize:48)))),
+     SizedBox(width:72,height:72,child:Image.asset('assets/images/mascot_cat.png',fit:BoxFit.contain)),
     ]),
    ),
   ]),
@@ -529,7 +529,7 @@ class _HomeScreenState extends State<HomeScreen>{
    padding:const EdgeInsets.all(15),
    decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:colors),borderRadius:BorderRadius.circular(23),boxShadow:const[BoxShadow(color:Color(0x283D4D9A),blurRadius:13,offset:Offset(0,6))]),
    child:Row(children:[
-    Container(width:49,height:49,decoration:BoxDecoration(color:Colors.white.withOpacity(.18),borderRadius:BorderRadius.circular(16)),child:Icon(icon,color:Colors.white,size:27)),
+    Container(width:58,height:58,decoration:BoxDecoration(color:Colors.white.withOpacity(.18),borderRadius:BorderRadius.circular(17),border:Border.all(color:Colors.white.withOpacity(.28))),child:ClipRRect(borderRadius:BorderRadius.circular(14),child:Image.asset(title.contains('Олимпиады')?'assets/images/banner_cup.png':title.contains('Игровые')?'assets/images/banner_gamepad.png':'assets/images/banner_chest.png',fit:BoxFit.cover))),
     const SizedBox(width:11),
     Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
      Text(title,style:const TextStyle(color:Colors.white,fontSize:13,fontWeight:FontWeight.w900)),
