@@ -107,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen>{
      borderRadius:BorderRadius.circular(23),
     ),
     child:Column(children:[
-     SizedBox(height:65,child:SvgPicture.asset('assets/images/brand_cap.svg')),
+     SizedBox(height:65,child:Image.asset('assets/images/logo_book.png',fit:BoxFit.contain)),
      const Text('Знайка',style:TextStyle(fontSize:28,fontWeight:FontWeight.w900,color:Color(0xFF123A80))),
      const Text('Учись. Играй. Развивайся!',style:TextStyle(fontSize:10,color:Color(0xFF60789E),fontWeight:FontWeight.w700)),
     ]),
@@ -251,7 +251,7 @@ class _HomeScreenState extends State<HomeScreen>{
   decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFF9FCFF),Color(0xFFE1EDFF),Color(0xFFF0E8FF)])),
   child:SafeArea(child:ListView(padding:const EdgeInsets.all(14),children:[
    Container(padding:const EdgeInsets.symmetric(vertical:13),decoration:BoxDecoration(color:Colors.white.withOpacity(.86),borderRadius:BorderRadius.circular(24),boxShadow:const[BoxShadow(color:Color(0x223A68A5),blurRadius:15,offset:Offset(0,6))]),
-    child:Column(children:[SizedBox(height:72,child:SvgPicture.asset('assets/images/brand_cap.svg')),const Text('Знайка',style:TextStyle(fontSize:29,fontWeight:FontWeight.w900,color:Color(0xFF123A80))),const Text('Учиться интересно!',style:TextStyle(color:Color(0xFF60789E),fontWeight:FontWeight.w700))])),
+    child:Column(children:[SizedBox(height:72,child:Image.asset('assets/images/logo_book.png',fit:BoxFit.contain)),const Text('Знайка',style:TextStyle(fontSize:29,fontWeight:FontWeight.w900,color:Color(0xFF123A80))),const Text('Учиться интересно!',style:TextStyle(color:Color(0xFF60789E),fontWeight:FontWeight.w700))])),
    const SizedBox(height:14),
    Material(
     color:Colors.white.withOpacity(.9),
@@ -379,7 +379,7 @@ class _HomeScreenState extends State<HomeScreen>{
        onTap:()=>_open(SubjectScreen(subject:subject,schoolClass:_class)),
        child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
         Row(children:[
-         Container(width:47,height:47,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(16),border:Border.all(color:Colors.white.withOpacity(.4))),child:Icon(subject.icon,color:Colors.white,size:27)),
+         Container(width:47,height:47,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(16),border:Border.all(color:Colors.white.withOpacity(.4))),child:_subjectArtwork(subject)),
          const Spacer(),
          Icon(Icons.arrow_outward_rounded,color:Colors.white.withOpacity(.9),size:18),
         ]),
@@ -399,6 +399,23 @@ class _HomeScreenState extends State<HomeScreen>{
     if(compact)...[const SizedBox(height:13),_progressCard()],
    ]),
   );
+ }
+ Widget _subjectArtwork(Subject subject){
+  final asset=switch(subject.title){
+   'Математика'=>'assets/images/subj_math.png',
+   'Русский язык'=>'assets/images/subj_rus.png',
+   'Татарский язык'=>'assets/images/subj_tat.png',
+   'Татарская литература'=>'assets/images/subj_tatlit.png',
+   'История'=>'assets/images/subj_hist.png',
+   'География'=>'assets/images/subj_geo.png',
+   'Биология'=>'assets/images/subj_bio.png',
+   'Физика'=>'assets/images/subj_phys.png',
+   'Химия'=>'assets/images/subj_chem.png',
+   'Информатика'=>'assets/images/subj_it.png',
+   _=>null,
+  };
+  if(asset==null)return Icon(subject.icon,color:Colors.white,size:27);
+  return ClipRRect(borderRadius:BorderRadius.circular(13),child:Image.asset(asset,width:47,height:47,fit:BoxFit.cover));
  }
  Widget _rightDashboard()=>SingleChildScrollView(
   padding:const EdgeInsets.fromLTRB(8,14,20,24),
@@ -556,22 +573,9 @@ class _HomeScreenState extends State<HomeScreen>{
     borderRadius:BorderRadius.circular(28),
     child:Stack(children:[
      Positioned.fill(
-      child:MediaQuery.of(context).size.width>=1024
-       ?const _AnimatedSky()
-       :const CustomPaint(painter:_ZnaykaSkyPainter()),
+      child:Image.asset('assets/images/bg_sky.png',fit:BoxFit.cover),
      ),
-     Positioned(right:compact?-28:-2,bottom:compact?-12:-20,width:compact?205:width<800?250:330,height:compact?230:width<800?275:330,
-      child:younger
-       ?TweenAnimationBuilder<double>(
-        tween:Tween(begin:0,end:1),duration:const Duration(milliseconds:950),curve:Curves.elasticOut,
-        builder:(context,value,child)=>Transform.translate(
-         offset:Offset(0,-14*(1-value)),
-         child:Transform.scale(scale:.88+.12*value,child:child),
-        ),
-        child:SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.contain),
-       )
-       :const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
-     if(younger)Positioned(right:compact?78:width<800?155:205,bottom:compact?13:20,width:compact?76:width<800?94:112,height:compact?116:width<800?142:166,child:const _ZnaykaRobot()),
+     Positioned(right:compact?-24:width<800?-5:8,bottom:compact?-10:-18,width:compact?220:width<800?270:350,height:compact?235:width<800?285:360,child:Image.asset('assets/images/mascot_boy_robot.png',fit:BoxFit.contain)),
      Positioned(left:compact?13:22,top:compact?14:20,right:compact?100:width<760?130:190,
       child:Container(
        padding:EdgeInsets.symmetric(horizontal:compact?13:18,vertical:compact?12:16),
