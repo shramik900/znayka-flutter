@@ -302,26 +302,34 @@ class _HomeScreenState extends State<HomeScreen>{
   );
  }
  Widget _wideTopBar()=>Padding(
-  padding:const EdgeInsets.fromLTRB(24,18,26,8),
+  padding:const EdgeInsets.fromLTRB(24,10,26,4),
   child:Row(children:[
-   Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Text(['ТВОЯ УЧЕБНАЯ ВСЕЛЕННАЯ','ОЛИМПИАДЫ И ПОБЕДЫ','ВРЕМЯ ИГРАТЬ И УЧИТЬСЯ','РАБОТАЕМ НАД ОШИБКАМИ','НАСТРОЙКИ','МИР ОТКРЫТИЙ'][_tab],style:const TextStyle(fontSize:12,fontWeight:FontWeight.w900,letterSpacing:1.1,color:Color(0xFF6480A4))),
-    const SizedBox(height:3),
-    Text(['Привет, Знайка!','Покажи, на что ты способен!','Прокачай свои навыки!','Каждая ошибка — шаг вперёд!','Всё под твоим контролем','Исследуй новое каждый день'][_tab],style:const TextStyle(fontSize:24,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
-   ])),
+   const Spacer(),
    Container(
-    padding:const EdgeInsets.symmetric(horizontal:13,vertical:7),
-    decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(17),border:Border.all(color:const Color(0xFFDCE9F8))),
+    padding:const EdgeInsets.symmetric(horizontal:13,vertical:6),
+    decoration:BoxDecoration(color:Colors.white.withOpacity(.96),borderRadius:BorderRadius.circular(17),border:Border.all(color:const Color(0xFFB8E3FF),width:1.4),boxShadow:const[BoxShadow(color:Color(0x18052980),blurRadius:8,offset:Offset(0,3))]),
     child:DropdownButton<int>(
      value:_class,underline:const SizedBox.shrink(),borderRadius:BorderRadius.circular(14),
      items:[for(var grade=1;grade<=11;grade++)DropdownMenuItem(value:grade,child:Text('$grade класс'))],
      onChanged:(value)async{if(value!=null){await SaveManager.instance.setSchoolClass(value);if(mounted)setState(()=>_class=value);}},
     ),
    ),
-   const SizedBox(width:12),
-   CircleAvatar(radius:23,backgroundColor:const Color(0xFFFFE4A3),child:Text('⭐',style:const TextStyle(fontSize:23))),
-   const SizedBox(width:9),
-   Text('${SaveManager.instance.stars}',style:const TextStyle(fontSize:15,fontWeight:FontWeight.w900,color:Color(0xFF244B7D))),
+   const SizedBox(width:10),
+   Container(
+    padding:const EdgeInsets.symmetric(horizontal:14,vertical:10),
+    decoration:BoxDecoration(color:Colors.white.withOpacity(.96),borderRadius:BorderRadius.circular(17),border:Border.all(color:const Color(0xFFB8E3FF),width:1.4),boxShadow:const[BoxShadow(color:Color(0x18052980),blurRadius:8,offset:Offset(0,3))]),
+    child:Row(children:[
+     const Icon(Icons.stars_rounded,color:Color(0xFFFFB82E),size:22),
+     const SizedBox(width:6),
+     Text('${SaveManager.instance.stars}',style:const TextStyle(fontSize:15,fontWeight:FontWeight.w900,color:Color(0xFF244B7D))),
+    ]),
+   ),
+   const SizedBox(width:10),
+   Container(
+    padding:const EdgeInsets.all(4),
+    decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(18),border:Border.all(color:const Color(0xFFB8E3FF),width:1.4)),
+    child:CircleAvatar(radius:20,backgroundColor:const Color(0xFFFFE4A3),child:ClipOval(child:Image.asset('assets/images/avatar_boy.png',fit:BoxFit.cover,errorBuilder:(_,__,___)=>const Icon(Icons.face_rounded,color:Color(0xFFB97828))))),
+   ),
   ]),
  );
  Widget _drawer()=>Drawer(width:292,child:Container(
@@ -413,11 +421,20 @@ class _HomeScreenState extends State<HomeScreen>{
  Widget _schoolMain(double width){
   final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
   final compact=width<560;
+  final desktopComposition=width>=900;
+  final sideWidth=desktopComposition?Math.min(360.0,width*.36):0.0;
   return SingleChildScrollView(
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    _hero(width),
-    if(compact || width < 1050)...[const SizedBox(height:12),_heroStats()],
+    if(desktopComposition)
+     Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      SizedBox(width:sideWidth,child:_welcomePanel()),
+      const SizedBox(width:14),
+      Expanded(child:_hero(width-sideWidth-14,showGreeting:false)),
+     ])
+    else
+     _hero(width),
+    if(!desktopComposition && (compact || width < 1050))...[const SizedBox(height:12),_heroStats()],
     const SizedBox(height:20),
     Row(children:[
      const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -453,6 +470,22 @@ class _HomeScreenState extends State<HomeScreen>{
    ]),
   );
  }
+ Widget _welcomePanel()=>Container(
+  height:142,
+  width:double.infinity,
+  padding:const EdgeInsets.fromLTRB(20,17,18,14),
+  decoration:BoxDecoration(
+   color:const Color(0xFFE5F5FF),
+   borderRadius:BorderRadius.circular(28),
+   border:Border.all(color:const Color(0xFFB8E3FF),width:1.8),
+   boxShadow:const[BoxShadow(color:Color(0x33052980),blurRadius:13,offset:Offset(0,5))],
+  ),
+  child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+   const Text('Привет, Знайка!',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:26,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
+   const SizedBox(height:8),
+   const Text('Сегодня отличный день для новых открытий!',maxLines:3,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:15,height:1.25,fontWeight:FontWeight.w800,color:Color(0xFF183D7A))),
+  ]),
+ );
  Widget _rightDashboard()=>SingleChildScrollView(
   padding:const EdgeInsets.fromLTRB(8,14,20,24),
   child:Column(children:[
@@ -699,13 +732,13 @@ class _HomeScreenState extends State<HomeScreen>{
    const Icon(Icons.chevron_right_rounded,color:ZnaykaTokens.textSecondary,size:25),
   ]),
  );
- Widget _hero(double width){
+ Widget _hero(double width,{bool showGreeting=true}){
   final compact=width<560;
   final landscape=MediaQuery.orientationOf(context)==Orientation.landscape;
   final screenHeight=MediaQuery.sizeOf(context).height;
   final heroHeight=landscape
    ?(screenHeight*.50).clamp(230.0,330.0).toDouble()
-   :(compact?300.0:380.0);
+   :(compact?300.0:(width>=560?432.0:380.0));
   final younger=_class<=7;
   final title=younger?'Привет, Знайка!':_class<=9?'Твоя территория знаний':'Персональный учебный центр';
   final subtitle=younger?'Сегодня отличный день для новых открытий! 🚀':_class<=9?'Исследуй темы, тренируйся и достигай целей':'Планируй подготовку и отслеживай результат';
@@ -758,7 +791,7 @@ class _HomeScreenState extends State<HomeScreen>{
         ),
        ),
       ),
-     Positioned(left:compact?13:22,top:compact?14:20,right:compact?118:width<760?170:220,
+     if(showGreeting)Positioned(left:compact?13:22,top:compact?14:20,right:compact?118:width<760?170:220,
       child:Container(
        padding:EdgeInsets.symmetric(horizontal:compact?13:18,vertical:compact?12:16),
        decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(23),border:Border.all(color:Colors.white,width:1.5),boxShadow:const[BoxShadow(color:Color(0x30304C83),blurRadius:14,offset:Offset(0,5))]),
