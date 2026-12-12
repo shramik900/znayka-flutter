@@ -162,6 +162,7 @@ class _HomeScreenState extends State<HomeScreen>{
  );
  }
  Widget _desktopSidebar()=>Container(
+  key:const ValueKey('desktop-sidebar'),
   width:262,
   margin:const EdgeInsets.fromLTRB(14,14,0,14),
   padding:const EdgeInsets.fromLTRB(8,8,8,10),
