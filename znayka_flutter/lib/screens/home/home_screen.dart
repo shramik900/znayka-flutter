@@ -374,7 +374,7 @@ class _HomeScreenState extends State<HomeScreen>{
    const SizedBox(height:14),
    _drawerItem('Школа','📚',0),
    _drawerItem('Классы','🔢',5,onTap:_chooseClass),
-   _drawerItem('Дошкольникам','🧸',7,onTap:(){Navigator.pop(context);_open(const PreschoolScreen());}),
+   _drawerItem('Дошкольникам','🧸',7,onTap:()=>_openFromDrawer(const PreschoolScreen())),
    _drawerItem('Олимпиады','🏆',1),
    _drawerItem('Экзамены','📝',-1,onTap:()=>_openFromDrawer(ExamsScreen(schoolClass:_class,onClassChanged:(value){if(mounted)setState(()=>_class=value);}))),
    _drawerItem('Игры','🎮',2),
