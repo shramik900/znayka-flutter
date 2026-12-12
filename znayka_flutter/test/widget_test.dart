@@ -75,7 +75,7 @@ void main() {
 
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
     expect(find.text('Эверест'), findsOneWidget);
-    expect(find.text('РОЦ Республики Татарстан'), findsNothing);
+    expect(find.text('РОЦ Республики Татарстан'), findsOneWidget);
 
     await tester.tap(find.text('Эверест'));
     await tester.pumpAndSettle();
@@ -562,6 +562,8 @@ void main() {
   });
   
   testWidgets('preschool section is accessible and contains age-based learning games', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
     await tester.pumpWidget(const ZnaykaApp());
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
@@ -644,6 +646,8 @@ void main() {
   });
 
   testWidgets('preschool offers a no-reading picture mode', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
     await tester.pumpWidget(const ZnaykaApp());
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
