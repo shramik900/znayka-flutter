@@ -676,8 +676,11 @@ class _HomeScreenState extends State<HomeScreen>{
   final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
   final compact=width<560;
   final contentWidth=width-(compact?28.0:44.0);
-  final desktopComposition=contentWidth>=900;
-  final sideWidth=desktopComposition?(contentWidth*.36).clamp(300.0,360.0).toDouble():0.0;
+  // Start the two-column welcome/hero composition earlier on landscape tablets.
+  // The old 900px threshold left 10-inch tablets in a tall phone-style layout
+  // even when there was enough room for the approved side-by-side design.
+  final desktopComposition=contentWidth>=760;
+  final sideWidth=desktopComposition?(contentWidth*.34).clamp(270.0,330.0).toDouble():0.0;
   return SingleChildScrollView(
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
