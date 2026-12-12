@@ -34,7 +34,7 @@ class AdaptiveSubjectGrid extends StatelessWidget {
             crossAxisCount: columns,
             crossAxisSpacing: compact ? 10 : 14,
             mainAxisSpacing: compact ? 10 : 14,
-            childAspectRatio: width >= AppBreakpoints.desktop ? 1.05 : 0.96,
+            childAspectRatio: AppBreakpoints.subjectCardAspectRatio(columns),
           ),
           itemBuilder: (context, index) {
             final subject = subjects[index];
