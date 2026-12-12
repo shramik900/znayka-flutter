@@ -12,12 +12,14 @@ class AdaptiveSubjectGrid extends StatelessWidget {
     required this.onSubjectTap,
     this.physics = const NeverScrollableScrollPhysics(),
     this.shrinkWrap = true,
+    this.columnsOverride,
   });
 
   final List<Subject> subjects;
   final ValueChanged<Subject> onSubjectTap;
   final ScrollPhysics physics;
   final bool shrinkWrap;
+  final int? columnsOverride;
 
   static const Map<String, String> _artwork = {
     'Математика': 'assets/images/subj_math.png',
@@ -46,7 +48,7 @@ class AdaptiveSubjectGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = AppBreakpoints.subjectColumns(constraints.maxWidth);
+        final columns = columnsOverride ?? AppBreakpoints.subjectColumns(constraints.maxWidth);
         final compact = constraints.maxWidth < AppBreakpoints.phone;
         return GridView.builder(
           shrinkWrap: shrinkWrap,
