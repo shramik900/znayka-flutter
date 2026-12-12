@@ -490,18 +490,29 @@ class _HomeScreenState extends State<HomeScreen>{
     borderRadius:BorderRadius.circular(28),
     child:Stack(children:[
      Positioned.fill(child:CustomPaint(painter:_ZnaykaSkyPainter())),
-     Positioned(right:compact?-28:-2,bottom:compact?-12:-20,width:compact?205:width<800?250:330,height:compact?230:width<800?275:330,
+     Positioned(
+      right:compact?-30:width<800?-8:0,
+      bottom:compact?-18:-24,
+      width:compact?250:width<800?310:390,
+      height:compact?250:width<800?310:390,
       child:younger
        ?TweenAnimationBuilder<double>(
-        tween:Tween(begin:0,end:1),duration:const Duration(milliseconds:950),curve:Curves.elasticOut,
+        tween:Tween(begin:0,end:1),
+        duration:const Duration(milliseconds:950),
+        curve:Curves.elasticOut,
         builder:(context,value,child)=>Transform.translate(
-         offset:Offset(0,-14*(1-value)),
-         child:Transform.scale(scale:.88+.12*value,child:child),
+         offset:Offset(0,-12*(1-value)),
+         child:Transform.scale(scale:.90+.10*value,child:child),
         ),
-        child:SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.contain),
-       )
-       :const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
-     if(younger)Positioned(right:compact?78:width<800?155:205,bottom:compact?13:20,width:compact?76:width<800?94:112,height:compact?116:width<800?142:166,child:const _ZnaykaRobot()),
+        child:Image.asset(
+         'assets/images/mascot_boy_robot.png',
+         fit:BoxFit.contain,
+         alignment:Alignment.bottomRight,
+         filterQuality:FilterQuality.high,
+       ),
+      )
+       :const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220),
+     ),
      Positioned(left:compact?13:22,top:compact?14:20,right:compact?100:width<760?130:190,
       child:Container(
        padding:EdgeInsets.symmetric(horizontal:compact?13:18,vertical:compact?12:16),
