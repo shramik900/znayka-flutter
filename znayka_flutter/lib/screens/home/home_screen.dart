@@ -159,21 +159,20 @@ class _HomeScreenState extends State<HomeScreen>{
     BoxShadow(color:Color(0x88FFFFFF),blurRadius:4,offset:Offset(0,-1),spreadRadius:-1),
    ],
   ),
-  child:Column(children:[
-   SizedBox(
-    height:142,
-    child:Column(children:[
-     SizedBox(height:66,width:78,child:Image.asset('assets/images/logo_book.png',fit:BoxFit.contain)),
-     const SizedBox(height:1),
-     const Text('Знайка',style:TextStyle(fontSize:44,fontWeight:FontWeight.w900,color:Color(0xFF0D59F5),height:1.0)),
-     const SizedBox(height:5),
-     const Text('Учись. Играй. Развивайся!',style:TextStyle(fontSize:15,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
-    ]),
-   ),
-   const SizedBox(height:8),
-   Expanded(child:ListView(
-    padding:EdgeInsets.zero,
-    children:[
+  child:SingleChildScrollView(
+   child:Column(children:[
+    SizedBox(
+     height:142,
+     child:Column(children:[
+      SizedBox(height:66,width:78,child:Image.asset('assets/images/logo_book.png',fit:BoxFit.contain)),
+      const SizedBox(height:1),
+      const Text('Знайка',style:TextStyle(fontSize:44,fontWeight:FontWeight.w900,color:Color(0xFF0D59F5),height:1.0)),
+      const SizedBox(height:5),
+      const Text('Учись. Играй. Развивайся!',style:TextStyle(fontSize:15,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
+     ]),
+    ),
+    const SizedBox(height:8),
+    Column(children:[
      _desktopNavItem('Главная','assets/images/icon_11.png',Icons.home_rounded,0,active:_tab==0),
      _desktopNavItem('Школа','assets/images/icon_12.png',Icons.menu_book_rounded,0),
      _desktopNavItem('Классы','assets/images/icon_13.png',Icons.grid_view_rounded,0,onTap:_chooseClass),
@@ -184,33 +183,33 @@ class _HomeScreenState extends State<HomeScreen>{
      _desktopNavItem('Настройки','assets/images/icon_18.png',Icons.settings_rounded,4),
      _desktopNavItem('Помощь','assets/images/icon_01.png',Icons.support_agent_rounded,5,
       onTap:()=>ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Раздел помощи скоро откроется')))),
-    ],
-   )),
-   const SizedBox(height:8),
-   Material(
-    color:Colors.transparent,
-    child:InkWell(
-     borderRadius:BorderRadius.circular(24),
-     onTap:()=>ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Бонусы и награды скоро появятся'))),
-     child:Ink(
-      height:66,
-      padding:const EdgeInsets.symmetric(horizontal:12),
-      decoration:BoxDecoration(
-       gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFF5736E8),Color(0xFF3521C9)]),
-       borderRadius:BorderRadius.circular(24),
-       border:Border.all(color:const Color(0xFF8CD9FF),width:1.8),
-       boxShadow:const[BoxShadow(color:Color(0x55051F85),blurRadius:10,offset:Offset(0,5))],
+    ]),
+    const SizedBox(height:8),
+    Material(
+     color:Colors.transparent,
+     child:InkWell(
+      borderRadius:BorderRadius.circular(24),
+      onTap:()=>ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Бонусы и награды скоро появятся'))),
+      child:Ink(
+       height:66,
+       padding:const EdgeInsets.symmetric(horizontal:12),
+       decoration:BoxDecoration(
+        gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFF5736E8),Color(0xFF3521C9)]),
+        borderRadius:BorderRadius.circular(24),
+        border:Border.all(color:const Color(0xFF8CD9FF),width:1.8),
+        boxShadow:const[BoxShadow(color:Color(0x55051F85),blurRadius:10,offset:Offset(0,5))],
+       ),
+       child:const Row(children:[
+        Icon(Icons.card_giftcard_rounded,color:Color(0xFFFFE18A),size:29),
+        SizedBox(width:9),
+        Expanded(child:Text('Бонусы и награды',style:TextStyle(color:Colors.white,fontSize:14,fontWeight:FontWeight.w900))),
+        Icon(Icons.chevron_right_rounded,color:Colors.white,size:22),
+       ]),
       ),
-      child:const Row(children:[
-       Icon(Icons.card_giftcard_rounded,color:Color(0xFFFFE18A),size:29),
-       SizedBox(width:9),
-       Expanded(child:Text('Бонусы и награды',style:TextStyle(color:Colors.white,fontSize:14,fontWeight:FontWeight.w900))),
-       Icon(Icons.chevron_right_rounded,color:Colors.white,size:22),
-      ]),
      ),
     ),
-   ),
-  ]),
+   ]),
+  ),
  );
  Widget _desktopNavItem(String title,String artwork,IconData fallback,int tab,{bool active=false,VoidCallback? onTap}){
   return Padding(
