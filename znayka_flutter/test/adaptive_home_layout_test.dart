@@ -30,7 +30,11 @@ void main() {
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
     expect(find.text('Дошкольникам'), findsOneWidget);
-    expect(tester.takeException(), isNull);
+    final layoutException = tester.takeException();
+    if (layoutException != null) {
+      debugDumpRenderTree();
+    }
+    expect(layoutException, isNull);
   });
 
   testWidgets('tablet portrait uses the compact vertical navigation rail', (tester) async {
