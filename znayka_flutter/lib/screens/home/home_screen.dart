@@ -452,23 +452,29 @@ class _HomeScreenState extends State<HomeScreen>{
   return LayoutBuilder(builder:(context,constraints){
    final w=constraints.maxWidth;
    final heroWidth=(w-404).clamp(430.0,600.0).toDouble();
+   const columns=5;
+   final rows=(available.length+columns-1)~/columns;
+   final cardWidth=(w-48)/columns;
+   final gridHeight=rows==0?0.0:rows*(cardWidth/1.12)+(rows-1)*12;
+   final featureTop=(360+gridHeight+20).clamp(752.0,1100.0).toDouble();
    final cardTop=360.0;
    return SingleChildScrollView(
     padding:const EdgeInsets.fromLTRB(0,0,0,24),
     child:SizedBox(
-     height:920,
+     height:featureTop+170,
      width:w,
      child:Stack(clipBehavior:Clip.none,children:[
       Positioned(left:10,top:28,width:370,child:_welcomePanel()),
       Positioned(left:404,top:4,width:heroWidth,height:432,child:_figmaHeroScene(heroWidth)),
       Positioned(left:90,top:270,child:_figmaStartButton()),
-      Positioned(left:0,right:0,top:cardTop,height:370,child:
+      if(available.isNotEmpty)Positioned(left:0,right:0,top:cardTop,height:gridHeight,child:
        AdaptiveSubjectGrid(
         subjects:available,
+        columnsOverride:columns,
         onSubjectTap:(subject)=>_open(SubjectScreen(subject:subject,schoolClass:_class)),
        ),
       ),
-      Positioned(left:0,right:0,top:752,child:_figmaFeatureCards()),
+      Positioned(left:0,right:0,top:featureTop,child:_figmaFeatureCards()),
      ]),
     ),
    );
