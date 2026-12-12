@@ -365,7 +365,7 @@ class _HomeScreenState extends State<HomeScreen>{
     width:double.infinity,padding:const EdgeInsets.all(17),
     decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(25),border:Border.all(color:const Color(0xFFE1EAF6)),boxShadow:const[BoxShadow(color:Color(0x14345B91),blurRadius:15,offset:Offset(0,5))]),
     child:Column(children:[
-     CircleAvatar(radius:31,backgroundColor:const Color(0xFFFFE9B5),child:const Icon(Icons.face_rounded,color:Color(0xFFDB8B25),size:39)),
+     CircleAvatar(radius:31,backgroundColor:const Color(0xFFFFE9B5),backgroundImage:const AssetImage('assets/images/avatar_boy.png')),
      const SizedBox(height:8),
      const Text('Мой профиль',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
      Text('$_class класс • Знайка',style:const TextStyle(fontSize:11,color:Color(0xFF71829B),fontWeight:FontWeight.w700)),
@@ -416,7 +416,7 @@ class _HomeScreenState extends State<HomeScreen>{
       const SizedBox(height:4),
       const Text('Продолжай открывать новое каждый день',style:TextStyle(fontSize:11,fontWeight:FontWeight.w700,color:Color(0xFF946B31))),
      ])),
-     const SizedBox(width:62,height:62,child:Center(child:Text('🐱',style:TextStyle(fontSize:48)))),
+      Image.asset('assets/images/mascot_cat.png',width:82,height:82,fit:BoxFit.contain),
     ]),
    ),
   ]),
