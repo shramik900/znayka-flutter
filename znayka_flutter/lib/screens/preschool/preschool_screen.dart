@@ -63,30 +63,56 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFFFFFFF), Color(0xFFE8F5FF), Color(0xFFECEBFF)]),
-                borderRadius: BorderRadius.circular(28),
-                border: Border.all(color: Colors.white, width: 2),
-                boxShadow: const [BoxShadow(color: Color(0x30345B91), blurRadius: 20, offset: Offset(0, 8))],
-              ),
-              child: Row(
-                children: [
-                  Image.asset('assets/images/mascot_cat.png', width: 92, height: 92, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const Icon(Icons.smart_toy_rounded, size: 72, color: Color(0xFF347BC0))),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text('Привет, исследователь!', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF183B70))),
-                        const SizedBox(height: 5),
-                        const Text('Давай играть и узнавать новое!', style: TextStyle(color: Color(0xFF526A8C))),
-                        Text('⭐ Звёзды: $_stars', key: const ValueKey('preschool-stars'), style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFFB17A00))),
-                      ],
-                    ),
+            SizedBox(
+              height: MediaQuery.orientationOf(context) == Orientation.landscape ? 158 : 218,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30),
+                  border: Border.all(color: Colors.white, width: 2),
+                  boxShadow: const [BoxShadow(color: Color(0x44345B91), blurRadius: 22, offset: Offset(0, 9))],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(28),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset('assets/images/bg_sky.png', fit: BoxFit.cover, alignment: Alignment.centerRight,
+                        errorBuilder: (_, __, ___) => const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF1688F4), Color(0xFF705BE7)])))),
+                      const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.centerLeft, end: Alignment.centerRight, colors: [Color(0xD9144C9C), Color(0x8A2459B5), Colors.transparent], stops: [0, .55, 1]))),
+                      Positioned(
+                        right: -8,
+                        bottom: -16,
+                        width: MediaQuery.orientationOf(context) == Orientation.landscape ? 150 : 205,
+                        height: MediaQuery.orientationOf(context) == Orientation.landscape ? 170 : 230,
+                        child: Image.asset('assets/images/mascot_cat.png', fit: BoxFit.contain, alignment: Alignment.bottomRight,
+                          filterQuality: FilterQuality.high,
+                          errorBuilder: (_, __, ___) => const Icon(Icons.smart_toy_rounded, size: 100, color: Colors.white)),
+                      ),
+                      Positioned(
+                        left: 18,
+                        top: 18,
+                        right: 132,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('Привет, исследователь!', maxLines: 2, overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 21, height: 1.05, fontWeight: FontWeight.w900, color: Colors.white, shadows: [Shadow(color: Color(0x660B2E71), blurRadius: 8, offset: Offset(0, 2))])),
+                            const SizedBox(height: 7),
+                            const Text('Давай играть и узнавать новое!', maxLines: 2, overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFFF0F7FF))),
+                            const SizedBox(height: 10),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                              decoration: BoxDecoration(color: Colors.white.withOpacity(.94), borderRadius: BorderRadius.circular(18), boxShadow: const [BoxShadow(color: Color(0x44304C83), blurRadius: 9, offset: Offset(0, 3))]),
+                              child: Text('⭐ Звёзды: $_stars', key: const ValueKey('preschool-stars'),
+                                style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF9A6900))),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
             const SizedBox(height: 18),
