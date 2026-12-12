@@ -16,6 +16,19 @@
 - Диалог подтверждения выхода.
 - GitHub Actions для анализа, тестов и сборки debug APK.
 
+## Дизайн-система Flutter
+
+Первый общий слой дизайн-системы:
+- `lib/core/theme/design_tokens.dart` — цвета, отступы и радиусы.
+- `lib/core/theme/app_theme.dart` — общая Material 3 тема на токенах.
+- `lib/core/widgets/znayka_buttons.dart` — общие primary/secondary кнопки.
+- `lib/core/widgets/learning_progress_card.dart` — карточка прогресса.
+- `lib/core/widgets/clay_card.dart` и `adaptive_subject_grid.dart` — существующие объёмная карточка и адаптивная сетка.
+
+Журнал Figma и разработки: [docs/design/PROGRESS_LOG.md](../docs/design/PROGRESS_LOG.md).
+
+Это основа для постепенной миграции экранов. Не все экраны пока используют новые компоненты.
+
 ## Локальный запуск
 Установить Flutter stable, затем выполнить:
 ```bash
