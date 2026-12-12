@@ -115,10 +115,10 @@ class _AdaptiveSubjectCardState extends State<_AdaptiveSubjectCard> {
           duration: const Duration(milliseconds: 180),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(ZnaykaTokens.radiusLarge),
+            borderRadius: BorderRadius.circular(ZnaykaTokens.radiusLarge + 3),
             border: Border.all(
-              color: _hovered ? ZnaykaTokens.brandBlue : ZnaykaTokens.borderSubtle,
-              width: _hovered ? 2.2 : 1.6,
+              color: _hovered ? ZnaykaTokens.brandBlue : const Color(0xFFD8E7FA),
+              width: _hovered ? 2.2 : 1.5,
             ),
             boxShadow: [
               BoxShadow(
@@ -151,8 +151,9 @@ class _AdaptiveSubjectCardState extends State<_AdaptiveSubjectCard> {
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                               colors: [
-                                Color.lerp(color, Colors.white, .86)!,
-                                Color.lerp(color, Colors.white, .96)!,
+                                Color.lerp(color, Colors.white, .72)!,
+                                Color.lerp(color, Colors.white, .92)!,
+                                Colors.white,
                               ],
                             ),
                             borderRadius: BorderRadius.circular(ZnaykaTokens.radiusMedium),
@@ -162,7 +163,7 @@ class _AdaptiveSubjectCardState extends State<_AdaptiveSubjectCard> {
                             children: [
                               if (widget.artwork != null)
                                 Padding(
-                                  padding: const EdgeInsets.all(3),
+                                  padding: const EdgeInsets.fromLTRB(2, 0, 2, 0),
                                   child: Image.asset(
                                     widget.artwork!,
                                     fit: BoxFit.contain,
