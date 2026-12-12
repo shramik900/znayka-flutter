@@ -468,7 +468,10 @@ class _HomeScreenState extends State<HomeScreen>{
   if(exit==true)await SystemNavigator.pop();
  }
  Widget _school()=>LayoutBuilder(builder:(context,c){
-  if(c.maxWidth>=AppBreakpoints.desktop){
+  // The app shell reserves horizontal space for its desktop sidebar.
+  // Use the remaining content width, not the full-screen desktop breakpoint,
+  // so a 1440px viewport still receives the intended three-column composition.
+  if(c.maxWidth>=AppBreakpoints.desktop-56){
    return Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Expanded(child:_figmaDesktopMain(c.maxWidth-310)),
     SizedBox(width:286,child:_figmaRightDashboard()),
