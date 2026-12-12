@@ -21,27 +21,21 @@ class AdaptiveSubjectGrid extends StatelessWidget {
   final bool shrinkWrap;
   final int? columnsOverride;
 
+  // Use only subject-specific illustrations already present in the repository.
+  // Subjects without an approved dedicated image fall back to their own semantic icon
+  // instead of displaying an unrelated navigation/game icon.
   static const Map<String, String> _artwork = {
     'Математика': 'assets/images/subj_math.png',
     'Русский язык': 'assets/images/subj_rus.png',
-    'Литературное чтение': 'assets/images/subj_rus.png',
-    'Литература': 'assets/images/subj_tatlit.png',
-    'Окружающий мир': 'assets/images/icon_11.png',
-    'Иностранный язык': 'assets/images/icon_16.png',
     'Татарский язык': 'assets/images/subj_tat.png',
     'Татарская литература': 'assets/images/subj_tatlit.png',
     'История': 'assets/images/subj_hist.png',
-    'Обществознание': 'assets/images/icon_18.png',
     'География': 'assets/images/subj_geo.png',
     'Биология': 'assets/images/subj_bio.png',
     'Физика': 'assets/images/subj_phys.png',
     'Геометрия': 'assets/images/subj_math.png',
     'Информатика': 'assets/images/subj_it.png',
     'Химия': 'assets/images/subj_chem.png',
-    'Труд (технология)': 'assets/images/icon_07.png',
-    'Музыка': 'assets/images/icon_16.png',
-    'Изобразительное искусство': 'assets/images/icon_08.png',
-    'Физическая культура': 'assets/images/icon_14.png',
   };
 
   @override
