@@ -101,12 +101,15 @@ void main() {
     await tester.tap(find.text('8 класс').last);
     await tester.pumpAndSettle();
 
+    final regionalOlympiad = find.text('РОЦ Республики Татарстан');
     await tester.scrollUntilVisible(
-      find.text('РОЦ Республики Татарстан'),
+      regionalOlympiad,
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('РОЦ Республики Татарстан'));
+    await tester.ensureVisible(regionalOlympiad);
+    await tester.pumpAndSettle();
+    await tester.tap(regionalOlympiad);
     await tester.pumpAndSettle();
     expect(find.text('Татарский язык'), findsOneWidget);
     expect(find.text('История Татарстана и татарского народа'), findsOneWidget);
