@@ -178,7 +178,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('discovery and profile open as distinct destinations', (tester) async {
+  testWidgets('discovery opens as its own destination', (tester) async {
     tester.view.physicalSize = const Size(393, 873);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -188,14 +188,25 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).last, const Offset(0, -420));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Мир открытий').last);
     await tester.pumpAndSettle();
     expect(find.text('Выбери приключение'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
 
-    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+  testWidgets('profile and achievements open as their own destination', (tester) async {
+    tester.view.physicalSize = const Size(393, 873);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const ZnaykaApp());
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).last, const Offset(0, -620));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Профиль и достижения').last);
     await tester.pumpAndSettle();
@@ -213,11 +224,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Быстрый доступ').last);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -420));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Быстрый доступ').last);
     await tester.pumpAndSettle();
     expect(find.text('Быстрый доступ'), findsOneWidget);
-    await tester.ensureVisible(find.text('Мир открытий'));
     await tester.tap(find.text('Мир открытий'));
     await tester.pumpAndSettle();
     expect(find.text('Выбери приключение'), findsOneWidget);
