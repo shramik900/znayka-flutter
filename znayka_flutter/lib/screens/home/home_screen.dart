@@ -9,6 +9,7 @@ import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/adaptive_subject_grid.dart';
 import '../subject/subject_screen.dart';
 import '../olympiads/olympiads_screen.dart';
+import '../exams/exams_screen.dart';
 import '../games/games_screen.dart';
 import '../mistakes/mistakes_screen.dart';
 import '../settings/settings_screen.dart';
@@ -23,6 +24,7 @@ class _HomeScreenState extends State<HomeScreen>{
  int _class=7,_tab=0;
  @override void initState(){super.initState();_class=SaveManager.instance.schoolClass;}
  void _open(Widget page)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>page)).then((_){if(mounted)setState((){});});
+ void _openExams()=>_open(ExamsScreen(schoolClass:_class,onClassChanged:(value){if(mounted)setState(()=>_class=value);}));
  @override Widget build(BuildContext context){
   final pages=<Widget>[
    _school(),
@@ -177,7 +179,7 @@ class _HomeScreenState extends State<HomeScreen>{
      _desktopNavItem('Школа','assets/images/icon_12.png',Icons.menu_book_rounded,0),
      _desktopNavItem('Классы','assets/images/icon_13.png',Icons.grid_view_rounded,0,onTap:_chooseClass),
      _desktopNavItem('Олимпиады','assets/images/icon_14.png',Icons.emoji_events_rounded,1),
-     _desktopNavItem('Экзамены','assets/images/icon_15.png',Icons.assignment_rounded,1),
+     _desktopNavItem('Экзамены','assets/images/icon_15.png',Icons.assignment_rounded,1,onTap:_openExams),
      _desktopNavItem('Игры','assets/images/icon_16.png',Icons.sports_esports_rounded,2),
      _desktopNavItem('Достижения','assets/images/icon_17.png',Icons.workspace_premium_rounded,5),
      _desktopNavItem('Настройки','assets/images/icon_18.png',Icons.settings_rounded,4),
@@ -358,7 +360,7 @@ class _HomeScreenState extends State<HomeScreen>{
    _drawerItem('Классы','🔢',5,onTap:_chooseClass),
    _drawerItem('Дошкольникам','🧸',7,onTap:(){Navigator.pop(context);_open(const PreschoolScreen());}),
    _drawerItem('Олимпиады','🏆',1),
-   _drawerItem('Экзамены','📝',1),
+   _drawerItem('Экзамены','📝',-1,onTap:(){Navigator.pop(context);_openExams();}),
    _drawerItem('Игры','🎮',2),
    _drawerItem('Мир открытий','🌈',5),
    _drawerItem('Настройки','⚙️',4),
