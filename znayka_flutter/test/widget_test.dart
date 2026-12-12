@@ -70,7 +70,7 @@ void main() {
     await SaveManager.instance.setSchoolClass(7);
     await tester.pumpWidget(const ZnaykaApp());
 
-    await tester.tap(find.text('Олимпиады').last);
+    await tester.tap(find.text('Олимпиады').first);
     await tester.pumpAndSettle();
 
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
@@ -125,7 +125,7 @@ void main() {
   testWidgets('fraction slicer arcade cuts pizza and drags a fraction to the plate', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
-    await tester.tap(find.text('Игры').last);
+    await tester.tap(find.text('Игры').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Дробный Слайсер'));
     await tester.pumpAndSettle();
@@ -155,7 +155,7 @@ void main() {
   testWidgets('bottom navigation opens olympiads section', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
-    await tester.tap(find.text('Олимпиады').last);
+    await tester.tap(find.text('Олимпиады').first);
     await tester.pumpAndSettle();
 
     expect(find.text('Олимпиады'), findsWidgets);
@@ -164,7 +164,7 @@ void main() {
   });
   testWidgets('all five games are available from the game hub', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await tester.tap(find.text('Игры').last);
+    await tester.tap(find.text('Игры').first);
     await tester.pumpAndSettle();
 
     final scrollable = find.byType(Scrollable).first;
@@ -187,7 +187,7 @@ void main() {
 
   testWidgets('element alchemist teaches atom structure with particle counters', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await tester.tap(find.text('Игры').last);
+    await tester.tap(find.text('Игры').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Алхимик Элементов'));
     await tester.pumpAndSettle();
@@ -202,7 +202,7 @@ void main() {
 
   testWidgets('word parkour builds words across levels and awards progress', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await tester.tap(find.text('Игры').last);
+    await tester.tap(find.text('Игры').first);
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Словесный Паркур'),
@@ -238,7 +238,7 @@ void main() {
 
   testWidgets('olympiad subject opens interactive practice and checks answers', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await tester.tap(find.text('Олимпиады').last);
+    await tester.tap(find.text('Олимпиады').first);
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Эверест'));
@@ -269,7 +269,7 @@ void main() {
 
   testWidgets('history olympiad practice accepts the correctly spelled veche answer', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
-    await tester.tap(find.text('Олимпиады').last);
+    await tester.tap(find.text('Олимпиады').first);
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Эверест'));
