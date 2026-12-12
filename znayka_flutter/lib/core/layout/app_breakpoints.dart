@@ -11,13 +11,14 @@ abstract final class AppBreakpoints {
   static int subjectColumns(double width) {
     if (width >= desktop) return 5;
     if (width >= tablet) return 3;
-    if (width >= phone) return 2;
+    if (width >= 360) return 2;
     return 1;
   }
 
-  /// Keeps subject cards readable across one-, two-, three- and five-column grids.
-  static double subjectCardAspectRatio(int columns) {
+  /// Keeps subject cards readable across phone, tablet and desktop grids.
+  static double subjectCardAspectRatio(int columns, {bool compact = false}) {
     if (columns <= 1) return 1.85;
+    if (compact && columns == 2) return 2.28;
     if (columns == 2) return 1.18;
     if (columns == 3) return 1.14;
     return 1.12;
