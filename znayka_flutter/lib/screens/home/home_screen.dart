@@ -36,6 +36,7 @@ class _HomeScreenState extends State<HomeScreen>{
    child:LayoutBuilder(builder:(context,viewport){
     final wide=viewport.maxWidth>=AppBreakpoints.desktop;
     final tablet=viewport.maxWidth>=AppBreakpoints.tablet && !wide;
+    final narrowPhone=viewport.maxWidth<420;
     final background=BoxDecoration(
      gradient:LinearGradient(
       begin:Alignment.topLeft,end:Alignment.bottomRight,
@@ -47,11 +48,13 @@ class _HomeScreenState extends State<HomeScreen>{
     return Scaffold(
      drawer:(wide||tablet)?null:_drawer(),
      appBar:wide?null:AppBar(
-      title:Row(children:[
-       const Text('Знайка',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF153E80))),
-       const SizedBox(width:9),
-       Container(padding:const EdgeInsets.symmetric(horizontal:9,vertical:4),decoration:BoxDecoration(color:const Color(0xFFE8F3FF),borderRadius:BorderRadius.circular(20)),child:Text(['Школа','Олимпиады','Игры','Мои ошибки','Настройки','Открытия'][_tab],style:const TextStyle(fontSize:11,fontWeight:FontWeight.w800,color:Color(0xFF347BC0)))),
-      ]),
+      title:narrowPhone
+       ?const Text('Знайка',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF153E80)))
+       :Row(children:[
+        const Text('Знайка',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF153E80))),
+        const SizedBox(width:9),
+        Flexible(child:Container(padding:const EdgeInsets.symmetric(horizontal:9,vertical:4),decoration:BoxDecoration(color:const Color(0xFFE8F3FF),borderRadius:BorderRadius.circular(20)),child:Text(['Школа','Олимпиады','Игры','Мои ошибки','Настройки','Открытия'][_tab],maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:11,fontWeight:FontWeight.w800,color:Color(0xFF347BC0))))),
+       ]),
       actions:[
        IconButton(tooltip:'Уведомления',onPressed:()=>ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Новых уведомлений пока нет'))),icon:const Icon(Icons.notifications_none_rounded,color:Color(0xFF24558D))),
        Padding(padding:const EdgeInsets.only(right:14),child:Center(child:Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:8),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x14335D91),blurRadius:9,offset:Offset(0,3))]),child:Text('⭐ ${SaveManager.instance.stars}',style:const TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF244B7D)))))),
