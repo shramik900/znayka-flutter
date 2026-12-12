@@ -161,12 +161,12 @@ class _HomeScreenState extends State<HomeScreen>{
   ),
   child:SingleChildScrollView(
    child:Column(children:[
-    SizedBox(
-     height:142,
-     child:Column(children:[
+    Padding(
+     padding:const EdgeInsets.only(bottom:8),
+     child:Column(mainAxisSize:MainAxisSize.min,children:[
       SizedBox(height:66,width:78,child:Image.asset('assets/images/logo_book.png',fit:BoxFit.contain)),
       const SizedBox(height:1),
-      const Text('Знайка',style:TextStyle(fontSize:44,fontWeight:FontWeight.w900,color:Color(0xFF0D59F5),height:1.0)),
+      const Text('Знайка',maxLines:1,softWrap:false,style:TextStyle(fontSize:44,fontWeight:FontWeight.w900,color:Color(0xFF0D59F5),height:1.0)),
       const SizedBox(height:5),
       const Text('Учись. Играй. Развивайся!',maxLines:1,softWrap:false,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:12,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
      ]),
