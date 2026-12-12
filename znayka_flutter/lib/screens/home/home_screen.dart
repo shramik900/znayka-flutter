@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/theme/design_tokens.dart';
+import '../../core/layout/app_breakpoints.dart';
 import '../../core/services/voice_manager.dart';
 import '../../data/subjects.dart';
 import '../../core/widgets/clay_card.dart';
@@ -33,7 +34,8 @@ class _HomeScreenState extends State<HomeScreen>{
    canPop:false,
    onPopInvokedWithResult:(didPop,result){if(!didPop)_confirmExit();},
    child:LayoutBuilder(builder:(context,viewport){
-    final wide=viewport.maxWidth>=1100;
+    final wide=viewport.maxWidth>=AppBreakpoints.desktop;
+    final tablet=viewport.maxWidth>=AppBreakpoints.tablet && !wide;
     final background=BoxDecoration(
      gradient:LinearGradient(
       begin:Alignment.topLeft,end:Alignment.bottomRight,
@@ -43,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen>{
      ),
     );
     return Scaffold(
-     drawer:wide?null:_drawer(),
+     drawer:(wide||tablet)?null:_drawer(),
      appBar:wide?null:AppBar(
       title:Row(children:[
        const Text('Знайка',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF153E80))),
@@ -79,34 +81,71 @@ class _HomeScreenState extends State<HomeScreen>{
           ),
          ),
         ),
-        wide
-         ?Row(children:[
+        if(wide)
+         Row(children:[
           _desktopSidebar(),
           Expanded(child:Column(children:[
            _wideTopBar(),
            Expanded(child:pages[_tab]),
           ])),
          ])
-         :pages[_tab],
+        else if(tablet)
+         Row(children:[
+          _tabletNavigationRail(),
+          Expanded(child:pages[_tab]),
+         ])
+        else
+         pages[_tab],
        ],
       ),
      ),
-     bottomNavigationBar:wide?null:NavigationBar(
+     bottomNavigationBar:(wide||tablet)?null:NavigationBar(
+      height:72,
+      elevation:12,
+      backgroundColor:Colors.white.withOpacity(.97),
+      indicatorColor:const Color(0xFFDCEBFF),
+      labelBehavior:NavigationDestinationLabelBehavior.alwaysShow,
       selectedIndex:_tab,
       onDestinationSelected:(v)=>setState(()=>_tab=v),
       destinations:const[
-       NavigationDestination(icon:Icon(Icons.school_outlined),label:'Школа'),
-       NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),
-       NavigationDestination(icon:Icon(Icons.sports_esports_outlined),label:'Игры'),
-       NavigationDestination(icon:Icon(Icons.assignment_late_outlined),label:'Ошибки'),
-       NavigationDestination(icon:Icon(Icons.settings_outlined),label:'Настройки'),
-       NavigationDestination(icon:Icon(Icons.explore_outlined),label:'Открытия'),
+       NavigationDestination(icon:Icon(Icons.school_outlined),selectedIcon:Icon(Icons.school_rounded),label:'Школа'),
+       NavigationDestination(icon:Icon(Icons.emoji_events_outlined),selectedIcon:Icon(Icons.emoji_events_rounded),label:'Олимпиады'),
+       NavigationDestination(icon:Icon(Icons.sports_esports_outlined),selectedIcon:Icon(Icons.sports_esports_rounded),label:'Игры'),
+       NavigationDestination(icon:Icon(Icons.assignment_late_outlined),selectedIcon:Icon(Icons.assignment_turned_in_rounded),label:'Ошибки'),
+       NavigationDestination(icon:Icon(Icons.settings_outlined),selectedIcon:Icon(Icons.settings_rounded),label:'Настройки'),
+       NavigationDestination(icon:Icon(Icons.explore_outlined),selectedIcon:Icon(Icons.explore_rounded),label:'Открытия'),
       ],
      ),
     );
    }),
   );
  }
+ Widget _tabletNavigationRail()=>Container(
+  width:88,
+  margin:const EdgeInsets.fromLTRB(12,12,0,12),
+  decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(ZnaykaTokens.radiusLarge),border:Border.all(color:Colors.white,width:2),boxShadow:const[BoxShadow(color:Color(0x18345D91),blurRadius:20,offset:Offset(0,7))]),
+  child:ClipRRect(
+   borderRadius:BorderRadius.circular(ZnaykaTokens.radiusLarge),
+   child:NavigationRail(
+    backgroundColor:Colors.transparent,minWidth:84,groupAlignment:-.82,
+    selectedIndex:_tab,onDestinationSelected:(value)=>setState(()=>_tab=value),
+    labelType:NavigationRailLabelType.all,indicatorColor:const Color(0xFFDCEBFF),
+    selectedIconTheme:const IconThemeData(color:Color(0xFF216FD0),size:25),
+    unselectedIconTheme:const IconThemeData(color:Color(0xFF7190B5),size:23),
+    selectedLabelTextStyle:const TextStyle(fontSize:10,fontWeight:FontWeight.w900,color:Color(0xFF245A9C)),
+    unselectedLabelTextStyle:const TextStyle(fontSize:10,fontWeight:FontWeight.w700,color:Color(0xFF7186A2)),
+    leading:Padding(padding:const EdgeInsets.only(top:14,bottom:18),child:Tooltip(message:'Знайка — главная',child:Material(color:const Color(0xFFEAF4FF),borderRadius:BorderRadius.circular(18),child:InkWell(borderRadius:BorderRadius.circular(18),onTap:()=>setState(()=>_tab=0),child:const SizedBox(width:54,height:54,child:Icon(Icons.auto_awesome_rounded,color:Color(0xFF347DE0),size:29))))),
+    destinations:const[
+     NavigationRailDestination(icon:Icon(Icons.school_outlined),selectedIcon:Icon(Icons.school_rounded),label:Text('Школа')),
+     NavigationRailDestination(icon:Icon(Icons.emoji_events_outlined),selectedIcon:Icon(Icons.emoji_events_rounded),label:Text('Олимпиады')),
+     NavigationRailDestination(icon:Icon(Icons.sports_esports_outlined),selectedIcon:Icon(Icons.sports_esports_rounded),label:Text('Игры')),
+     NavigationRailDestination(icon:Icon(Icons.assignment_late_outlined),selectedIcon:Icon(Icons.assignment_turned_in_rounded),label:Text('Ошибки')),
+     NavigationRailDestination(icon:Icon(Icons.settings_outlined),selectedIcon:Icon(Icons.settings_rounded),label:Text('Настройки')),
+     NavigationRailDestination(icon:Icon(Icons.explore_outlined),selectedIcon:Icon(Icons.explore_rounded),label:Text('Открытия')),
+    ],
+   ),
+  ),
+ );
  Widget _desktopSidebar()=>Container(
   width:260,
   margin:const EdgeInsets.fromLTRB(14,14,0,14),
