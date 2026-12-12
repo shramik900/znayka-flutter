@@ -589,12 +589,28 @@ class _HomeScreenState extends State<HomeScreen>{
        ),
       ),
      ),
-     Positioned(left:compact?13:22,top:compact?14:20,right:compact?100:width<760?130:190,
+     if(younger)
+      Positioned(
+       right:compact?-12:-8,
+       bottom:compact?-8:-12,
+       width:compact?205:width<760?280:350,
+       height:compact?205:width<760?300:heroHeight+18,
+       child:IgnorePointer(
+        child:Image.asset(
+         'assets/images/mascot_boy_robot.png',
+         fit:BoxFit.contain,
+         alignment:Alignment.bottomRight,
+         filterQuality:FilterQuality.high,
+         errorBuilder:(_,__,___)=>const SizedBox.shrink(),
+        ),
+       ),
+      ),
+     Positioned(left:compact?13:22,top:compact?14:20,right:compact?118:width<760?170:220,
       child:Container(
        padding:EdgeInsets.symmetric(horizontal:compact?13:18,vertical:compact?12:16),
        decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(23),border:Border.all(color:Colors.white,width:1.5),boxShadow:const[BoxShadow(color:Color(0x30304C83),blurRadius:14,offset:Offset(0,5))]),
        child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Text('⭐ $title',maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?18:25,fontWeight:FontWeight.w900,color:const Color(0xFF123A80),height:1.1)),
+        Text(title,maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?18:25,fontWeight:FontWeight.w900,color:const Color(0xFF123A80),height:1.1)),
         const SizedBox(height:6),
         Text(subtitle,maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:compact?11:14,fontWeight:FontWeight.w800,color:const Color(0xFF183D7A),height:1.25)),
        ]),
