@@ -96,7 +96,7 @@
 ### Этап 9 — UI Kit и дизайн-токены
 
 Создана страница Figma **«Знайка — Design System»**:
-- Страница: `64:2`
+- Страница: `64:2` (https://www.figma.com/design/A1MVa9CuaPFRlntRzguSdC?node-id=64-2)
 - Коллекция переменных: `VariableCollectionId:64:3`
 - Режим коллекции: `Value`
 - 8 цветовых токенов: canvas, surface, primary/secondary text, blue/green/orange brand, subtle border.
