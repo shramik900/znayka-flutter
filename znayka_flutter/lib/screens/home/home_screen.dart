@@ -56,15 +56,21 @@ class _HomeScreenState extends State<HomeScreen>{
      ),
      body:Container(
       decoration:background,
-      child:wide
-       ?Row(children:[
-         _desktopSidebar(),
-         Expanded(child:Column(children:[
-          _wideTopBar(),
-          Expanded(child:pages[_tab]),
-         ])),
-        ])
-       :pages[_tab],
+      child:Stack(
+       fit:StackFit.expand,
+       children:[
+        const Positioned.fill(child:CustomPaint(painter:_ZnaykaWorldBackgroundPainter())),
+        wide
+         ?Row(children:[
+          _desktopSidebar(),
+          Expanded(child:Column(children:[
+           _wideTopBar(),
+           Expanded(child:pages[_tab]),
+          ])),
+         ])
+         :pages[_tab],
+       ],
+      ),
      ),
      bottomNavigationBar:wide?null:NavigationBar(
       selectedIndex:_tab,
@@ -475,11 +481,17 @@ class _HomeScreenState extends State<HomeScreen>{
  );
  Widget _hero(double width){
   final compact=width<560;
+  final landscape=MediaQuery.orientationOf(context)==Orientation.landscape;
+  final screenHeight=MediaQuery.sizeOf(context).height;
+  final heroHeight=landscape
+   ?(screenHeight*.52).clamp(210.0,290.0).toDouble()
+   :(compact?280.0:350.0);
+  final mascotSize=compact?250.0:(landscape?heroHeight*1.08:(width<800?310.0:390.0));
   final younger=_class<=7;
   final title=younger?'Привет, Знайка!':_class<=9?'Твоя территория знаний':'Персональный учебный центр';
   final subtitle=younger?'Сегодня отличный день для новых открытий! 🚀':_class<=9?'Исследуй темы, тренируйся и достигай целей':'Планируй подготовку и отслеживай результат';
   return Container(
-   height:compact?280:350,
+   height:heroHeight,
    decoration:BoxDecoration(
     borderRadius:BorderRadius.circular(30),
     border:Border.all(color:Colors.white,width:2),
@@ -572,6 +584,65 @@ class _HomeScreenState extends State<HomeScreen>{
    ])),
   ]),
  );
+}
+
+class _ZnaykaWorldBackgroundPainter extends CustomPainter {
+ @override
+ void paint(Canvas canvas,Size size){
+  final w=size.width,h=size.height;
+  final hillBack=Paint()..shader=const LinearGradient(
+   begin:Alignment.topCenter,end:Alignment.bottomCenter,
+   colors:[Color(0x668FC8EF),Color(0x338BC9B5)],
+  ).createShader(Rect.fromLTWH(0,h*.66,w,h*.34));
+  final hillFront=Paint()..shader=const LinearGradient(
+   begin:Alignment.topCenter,end:Alignment.bottomCenter,
+   colors:[Color(0x5589D6B0),Color(0x3381BFA8)],
+  ).createShader(Rect.fromLTWH(0,h*.78,w,h*.22));
+  final back=Path()
+   ..moveTo(0,h*.82)
+   ..cubicTo(w*.18,h*.62,w*.30,h*.76,w*.48,h*.70)
+   ..cubicTo(w*.67,h*.62,w*.83,h*.77,w,h*.65)
+   ..lineTo(w,h)..lineTo(0,h)..close();
+  final front=Path()
+   ..moveTo(0,h*.91)
+   ..cubicTo(w*.20,h*.76,w*.34,h*.91,w*.55,h*.83)
+   ..cubicTo(w*.75,h*.75,w*.87,h*.89,w,h*.80)
+   ..lineTo(w,h)..lineTo(0,h)..close();
+  canvas.drawPath(back,hillBack);
+  canvas.drawPath(front,hillFront);
+  final cloud=Paint()..color=const Color(0x55FFFFFF);
+  for(final p in <Offset>[
+   Offset(w*.12,h*.18),Offset(w*.73,h*.12),Offset(w*.91,h*.40),
+   Offset(w*.42,h*.34),
+  ]){
+   final r=w<600?12.0:20.0;
+   canvas.drawCircle(p, r, cloud);
+   canvas.drawCircle(p+Offset(r*.85,-r*.25),r*1.12,cloud);
+   canvas.drawCircle(p+Offset(r*1.8,0),r*.9,cloud);
+  }
+  final island=Paint()..color=const Color(0x4478B9E8);
+  final islandEdge=Paint()..color=const Color(0x5577A6D8);
+  for(final p in <Offset>[Offset(w*.13,h*.57),Offset(w*.88,h*.56)]){
+   canvas.drawOval(Rect.fromCenter(center:p,width:w*.11,height:h*.025),islandEdge);
+   final rock=Path()
+    ..moveTo(p.dx-w*.045,p.dy)
+    ..lineTo(p.dx-w*.025,p.dy+h*.025)
+    ..lineTo(p.dx,p.dy+h*.065)
+    ..lineTo(p.dx+w*.026,p.dy+h*.025)
+    ..lineTo(p.dx+w*.045,p.dy)
+    ..close();
+   canvas.drawPath(rock,island);
+  }
+  final sparkle=Paint()..color=const Color(0x667BA8D8);
+  for(final p in <Offset>[
+   Offset(w*.24,h*.28),Offset(w*.59,h*.18),Offset(w*.81,h*.72),
+   Offset(w*.37,h*.58),Offset(w*.94,h*.25),
+  ]){
+   canvas.drawCircle(p,2.2,sparkle);
+  }
+ }
+ @override
+ bool shouldRepaint(covariant _ZnaykaWorldBackgroundPainter oldDelegate)=>false;
 }
 
 class _ZnaykaSkyPainter extends CustomPainter {
