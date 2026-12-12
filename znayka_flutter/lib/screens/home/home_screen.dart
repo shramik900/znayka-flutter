@@ -161,13 +161,13 @@ class _HomeScreenState extends State<HomeScreen>{
   ),
   child:Column(children:[
    SizedBox(
-    height:126,
+    height:142,
     child:Column(children:[
-     SizedBox(height:68,width:82,child:Image.asset('assets/images/logo_book.png',fit:BoxFit.contain)),
+     SizedBox(height:66,width:78,child:Image.asset('assets/images/logo_book.png',fit:BoxFit.contain)),
      const SizedBox(height:1),
-     const Text('Знайка',style:TextStyle(fontSize:30,fontWeight:FontWeight.w900,color:Color(0xFF0D59F5),height:1.0)),
+     const Text('Знайка',style:TextStyle(fontSize:44,fontWeight:FontWeight.w900,color:Color(0xFF0D59F5),height:1.0)),
      const SizedBox(height:5),
-     const Text('Учись. Играй. Развивайся!',style:TextStyle(fontSize:11,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
+     const Text('Учись. Играй. Развивайся!',style:TextStyle(fontSize:15,fontWeight:FontWeight.w900,color:Color(0xFF0A1F6B))),
     ]),
    ),
    const SizedBox(height:8),
@@ -240,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen>{
        ),
        const SizedBox(width:12),
        Expanded(child:Text(title,maxLines:1,overflow:TextOverflow.ellipsis,
-        style:TextStyle(color:active?Colors.white:const Color(0xFF0A1F6B),fontSize:17,fontWeight:FontWeight.w900))),
+        style:TextStyle(color:active?Colors.white:const Color(0xFF0A1F6B),fontSize:22,fontWeight:FontWeight.w900))),
        if(active)const Icon(Icons.chevron_right_rounded,color:Colors.white,size:21),
       ]),
      ),
