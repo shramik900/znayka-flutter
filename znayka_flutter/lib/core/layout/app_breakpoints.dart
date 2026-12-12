@@ -10,6 +10,10 @@ abstract final class AppBreakpoints {
 
   static int subjectColumns(double width) {
     if (width >= desktop) return 5;
+    // Landscape tablets have enough horizontal room for four compact cards.
+    // Keeping them at three columns wastes width and makes the subject list
+    // unnecessarily tall compared with the approved home composition.
+    if (width >= 880) return 4;
     if (width >= tablet) return 3;
     if (width >= 360) return 2;
     return 1;
