@@ -134,7 +134,7 @@ class _HomeScreenState extends State<HomeScreen>{
     unselectedIconTheme:const IconThemeData(color:Color(0xFF7190B5),size:23),
     selectedLabelTextStyle:const TextStyle(fontSize:10,fontWeight:FontWeight.w900,color:Color(0xFF245A9C)),
     unselectedLabelTextStyle:const TextStyle(fontSize:10,fontWeight:FontWeight.w700,color:Color(0xFF7186A2)),
-    leading:Padding(padding:const EdgeInsets.only(top:14,bottom:18),child:Tooltip(message:'Знайка — главная',child:Material(color:const Color(0xFFEAF4FF),borderRadius:BorderRadius.circular(18),child:InkWell(borderRadius:BorderRadius.circular(18),onTap:()=>setState(()=>_tab=0),child:const SizedBox(width:54,height:54,child:Icon(Icons.auto_awesome_rounded,color:Color(0xFF347DE0),size:29))))));
+    leading:Padding(padding:const EdgeInsets.only(top:14,bottom:18),child:Tooltip(message:'Знайка — главная',child:Material(color:const Color(0xFFEAF4FF),borderRadius:BorderRadius.circular(18),child:InkWell(borderRadius:BorderRadius.circular(18),onTap:()=>setState(()=>_tab=0),child:const SizedBox(width:54,height:54,child:Icon(Icons.auto_awesome_rounded,color:Color(0xFF347DE0),size:29)))))),
     destinations:const[
      NavigationRailDestination(icon:Icon(Icons.school_outlined),selectedIcon:Icon(Icons.school_rounded),label:Text('Школа')),
      NavigationRailDestination(icon:Icon(Icons.emoji_events_outlined),selectedIcon:Icon(Icons.emoji_events_rounded),label:Text('Олимпиады')),
