@@ -77,6 +77,11 @@ void main() {
     expect(find.text('Твоя учебная активность'), findsOneWidget);
     expect(find.text('78%'), findsNothing, reason: 'Dashboard must not invent a completion percentage');
     expect(find.text('Предметы для 7 класса'), findsOneWidget);
+    await tester.tap(find.text('Помощь').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Как пользоваться Знайкой'), findsOneWidget);
+    await tester.tap(find.text('Понятно'));
+    await tester.pumpAndSettle();
         final layoutException = tester.takeException();
     if (layoutException != null) {
       debugDumpRenderTree();
