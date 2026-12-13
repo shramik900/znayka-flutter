@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/clay_card.dart';
 
 class PreschoolScreen extends StatefulWidget {
   const PreschoolScreen({super.key});
