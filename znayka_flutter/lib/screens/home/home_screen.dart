@@ -16,6 +16,7 @@ import '../discovery/discovery_screen.dart';
 const Map<String,String> _figmaSubjectAssets = {
  'Математика':'assets/images/figma/26ea0ba3e3c292db775cfb59f53a65d6adf80990.png',
  'Биология':'assets/images/figma/15465201af62597d21e619521111ab27b00d0dfe.png',
+ 'Литература':'assets/images/figma/353dad383417d7405cf90bf4fbb6ed43e51e76f7.png',
 };
 
 class HomeScreen extends StatefulWidget {
