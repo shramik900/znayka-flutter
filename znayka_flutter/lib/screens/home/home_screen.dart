@@ -14,8 +14,20 @@ import '../discovery/discovery_screen.dart';
 
 const Map<String,String> _figmaSubjectAssets = {
  'Математика':'assets/images/figma/26ea0ba3e3c292db775cfb59f53a65d6adf80990.png',
- 'Биология':'assets/images/figma/15465201af62597d21e619521111ab27b00d0dfe.png',
+ 'Геометрия':'assets/images/figma/26ea0ba3e3c292db775cfb59f53a65d6adf80990.png',
+ 'Русский язык':'assets/images/figma/46c07f9032845d7e0a96da2e7b6565066459eca0.png',
+ 'Литературное чтение':'assets/images/figma/e205c10634b5c4b4e0ddc9f411290cbd551edd21.png',
  'Литература':'assets/images/figma/7fbc50d4a96e6e9d1632905ed24de77b06f4c56d.png',
+ 'Татарский язык':'assets/images/figma/4507fa495ba66eb2a9cc5d754692254259b8622e.png',
+ 'Татарская литература':'assets/images/figma/e205c10634b5c4b4e0ddc9f411290cbd551edd21.png',
+ 'История':'assets/images/figma/9a2cbf6efb06ad19047562c2e8c6c883733ae530.png',
+ 'География':'assets/images/figma/eeedb6d08f0731fa8e3297ab24fd1b2397833b16.png',
+ 'Биология':'assets/images/figma/15465201af62597d21e619521111ab27b00d0dfe.png',
+ 'Физика':'assets/images/figma/37fec71ad6343286899b7e25d1e39d2de0e69c4c.png',
+ 'Информатика':'assets/images/figma/40f87411d1af646584f066c46eac2667a79cf9b0.png',
+ 'Химия':'assets/images/figma/fa58b801baa971501f34de1fb27dcff37574a5f0.png',
+ 'Окружающий мир':'assets/images/figma/6cf29dea27352b193a3fdb79a08aef1d64f43c69.png',
+ 'Труд (технология)':'assets/images/figma/147365ea40a8f4a56ac728d6ce2c0028ba64a61e.png',
 };
 
 class HomeScreen extends StatefulWidget {
