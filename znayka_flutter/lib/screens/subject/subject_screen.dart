@@ -1,8 +1,27 @@
 import 'package:flutter/material.dart';
 import '../../models/subject.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../data/curriculum.dart';
 import '../lesson/lesson_screen.dart';
+
+const Map<String, String> _subjectArtwork = {
+  'Математика': '26ea0ba3e3c292db775cfb59f53a65d6adf80990.png',
+  'Геометрия': '26ea0ba3e3c292db775cfb59f53a65d6adf80990.png',
+  'Русский язык': '46c07f9032845d7e0a96da2e7b6565066459eca0.png',
+  'Литературное чтение': 'e205c10634b5c4b4e0ddc9f411290cbd551edd21.png',
+  'Литература': '7fbc50d4a96e6e9d1632905ed24de77b06f4c56d.png',
+  'Татарский язык': '4507fa495ba66eb2a9cc5d754692254259b8622e.png',
+  'Татарская литература': 'e205c10634b5c4b4e0ddc9f411290cbd551edd21.png',
+  'История': '9a2cbf6efb06ad19047562c2e8c6c883733ae530.png',
+  'География': 'eeedb6d08f0731fa8e3297ab24fd1b2397833b16.png',
+  'Биология': '15465201af62597d21e619521111ab27b00d0dfe.png',
+  'Физика': '37fec71ad6343286899b7e25d1e39d2de0e69c4c.png',
+  'Информатика': '40f87411d1af646584f066c46eac2667a79cf9b0.png',
+  'Химия': 'fa58b801baa971501f34de1fb27dcff37574a5f0.png',
+  'Окружающий мир': '6cf29dea27352b193a3fdb79a08aef1d64f43c69.png',
+  'Труд (технология)': '147365ea40a8f4a56ac728d6ce2c0028ba64a61e.png',
+};
 
 class SubjectScreen extends StatelessWidget {
   const SubjectScreen({super.key, required this.subject, required this.schoolClass});
@@ -13,75 +32,93 @@ class SubjectScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final topics = topicsFor(subject.title, schoolClass);
+    final artwork = _subjectArtwork[subject.title];
 
     return Scaffold(
       appBar: AppBar(title: Text(subject.title)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
         children: [
           ClayCard(
             color: subject.color,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            padding: const EdgeInsets.all(18),
+            child: Row(
               children: [
-                Icon(subject.icon, color: Colors.white, size: 48),
-                Text(
-                  subject.title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('ШКОЛЬНЫЙ ПРЕДМЕТ',
+                        style: TextStyle(color: Colors.white70, fontSize: 10,
+                          fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+                      const SizedBox(height: 7),
+                      Text(subject.title,
+                        style: const TextStyle(color: Colors.white, fontSize: 23,
+                          height: 1.1, fontWeight: FontWeight.w900)),
+                      const SizedBox(height: 7),
+                      Text('$schoolClass класс • учебная программа',
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+                    ],
                   ),
                 ),
-                Text(
-                  '$schoolClass класс • учебная программа',
-                  style: const TextStyle(color: Colors.white),
-                ),
+                const SizedBox(width: 8),
+                if (artwork != null)
+                  Image.asset('assets/images/figma/$artwork',
+                    width: 104, height: 104, fit: BoxFit.contain,
+                    errorBuilder: (_, __, ___) => Icon(subject.icon, color: Colors.white, size: 66))
+                else
+                  Icon(subject.icon, color: Colors.white, size: 66),
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          const Text(
-            'Темы для изучения',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
-          ),
+          const SizedBox(height: 18),
+          Row(children: [
+            const Expanded(child: Text('Темы для изучения',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppTheme.navy))),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+              decoration: BoxDecoration(color: AppTheme.sky, borderRadius: BorderRadius.circular(14)),
+              child: Text('${topics.length} тем',
+                style: const TextStyle(color: AppTheme.navy, fontWeight: FontWeight.w900)),
+            ),
+          ]),
+          const SizedBox(height: 8),
           if (topics.isEmpty)
-            const Padding(
-              padding: EdgeInsets.only(top: 12),
-              child: ClayCard(
-                child: Column(
-                  children: [
-                    Icon(Icons.menu_book_outlined, size: 42, color: Colors.blueGrey),
-                    SizedBox(height: 10),
-                    Text(
-                      'Учебный план этого предмета готовится',
-                      style: TextStyle(fontWeight: FontWeight.w900),
-                      textAlign: TextAlign.center,
-                    ),
-                    SizedBox(height: 6),
-                    Text(
-                      'Материалы будут добавляться по классам и проверяться на соответствие школьной программе. Пока здесь нет непроверенных шаблонных уроков.',
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                ),
-              ),
+            const ClayCard(
+              color: Color(0xFFF2F7FC),
+              child: Column(children: [
+                Icon(Icons.menu_book_rounded, size: 42, color: AppTheme.blue),
+                SizedBox(height: 10),
+                Text('Учебный план этого предмета готовится',
+                  style: TextStyle(fontWeight: FontWeight.w900, color: AppTheme.navy),
+                  textAlign: TextAlign.center),
+                SizedBox(height: 6),
+                Text('Материалы будут добавляться по классам и проверяться на соответствие школьной программе. Пока здесь нет непроверенных шаблонных уроков.',
+                  textAlign: TextAlign.center, style: TextStyle(color: AppTheme.muted)),
+              ]),
             )
           else
-            for (final topic in topics)
-              Card(
-                child: ListTile(
-                  leading: const Icon(Icons.auto_awesome, color: Colors.amber),
-                  title: Text(topic),
-                  subtitle: const Text('Тема • объяснение • примеры • упражнения'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => LessonScreen(
-                        subject: subject.title,
-                        topic: topic,
-                        schoolClass: schoolClass,
+            for (var index = 0; index < topics.length; index++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 9),
+                child: Card(
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: Color.lerp(subject.color, Colors.white, .82),
+                      child: Text('${index + 1}',
+                        style: TextStyle(color: subject.color, fontWeight: FontWeight.w900)),
+                    ),
+                    title: Text(topics[index], style: const TextStyle(fontWeight: FontWeight.w800)),
+                    subtitle: const Text('Объяснение • пример • упражнения'),
+                    trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => LessonScreen(
+                          subject: subject.title,
+                          topic: topics[index],
+                          schoolClass: schoolClass,
+                        ),
                       ),
                     ),
                   ),
