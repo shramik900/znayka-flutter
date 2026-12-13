@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../data/subjects.dart';
@@ -62,13 +61,15 @@ class _HomeScreenState extends State<HomeScreen>{
      body:Container(
       decoration:background,
       child:wide
-       ?Row(children:[
-         _desktopSidebar(),
-         Expanded(child:Column(children:[
-          _wideTopBar(),
-          Expanded(child:pages[_tab]),
-         ])),
-        ])
+       ?(_tab==0
+          ?_figmaWideHome()
+          :Row(children:[
+            _desktopSidebar(),
+            Expanded(child:Column(children:[
+             _wideTopBar(),
+             Expanded(child:pages[_tab]),
+            ])),
+           ]))
        :pages[_tab],
      ),
      bottomNavigationBar:wide?null:NavigationBar(
@@ -139,7 +140,7 @@ class _HomeScreenState extends State<HomeScreen>{
      borderRadius:BorderRadius.circular(23),
     ),
     child:Column(children:[
-     SizedBox(height:65,child:SvgPicture.asset('assets/images/brand_cap.svg')),
+     const SizedBox(height:65,child:Icon(Icons.school_rounded,size:54,color:Color(0xFF347BC0))),
      const Text('Знайка',style:TextStyle(fontSize:28,fontWeight:FontWeight.w900,color:Color(0xFF123A80))),
      const Text('Учись. Играй. Развивайся!',style:TextStyle(fontSize:10,color:Color(0xFF60789E),fontWeight:FontWeight.w700)),
     ]),
@@ -253,7 +254,7 @@ class _HomeScreenState extends State<HomeScreen>{
   decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFFF9FCFF),Color(0xFFE1EDFF),Color(0xFFF0E8FF)])),
   child:SafeArea(child:ListView(padding:const EdgeInsets.all(14),children:[
    Container(padding:const EdgeInsets.symmetric(vertical:13),decoration:BoxDecoration(color:Colors.white.withOpacity(.86),borderRadius:BorderRadius.circular(24),boxShadow:const[BoxShadow(color:Color(0x223A68A5),blurRadius:15,offset:Offset(0,6))]),
-    child:Column(children:[SizedBox(height:72,child:SvgPicture.asset('assets/images/brand_cap.svg')),const Text('Знайка',style:TextStyle(fontSize:29,fontWeight:FontWeight.w900,color:Color(0xFF123A80))),const Text('Учиться интересно!',style:TextStyle(color:Color(0xFF60789E),fontWeight:FontWeight.w700))])),
+    child:Column(children:[const SizedBox(height:72,child:Icon(Icons.school_rounded,size:58,color:Color(0xFF347BC0))),const Text('Знайка',style:TextStyle(fontSize:29,fontWeight:FontWeight.w900,color:Color(0xFF123A80))),const Text('Учиться интересно!',style:TextStyle(color:Color(0xFF60789E),fontWeight:FontWeight.w700))])),
    const SizedBox(height:14),
    Material(
     color:Colors.white.withOpacity(.9),
@@ -558,7 +559,7 @@ class _HomeScreenState extends State<HomeScreen>{
     child:Stack(children:[
      Positioned.fill(child:CustomPaint(painter:_ZnaykaSkyPainter())),
      Positioned(right:compact?-28:-2,bottom:compact?-12:-20,width:compact?205:width<800?250:330,height:compact?230:width<800?275:330,
-      child:younger?SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.contain):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
+      child:younger?Image.asset('assets/images/figma/15465201af62597d21e619521111ab27b00d0dfe.png',fit:BoxFit.contain,filterQuality:FilterQuality.high):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
 
      Positioned(left:compact?13:22,top:compact?14:20,right:compact?100:width<760?130:190,
       child:Container(
