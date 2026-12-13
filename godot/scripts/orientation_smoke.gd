@@ -171,10 +171,11 @@ func _check_main_menu(menu: Node) -> bool:
 		"UI3D_Feature_Игровые_задания",
 		"UI3D_Feature_Развивающие_игры"
 	]
-	for feature_name in expected_features:
-		var feature := menu.get_node_or_null(feature_name) as Area3D
-		if feature == null or not feature.has_meta("action"):
-			_fail("Bottom feature card is missing or not clickable: " + feature_name)
+	var expected_feature_actions := ["Олимпиады", "Игровые задания", "Развивающие игры"]
+	for index in range(expected_features.size()):
+		var feature := menu.get_node_or_null(expected_features[index]) as Area3D
+		if feature == null or str(feature.get_meta("action", "")) != expected_feature_actions[index]:
+			_fail("Bottom quick-access card is missing or has a broken route: " + expected_features[index])
 			return false
 
 	var start_button := menu.get_node_or_null("UI3D_start_learning") as Area3D
@@ -212,6 +213,16 @@ func _check_main_menu(menu: Node) -> bool:
 	if menu.active_panel != "Профиль ученика" or menu.get_node_or_null("UI3D_Overlay_Section") == null:
 		_fail("Profile navigation did not open its dedicated section")
 		return false
+	menu._activate("back")
+	menu._activate("nav:Достижения")
+	if menu.active_panel != "Достижения" or menu.get_node_or_null("UI3D_Overlay_Achievements") == null:
+		_fail("Achievements did not open its dedicated 3D screen")
+		return false
+	for achievement_id in ["stars", "xp", "lessons", "level"]:
+		var achievement := menu.get_node_or_null("UI3D_Overlay_Achievement_" + achievement_id) as Area3D
+		if achievement == null or str(achievement.get_meta("action", "")) != "achievement:" + achievement_id:
+			_fail("Achievement card is missing or not clickable: " + achievement_id)
+			return false
 	menu._activate("back")
 
 	menu._activate("class:7")
@@ -299,6 +310,10 @@ func _run_orientation_checks() -> void:
 	var profile_hit := menu.get_node_or_null("UI3D_Profile_HitArea") as Area3D
 	if profile_hit == null or str(profile_hit.get_meta("action", "")) != "nav:Профиль":
 		_fail("Landscape profile panel must have a clickable profile hit area")
+		return
+	var achievements_button := menu.get_node_or_null("UI3D_profile_achievements") as Area3D
+	if achievements_button == null or str(achievements_button.get_meta("action", "")) != "nav:Достижения":
+		_fail("Profile panel must expose a separate clickable achievements shortcut")
 		return
 
 	menu._activate("age:preschool")
