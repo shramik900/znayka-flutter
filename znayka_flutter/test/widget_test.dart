@@ -59,9 +59,11 @@ void main() {
 
     expect(find.text('Правило'), findsOneWidget);
     expect(find.textContaining('Знаменатель показывает'), findsOneWidget);
+    final exercises = find.byKey(const ValueKey('lesson-open-exercises'));
+    await tester.scrollUntilVisible(exercises, 240, scrollable: find.byType(Scrollable).last);
     expect(find.text('Перейти к упражнениям'), findsOneWidget);
 
-    expect(find.byKey(const ValueKey('lesson-open-exercises')), findsOneWidget);
+    expect(exercises, findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('lesson-open-exercises')));
     await tester.pumpAndSettle();
     expect(find.text('Сколько будет 1/4 + 1/4?'), findsOneWidget);
