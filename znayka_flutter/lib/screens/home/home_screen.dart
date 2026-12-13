@@ -36,7 +36,9 @@ class _HomeScreenState extends State<HomeScreen>{
    canPop:false,
    onPopInvokedWithResult:(didPop,result){if(!didPop)_confirmExit();},
    child:LayoutBuilder(builder:(context,viewport){
-    final wide=viewport.maxWidth>=760 && viewport.maxWidth/viewport.maxHeight>=1.5;
+    // Landscape phones use a compact icon rail; the full reference canvas is reserved for tablets/desktops.
+    final landscapePhone = viewport.maxHeight <= 500 && viewport.maxWidth >= 600 && viewport.maxWidth / viewport.maxHeight >= 1.35;
+    final wide = viewport.maxWidth >= 760 && viewport.maxWidth / viewport.maxHeight >= 1.5 && !landscapePhone;
     final background=BoxDecoration(
      gradient:LinearGradient(
       begin:Alignment.topLeft,end:Alignment.bottomRight,
@@ -46,8 +48,8 @@ class _HomeScreenState extends State<HomeScreen>{
      ),
     );
     return Scaffold(
-     drawer:wide?null:_drawer(),
-     appBar:wide?null:AppBar(
+     drawer:(wide || landscapePhone)?null:_drawer(),
+     appBar:(wide || landscapePhone)?null:AppBar(
       title:Row(children:[
        const Text('Знайка',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF153E80))),
        const SizedBox(width:9),
@@ -60,7 +62,12 @@ class _HomeScreenState extends State<HomeScreen>{
      ),
      body:Container(
       decoration:background,
-      child:wide
+      child:landscapePhone
+       ?Row(children:[
+        _landscapeIconSidebar(),
+        Expanded(child:pages[_tab]),
+       ])
+       :wide
        ?(_tab==0
           ?_figmaWideHome()
           :Row(children:[
@@ -72,7 +79,7 @@ class _HomeScreenState extends State<HomeScreen>{
            ]))
        :pages[_tab],
      ),
-     bottomNavigationBar:wide?null:NavigationBar(
+     bottomNavigationBar:(wide || landscapePhone)?null:NavigationBar(
       selectedIndex:_tab,
       onDestinationSelected:(v)=>setState(()=>_tab=v),
       destinations:const[
@@ -86,6 +93,54 @@ class _HomeScreenState extends State<HomeScreen>{
      ),
     );
    }),
+  );
+ }
+
+
+ Widget _landscapeIconSidebar()=>Container(
+  key:const ValueKey('home-landscape-sidebar'),
+  width:64,
+  padding:const EdgeInsets.symmetric(horizontal:8,vertical:8),
+  decoration:BoxDecoration(
+   color:Colors.white.withOpacity(.94),
+   border:const Border(right:BorderSide(color:Color(0xFFDCE7F5))),
+   boxShadow:const[BoxShadow(color:Color(0x12345D91),blurRadius:12,offset:Offset(2,0))],
+  ),
+  child:SafeArea(child:Column(children:[
+   Container(
+    width:44,height:44,
+    decoration:BoxDecoration(
+     gradient:const LinearGradient(colors:[Color(0xFFEAF5FF),Color(0xFFF3EDFF)]),
+     borderRadius:BorderRadius.circular(14),
+    ),
+    child:const Icon(Icons.school_rounded,color:Color(0xFF347BC0),size:27),
+   ),
+   const SizedBox(height:10),
+   _landscapeIconItem('Школа',Icons.menu_book_rounded,0),
+   _landscapeIconItem('Олимпиады',Icons.emoji_events_rounded,1),
+   _landscapeIconItem('Игры',Icons.sports_esports_rounded,2),
+   _landscapeIconItem('Работа над ошибками',Icons.assignment_late_rounded,3),
+   _landscapeIconItem('Мир открытий',Icons.explore_rounded,5),
+   _landscapeIconItem('Настройки',Icons.settings_rounded,4),
+   const Spacer(),
+   _landscapeIconItem('Выбрать класс',Icons.school_outlined,null,onTap:_chooseClass),
+  ])),
+ );
+ Widget _landscapeIconItem(String title,IconData icon,int? tab,{VoidCallback? onTap}){
+  final active=tab!=null && _tab==tab;
+  return Padding(
+   padding:const EdgeInsets.only(bottom:5),
+   child:IconButton(
+    key:ValueKey('home-landscape-nav-${tab ?? 'class'}'),
+    tooltip:title,
+    onPressed:onTap??(tab==null?null:()=>setState(()=>_tab=tab)),
+    icon:Icon(icon,size:22),
+    style:IconButton.styleFrom(
+     foregroundColor:active?Colors.white:const Color(0xFF3676B8),
+     backgroundColor:active?const Color(0xFF1689F5):Colors.transparent,
+     shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(14)),
+    ),
+   ),
   );
  }
 
@@ -336,13 +391,14 @@ class _HomeScreenState extends State<HomeScreen>{
  });
  Widget _schoolMain(double width){
   final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
-  final compact=width<560;
-  final columns=width>780?5:width>560?3:2;
+  final landscapePhone=MediaQuery.sizeOf(context).height<=500 && MediaQuery.sizeOf(context).width>=600;
+  final compact=width<560 || landscapePhone;
+  final columns=landscapePhone?3:width>780?5:width>560?3:2;
   return SingleChildScrollView(
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     _hero(width),
-    if(compact || width < 1050)...[const SizedBox(height:12),_heroStats()],
+    if(!landscapePhone && (compact || width < 1050))...[const SizedBox(height:12),_heroStats()],
     const SizedBox(height:20),
     Row(children:[
      const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -367,7 +423,7 @@ class _HomeScreenState extends State<HomeScreen>{
      shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),
      gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(
       crossAxisCount:columns,crossAxisSpacing:compact?11:14,mainAxisSpacing:compact?12:14,
-      childAspectRatio:width>780 ? .88 : width>560 ? 1.0 : .94,
+      childAspectRatio:landscapePhone?1.0:width>780 ? .88 : width>560 ? 1.0 : .94,
      ),
      itemCount:available.length,
      itemBuilder:(ctx,i){
@@ -505,12 +561,13 @@ class _HomeScreenState extends State<HomeScreen>{
   ]),
  );
  Widget _hero(double width){
-  final compact=width<560;
+  final landscapePhone=MediaQuery.sizeOf(context).height<=500 && MediaQuery.sizeOf(context).width>=600;
+  final compact=width<560 || landscapePhone;
   final younger=_class<=7;
   final title=younger?'Привет, Знайка!':_class<=9?'Твоя территория знаний':'Персональный учебный центр';
   final subtitle=younger?'Сегодня отличный день для новых открытий! 🚀':_class<=9?'Исследуй темы, тренируйся и достигай целей':'Планируй подготовку и отслеживай результат';
   return Container(
-   height:compact?280:350,
+   height:landscapePhone?190:compact?280:350,
    decoration:BoxDecoration(
     borderRadius:BorderRadius.circular(30),
     border:Border.all(color:Colors.white,width:2),
@@ -521,10 +578,10 @@ class _HomeScreenState extends State<HomeScreen>{
     borderRadius:BorderRadius.circular(28),
     child:Stack(children:[
      Positioned.fill(child:CustomPaint(painter:_ZnaykaSkyPainter())),
-     Positioned(right:compact?-28:-2,bottom:compact?-12:-20,width:compact?205:width<800?250:330,height:compact?230:width<800?275:330,
+     Positioned(right:landscapePhone?-8:compact?-28:-2,bottom:landscapePhone?-4:compact?-12:-20,width:landscapePhone?145:compact?205:width<800?250:330,height:landscapePhone?165:compact?230:width<800?275:330,
       child:younger?Image.asset('assets/images/figma/15465201af62597d21e619521111ab27b00d0dfe.png',fit:BoxFit.contain,filterQuality:FilterQuality.high):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
 
-     Positioned(left:compact?13:22,top:compact?14:20,right:compact?100:width<760?130:190,
+     Positioned(left:compact?13:22,top:compact?14:20,right:landscapePhone?150:compact?100:width<760?130:190,
       child:Container(
        padding:EdgeInsets.symmetric(horizontal:compact?13:18,vertical:compact?12:16),
        decoration:BoxDecoration(color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(23),border:Border.all(color:Colors.white,width:1.5),boxShadow:const[BoxShadow(color:Color(0x30304C83),blurRadius:14,offset:Offset(0,5))]),
