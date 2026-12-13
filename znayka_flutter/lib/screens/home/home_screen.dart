@@ -24,6 +24,7 @@ class HomeScreen extends StatefulWidget {
 }
 class _HomeScreenState extends State<HomeScreen>{
  int _class=7,_tab=0;
+ final GlobalKey<ScaffoldState> _scaffoldKey=GlobalKey<ScaffoldState>();
  @override void initState(){super.initState();_class=SaveManager.instance.schoolClass;}
  void _open(Widget page)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>page)).then((_){if(mounted)setState((){});});
  @override Widget build(BuildContext context){
@@ -49,6 +50,7 @@ class _HomeScreenState extends State<HomeScreen>{
      ),
     );
     return Scaffold(
+     key:_scaffoldKey,
      drawer:(wide || landscapePhone)?null:_drawer(),
      appBar:(wide || landscapePhone)?null:AppBar(
       title:Row(children:[
@@ -379,11 +381,11 @@ class _HomeScreenState extends State<HomeScreen>{
  }
  void _selectTab(int tab){
   if(tab<0||tab>=8)return;
-  if(Scaffold.maybeOf(context)?.isDrawerOpen??false)Navigator.pop(context);
+  if(_scaffoldKey.currentState?.isDrawerOpen??false)_scaffoldKey.currentState?.closeDrawer();
   if(mounted)setState(()=>_tab=tab);
  }
  Future<void> _chooseClass()async{
-  if(Scaffold.maybeOf(context)?.isDrawerOpen??false)Navigator.pop(context);
+  if(_scaffoldKey.currentState?.isDrawerOpen??false)_scaffoldKey.currentState?.closeDrawer();
   final selected=await showModalBottomSheet<int>(context:context,backgroundColor:Colors.transparent,builder:(ctx)=>Container(padding:const EdgeInsets.all(20),decoration:const BoxDecoration(color:Color(0xFFF3F8FF),borderRadius:BorderRadius.vertical(top:Radius.circular(28))),
    child:Column(mainAxisSize:MainAxisSize.min,children:[const Text('Выбери класс',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900)),const SizedBox(height:14),Wrap(spacing:9,runSpacing:9,children:[for(var g=1;g<=11;g++)ChoiceChip(label:Text('$g класс'),selected:_class==g,onSelected:(_)=>Navigator.pop(ctx,g))])])));
   if(selected!=null){await SaveManager.instance.setSchoolClass(selected);if(mounted)setState(()=>_class=selected);}
