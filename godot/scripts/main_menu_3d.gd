@@ -472,6 +472,44 @@ func _preschool_activity_card(activity: Dictionary, position_3d: Vector3, size: 
 	_text_child(area, str(activity.title), Vector3(size.x * 0.13, size.y * 0.12, 0.30), 0.28, Color.WHITE, _fit_font(str(activity.title), 25))
 	_text_child(area, str(activity.subtitle), Vector3(size.x * 0.13, -size.y * 0.20, 0.30), 0.20, Color.WHITE, _fit_font(str(activity.subtitle), 17))
 
+func _build_achievements_screen() -> void:
+	var h: float = camera.size
+	var w: float = h * last_size.x / maxf(last_size.y, 1.0)
+	var panel_w: float = w * 0.92
+	var panel_h: float = h * 0.90
+	_panel("UI3D_Overlay_Achievements", Vector3(0.0, 0.0, 3.0), Vector3(panel_w, panel_h, 0.62), Color("#F7F5FF"))
+	_text("МОИ ДОСТИЖЕНИЯ", Vector3(0.0, h * 0.355, 3.55), 0.48, Color("#563A9C"), 38)
+	_text("Каждый шаг приближает к новой победе", Vector3(0.0, h * 0.295, 3.55), 0.23, Color("#655A86"), 21)
+	var entries: Array[Dictionary] = [
+		{"id":"stars", "title":"Мои звёзды", "value":str(stars), "icon":"res://assets/images/icon_16.png", "color":Color("#F2B84B")},
+		{"id":"xp", "title":"Опыт ученика", "value":"%d XP" % xp, "icon":"res://assets/images/icon_11.png", "color":Color("#5C9CEB")},
+		{"id":"lessons", "title":"Пройдено уроков", "value":"%d из %d" % [completed_lessons, total_lessons], "icon":"res://assets/images/icon_12.png", "color":Color("#25B88A")},
+		{"id":"level", "title":"Твой уровень", "value":"%d" % (1 + int(xp / 500)), "icon":"res://assets/images/icon_17.png", "color":Color("#A16BE8")}
+	]
+	for index in range(entries.size()):
+		var entry: Dictionary = entries[index]
+		var position_3d: Vector3
+		var card_size: Vector2
+		if is_landscape:
+			card_size = Vector2(w * 0.19, h * 0.24)
+			position_3d = Vector3((float(index) - 1.5) * w * 0.205, -h * 0.015, 3.65)
+		else:
+			card_size = Vector2(w * 0.40, h * 0.19)
+			var column: int = index % 2
+			var row: int = index / 2
+			position_3d = Vector3((-0.235 if column == 0 else 0.235) * w, h * 0.105 - float(row) * h * 0.22, 3.65)
+		var area := _interactive_card("Overlay_Achievement_" + str(entry.id), position_3d, card_size, entry.color, "achievement:" + str(entry.id))
+		var sprite := Sprite3D.new()
+		sprite.name = "Achievement_Art"
+		sprite.texture = load(str(entry.icon)) as Texture2D
+		sprite.pixel_size = 0.0028
+		sprite.position = Vector3(0.0, card_size.y * 0.19, 0.30)
+		sprite.scale = Vector3.ONE * 0.72
+		area.add_child(sprite)
+		_text_child(area, str(entry.title), Vector3(0.0, -card_size.y * 0.19, 0.30), 0.27, Color.WHITE, _fit_font(str(entry.title), 23))
+		_text_child(area, str(entry.value), Vector3(0.0, -card_size.y * 0.36, 0.30), 0.22, Color.WHITE, 20)
+	_button3d("Overlay_Achievements_Back", "← На главную", Vector3(0.0, -h * 0.405, 3.7), Vector2(panel_w * 0.36, h * (0.06 if not is_landscape else 0.08)), Color("#E5DDF8"), Color("#563A9C"), "back", 24)
+
 func _build_discovery_world() -> void:
 	var h: float = camera.size
 	var w: float = h * last_size.x / maxf(last_size.y, 1.0)
@@ -727,10 +765,10 @@ func _profile_panel(position_3d: Vector3, size: Vector2) -> void:
 	var panel := _panel("UI3D_Profile", position_3d, Vector3(size.x, size.y, 0.4), Color("#F5FAFF"))
 	var profile_hit := Area3D.new()
 	profile_hit.name = "UI3D_Profile_HitArea"
-	profile_hit.position = position_3d + Vector3(0.0, size.y * 0.13, 0.0)
+	profile_hit.position = position_3d + Vector3(0.0, size.y * 0.24, 0.0)
 	var profile_collision := CollisionShape3D.new()
 	var profile_shape := BoxShape3D.new()
-	profile_shape.size = Vector3(size.x, size.y * 0.68, 0.9)
+	profile_shape.size = Vector3(size.x, size.y * 0.44, 0.9)
 	profile_collision.shape = profile_shape
 	profile_hit.add_child(profile_collision)
 	profile_hit.set_meta("action", "nav:Профиль")
@@ -754,9 +792,7 @@ func _profile_panel(position_3d: Vector3, size: Vector2) -> void:
 	ring_node.position = position_3d + Vector3(0.0, -size.y * 0.22, 0.58)
 	ring_node.material_override = _mat(Color("#43B98A"), 0.08, 0.24)
 	add_child(ring_node)
-	_text("ТВОИ НАГРАДЫ", position_3d + Vector3(0.0, -size.y * 0.30, 0.45), 0.22, Color("#174A82"), 18)
-	_text("★     ★     ★", position_3d + Vector3(0.0, -size.y * 0.35, 0.45), 0.32, Color("#E6A93E"), 27)
-	_text("Ты можешь больше!", position_3d + Vector3(0.0, -size.y * 0.39, 0.45), 0.25, Color("#315F8E"), 19)
+	_button3d("profile_achievements", "Достижения  ·  ★ %d" % stars, position_3d + Vector3(0.0, -size.y * 0.32, 0.95), Vector2(size.x * 0.82, size.y * 0.075), Color("#8C63E8"), Color.WHITE, "nav:Достижения", 16)
 	_spawn_kitten(position_3d + Vector3(0.0, -size.y * 0.455, 0.78), 1.35)
 
 func _activate(action: String, area: Area3D = null) -> void:
@@ -787,6 +823,8 @@ func _activate(action: String, area: Area3D = null) -> void:
 		_open_section("Дошкольное занятие: " + action.trim_prefix("preschool:").replace("_", " "))
 	elif action.begins_with("world:"):
 		_open_section("Остров: " + action.trim_prefix("world:").replace("_", " "))
+	elif action.begins_with("achievement:"):
+		_open_section("Достижение: " + action.trim_prefix("achievement:"))
 	elif action.begins_with("nav:"):
 		_handle_menu_item(action.trim_prefix("nav:"))
 	elif action.begins_with("item:"):
@@ -863,6 +901,9 @@ func _open_section(title: String) -> void:
 	active_panel = title
 	if title == "3D-мир":
 		_build_discovery_world()
+		return
+	if title == "Достижения":
+		_build_achievements_screen()
 		return
 	var h: float = camera.size
 	var w: float = h * last_size.x / maxf(last_size.y, 1.0)
