@@ -52,6 +52,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Математика'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Доли и простые дроби'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Доли и простые дроби'));
     await tester.pumpAndSettle();
 
