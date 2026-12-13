@@ -22,6 +22,11 @@ const AGE_GROUPS: Array[Dictionary] = [
 	{"title":"1–4 классы", "action":"age:primary", "color":Color("#6EC8E8")},
 	{"title":"5–11 классы", "action":"age:senior", "color":Color("#9B8AE8")}
 ]
+const PRESCHOOL_ACTIVITIES: Array[Dictionary] = [
+	{"id":"sound_safari", "title":"Звуковое сафари", "subtitle":"Слушай и находи животных", "icon":"res://assets/images/icon_04.png", "color":Color("#18B98A")},
+	{"id":"word_builder", "title":"Собери слово", "subtitle":"Буквы и первые слова", "icon":"res://assets/images/icon_05.png", "color":Color("#8C63E8")},
+	{"id":"shapes_colors", "title":"Формы и цвета", "subtitle":"Замечай и сравнивай", "icon":"res://assets/images/icon_06.png", "color":Color("#F28A35")}
+]
 const NAV_ITEMS: Array[String] = [
 	"Главная", "Школа", "Классы", "Олимпиады", "Экзамены",
 	"Игры", "Мир открытий", "Настройки", "Помощь"
@@ -424,16 +429,92 @@ func _layout_scene() -> void:
 	clickable.clear()
 	mascot_animations.clear()
 	active_panel = ""
-	if is_landscape:
+	if selected_age == "preschool" or selected_class == 0:
+		selected_age = "preschool"
+		selected_class = 0
+		_build_preschool()
+	elif is_landscape:
 		_build_landscape()
 	else:
 		_build_portrait()
+
+func _build_preschool() -> void:
+	var h: float = camera.size
+	var w: float = h * last_size.x / maxf(last_size.y, 1.0)
+	_button3d("preschool_switch_age", "Для школьников", Vector3(-w * 0.30, h * 0.455, 1.2), Vector2(w * 0.34, h * 0.052), Color("#FFFFFF"), Color("#17477C"), "age:primary", 22)
+	_text("МИР МАЛЕНЬКИХ ОТКРЫТИЙ", Vector3(0.0, h * 0.375, 0.8), 0.48, Color("#124A91"), 36)
+	_text("Играем, слушаем, пробуем и узнаём новое", Vector3(0.0, h * 0.325, 0.8), 0.24, Color("#315F8E"), 21)
+	_spawn_mascot_pair(Vector3(0.0, h * 0.215, 0.6), 0.38 if is_landscape else 0.43)
+	for index in range(PRESCHOOL_ACTIVITIES.size()):
+		var activity: Dictionary = PRESCHOOL_ACTIVITIES[index]
+		var position_3d: Vector3
+		var card_size: Vector2
+		if is_landscape:
+			card_size = Vector2(w * 0.19, h * 0.22)
+			position_3d = Vector3((float(index) - 1.0) * w * 0.215, -h * 0.145, 1.0)
+		else:
+			card_size = Vector2(w * 0.84, h * 0.092)
+			position_3d = Vector3(0.0, h * 0.035 - float(index) * h * 0.12, 1.0)
+		_preschool_activity_card(activity, position_3d, card_size)
+
+func _preschool_activity_card(activity: Dictionary, position_3d: Vector3, size: Vector2) -> void:
+	var activity_id: String = str(activity.id)
+	var area := _interactive_card("Preschool_Activity_" + activity_id, position_3d, size, activity.color, "preschool:" + activity_id)
+	var icon_path: String = str(activity.icon)
+	if ResourceLoader.exists(icon_path):
+		var sprite := Sprite3D.new()
+		sprite.name = "Activity_Art"
+		sprite.texture = load(icon_path) as Texture2D
+		sprite.pixel_size = 0.0028
+		sprite.position = Vector3(-size.x * 0.30, 0.0, 0.30)
+		sprite.scale = Vector3.ONE * 0.72
+		area.add_child(sprite)
+	_text_child(area, str(activity.title), Vector3(size.x * 0.13, size.y * 0.12, 0.30), 0.28, Color.WHITE, _fit_font(str(activity.title), 25))
+	_text_child(area, str(activity.subtitle), Vector3(size.x * 0.13, -size.y * 0.20, 0.30), 0.20, Color.WHITE, _fit_font(str(activity.subtitle), 17))
+
+func _build_discovery_world() -> void:
+	var h: float = camera.size
+	var w: float = h * last_size.x / maxf(last_size.y, 1.0)
+	var panel_w: float = w * 0.92
+	var panel_h: float = h * 0.90
+	_panel("UI3D_Overlay_DiscoveryWorld", Vector3(0.0, 0.0, 3.0), Vector3(panel_w, panel_h, 0.62), Color("#EAF6FF"))
+	_text("МИР ОТКРЫТИЙ", Vector3(0.0, h * 0.355, 3.55), 0.48, Color("#124A91"), 38)
+	_text("Выбери остров и отправляйся в путешествие", Vector3(0.0, h * 0.295, 3.55), 0.23, Color("#315F8E"), 21)
+	var islands: Array[Dictionary] = [
+		{"id":"logic", "title":"Остров логики", "subtitle":"Математика и задачи", "icon":"res://assets/images/icon_11.png", "color":Color("#168EF0")},
+		{"id":"nature", "title":"Остров природы", "subtitle":"Животные и открытия", "icon":"res://assets/images/icon_15.png", "color":Color("#20A96B")},
+		{"id":"languages", "title":"Остров языков", "subtitle":"Русский и татарский", "icon":"res://assets/images/icon_01.png", "color":Color("#A45BE5")},
+		{"id":"space", "title":"Остров исследований", "subtitle":"Эксперименты и мир вокруг", "icon":"res://assets/images/icon_17.png", "color":Color("#E58A32")}
+	]
+	for index in range(islands.size()):
+		var island: Dictionary = islands[index]
+		var position_3d: Vector3
+		var card_size: Vector2
+		if is_landscape:
+			card_size = Vector2(w * 0.19, h * 0.24)
+			position_3d = Vector3((float(index) - 1.5) * w * 0.205, -h * 0.015, 3.65)
+		else:
+			card_size = Vector2(w * 0.40, h * 0.19)
+			var column: int = index % 2
+			var row: int = index / 2
+			position_3d = Vector3((-0.235 if column == 0 else 0.235) * w, h * 0.105 - float(row) * h * 0.22, 3.65)
+		var area := _interactive_card("Overlay_Discovery_Island_" + str(island.id), position_3d, card_size, island.color, "world:" + str(island.id))
+		var sprite := Sprite3D.new()
+		sprite.name = "Island_Art"
+		sprite.texture = load(str(island.icon)) as Texture2D
+		sprite.pixel_size = 0.0028
+		sprite.position = Vector3(0.0, card_size.y * 0.19, 0.30)
+		sprite.scale = Vector3.ONE * 0.72
+		area.add_child(sprite)
+		_text_child(area, str(island.title), Vector3(0.0, -card_size.y * 0.19, 0.30), 0.27, Color.WHITE, _fit_font(str(island.title), 23))
+		_text_child(area, str(island.subtitle), Vector3(0.0, -card_size.y * 0.36, 0.30), 0.18, Color.WHITE, _fit_font(str(island.subtitle), 16))
+	_button3d("Overlay_Discovery_Back", "← На главную", Vector3(0.0, -h * 0.405, 3.7), Vector2(panel_w * 0.36, h * (0.06 if not is_landscape else 0.08)), Color("#D3E9FB"), Color("#214B78"), "back", 24)
 
 func _build_portrait() -> void:
 	var h: float = camera.size
 	var w: float = h * last_size.x / maxf(last_size.y, 1.0)
 	_button3d("drawer", "Разделы", Vector3(-w * 0.34, h * 0.455, 1.2), Vector2(w * 0.27, h * 0.052), Color("#FFFFFF"), Color("#17477C"), "drawer", 25)
-	_button3d("profile", "%d класс · %d XP" % [selected_class, xp], Vector3(w * 0.27, h * 0.455, 1.2), Vector2(w * 0.34, h * 0.052), Color("#FFFFFF"), Color("#17477C"), "nav:Достижения", 22)
+	_button3d("profile", "%s · %d XP" % [_class_label(), xp], Vector3(w * 0.27, h * 0.455, 1.2), Vector2(w * 0.34, h * 0.052), Color("#FFFFFF"), Color("#17477C"), "nav:Профиль", 22)
 	_text("Привет, Знайка!", Vector3(0.0, h * 0.375, 0.8), 0.54, Color("#123E78"), 42)
 	_text("Выбери предмет и начни обучение", Vector3(0.0, h * 0.335, 0.8), 0.25, Color("#315F8E"), 23)
 	_spawn_mascot_pair(Vector3(0.0, h * 0.245, 0.6), 0.42)
@@ -644,6 +725,18 @@ func _progress_panel(position_3d: Vector3, size: Vector2) -> void:
 
 func _profile_panel(position_3d: Vector3, size: Vector2) -> void:
 	var panel := _panel("UI3D_Profile", position_3d, Vector3(size.x, size.y, 0.4), Color("#F5FAFF"))
+	var profile_hit := Area3D.new()
+	profile_hit.name = "UI3D_Profile_HitArea"
+	profile_hit.position = position_3d
+	var profile_collision := CollisionShape3D.new()
+	var profile_shape := BoxShape3D.new()
+	profile_shape.size = Vector3(size.x, size.y, 0.9)
+	profile_collision.shape = profile_shape
+	profile_hit.add_child(profile_collision)
+	profile_hit.set_meta("action", "nav:Профиль")
+	profile_hit.input_ray_pickable = true
+	add_child(profile_hit)
+	clickable.append(profile_hit)
 	_text("ТВОЙ ПРОФИЛЬ", position_3d + Vector3(0.0, size.y * 0.40, 0.45), 0.30, Color("#174A82"), 25)
 	_text("Ученик Знайки", position_3d + Vector3(0.0, size.y * 0.30, 0.45), 0.27, Color("#315F8E"), 21)
 	_text(_class_label(), position_3d + Vector3(0.0, size.y * 0.20, 0.45), 0.34, Color("#164A83"), 27)
@@ -690,6 +783,10 @@ func _activate(action: String, area: Area3D = null) -> void:
 		_layout_scene()
 	elif action.begins_with("category:"):
 		_open_section(action.trim_prefix("category:"))
+	elif action.begins_with("preschool:"):
+		_open_section("Дошкольное занятие: " + action.trim_prefix("preschool:").replace("_", " "))
+	elif action.begins_with("world:"):
+		_open_section("Остров: " + action.trim_prefix("world:").replace("_", " "))
 	elif action.begins_with("nav:"):
 		_handle_menu_item(action.trim_prefix("nav:"))
 	elif action.begins_with("item:"):
@@ -712,6 +809,8 @@ func _handle_menu_item(item: String) -> void:
 		_open_section("Развивающие игры")
 	elif item == "Мир открытий":
 		_open_section("3D-мир")
+	elif item == "Профиль":
+		_open_section("Профиль ученика")
 	elif item == "Достижения":
 		_open_section("Достижения")
 	elif item == "Помощь":
@@ -762,6 +861,9 @@ func _show_drawer() -> void:
 func _open_section(title: String) -> void:
 	_clear_overlay()
 	active_panel = title
+	if title == "3D-мир":
+		_build_discovery_world()
+		return
 	var h: float = camera.size
 	var w: float = h * last_size.x / maxf(last_size.y, 1.0)
 	var panel_w: float = w * 0.90
