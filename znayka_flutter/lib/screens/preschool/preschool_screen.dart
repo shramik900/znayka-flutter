@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/clay_card.dart';
 
 class PreschoolScreen extends StatefulWidget {
   const PreschoolScreen({super.key});
@@ -72,15 +74,15 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
               ),
               child: Row(
                 children: [
-                  const Text('🤖', style: TextStyle(fontSize: 54)),
+                  Image.asset('assets/images/figma/b927293c8fcb9b9220269ffafee11a2218dacebe.png', width: 92, height: 92, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const Icon(Icons.child_care_rounded, size: 62, color: AppTheme.blue)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Привет, исследователь!', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF183B70))),
+                        const Text('Привет, исследователь!', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: AppTheme.navy)),
                         const SizedBox(height: 5),
-                        const Text('Давай играть и узнавать новое!', style: TextStyle(color: Color(0xFF526A8C))),
+                        const Text('Давай играть и узнавать новое!', style: TextStyle(color: AppTheme.muted)),
                         Text('⭐ Звёзды: $_stars', key: const ValueKey('preschool-stars'), style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFFB17A00))),
                       ],
                     ),
@@ -89,7 +91,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
               ),
             ),
             const SizedBox(height: 18),
-            const Text('Выбери возраст', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+            const Text('Выбери возраст', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppTheme.navy)),
             const SizedBox(height: 9),
             Wrap(
               spacing: 8,
@@ -109,12 +111,12 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
               secondary: const Text('🔊', style: TextStyle(fontSize: 28)),
             ),
             const SizedBox(height: 8),
-            const Text('Чему будем учиться?', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+            const Text('Чему будем учиться?', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppTheme.navy)),
             const SizedBox(height: 10),
             ..._activities.map((activity) => Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Material(
-                color: activity.color,
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(22),
                 child: InkWell(
                   key: ValueKey('preschool-${activity.title}'),
@@ -124,10 +126,10 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
                     child: Row(
                       children: [
-                        Text(activity.emoji, style: const TextStyle(fontSize: 34)),
+                        Container(width: 56, height: 56, decoration: BoxDecoration(color: activity.color, borderRadius: BorderRadius.circular(17)), child: Icon(_activityIcon(activity.title), color: AppTheme.navy, size: 30)),
                         const SizedBox(width: 14),
-                        Expanded(child: Text(activity.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF243B5C)))),
-                        const Icon(Icons.arrow_forward_ios_rounded, size: 17, color: Color(0xFF536A89)),
+                        Expanded(child: Text(activity.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppTheme.ink))),
+                        const Icon(Icons.arrow_forward_ios_rounded, size: 17, color: AppTheme.blue),
                       ],
                     ),
                   ),
@@ -135,11 +137,20 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
               ),
             )),
             const SizedBox(height: 8),
-            const Text('Короткие занятия с подсказками. Взрослый может заниматься вместе с ребёнком.', style: TextStyle(fontSize: 12, color: Color(0xFF62748D))),
+            const Text('Короткие занятия с подсказками. Взрослый может заниматься вместе с ребёнком.', style: TextStyle(fontSize: 12, color: AppTheme.muted)),
           ],
         ),
       ),
     );
+  }
+
+  IconData _activityIcon(String title) {
+    if (title.contains('Буквы')) return Icons.abc_rounded;
+    if (title.contains('Считаем')) return Icons.calculate_rounded;
+    if (title.contains('Логика')) return Icons.extension_rounded;
+    if (title.contains('Мир')) return Icons.eco_rounded;
+    if (title.contains('Цвета')) return Icons.palette_rounded;
+    return Icons.translate_rounded;
   }
 
   Future<void> _openActivity(_PreschoolActivity activity, {required bool pictureMode}) async {
