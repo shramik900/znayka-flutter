@@ -111,7 +111,7 @@ class _HomeScreenState extends State<HomeScreen>{
     _figmaHit(1320,40,260,250,()=>setState(()=>_tab=4)),
     _figmaHit(1320,310,260,320,()=>setState(()=>_tab=5)),
    ]))),
-  ));
+  );
  });
  Widget _figmaHit(double left,double top,double width,double height,VoidCallback onTap)=>Positioned(
   left:left,top:top,width:width,height:height,
