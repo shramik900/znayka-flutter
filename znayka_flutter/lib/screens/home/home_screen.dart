@@ -167,15 +167,15 @@ class _HomeScreenState extends State<HomeScreen>{
     _figmaHit(20,718,254,56,()=>setState(()=>_tab=5)),
     _figmaHit(378,260,345,84,()=>_open(SubjectScreen(subject:subjects.firstWhere((s)=>s.isAvailableFor(_class)),schoolClass:_class))),
     _figmaHit(291,350,1017,354,()=>setState(()=>_tab=0)),
-    _figmaHit(292,730,1013,143,()=>setState(()=>_tab=1)),
-    _figmaHit(1320,40,260,250,()=>setState(()=>_tab=4)),
-    _figmaHit(1320,310,260,320,()=>setState(()=>_tab=5)),
+    _figmaHit(292,730,1013,143,()=>_selectTab(6),key:const ValueKey('figma-home-quick-access')),
+    _figmaHit(1320,40,260,250,()=>_selectTab(7),key:const ValueKey('figma-home-profile')),
+    _figmaHit(1320,310,260,320,()=>_selectTab(7),key:const ValueKey('figma-home-achievements')),
    ]))),
   );
  });
- Widget _figmaHit(double left,double top,double width,double height,VoidCallback onTap)=>Positioned(
+ Widget _figmaHit(double left,double top,double width,double height,VoidCallback onTap,{Key? key})=>Positioned(
   left:left,top:top,width:width,height:height,
-  child:Material(color:Colors.transparent,child:InkWell(
+  child:Material(key:key,color:Colors.transparent,child:InkWell(
    onTap:onTap,
    splashColor:const Color(0x332B82FF),
    highlightColor:const Color(0x110A55CC),
