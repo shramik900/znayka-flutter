@@ -75,10 +75,7 @@ class _HomeScreenState extends State<HomeScreen>{
      body:Container(
       decoration:background,
       child:landscapePhone
-       ?Row(children:[
-        _landscapeIconSidebar(),
-        Expanded(child:pages[_tab]),
-       ])
+       ?_figmaWideHome()
        :wide
        ?(_tab==0
           ?_figmaWideHome()
