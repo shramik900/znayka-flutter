@@ -50,7 +50,7 @@ class _HomeScreenState extends State<HomeScreen>{
    canPop:false,
    onPopInvokedWithResult:(didPop,result){if(!didPop)_confirmExit();},
    child:LayoutBuilder(builder:(context,viewport){
-    // Landscape phones use a compact icon rail; the full reference canvas is reserved for tablets/desktops.
+    // Landscape phones use the approved full Figma composition; portrait phones keep the compact app navigation.
     final landscapePhone = viewport.maxHeight <= 500 && viewport.maxWidth >= 600 && viewport.maxWidth / viewport.maxHeight >= 1.35;
     final wide = viewport.maxWidth >= 760 && viewport.maxWidth / viewport.maxHeight >= 1.5 && !landscapePhone;
     final background=BoxDecoration(
