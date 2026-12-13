@@ -1,4 +1,88 @@
 import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
-class SettingsScreen extends StatefulWidget{const SettingsScreen({super.key});@override State<SettingsScreen> createState()=>_SettingsScreenState();}
-class _SettingsScreenState extends State<SettingsScreen>{bool _voice=SaveManager.instance.voiceEnabled;String _curriculum=SaveManager.instance.curriculum;@override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(16),children:[const Text('Программа обучения',style:TextStyle(fontWeight:FontWeight.w900,fontSize:20)),RadioListTile<String>(value:'Русская программа',groupValue:_curriculum,title:const Text('Русская программа'),onChanged:(v)async{if(v!=null){await SaveManager.instance.setCurriculum(v);setState(()=>_curriculum=v);}}),RadioListTile<String>(value:'Татарская программа',groupValue:_curriculum,title:const Text('Татарская программа'),onChanged:(v)async{if(v!=null){await SaveManager.instance.setCurriculum(v);setState(()=>_curriculum=v);}}),SwitchListTile(value:_voice,title:const Text('Голосовой помощник'),secondary:const Icon(Icons.volume_up),onChanged:(v)async{await SaveManager.instance.setVoiceEnabled(v);setState(()=>_voice=v);}),const ListTile(leading:Icon(Icons.shield_outlined),title:Text('Родительский контроль'),subtitle:Text('Настройки и семейная синхронизация — следующий этап')),const ListTile(leading:Icon(Icons.info_outline),title:Text('О приложении'),subtitle:Text('Знайка • Flutter • версия 1.0.0'))]);}
+import '../../core/widgets/clay_card.dart';
+import '../../core/theme/app_theme.dart';
+
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  late bool _voice = SaveManager.instance.voiceEnabled;
+  late String _curriculum = SaveManager.instance.curriculum;
+
+  Future<void> _setCurriculum(String value) async {
+    await SaveManager.instance.setCurriculum(value);
+    if (mounted) setState(() => _curriculum = value);
+  }
+
+  Future<void> _setVoice(bool value) async {
+    await SaveManager.instance.setVoiceEnabled(value);
+    if (mounted) setState(() => _voice = value);
+  }
+
+  @override
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+    children: [
+      const Text('Настройки обучения',
+        style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, color: AppTheme.navy)),
+      const SizedBox(height: 5),
+      const Text('Настрой Знайку под свой учебный план.',
+        style: TextStyle(color: AppTheme.muted)),
+      const SizedBox(height: 16),
+      ClayCard(
+        color: const Color(0xFFEAF4FF),
+        child: const Row(children: [
+          Icon(Icons.menu_book_rounded, color: AppTheme.blue, size: 30),
+          SizedBox(width: 12),
+          Expanded(child: Text('Программа обучения',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppTheme.navy))),
+        ]),
+      ),
+      const SizedBox(height: 8),
+      Card(child: Column(children: [
+        RadioListTile<String>(
+          value: 'Русская программа',
+          groupValue: _curriculum,
+          title: const Text('Русская программа'),
+          subtitle: const Text('Учебные материалы на русском языке'),
+          onChanged: (value) { if (value != null) _setCurriculum(value); },
+        ),
+        const Divider(height: 1, indent: 16, endIndent: 16),
+        RadioListTile<String>(
+          value: 'Татарская программа',
+          groupValue: _curriculum,
+          title: const Text('Татарская программа'),
+          subtitle: const Text('Татарский язык и литература'),
+          onChanged: (value) { if (value != null) _setCurriculum(value); },
+        ),
+      ])),
+      const SizedBox(height: 16),
+      Card(child: SwitchListTile(
+        value: _voice,
+        title: const Text('Голосовой помощник', style: TextStyle(fontWeight: FontWeight.w800)),
+        subtitle: const Text('Озвучивание заданий и подсказок'),
+        secondary: const Icon(Icons.volume_up_rounded, size: 27),
+        onChanged: _setVoice,
+      )),
+      const SizedBox(height: 16),
+      const Text('Семья и приложение',
+        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppTheme.navy)),
+      const SizedBox(height: 8),
+      Card(child: const ListTile(
+        leading: Icon(Icons.shield_rounded),
+        title: Text('Родительский контроль', style: TextStyle(fontWeight: FontWeight.w800)),
+        subtitle: Text('Настройки и семейная синхронизация — следующий этап'),
+        trailing: Icon(Icons.chevron_right_rounded),
+      )),
+      Card(child: const ListTile(
+        leading: Icon(Icons.info_rounded),
+        title: Text('О приложении', style: TextStyle(fontWeight: FontWeight.w800)),
+        subtitle: Text('Знайка • Flutter • версия 1.0.0'),
+      )),
+    ],
+  );
+}
