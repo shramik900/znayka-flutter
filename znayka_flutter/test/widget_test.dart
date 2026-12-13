@@ -723,4 +723,29 @@ void main() {
     expect(find.byKey(const ValueKey('profile-achievements-page')), findsOneWidget);
   });
 
+
+  testWidgets('wide Figma home quick access and profile hit areas open their destinations', (tester) async {
+    tester.view.physicalSize = const Size(1600, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.byKey(const ValueKey('figma-home-quick-access')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('quick-access-page')), findsOneWidget);
+
+    await tester.tap(find.text('Школа').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('figma-home-profile')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('profile-achievements-page')), findsOneWidget);
+
+    await tester.tap(find.text('Школа').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('figma-home-achievements')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('profile-achievements-page')), findsOneWidget);
+  });
+
 }
