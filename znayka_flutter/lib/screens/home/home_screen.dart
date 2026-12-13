@@ -36,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen>{
    canPop:false,
    onPopInvokedWithResult:(didPop,result){if(!didPop)_confirmExit();},
    child:LayoutBuilder(builder:(context,viewport){
-    final wide=viewport.maxWidth>=1100;
+    final wide=viewport.maxWidth>=760 && viewport.maxWidth/viewport.maxHeight>=1.25;
     final background=BoxDecoration(
      gradient:LinearGradient(
       begin:Alignment.topLeft,end:Alignment.bottomRight,
