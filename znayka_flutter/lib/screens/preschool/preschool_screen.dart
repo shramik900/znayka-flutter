@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/clay_card.dart';
 
 class PreschoolScreen extends StatefulWidget {
   const PreschoolScreen({super.key});
@@ -113,25 +114,40 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
             const Text('Чему будем учиться?', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppTheme.navy)),
             const SizedBox(height: 10),
             ..._activities.map((activity) => Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Material(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: ClayCard(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(22),
-                child: InkWell(
-                  key: ValueKey('preschool-${activity.title}'),
-                  borderRadius: BorderRadius.circular(22),
-                  onTap: () => _openActivity(activity, pictureMode: _pictureMode),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-                    child: Row(
-                      children: [
-                        Container(width: 56, height: 56, decoration: BoxDecoration(color: activity.color, borderRadius: BorderRadius.circular(17)), child: Icon(_activityIcon(activity.title), color: AppTheme.navy, size: 30)),
-                        const SizedBox(width: 14),
-                        Expanded(child: Text(activity.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppTheme.ink))),
-                        const Icon(Icons.arrow_forward_ios_rounded, size: 17, color: AppTheme.blue),
-                      ],
-                    ),
-                  ),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                onTap: () => _openActivity(activity, pictureMode: _pictureMode),
+                child: Row(
+                  children: [
+                    if (activity.imagePath != null)
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(16),
+                        child: Image.asset(
+                          activity.imagePath!,
+                          width: 62,
+                          height: 62,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, __, ___) => Container(
+                            width: 62,
+                            height: 62,
+                            decoration: BoxDecoration(color: activity.color, borderRadius: BorderRadius.circular(16)),
+                            child: Icon(_activityIcon(activity.title), color: AppTheme.navy, size: 30),
+                          ),
+                        ),
+                      )
+                    else
+                      Container(
+                        width: 62,
+                        height: 62,
+                        decoration: BoxDecoration(color: activity.color, borderRadius: BorderRadius.circular(16)),
+                        child: Icon(_activityIcon(activity.title), color: AppTheme.navy, size: 30),
+                      ),
+                    const SizedBox(width: 14),
+                    Expanded(child: Text(activity.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppTheme.ink))),
+                    const Icon(Icons.arrow_forward_ios_rounded, size: 17, color: AppTheme.blue),
+                  ],
                 ),
               ),
             )),
@@ -172,6 +188,15 @@ class _PreschoolActivity {
   final String emoji;
   final Color color;
   final List<_PreschoolQuestion> questions;
+
+  String? get imagePath => switch (title) {
+    'Буквы и звуки' => 'assets/images/figma/46c07f9032845d7e0a96da2e7b6565066459eca0.png',
+    'Считаем вместе' => 'assets/images/figma/d76336e1c5f5419a88ed083549fc1fbe640ced95.png',
+    'Логика и внимание' => 'assets/images/figma/603e3bfefb0841b9d7c958a504a23e52b665ef75.png',
+    'Мир вокруг нас' => 'assets/images/figma/6cf29dea27352b193a3fdb79a08aef1d64f43c69.png',
+    'Татарский язык' => 'assets/images/figma/4507fa495ba66eb2a9cc5d754692254259b8622e.png',
+    _ => null,
+  };
 }
 
 class _PreschoolQuestion {
