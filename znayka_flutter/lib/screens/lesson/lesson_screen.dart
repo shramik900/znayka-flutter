@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/responsive_page_frame.dart';
 import '../../data/lesson_materials.dart';
 import '../quiz/quiz_screen.dart';
 import 'food_chain_practice.dart';
@@ -17,7 +18,7 @@ class LessonScreen extends StatelessWidget {
     final material = lessonMaterialFor(subject, topic, schoolClass);
     return Scaffold(
       appBar: AppBar(title: Text(topic)),
-      body: material == null ? _materialPending() : ListView(
+      body: ResponsivePageFrame(maxWidth: 860, child: material == null ? _materialPending() : ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
         children: [
           ClayCard(
@@ -67,7 +68,7 @@ class LessonScreen extends StatelessWidget {
               icon: const Icon(Icons.play_arrow_rounded), label: const Text('Перейти к упражнениям')),
           ]),
         ],
-      ),
+      )),
     );
   }
 
