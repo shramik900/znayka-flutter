@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/clay_card.dart';
 
 class DiscoveryScreen extends StatelessWidget {
   const DiscoveryScreen({super.key});
@@ -17,28 +19,16 @@ class DiscoveryScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
       children: [
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF246DCA), Color(0xFF6C75D9)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(28),
-            boxShadow: const [BoxShadow(color: Color(0x332B5DAA), blurRadius: 18, offset: Offset(0, 8))],
-          ),
-          child: Row(children: [
-            const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Мир открытий', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w900)),
-              SizedBox(height: 7),
-              Text('Играй, пробуй, исследуй — читать необязательно!', style: TextStyle(color: Colors.white, height: 1.35)),
-            ])),
-            const Text('🌈', style: TextStyle(fontSize: 54)),
-          ]),
-        ),
+        ClayCard(color: const Color(0xFF287FC4), child: Row(children: [
+          const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Мир открытий', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w900)),
+            SizedBox(height: 7),
+            Text('Играй, пробуй, исследуй — читать необязательно!', style: TextStyle(color: Colors.white, height: 1.35)),
+          ])),
+          const Icon(Icons.explore_rounded, color: Colors.white, size: 52),
+        ])),
         const SizedBox(height: 18),
-        const Text('Выбери приключение', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: Color(0xFF17345F))),
+        const Text('Выбери приключение', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: AppTheme.navy)),
         const SizedBox(height: 10),
         ..._games.map((game) => Padding(
           padding: const EdgeInsets.only(bottom: 11),
@@ -56,7 +46,7 @@ class DiscoveryScreen extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 17),
                 child: Row(children: [
-                  Container(width: 60, height: 60, decoration: BoxDecoration(color: Colors.white.withOpacity(.8), borderRadius: BorderRadius.circular(19)), child: Center(child: Text(game.emoji, style: const TextStyle(fontSize: 36)))),
+                  Container(width: 60, height: 60, decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(19)), child: Center(child: Text(game.emoji, style: const TextStyle(fontSize: 36)))),
                   const SizedBox(width: 14),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(game.title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xFF203B60))),
@@ -71,7 +61,7 @@ class DiscoveryScreen extends StatelessWidget {
         )),
         Container(
           padding: const EdgeInsets.all(15),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppTheme.border), boxShadow: const [BoxShadow(color: Color(0x18315B91), blurRadius: 12, offset: Offset(0, 4))]),
           child: Row(children: [
             const Text('⭐', style: TextStyle(fontSize: 28)),
             const SizedBox(width: 10),
