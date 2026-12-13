@@ -63,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen>{
     );
     return Scaffold(
      key:_scaffoldKey,
-     drawer:(wide || landscapePhone)?null:_drawer(),
+     drawer:wide?null:_drawer(),
      appBar:(wide || landscapePhone)?null:AppBar(
       title:const Text('Знайка',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF153E80))),
       actions:[
@@ -165,6 +165,30 @@ class _HomeScreenState extends State<HomeScreen>{
    fit:BoxFit.contain,
    child:SizedBox(width:designWidth,height:designHeight,child:Stack(children:[
     Positioned.fill(child:Image.asset('assets/images/figma_home_reference.png',fit:BoxFit.fill,filterQuality:FilterQuality.high)),
+    // The reference artwork contains a permanent left rail. On landscape phones
+    // cover that rail and expose the same navigation as an on-demand drawer.
+    Positioned(left:0,top:0,width:280,height:designHeight,child:Container(
+     decoration:const BoxDecoration(
+      gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,
+       colors:[Color(0xFFD8EEFF),Color(0xFFB8DCFF),Color(0xFFDCEBFF)]),
+     ),
+     child:Stack(children:[
+      Positioned(left:74,top:36,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+       const Icon(Icons.auto_stories_rounded,size:42,color:Color(0xFF176AC5)),
+       const Text('Знайка',style:TextStyle(fontSize:29,fontWeight:FontWeight.w900,color:Color(0xFF0753B7))),
+       const Text('Учись. Играй. Развивайся!',style:TextStyle(fontSize:10,fontWeight:FontWeight.w800,color:Color(0xFF285B91))),
+      ])),
+      Positioned(left:18,top:28,child:Material(
+       color:Colors.white.withOpacity(.92),borderRadius:BorderRadius.circular(14),
+       child:IconButton(
+        key:const ValueKey('landscape-open-drawer'),
+        tooltip:'Открыть меню',
+        onPressed:()=>_scaffoldKey.currentState?.openDrawer(),
+        icon:const Icon(Icons.menu_rounded,color:Color(0xFF0753B7),size:26),
+       ),
+      )),
+     ]),
+    )),
     // Invisible, accurately aligned hit areas preserve the existing Flutter routes.
     _figmaHit(20,207,254,57,()=>setState(()=>_tab=0)),
     _figmaHit(20,272,254,56,()=>setState(()=>_tab=0)),
