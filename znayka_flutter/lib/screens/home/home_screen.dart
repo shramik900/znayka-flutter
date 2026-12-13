@@ -75,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen>{
      body:Container(
       decoration:background,
       child:landscapePhone
-       ?_figmaWideHome()
+       ?(_tab==0?_figmaWideHome():_landscapePage(pages[_tab]))
        :wide
        ?(_tab==0
           ?_figmaWideHome()
@@ -207,6 +207,32 @@ class _HomeScreenState extends State<HomeScreen>{
    ]))),
   );
  });
+ Widget _landscapePage(Widget page)=>SafeArea(
+  child:Column(children:[
+   SizedBox(
+    height:48,
+    child:Row(children:[
+     IconButton(
+      tooltip:'Открыть меню',
+      onPressed:()=>_scaffoldKey.currentState?.openDrawer(),
+      icon:const Icon(Icons.menu_rounded,color:Color(0xFF24558D)),
+     ),
+     TextButton.icon(
+      onPressed:()=>_selectTab(0),
+      icon:const Icon(Icons.home_rounded,size:19),
+      label:const Text('Школа'),
+      style:TextButton.styleFrom(foregroundColor:const Color(0xFF24558D),textStyle:const TextStyle(fontWeight:FontWeight.w900)),
+     ),
+     const Spacer(),
+     Padding(
+      padding:const EdgeInsets.only(right:14),
+      child:Text('⭐ ${SaveManager.instance.stars}',style:const TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF244B7D))),
+     ),
+    ]),
+   ),
+   Expanded(child:page),
+  ]),
+ );
  Widget _figmaHit(double left,double top,double width,double height,VoidCallback onTap,{Key? key})=>Positioned(
   left:left,top:top,width:width,height:height,
   child:Material(key:key,color:Colors.transparent,child:InkWell(
