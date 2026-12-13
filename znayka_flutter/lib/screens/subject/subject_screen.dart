@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/responsive_page_frame.dart';
 import '../../models/subject.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/clay_card.dart';
@@ -36,7 +37,7 @@ class SubjectScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(subject.title)),
-      body: ListView(
+      body: ResponsivePageFrame(maxWidth: 980, child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
         children: [
           ClayCard(
@@ -125,7 +126,7 @@ class SubjectScreen extends StatelessWidget {
                 ),
               ),
         ],
-      ),
+      ),),
     );
   }
 }
