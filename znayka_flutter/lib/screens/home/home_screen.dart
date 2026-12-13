@@ -15,7 +15,7 @@ import '../discovery/discovery_screen.dart';
 const Map<String,String> _figmaSubjectAssets = {
  'Математика':'assets/images/figma/26ea0ba3e3c292db775cfb59f53a65d6adf80990.png',
  'Биология':'assets/images/figma/15465201af62597d21e619521111ab27b00d0dfe.png',
- 'Литература':'assets/images/figma/353dad383417d7405cf90bf4fbb6ed43e51e76f7.png',
+ 'Литература':'assets/images/figma/7fbc50d4a96e6e9d1632905ed24de77b06f4c56d.png',
 };
 
 class HomeScreen extends StatefulWidget {
@@ -622,7 +622,7 @@ class _HomeScreenState extends State<HomeScreen>{
     child:Stack(children:[
      Positioned.fill(child:CustomPaint(painter:_ZnaykaSkyPainter())),
      Positioned(right:landscapePhone?-8:compact?-28:-2,bottom:landscapePhone?-4:compact?-12:-20,width:landscapePhone?145:compact?205:width<800?250:330,height:landscapePhone?165:compact?230:width<800?275:330,
-      child:younger?Image.asset('assets/images/figma/15465201af62597d21e619521111ab27b00d0dfe.png',fit:BoxFit.contain,filterQuality:FilterQuality.high):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
+      child:younger?Image.asset('assets/images/figma/1c31d8ce71d3800c4a4dc5b1e1e7f7deeb602739.png',fit:BoxFit.contain,filterQuality:FilterQuality.high):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
 
      Positioned(left:compact?13:22,top:compact?14:20,right:landscapePhone?150:compact?100:width<760?130:190,
       child:Container(
