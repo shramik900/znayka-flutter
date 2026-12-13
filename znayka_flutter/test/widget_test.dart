@@ -674,4 +674,49 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+
+  testWidgets('portrait quick access opens its hub and routes to discovery', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const ZnaykaApp());
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).destinations.length, 4);
+
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Быстрый доступ').last);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('quick-access-page')), findsOneWidget);
+    expect(find.text('Мир открытий'), findsOneWidget);
+
+    await tester.tap(find.text('Мир открытий').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Считай предметы'), findsOneWidget);
+  });
+
+  testWidgets('portrait profile and achievements opens from app bar and drawer card', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.tap(find.byTooltip('Профиль и достижения'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('profile-achievements-page')), findsOneWidget);
+    expect(find.byKey(const ValueKey('profile-summary-card')), findsOneWidget);
+    expect(find.text('Достижения'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('drawer-profile-card')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('profile-achievements-page')), findsOneWidget);
+  });
+
 }
