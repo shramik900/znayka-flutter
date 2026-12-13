@@ -44,7 +44,7 @@ def main() -> None:
         data = path.read_bytes()
         if len(data) != entry.get("bytes"):
             fail(f"size mismatch for {name}: expected {entry.get('bytes')}, got {len(data)}")
-        if data[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+        if data[:8] != b"\x89PNG\r\n\x1a\n":
             fail(f"invalid PNG signature: {name}")
         digest = hashlib.sha256(data).hexdigest()
         if digest != entry.get("sha256"):
