@@ -1,0 +1,32 @@
+name: Figma asset contact sheet
+on:
+  push:
+    branches:
+      - feature/figma-home-transfer
+    paths:
+      - 'znayka_flutter/assets/images/figma/**'
+      - 'tools/figma_asset_contact_sheet.py'
+      - '.github/workflows/figma-asset-contact-sheet.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  contact-sheet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image tooling
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Build visual contact sheet
+        run: python tools/figma_asset_contact_sheet.py
+      - name: Upload contact sheet and metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: figma-38-assets-contact-sheet
+          path: build/figma-asset-audit/
+          if-no-files-found: error
+          retention-days: 7
