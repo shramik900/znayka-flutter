@@ -655,4 +655,23 @@ void main() {
     expect(find.text('☂️'), findsOneWidget);
   });
 
+
+  testWidgets('landscape phone uses compact icon navigation and a three-column subject grid', (tester) async {
+    tester.view.physicalSize = const Size(915, 412);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const ZnaykaApp());
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.byKey(const ValueKey('home-landscape-sidebar')), findsOneWidget);
+    expect(find.byTooltip('Олимпиады'), findsOneWidget);
+
+    final grid = tester.widget<GridView>(find.byType(GridView).first);
+    final delegate = grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
+    expect(delegate.crossAxisCount, 3);
+    expect(tester.takeException(), isNull);
+  });
+
 }
