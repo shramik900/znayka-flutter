@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/theme/app_theme.dart';
 import 'arcade_game_screen.dart';
 
 class GamesScreen extends StatelessWidget {
@@ -105,7 +106,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
       Text('Комбо x'+(combo+1).toString(),style:const TextStyle(color:Color(0xFFB36B25),fontWeight:FontWeight.w900))]),
      const SizedBox(height:7),ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(value:(level+(done?1:0))/targets.length,minHeight:9)),
      const SizedBox(height:12),Text('Раздели пиццу на $parts равные части',textAlign:TextAlign.center,style:const TextStyle(fontSize:19,fontWeight:FontWeight.w900)),
-     const SizedBox(height:5),Text(message,key:const ValueKey('fraction-game-message'),textAlign:TextAlign.center,style:TextStyle(fontSize:13,color:wrong?Colors.red:const Color(0xFF536681),fontWeight:FontWeight.w700)),
+     const SizedBox(height:5),Text(message,key:const ValueKey('fraction-game-message'),textAlign:TextAlign.center,style:TextStyle(fontSize:13,color:wrong?Colors.red:AppTheme.muted,fontWeight:FontWeight.w700)),
      const SizedBox(height:8),
      Center(child:GestureDetector(key:const ValueKey('fraction-slice-surface'),onPanStart:(d){setState((){start=d.localPosition;last=d.localPosition;trail..clear()..add(d.localPosition);});},onPanUpdate:(d){setState((){last=d.localPosition;trail.add(d.localPosition);if(trail.length>28)trail.removeAt(0);});},onPanEnd:(d){finishCut(Size(side,side));setState(()=>trail.clear());},
       child:SizedBox(width:side,height:side,child:CustomPaint(painter:PizzaPainter(cuts:cuts,done:done,parts:parts,trail:trail))))),
@@ -116,7 +117,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
       const SizedBox(width:14),
       Expanded(child:DragTarget<String>(key:const ValueKey('fraction-plate-target'),onAcceptWithDetails:(d)=>drop(d.data),builder:(context,candidates,rejected)=>AnimatedContainer(duration:const Duration(milliseconds:180),height:82,
        decoration:BoxDecoration(color:wrong?const Color(0xFFFFE1E1):const Color(0xFFDCEBFA),borderRadius:BorderRadius.circular(24),border:Border.all(color:candidates.isNotEmpty?Colors.green:Colors.white,width:3),boxShadow:const [BoxShadow(color:Color(0x22345A82),blurRadius:12,offset:Offset(0,6))]),
-       child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(done?Icons.check_circle_rounded:Icons.restaurant_rounded,size:29,color:done?Colors.green:const Color(0xFF477EAE)),Text(done?'На тарелке!':'Тарелка',style:const TextStyle(fontWeight:FontWeight.w900))])))),
+       child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(done?Icons.check_circle_rounded:Icons.restaurant_rounded,size:29,color:done?Colors.green:AppTheme.blue),Text(done?'На тарелке!':'Тарелка',style:const TextStyle(fontWeight:FontWeight.w900))])))),
      ]),
      const SizedBox(height:10),
      if(done)SizedBox(width:double.infinity,child:FilledButton.icon(key:const ValueKey('fraction-next'),onPressed:next,icon:const Icon(Icons.arrow_forward_rounded),label:Text(level==targets.length-1?'Завершить игру':'Следующий уровень')))
