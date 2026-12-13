@@ -667,6 +667,19 @@ void main() {
 
     expect(find.byKey(const ValueKey('home-landscape-sidebar')), findsOneWidget);
     expect(find.byTooltip('Олимпиады'), findsOneWidget);
+    expect(find.byTooltip('Быстрый доступ'), findsOneWidget);
+    expect(find.byTooltip('Профиль и достижения'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Быстрый доступ'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('quick-access-page')), findsOneWidget);
+    await tester.tap(find.text('Мир открытий').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Считай предметы'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Профиль и достижения'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('profile-achievements-page')), findsOneWidget);
 
     final grid = tester.widget<GridView>(find.byType(GridView).first);
     final delegate = grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
