@@ -173,7 +173,7 @@ class _HomeScreenState extends State<HomeScreen>{
    fit:BoxFit.fill,
    child:SizedBox(width:designWidth,height:designHeight,child:Stack(children:[
     Positioned(
-     left:-railWidth,top:0,width:sourceWidth,height:designHeight,
+     left:-railWidth*scaleX,top:0,width:sourceWidth*scaleX,height:designHeight,
      child:Image.asset('assets/images/figma_home_reference.png',fit:BoxFit.fill,filterQuality:FilterQuality.high),
     ),
     Positioned(left:12,top:12,child:Material(
