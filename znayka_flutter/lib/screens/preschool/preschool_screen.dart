@@ -116,6 +116,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
             ..._activities.map((activity) => Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: ClayCard(
+                key: ValueKey('preschool-${activity.title}'),
                 color: Colors.white,
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 onTap: () => _openActivity(activity, pictureMode: _pictureMode),
