@@ -685,6 +685,19 @@ class _HomeScreenState extends State<HomeScreen>{
  );
 }
 
+
+class _AchievementMedal extends StatelessWidget {
+ const _AchievementMedal({required this.icon,required this.label,required this.color});
+ final IconData icon;
+ final String label;
+ final Color color;
+ @override Widget build(BuildContext context)=>Column(mainAxisSize:MainAxisSize.min,children:[
+  Icon(icon,color:color,size:34),
+  const SizedBox(height:5),
+  Text(label,textAlign:TextAlign.center,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w800,color:Color(0xFF536B8A))),
+ ]);
+}
+
 class _ZnaykaSkyPainter extends CustomPainter {
  @override
  void paint(Canvas canvas,Size size){
