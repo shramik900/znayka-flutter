@@ -108,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen>{
   ),
   child:SafeArea(child:Column(children:[
    Container(
-    width:44,height:44,
+    width:40,height:40,
     decoration:BoxDecoration(
      gradient:const LinearGradient(colors:[Color(0xFFEAF5FF),Color(0xFFF3EDFF)]),
      borderRadius:BorderRadius.circular(14),
@@ -129,12 +129,15 @@ class _HomeScreenState extends State<HomeScreen>{
  Widget _landscapeIconItem(String title,IconData icon,int? tab,{VoidCallback? onTap}){
   final active=tab!=null && _tab==tab;
   return Padding(
-   padding:const EdgeInsets.only(bottom:5),
+   padding:const EdgeInsets.only(bottom:2),
    child:IconButton(
     key:ValueKey('home-landscape-nav-${tab ?? 'class'}'),
     tooltip:title,
     onPressed:onTap??(tab==null?null:()=>setState(()=>_tab=tab)),
-    icon:Icon(icon,size:22),
+    icon:Icon(icon,size:21),
+    padding:EdgeInsets.zero,
+    constraints:const BoxConstraints.tightFor(width:38,height:38),
+    visualDensity:VisualDensity.compact,
     style:IconButton.styleFrom(
      foregroundColor:active?Colors.white:const Color(0xFF3676B8),
      backgroundColor:active?const Color(0xFF1689F5):Colors.transparent,
