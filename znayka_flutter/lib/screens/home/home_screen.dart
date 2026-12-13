@@ -13,6 +13,11 @@ import '../settings/settings_screen.dart';
 import '../preschool/preschool_screen.dart';
 import '../discovery/discovery_screen.dart';
 
+const Map<String,String> _figmaSubjectAssets = {
+ 'Математика':'assets/images/figma/26ea0ba3e3c292db775cfb59f53a65d6adf80990.png',
+ 'Биология':'assets/images/figma/15465201af62597d21e619521111ab27b00d0dfe.png',
+};
+
 class HomeScreen extends StatefulWidget {
  const HomeScreen({super.key});
  @override State<HomeScreen> createState()=>_HomeScreenState();
@@ -370,16 +375,19 @@ class _HomeScreenState extends State<HomeScreen>{
        padding:const EdgeInsets.fromLTRB(12,13,12,11),
        onTap:()=>_open(SubjectScreen(subject:subject,schoolClass:_class)),
        child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
+        Expanded(
+         child:Center(
+          child:_figmaSubjectAssets[subject.title]!=null
+           ?Image.asset(_figmaSubjectAssets[subject.title]!,fit:BoxFit.contain,filterQuality:FilterQuality.high)
+           :Container(width:54,height:54,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(17),border:Border.all(color:Colors.white.withOpacity(.4))),child:Icon(subject.icon,color:Colors.white,size:30)),
+         ),
+        ),
         Row(children:[
-         Container(width:47,height:47,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(16),border:Border.all(color:Colors.white.withOpacity(.4))),child:Icon(subject.icon,color:Colors.white,size:27)),
-         const Spacer(),
+         Expanded(child:Text(subject.title,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:14,height:1.08))),
          Icon(Icons.arrow_outward_rounded,color:Colors.white.withOpacity(.9),size:18),
         ]),
-        Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-         Text(subject.title,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:14,height:1.08)),
-         const SizedBox(height:4),
-         Text(subject.description,maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(color:Colors.white.withOpacity(.94),fontWeight:FontWeight.w600,fontSize:10,height:1.15)),
-        ]),
+        const SizedBox(height:3),
+        Text(subject.description,maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(color:Colors.white.withOpacity(.94),fontWeight:FontWeight.w600,fontSize:10,height:1.15)),
        ]),
       );
      },
@@ -550,7 +558,7 @@ class _HomeScreenState extends State<HomeScreen>{
      Positioned.fill(child:CustomPaint(painter:_ZnaykaSkyPainter())),
      Positioned(right:compact?-28:-2,bottom:compact?-12:-20,width:compact?205:width<800?250:330,height:compact?230:width<800?275:330,
       child:younger?SvgPicture.asset('assets/images/hero_mascot.svg',fit:BoxFit.contain):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
-     if(younger)Positioned(right:compact?78:width<800?155:205,bottom:compact?13:20,width:compact?76:width<800?94:112,height:compact?116:width<800?142:166,child:const _ZnaykaRobot()),
+
      Positioned(left:compact?13:22,top:compact?14:20,right:compact?100:width<760?130:190,
       child:Container(
        padding:EdgeInsets.symmetric(horizontal:compact?13:18,vertical:compact?12:16),
