@@ -160,50 +160,38 @@ class _HomeScreenState extends State<HomeScreen>{
  }
 
  Widget _figmaWideHome()=>LayoutBuilder(builder:(context,constraints){
-  const designWidth=1600.0, designHeight=900.0;
+  // The left 280px of the exported reference is a redundant brand rail.
+  // Crop it out and let the learning world occupy the full available screen.
+  const sourceWidth=1600.0, railWidth=280.0, designHeight=900.0;
+  final designWidth=constraints.maxHeight>0
+   ? constraints.maxWidth*designHeight/constraints.maxHeight
+   : sourceWidth-railWidth;
+  final scaleX=designWidth/(sourceWidth-railWidth);
+  double x(double sourceX)=>(sourceX-railWidth)*scaleX;
+  double w(double sourceW)=>sourceW*scaleX;
   return SizedBox.expand(child:FittedBox(
-   fit:BoxFit.contain,
+   fit:BoxFit.fill,
    child:SizedBox(width:designWidth,height:designHeight,child:Stack(children:[
-    Positioned.fill(child:Image.asset('assets/images/figma_home_reference.png',fit:BoxFit.fill,filterQuality:FilterQuality.high)),
-    // The reference artwork contains a permanent left rail. On landscape phones
-    // cover that rail and expose the same navigation as an on-demand drawer.
-    Positioned(left:0,top:0,width:280,height:designHeight,child:Container(
-     decoration:const BoxDecoration(
-      gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,
-       colors:[Color(0xFFD8EEFF),Color(0xFFB8DCFF),Color(0xFFDCEBFF)]),
+    Positioned(
+     left:-railWidth,top:0,width:sourceWidth,height:designHeight,
+     child:Image.asset('assets/images/figma_home_reference.png',fit:BoxFit.fill,filterQuality:FilterQuality.high),
+    ),
+    Positioned(left:12,top:12,child:Material(
+     color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(14),
+     child:IconButton(
+      key:const ValueKey('landscape-open-drawer'),
+      tooltip:'Открыть меню',
+      onPressed:()=>_scaffoldKey.currentState?.openDrawer(),
+      icon:const Icon(Icons.menu_rounded,color:Color(0xFF0753B7),size:26),
      ),
-     child:Stack(children:[
-      Positioned(left:74,top:36,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-       const Icon(Icons.auto_stories_rounded,size:42,color:Color(0xFF176AC5)),
-       const Text('Знайка',style:TextStyle(fontSize:29,fontWeight:FontWeight.w900,color:Color(0xFF0753B7))),
-       const Text('Учись. Играй. Развивайся!',style:TextStyle(fontSize:10,fontWeight:FontWeight.w800,color:Color(0xFF285B91))),
-      ])),
-      Positioned(left:18,top:28,child:Material(
-       color:Colors.white.withOpacity(.92),borderRadius:BorderRadius.circular(14),
-       child:IconButton(
-        key:const ValueKey('landscape-open-drawer'),
-        tooltip:'Открыть меню',
-        onPressed:()=>_scaffoldKey.currentState?.openDrawer(),
-        icon:const Icon(Icons.menu_rounded,color:Color(0xFF0753B7),size:26),
-       ),
-      )),
-     ]),
     )),
-    // Invisible, accurately aligned hit areas preserve the existing Flutter routes.
-    _figmaHit(20,207,254,57,()=>setState(()=>_tab=0)),
-    _figmaHit(20,272,254,56,()=>setState(()=>_tab=0)),
-    _figmaHit(20,333,254,56,_chooseClass),
-    _figmaHit(20,397,254,56,()=>setState(()=>_tab=1)),
-    _figmaHit(20,461,254,56,()=>setState(()=>_tab=1)),
-    _figmaHit(20,526,254,56,()=>setState(()=>_tab=2)),
-    _figmaHit(20,590,254,56,()=>setState(()=>_tab=5)),
-    _figmaHit(20,654,254,56,()=>setState(()=>_tab=4)),
-    _figmaHit(20,718,254,56,()=>setState(()=>_tab=5)),
-    _figmaHit(378,260,345,84,()=>_open(SubjectScreen(subject:subjects.firstWhere((s)=>s.isAvailableFor(_class)),schoolClass:_class))),
-    _figmaHit(291,350,1017,354,()=>setState(()=>_tab=0)),
-    _figmaHit(292,730,1013,143,()=>_selectTab(6),key:const ValueKey('figma-home-quick-access')),
-    _figmaHit(1320,40,260,250,()=>_selectTab(7),key:const ValueKey('figma-home-profile')),
-    _figmaHit(1320,310,260,320,()=>_selectTab(7),key:const ValueKey('figma-home-achievements')),
+    // Hit areas are shifted with the cropped reference; the removed brand rail
+    // no longer reserves width or intercepts taps.
+    _figmaHit(x(378),260,w(345),84,()=>_open(SubjectScreen(subject:subjects.firstWhere((s)=>s.isAvailableFor(_class)),schoolClass:_class))),
+    _figmaHit(x(291),350,w(1017),354,()=>setState(()=>_tab=0)),
+    _figmaHit(x(292),730,w(1013),143,()=>_selectTab(6),key:const ValueKey('figma-home-quick-access')),
+    _figmaHit(x(1320),40,w(260),250,()=>_selectTab(7),key:const ValueKey('figma-home-profile')),
+    _figmaHit(x(1320),310,w(260),320,()=>_selectTab(7),key:const ValueKey('figma-home-achievements')),
    ]))),
   );
  });
