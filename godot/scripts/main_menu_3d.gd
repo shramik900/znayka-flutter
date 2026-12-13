@@ -727,10 +727,10 @@ func _profile_panel(position_3d: Vector3, size: Vector2) -> void:
 	var panel := _panel("UI3D_Profile", position_3d, Vector3(size.x, size.y, 0.4), Color("#F5FAFF"))
 	var profile_hit := Area3D.new()
 	profile_hit.name = "UI3D_Profile_HitArea"
-	profile_hit.position = position_3d
+	profile_hit.position = position_3d + Vector3(0.0, size.y * 0.13, 0.0)
 	var profile_collision := CollisionShape3D.new()
 	var profile_shape := BoxShape3D.new()
-	profile_shape.size = Vector3(size.x, size.y, 0.9)
+	profile_shape.size = Vector3(size.x, size.y * 0.68, 0.9)
 	profile_collision.shape = profile_shape
 	profile_hit.add_child(profile_collision)
 	profile_hit.set_meta("action", "nav:Профиль")
