@@ -160,20 +160,19 @@ class _HomeScreenState extends State<HomeScreen>{
  }
 
  Widget _figmaWideHome()=>LayoutBuilder(builder:(context,constraints){
-  // The left 280px of the exported reference is a redundant brand rail.
-  // Crop it out and let the learning world occupy the full available screen.
+  // Keep the exported reference at its native 16:9 proportions.
+  // Remove only the 280px brand rail; never stretch the remaining artwork.
   const sourceWidth=1600.0, railWidth=280.0, designHeight=900.0;
-  final designWidth=constraints.maxHeight>0
-   ? constraints.maxWidth*designHeight/constraints.maxHeight
-   : sourceWidth-railWidth;
-  final scaleX=designWidth/(sourceWidth-railWidth);
-  double x(double sourceX)=>(sourceX-railWidth)*scaleX;
-  double w(double sourceW)=>sourceW*scaleX;
-  return SizedBox.expand(child:FittedBox(
-   fit:BoxFit.fill,
-   child:SizedBox(width:designWidth,height:designHeight,child:Stack(children:[
+  const designWidth=sourceWidth-railWidth;
+  double x(double sourceX)=>sourceX-railWidth;
+  double w(double sourceW)=>sourceW;
+  return ColoredBox(
+   color:const Color(0xFF8FD8F5),
+   child:Center(child:FittedBox(
+   fit:BoxFit.contain,
+   child:SizedBox(width:designWidth,height:designHeight,child:Stack(clipBehavior:Clip.hardEdge,children:[
     Positioned(
-     left:-railWidth*scaleX,top:0,width:sourceWidth*scaleX,height:designHeight,
+     left:-railWidth,top:0,width:sourceWidth,height:designHeight,
      child:Image.asset('assets/images/figma_home_reference.png',fit:BoxFit.fill,filterQuality:FilterQuality.high),
     ),
     Positioned(left:12,top:12,child:Material(
@@ -193,6 +192,7 @@ class _HomeScreenState extends State<HomeScreen>{
     _figmaHit(x(1320),40,w(260),250,()=>_selectTab(7),key:const ValueKey('figma-home-profile')),
     _figmaHit(x(1320),310,w(260),320,()=>_selectTab(7),key:const ValueKey('figma-home-achievements')),
    ]))),
+   )),
   );
  });
  Widget _landscapePage(Widget page)=>SafeArea(
