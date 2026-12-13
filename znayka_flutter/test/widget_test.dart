@@ -669,6 +669,16 @@ void main() {
     expect(find.byKey(const ValueKey('figma-home-profile')), findsOneWidget);
     expect(find.byKey(const ValueKey('figma-home-achievements')), findsOneWidget);
     expect(find.byKey(const ValueKey('home-landscape-sidebar')), findsNothing);
+    expect(find.byType(Drawer), findsNothing);
+
+    // Landscape menu is hidden until the user taps the menu control.
+    await tester.tap(find.byKey(const ValueKey('landscape-open-drawer')));
+    await tester.pumpAndSettle();
+    expect(find.byType(Drawer), findsOneWidget);
+    expect(find.text('Выбранный класс: 7'), findsOneWidget);
+    await tester.tap(find.text('Школа').last);
+    await tester.pumpAndSettle();
+    expect(find.byType(Drawer), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('figma-home-quick-access')));
     await tester.pumpAndSettle();
