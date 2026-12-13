@@ -501,7 +501,11 @@ func _build_achievements_screen() -> void:
 		var area := _interactive_card("Overlay_Achievement_" + str(entry.id), position_3d, card_size, entry.color, "achievement:" + str(entry.id))
 		var sprite := Sprite3D.new()
 		sprite.name = "Achievement_Art"
-		sprite.texture = load(str(entry.icon)) as Texture2D
+		var icon_path: String = str(entry.icon)
+		if ResourceLoader.exists(icon_path):
+			sprite.texture = load(icon_path) as Texture2D
+		else:
+			push_warning("Не найдена иллюстрация достижения: " + icon_path)
 		sprite.pixel_size = 0.0028
 		sprite.position = Vector3(0.0, card_size.y * 0.19, 0.30)
 		sprite.scale = Vector3.ONE * 0.72
@@ -539,7 +543,11 @@ func _build_discovery_world() -> void:
 		var area := _interactive_card("Overlay_Discovery_Island_" + str(island.id), position_3d, card_size, island.color, "world:" + str(island.id))
 		var sprite := Sprite3D.new()
 		sprite.name = "Island_Art"
-		sprite.texture = load(str(island.icon)) as Texture2D
+		var icon_path: String = str(island.icon)
+		if ResourceLoader.exists(icon_path):
+			sprite.texture = load(icon_path) as Texture2D
+		else:
+			push_warning("Не найдена иллюстрация острова: " + icon_path)
 		sprite.pixel_size = 0.0028
 		sprite.position = Vector3(0.0, card_size.y * 0.19, 0.30)
 		sprite.scale = Vector3.ONE * 0.72
