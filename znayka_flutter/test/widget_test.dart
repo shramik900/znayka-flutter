@@ -688,7 +688,7 @@ void main() {
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
     final quickAccess = find.text('Быстрый доступ').last;
-    await tester.ensureVisible(quickAccess);
+    await tester.scrollUntilVisible(quickAccess, 220, scrollable: find.byType(Scrollable).first);
     await tester.tap(quickAccess);
     await tester.pumpAndSettle();
 
@@ -717,7 +717,7 @@ void main() {
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
     final drawerProfile = find.byKey(const ValueKey('drawer-profile-card'));
-    await tester.ensureVisible(drawerProfile);
+    await tester.scrollUntilVisible(drawerProfile, 220, scrollable: find.byType(Scrollable).first);
     await tester.tap(drawerProfile);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('profile-achievements-page')), findsOneWidget);
