@@ -656,7 +656,7 @@ void main() {
   });
 
 
-  testWidgets('landscape phone uses compact icon navigation and a three-column subject grid', (tester) async {
+  testWidgets('landscape phone uses the approved full Figma home composition', (tester) async {
     tester.view.physicalSize = const Size(915, 412);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -665,23 +665,21 @@ void main() {
     await tester.pumpWidget(const ZnaykaApp());
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.byKey(const ValueKey('home-landscape-sidebar')), findsOneWidget);
-    expect(find.byTooltip('Олимпиады'), findsOneWidget);
-    expect(find.byTooltip('Быстрый доступ'), findsOneWidget);
-    expect(find.byTooltip('Профиль и достижения'), findsOneWidget);
+    expect(find.byKey(const ValueKey('figma-home-quick-access')), findsOneWidget);
+    expect(find.byKey(const ValueKey('figma-home-profile')), findsOneWidget);
+    expect(find.byKey(const ValueKey('figma-home-achievements')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-landscape-sidebar')), findsNothing);
 
-    final grid = tester.widget<GridView>(find.byType(GridView).first);
-    final delegate = grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
-    expect(delegate.crossAxisCount, 3);
-
-    await tester.tap(find.byTooltip('Быстрый доступ'));
+    await tester.tap(find.byKey(const ValueKey('figma-home-quick-access')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('quick-access-page')), findsOneWidget);
     await tester.tap(find.text('Мир открытий').last);
     await tester.pumpAndSettle();
     expect(find.text('Считай предметы'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Профиль и достижения'));
+    await tester.tap(find.text('Школа').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('figma-home-profile')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('profile-achievements-page')), findsOneWidget);
     expect(tester.takeException(), isNull);
