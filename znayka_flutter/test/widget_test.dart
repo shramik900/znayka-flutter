@@ -28,7 +28,7 @@ void main() {
     expect(find.text('7 класс'), findsWidgets);
     expect(find.byType(DropdownButton<int>), findsOneWidget);
     expect(find.text('Накоплено звёзд'), findsOneWidget);
-    expect(find.byKey(const ValueKey('home-olympiad-banner')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-olympiad-banner')), findsNothing);
     expect(find.text('Олимпиады и соревнования'), findsWidgets);
     expect(find.text('Твой рейтинг'), findsNothing);
   });
