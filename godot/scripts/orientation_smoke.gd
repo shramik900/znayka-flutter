@@ -204,6 +204,16 @@ func _check_main_menu(menu: Node) -> bool:
 		_fail("Drawer close action did not clear the overlay")
 		return false
 
+	var profile_button := menu.get_node_or_null("UI3D_profile") as Area3D
+	if profile_button == null or str(profile_button.get_meta("action", "")) != "nav:Профиль":
+		_fail("Profile shortcut must open the profile, not achievements")
+		return
+	menu._activate("nav:Профиль")
+	if menu.active_panel != "Профиль ученика" or menu.get_node_or_null("UI3D_Overlay_Section") == null:
+		_fail("Profile navigation did not open its dedicated section")
+		return
+	menu._activate("back")
+
 	menu._activate("class:7")
 	if int(menu.selected_class) != 7:
 		_fail("Class selection did not update the selected class")
@@ -286,5 +296,37 @@ func _run_orientation_checks() -> void:
 		_fail("3D kitten is missing from the right profile panel")
 		return
 	menu._play_mascot_action(kitten)
-	print("PASS: Noto Sans Tatar glyphs, 8x anisotropic texture filtering, balanced glossy/matte 3D materials, 10 PNG subject tiles, navigation, saved progress, animated mascots, and both orientations")
+	var profile_hit := menu.get_node_or_null("UI3D_Profile_HitArea") as Area3D
+	if profile_hit == null or str(profile_hit.get_meta("action", "")) != "nav:Профиль":
+		_fail("Landscape profile panel must have a clickable profile hit area")
+		return
+
+	menu._activate("age:preschool")
+	if menu.selected_class != 0 or menu.selected_age != "preschool":
+		_fail("Preschool mode did not persist its age/class state")
+		return
+	for activity_id in ["sound_safari", "word_builder", "shapes_colors"]:
+		var activity := menu.get_node_or_null("UI3D_Preschool_Activity_" + activity_id) as Area3D
+		if activity == null or str(activity.get_meta("action", "")) != "preschool:" + activity_id:
+			_fail("Preschool 3D activity is missing or not clickable: " + activity_id)
+			return
+		if activity.get_node_or_null("Activity_Art") == null:
+			_fail("Preschool activity is missing its PNG artwork: " + activity_id)
+			return
+
+	menu._activate("age:primary")
+	menu._activate("nav:Мир открытий")
+	if menu.active_panel != "3D-мир" or menu.get_node_or_null("UI3D_Overlay_DiscoveryWorld") == null:
+		_fail("Мир открытий did not open its dedicated 3D world screen")
+		return
+	for island_id in ["logic", "nature", "languages", "space"]:
+		var island := menu.get_node_or_null("UI3D_Overlay_Discovery_Island_" + island_id) as Area3D
+		if island == null or str(island.get_meta("action", "")) != "world:" + island_id:
+			_fail("Discovery world island is missing or not clickable: " + island_id)
+			return
+		if island.get_node_or_null("Island_Art") == null:
+			_fail("Discovery island is missing its PNG artwork: " + island_id)
+			return
+	menu._activate("back")
+	print("PASS: 3D preschool activities, 3D discovery islands, profile shortcuts, 10 PNG subject tiles, navigation, saved progress, animated mascots, Tatar glyphs, materials, and both orientations")
 	quit(0)
