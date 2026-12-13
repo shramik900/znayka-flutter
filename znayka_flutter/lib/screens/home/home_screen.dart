@@ -54,7 +54,7 @@ class _HomeScreenState extends State<HomeScreen>{
       title:Row(children:[
        const Text('Знайка',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF153E80))),
        const SizedBox(width:9),
-       Container(padding:const EdgeInsets.symmetric(horizontal:9,vertical:4),decoration:BoxDecoration(color:const Color(0xFFE8F3FF),borderRadius:BorderRadius.circular(20)),child:Text(['Школа','Олимпиады','Игры','Мои ошибки','Настройки','Открытия'][_tab],style:const TextStyle(fontSize:11,fontWeight:FontWeight.w800,color:Color(0xFF347BC0)))),
+       Container(padding:const EdgeInsets.symmetric(horizontal:9,vertical:4),decoration:BoxDecoration(color:const Color(0xFFE8F3FF),borderRadius:BorderRadius.circular(20)),child:Text(_tab>=6?(_tab==6?'Быстрый доступ':'Профиль и достижения'):['Школа','Олимпиады','Игры','Мои ошибки','Настройки','Открытия'][_tab],style:const TextStyle(fontSize:11,fontWeight:FontWeight.w800,color:Color(0xFF347BC0)))),
       ]),
       actions:[
        IconButton(tooltip:'Быстрый доступ',onPressed:()=>_selectTab(6),icon:const Icon(Icons.bolt_rounded,color:Color(0xFF24558D))),
@@ -290,9 +290,9 @@ class _HomeScreenState extends State<HomeScreen>{
   padding:const EdgeInsets.fromLTRB(24,18,26,8),
   child:Row(children:[
    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Text(['ТВОЯ УЧЕБНАЯ ВСЕЛЕННАЯ','ОЛИМПИАДЫ И ПОБЕДЫ','ВРЕМЯ ИГРАТЬ И УЧИТЬСЯ','РАБОТАЕМ НАД ОШИБКАМИ','НАСТРОЙКИ','МИР ОТКРЫТИЙ'][_tab],style:const TextStyle(fontSize:12,fontWeight:FontWeight.w900,letterSpacing:1.1,color:Color(0xFF6480A4))),
+    Text(_tab>=6?(_tab==6?'БЫСТРЫЙ ДОСТУП':'ПРОФИЛЬ И ДОСТИЖЕНИЯ'):['ТВОЯ УЧЕБНАЯ ВСЕЛЕННАЯ','ОЛИМПИАДЫ И ПОБЕДЫ','ВРЕМЯ ИГРАТЬ И УЧИТЬСЯ','РАБОТАЕМ НАД ОШИБКАМИ','НАСТРОЙКИ','МИР ОТКРЫТИЙ'][_tab],style:const TextStyle(fontSize:12,fontWeight:FontWeight.w900,letterSpacing:1.1,color:Color(0xFF6480A4))),
     const SizedBox(height:3),
-    Text(['Привет, Знайка!','Покажи, на что ты способен!','Прокачай свои навыки!','Каждая ошибка — шаг вперёд!','Всё под твоим контролем','Исследуй новое каждый день'][_tab],style:const TextStyle(fontSize:24,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+    Text(_tab>=6?(_tab==6?'Всё важное рядом':'Твои успехи и награды'):['Привет, Знайка!','Покажи, на что ты способен!','Прокачай свои навыки!','Каждая ошибка — шаг вперёд!','Всё под твоим контролем','Исследуй новое каждый день'][_tab],style:const TextStyle(fontSize:24,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
    ])),
    Container(
     padding:const EdgeInsets.symmetric(horizontal:13,vertical:7),
@@ -347,7 +347,7 @@ class _HomeScreenState extends State<HomeScreen>{
    _drawerItem('Быстрый доступ','⚡',6),
    _drawerItem('Профиль и достижения','🏅',7),
    const SizedBox(height:10),
-   Container(
+   Material(color:Colors.transparent,borderRadius:BorderRadius.circular(20),child:InkWell(key:const ValueKey('drawer-profile-card'),borderRadius:BorderRadius.circular(20),onTap:()=>_selectTab(7),child:Container(
     padding:const EdgeInsets.all(12),
     decoration:BoxDecoration(color:Colors.white.withOpacity(.86),borderRadius:BorderRadius.circular(20)),
     child:Row(children:[
@@ -358,7 +358,7 @@ class _HomeScreenState extends State<HomeScreen>{
       Text('⭐ ${SaveManager.instance.stars} звёзд',style:const TextStyle(fontSize:11,fontWeight:FontWeight.w700,color:Color(0xFF71829B))),
      ])),
     ]),
-   ),
+   ))),
   ]))));
  Widget _drawerItem(String title,String emoji,int tab,{VoidCallback? onTap}){
   final active=_tab==tab;
