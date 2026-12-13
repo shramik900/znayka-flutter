@@ -67,6 +67,8 @@ jobs:
           cache: true
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.znaika --project-name znayka .
+      - name: Validate Figma assets before APK bundling
+        run: python3 ../scripts/validate_figma_assets.py
       - name: Install dependencies
         run: flutter pub get
       - name: Build debug APK
