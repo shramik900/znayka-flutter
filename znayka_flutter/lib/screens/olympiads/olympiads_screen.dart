@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/theme/app_theme.dart';
 
 class _Olympiad {
   const _Olympiad({
@@ -259,7 +260,7 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
         const SizedBox(height: 8),
         Text(
           'Олимпиады для $_schoolClass класса',
-          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: AppTheme.navy),
         ),
         const SizedBox(height: 8),
         if (available.isEmpty)
@@ -271,11 +272,11 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
               child: ExpansionTile(
                 leading: const Icon(
                   Icons.workspace_premium_rounded,
-                  color: Colors.amber,
+                  color: const Color(0xFFFFB52E),
                 ),
                 title: Text(
                   olympiad.name,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  style: const TextStyle(fontWeight: FontWeight.w900, color: AppTheme.ink),
                 ),
                 subtitle: Text(olympiad.description),
                 childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
