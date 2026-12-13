@@ -151,8 +151,8 @@ func _check_schoolyard(menu: Node) -> bool:
 
 func _check_main_menu(menu: Node) -> bool:
 	var expected_subjects := [
-		"Математика", "Русский язык", "Физика", "Химия", "Биология",
-		"История", "География", "Информатика", "Татарский язык", "Татарская литература"
+		"Математика", "Русский язык", "Физика", "Химия", "География",
+		"История", "Информатика", "Татарский язык", "Татарская литература", "Биология"
 	]
 	for subject_name in expected_subjects:
 		var tile := menu.get_node_or_null("UI3D_Category_" + subject_name) as Area3D
@@ -167,7 +167,6 @@ func _check_main_menu(menu: Node) -> bool:
 			return false
 
 	var expected_features := [
-		"UI3D_Feature_Бонусы_и_награды",
 		"UI3D_Feature_Олимпиады",
 		"UI3D_Feature_Игровые_задания",
 		"UI3D_Feature_Развивающие_игры"
@@ -269,6 +268,18 @@ func _run_orientation_checks() -> void:
 		return
 	if menu.get_node_or_null("UI3D_Category_Математика") == null:
 		_fail("Landscape main category layout is missing")
+		return
+	var bonus_card := menu.get_node_or_null("UI3D_sidebar_bonus") as Area3D
+	if bonus_card == null or str(bonus_card.get_meta("action", "")) != "Бонусы и награды":
+		_fail("Sidebar bonus card is missing or has no working action")
+		return
+	var geography := menu.get_node_or_null("UI3D_Category_География") as Area3D
+	var history := menu.get_node_or_null("UI3D_Category_История") as Area3D
+	if geography == null or history == null or geography.position.y <= history.position.y:
+		_fail("Subject cards do not follow the approved 5-by-2 reading order")
+		return
+	if menu.get_node_or_null("UI3D_side_6") == null or str(menu.get_node("UI3D_side_6").get_meta("action", "")) != "nav:Мир открытий":
+		_fail("The seventh sidebar entry must be Мир открытий")
 		return
 	var kitten := menu.get_node_or_null("UI3D_Mascot_Kitten") as Node3D
 	if kitten == null:

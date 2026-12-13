@@ -10,6 +10,7 @@ on:
   pull_request:
     branches:
       - feature/godot-full-migration
+      - "feature/**"
     paths:
       - "godot/**"
       - ".github/workflows/godot-validation.yml"
