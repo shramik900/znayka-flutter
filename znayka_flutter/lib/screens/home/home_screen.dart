@@ -433,11 +433,11 @@ class _HomeScreenState extends State<HomeScreen>{
  Widget _quickAccessPage()=>_utilityPage(
   keyName:'quick-access-page',title:'Быстрый доступ',subtitle:'Все важные разделы — в одном месте.',
   children:[
-   _utilityAction('Мир открытий','Исследуй и пробуй новое',Icons.explore_rounded,()=>_selectTab(5)),
-   _utilityAction('Мои предметы','Продолжить обучение',Icons.menu_book_rounded,()=>_selectTab(0)),
-   _utilityAction('Игры','Учись через игру',Icons.sports_esports_rounded,()=>_selectTab(2)),
-   _utilityAction('Работа над ошибками','Повтори сложные задания',Icons.assignment_late_rounded,()=>_selectTab(3)),
-   _utilityAction('Олимпиады','Тренируйся и соревнуйся',Icons.emoji_events_rounded,()=>_selectTab(1)),
+   _utilityAction('Мир открытий','Исследуй и пробуй новое',Icons.explore_rounded,()=>_selectTab(5),assetPath:'assets/images/figma/a47fc93489b12d54fdc2c0455463fc1e3ca2aab3.png'),
+   _utilityAction('Мои предметы','Продолжить обучение',Icons.menu_book_rounded,()=>_selectTab(0),assetPath:'assets/images/figma/86ad6e4c12cb9db9ba533fb6b04d770ce798be8b.png'),
+   _utilityAction('Игры','Учись через игру',Icons.sports_esports_rounded,()=>_selectTab(2),assetPath:'assets/images/figma/8b9b845a2254d62e93b6d994a061a03de0cc934e.png'),
+   _utilityAction('Работа над ошибками','Повтори сложные задания',Icons.assignment_late_rounded,()=>_selectTab(3),assetPath:'assets/images/figma/c9b3cb89fbfef1510953cfe78b047e4132e1b646.png'),
+   _utilityAction('Олимпиады','Тренируйся и соревнуйся',Icons.emoji_events_rounded,()=>_selectTab(1),assetPath:'assets/images/figma/3935dcaec9aa2f9d021d8ba741e093e154b6c344.png'),
   ],
  );
  Widget _profileAchievementsPage()=>_utilityPage(
@@ -445,7 +445,7 @@ class _HomeScreenState extends State<HomeScreen>{
   children:[
    Container(key:const ValueKey('profile-summary-card'),padding:const EdgeInsets.all(18),
     decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFEAF5FF),Color(0xFFF4EDFF)]),borderRadius:BorderRadius.circular(22),border:Border.all(color:Colors.white,width:2)),
-    child:Row(children:[const CircleAvatar(radius:30,backgroundColor:Color(0xFFFFE7AE),child:Icon(Icons.face_rounded,color:Color(0xFFB97828),size:36)),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Мой профиль',style:TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),Text('$_class класс • Знайка',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w700,color:Color(0xFF71829B)))]))]),
+    child:Row(children:[ClipOval(child:Image.asset('assets/images/figma/e792dd36001cd2401395acf9a826e550ce80fd07.png',width:60,height:60,fit:BoxFit.cover,errorBuilder:(_,__,___)=>const CircleAvatar(radius:30,backgroundColor:Color(0xFFFFE7AE),child:Icon(Icons.face_rounded,color:Color(0xFFB97828),size:36)))),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Мой профиль',style:TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),Text('$_class класс • Знайка',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w700,color:Color(0xFF71829B)))]))]),
    ),
    const SizedBox(height:12),
    Row(children:[Expanded(child:_profileMetric('Звёзды','${SaveManager.instance.stars}',Icons.stars_rounded,const Color(0xFFFFB82E))),const SizedBox(width:10),Expanded(child:_profileMetric('Прогресс','78%',Icons.insights_rounded,const Color(0xFF19B9E8)))]),
@@ -457,7 +457,7 @@ class _HomeScreenState extends State<HomeScreen>{
   ],
  );
  Widget _utilityPage({required String keyName,required String title,required String subtitle,required List<Widget> children})=>SingleChildScrollView(key:ValueKey(keyName),padding:const EdgeInsets.fromLTRB(16,16,16,28),child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:720),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[Text(title,style:const TextStyle(fontSize:25,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),const SizedBox(height:5),Text(subtitle,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w600,color:Color(0xFF71829B))),const SizedBox(height:18),...children])));
- Widget _utilityAction(String title,String subtitle,IconData icon,VoidCallback onTap)=>Padding(padding:const EdgeInsets.only(bottom:10),child:Material(color:Colors.white,borderRadius:BorderRadius.circular(19),child:InkWell(onTap:onTap,borderRadius:BorderRadius.circular(19),child:Padding(padding:const EdgeInsets.all(15),child:Row(children:[Container(width:46,height:46,decoration:BoxDecoration(color:const Color(0xFFEAF4FF),borderRadius:BorderRadius.circular(15)),child:Icon(icon,color:const Color(0xFF347BC0),size:25)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68))),const SizedBox(height:3),Text(subtitle,style:const TextStyle(fontSize:11,fontWeight:FontWeight.w600,color:Color(0xFF71829B)))])),const Icon(Icons.chevron_right_rounded,color:Color(0xFF8BA2BD))])))));
+ Widget _utilityAction(String title,String subtitle,IconData icon,VoidCallback onTap,{String? assetPath})=>Padding(padding:const EdgeInsets.only(bottom:10),child:Material(color:Colors.white,borderRadius:BorderRadius.circular(19),child:InkWell(onTap:onTap,borderRadius:BorderRadius.circular(19),child:Padding(padding:const EdgeInsets.all(15),child:Row(children:[Container(width:56,height:56,decoration:BoxDecoration(color:const Color(0xFFEAF4FF),borderRadius:BorderRadius.circular(15)),padding:const EdgeInsets.all(4),child:assetPath==null?Icon(icon,color:const Color(0xFF347BC0),size:25):Image.asset(assetPath,fit:BoxFit.contain,errorBuilder:(_,__,___)=>Icon(icon,color:const Color(0xFF347BC0),size:25))),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68))),const SizedBox(height:3),Text(subtitle,style:const TextStyle(fontSize:11,fontWeight:FontWeight.w600,color:Color(0xFF71829B)))])),const Icon(Icons.chevron_right_rounded,color:Color(0xFF8BA2BD))])))));
  Widget _profileMetric(String label,String value,IconData icon,Color color)=>Container(padding:const EdgeInsets.all(15),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(18),border:Border.all(color:const Color(0xFFE1EAF6))),child:Row(children:[Icon(icon,color:color,size:25),const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(label,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w700,color:Color(0xFF71829B))),Text(value,style:const TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF173B70)))]))]));
  Widget _school()=>LayoutBuilder(builder:(context,c){
   if(c.maxWidth>=1050){
@@ -723,12 +723,11 @@ class _HomeScreenState extends State<HomeScreen>{
 
 
 class _AchievementMedal extends StatelessWidget {
- const _AchievementMedal({required this.icon,required this.label,required this.color});
- final IconData icon;
+ const _AchievementMedal({required this.assetPath,required this.label});
+ final String assetPath;
  final String label;
- final Color color;
  @override Widget build(BuildContext context)=>Column(mainAxisSize:MainAxisSize.min,children:[
-  Icon(icon,color:color,size:34),
+  Image.asset(assetPath,width:42,height:42,fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.workspace_premium_rounded,color:Color(0xFFFFB82E),size:34)),
   const SizedBox(height:5),
   Text(label,textAlign:TextAlign.center,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w800,color:Color(0xFF536B8A))),
  ]);
