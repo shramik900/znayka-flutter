@@ -687,7 +687,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
-    final quickAccess = find.text('Быстрый доступ').last;
+    final quickAccess = find.text('Быстрый доступ');
     await tester.scrollUntilVisible(quickAccess, 220, scrollable: find.descendant(of: find.byType(Drawer), matching: find.byType(Scrollable)).first);
     await tester.tap(quickAccess);
     await tester.pumpAndSettle();
