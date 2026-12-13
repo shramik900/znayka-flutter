@@ -92,7 +92,7 @@ class _HomeScreenState extends State<HomeScreen>{
  Widget _figmaWideHome()=>LayoutBuilder(builder:(context,constraints){
   const designWidth=1600.0, designHeight=900.0;
   return SizedBox.expand(child:FittedBox(
-   fit:BoxFit.fill,
+   fit:BoxFit.contain,
    child:SizedBox(width:designWidth,height:designHeight,child:Stack(children:[
     Positioned.fill(child:Image.asset('assets/images/figma_home_reference.png',fit:BoxFit.fill,filterQuality:FilterQuality.high)),
     // Invisible, accurately aligned hit areas preserve the existing Flutter routes.
