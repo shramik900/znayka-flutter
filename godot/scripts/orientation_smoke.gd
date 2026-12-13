@@ -207,11 +207,11 @@ func _check_main_menu(menu: Node) -> bool:
 	var profile_button := menu.get_node_or_null("UI3D_profile") as Area3D
 	if profile_button == null or str(profile_button.get_meta("action", "")) != "nav:Профиль":
 		_fail("Profile shortcut must open the profile, not achievements")
-		return
+		return false
 	menu._activate("nav:Профиль")
 	if menu.active_panel != "Профиль ученика" or menu.get_node_or_null("UI3D_Overlay_Section") == null:
 		_fail("Profile navigation did not open its dedicated section")
-		return
+		return false
 	menu._activate("back")
 
 	menu._activate("class:7")
