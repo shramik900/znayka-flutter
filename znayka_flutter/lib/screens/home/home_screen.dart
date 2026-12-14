@@ -6,6 +6,7 @@ import '../../data/subjects.dart';
 import '../../core/widgets/clay_card.dart';
 import '../subject/subject_screen.dart';
 import '../olympiads/olympiads_screen.dart';
+import '../exams/exams_screen.dart';
 import '../games/games_screen.dart';
 import '../mistakes/mistakes_screen.dart';
 import '../settings/settings_screen.dart';
@@ -99,7 +100,7 @@ class _HomeScreenState extends State<HomeScreen>{
      ),
      bottomNavigationBar:(wide || landscapePhone)?null:NavigationBar(
       selectedIndex:_bottomNavigationIndex(),
-      onDestinationSelected:(v)=>setState(()=>_tab=[0,1,2,5][v]),
+      onDestinationSelected:(v)=>setState(()=>_tab=(SaveManager.instance.gamesHidden?[0,1,5]:[0,1,2,5])[v]),
       destinations:const[
        NavigationDestination(icon:Icon(Icons.school_outlined),label:'Школа'),
        NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),
@@ -136,7 +137,8 @@ class _HomeScreenState extends State<HomeScreen>{
     child:Column(children:[
      _landscapeIconItem('Школа',Icons.menu_book_rounded,0),
      _landscapeIconItem('Олимпиады',Icons.emoji_events_rounded,1),
-     _landscapeIconItem('Игры',Icons.sports_esports_rounded,2),
+     _landscapeIconItem('Экзамены',Icons.assignment_rounded,null,onTap:()=>_open(ExamsScreen(schoolClass:_class))),
+     if(!SaveManager.instance.gamesHidden)_landscapeIconItem('Игры',Icons.sports_esports_rounded,2),
      _landscapeIconItem('Работа над ошибками',Icons.assignment_late_rounded,3),
      _landscapeIconItem('Мир открытий',Icons.explore_rounded,5),
      _landscapeIconItem('Быстрый доступ',Icons.bolt_rounded,6),
@@ -339,8 +341,8 @@ class _HomeScreenState extends State<HomeScreen>{
    _sideItem('Школа',Icons.menu_book_rounded,0),
    _sideItem('Классы',Icons.grid_view_rounded,0,onTap:_chooseClass),
    _sideItem('Олимпиады',Icons.emoji_events_rounded,1),
-   _sideItem('Экзамены',Icons.assignment_rounded,1),
-   _sideItem('Игры',Icons.sports_esports_rounded,2),
+   _sideItem('Экзамены',Icons.assignment_rounded,1,onTap:()=>_open(ExamsScreen(schoolClass:_class)),)
+   if(!SaveManager.instance.gamesHidden)_sideItem('Игры',Icons.sports_esports_rounded,2),
    _sideItem('Достижения',Icons.workspace_premium_rounded,7),
    _sideItem('Быстрый доступ',Icons.bolt_rounded,6),
    _sideItem('Настройки',Icons.settings_rounded,4),
@@ -468,8 +470,8 @@ class _HomeScreenState extends State<HomeScreen>{
    _drawerItem('Классы','🔢',-1,onTap:_chooseClass),
    _drawerItem('Дошкольникам','🧸',-1,onTap:(){Navigator.pop(context);_open(const PreschoolScreen());}),
    _drawerItem('Олимпиады','🏆',1),
-   _drawerItem('Экзамены','📝',1),
-   _drawerItem('Игры','🎮',2),
+   _drawerItem('Экзамены','📝',1,onTap:()=>_open(ExamsScreen(schoolClass:_class))),
+   if(!SaveManager.instance.gamesHidden)_drawerItem('Игры','🎮',2),
    _drawerItem('Мир открытий','🌈',5),
    _drawerItem('Настройки','⚙️',4),
    _drawerItem('Работа над ошибками','🎯',3),
@@ -504,12 +506,12 @@ class _HomeScreenState extends State<HomeScreen>{
  }
  int _bottomNavigationIndex(){
   if(_tab==1)return 1;
-  if(_tab==2)return 2;
+  if(_tab==2 && !SaveManager.instance.gamesHidden)return SaveManager.instance.gamesHidden?1:2;
   if(_tab==5)return 3;
   return 0;
  }
  void _selectTab(int tab){
-  if(tab<0||tab>=8)return;
+  if(tab<0||tab>=8 || (tab==2 && SaveManager.instance.gamesHidden))return;
   if(_scaffoldKey.currentState?.isDrawerOpen??false)_scaffoldKey.currentState?.closeDrawer();
   if(mounted)setState(()=>_tab=tab);
  }
