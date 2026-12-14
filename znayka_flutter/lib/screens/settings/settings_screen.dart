@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/theme/app_theme.dart';
+import '../parent/parent_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -72,12 +73,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
       const Text('Семья и приложение',
         style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppTheme.navy)),
       const SizedBox(height: 8),
-      Card(child: const ListTile(
-        leading: Icon(Icons.shield_rounded),
-        title: Text('Родительский контроль', style: TextStyle(fontWeight: FontWeight.w800)),
-        subtitle: Text('Настройки и семейная синхронизация — следующий этап'),
-        trailing: Icon(Icons.chevron_right_rounded),
-      )),
+      Card(
+        child: ListTile(
+          key: const ValueKey('open-parent-controls'),
+          leading: const Icon(Icons.shield_rounded),
+          title: const Text('Родительский контроль',
+              style: TextStyle(fontWeight: FontWeight.w800)),
+          subtitle: const Text('Лимит времени и доступность игр'),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const ParentScreen(),
+            ),
+          ),
+        ),
+      ),
       Card(child: const ListTile(
         leading: Icon(Icons.info_rounded),
         title: Text('О приложении', style: TextStyle(fontWeight: FontWeight.w800)),
