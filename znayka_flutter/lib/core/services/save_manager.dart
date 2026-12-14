@@ -43,7 +43,7 @@ class SaveManager {
   int get dailyLimitMinutes => _prefs.getInt('daily_limit_minutes') ?? 210;
 
   Future<void> setDailyLimitMinutes(int value) async {
-    await _prefs.setInt('daily_limit_minutes', value.clamp(30, 1440));
+    await _prefs.setInt('daily_limit_minutes', value.clamp(30, 1440).toInt());
   }
 
   bool get gamesHidden => _prefs.getBool('games_hidden') ?? false;
