@@ -101,11 +101,12 @@ class _HomeScreenState extends State<HomeScreen>{
      bottomNavigationBar:(wide || landscapePhone)?null:NavigationBar(
       selectedIndex:_bottomNavigationIndex(),
       onDestinationSelected:(v)=>setState(()=>_tab=(SaveManager.instance.gamesHidden?[0,1,5]:[0,1,2,5])[v]),
-      destinations:const[
-       NavigationDestination(icon:Icon(Icons.school_outlined),label:'Школа'),
-       NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),
-       NavigationDestination(icon:Icon(Icons.sports_esports_outlined),label:'Игры'),
-       NavigationDestination(icon:Icon(Icons.explore_outlined),label:'Открытия'),
+      destinations:[
+       const NavigationDestination(icon:Icon(Icons.school_outlined),label:'Школа'),
+       const NavigationDestination(icon:Icon(Icons.emoji_events_outlined),label:'Олимпиады'),
+       if(!SaveManager.instance.gamesHidden)
+         const NavigationDestination(icon:Icon(Icons.sports_esports_outlined),label:'Игры'),
+       const NavigationDestination(icon:Icon(Icons.explore_outlined),label:'Открытия'),
       ],
      ),
     );
@@ -341,7 +342,7 @@ class _HomeScreenState extends State<HomeScreen>{
    _sideItem('Школа',Icons.menu_book_rounded,0),
    _sideItem('Классы',Icons.grid_view_rounded,0,onTap:_chooseClass),
    _sideItem('Олимпиады',Icons.emoji_events_rounded,1),
-   _sideItem('Экзамены',Icons.assignment_rounded,1,onTap:()=>_open(ExamsScreen(schoolClass:_class)),)
+   _sideItem('Экзамены',Icons.assignment_rounded,1,onTap:()=>_open(ExamsScreen(schoolClass:_class))),
    if(!SaveManager.instance.gamesHidden)_sideItem('Игры',Icons.sports_esports_rounded,2),
    _sideItem('Достижения',Icons.workspace_premium_rounded,7),
    _sideItem('Быстрый доступ',Icons.bolt_rounded,6),
@@ -494,7 +495,7 @@ class _HomeScreenState extends State<HomeScreen>{
    ))),
   ]))));
  Widget _drawerItem(String title,String emoji,int tab,{VoidCallback? onTap}){
-  final active=_tab==tab;
+  final active=_tab==tab && title!='Экзамены';
   return Padding(padding:const EdgeInsets.only(bottom:8),child:Material(color:active?const Color(0xFF1689F5):Colors.white.withOpacity(.62),borderRadius:BorderRadius.circular(21),elevation:active?7:1,
    child:InkWell(borderRadius:BorderRadius.circular(21),onTap:onTap??(){
     _selectTab(tab);
@@ -506,8 +507,8 @@ class _HomeScreenState extends State<HomeScreen>{
  }
  int _bottomNavigationIndex(){
   if(_tab==1)return 1;
-  if(_tab==2 && !SaveManager.instance.gamesHidden)return SaveManager.instance.gamesHidden?1:2;
-  if(_tab==5)return 3;
+  if(_tab==2 && !SaveManager.instance.gamesHidden)return 2;
+  if(_tab==5)return SaveManager.instance.gamesHidden?2:3;
   return 0;
  }
  void _selectTab(int tab){
