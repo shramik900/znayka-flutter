@@ -1,6 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class SaveManager {
+class SaveManager extends ChangeNotifier {
   SaveManager._();
 
   static final instance = SaveManager._();
@@ -44,6 +45,7 @@ class SaveManager {
 
   Future<void> setDailyLimitMinutes(int value) async {
     await _prefs.setInt('daily_limit_minutes', value.clamp(30, 1440).toInt());
+    notifyListeners();
   }
 
   bool get gamesHidden => _prefs.getBool('games_hidden') ?? false;

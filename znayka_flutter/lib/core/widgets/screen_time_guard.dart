@@ -46,6 +46,7 @@ class _ScreenTimeGuardState extends State<ScreenTimeGuard>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    SaveManager.instance.addListener(_onSettingsChanged);
     _loadUsage();
   }
 
@@ -68,6 +69,17 @@ class _ScreenTimeGuardState extends State<ScreenTimeGuard>
 
     if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
       _startTracking();
+    }
+  }
+
+  void _onSettingsChanged() {
+    if (!_ready || !mounted) return;
+    final limitReached =
+        _currentSeconds >= SaveManager.instance.dailyLimitMinutes * 60;
+    if (limitReached != _lastLimitReached) {
+      _lastLimitReached = limitReached;
+      if (limitReached) _saveCurrentUsage();
+      setState(() {});
     }
   }
 
@@ -139,6 +151,7 @@ class _ScreenTimeGuardState extends State<ScreenTimeGuard>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    SaveManager.instance.removeListener(_onSettingsChanged);
     _stopTracking();
     super.dispose();
   }
