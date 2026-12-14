@@ -793,4 +793,28 @@ void main() {
     expect(SaveManager.instance.gamesHidden, isTrue);
     expect(tester.widget<SwitchListTile>(gamesSwitch).value, isTrue);
   });
+
+
+  testWidgets('home drawer opens exams as a separate route', (tester) async {
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    final examsItem = find.text('Экзамены').last;
+    expect(examsItem, findsOneWidget);
+    await tester.tap(examsItem);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('exams-screen')), findsOneWidget);
+    expect(find.text('Подготовка к итоговой диагностике'), findsNothing);
+    expect(find.text('Подготовка к экзаменам'), findsNothing);
+  });
+
+  testWidgets('hidden games are removed from home navigation', (tester) async {
+    await SaveManager.instance.setGamesHidden(true);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    expect(find.byIcon(Icons.sports_esports_outlined), findsNothing);
+    expect(find.text('Игры'), findsNothing);
+  });
 }
