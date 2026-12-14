@@ -1,0 +1,208 @@
+import 'package:flutter/material.dart';
+
+/// Independent exam-preparation hub. Official exam materials are added only
+/// after their source and current requirements have been verified.
+class ExamsScreen extends StatefulWidget {
+  const ExamsScreen({super.key, required this.schoolClass});
+
+  final int schoolClass;
+
+  @override
+  State<ExamsScreen> createState() => _ExamsScreenState();
+}
+
+class _ExamsScreenState extends State<ExamsScreen> {
+  late int _schoolClass = widget.schoolClass;
+
+  String get _examTitle {
+    if (_schoolClass == 9) return 'Подготовка к ОГЭ';
+    if (_schoolClass == 11) return 'Подготовка к ЕГЭ';
+    if (_schoolClass == 4 || _schoolClass == 5 || _schoolClass == 6 ||
+        _schoolClass == 7 || _schoolClass == 8) {
+      return 'Подготовка к ВПР';
+    }
+    return 'Итоговая диагностика';
+  }
+
+  List<String> get _subjects {
+    if (_schoolClass == 9 || _schoolClass == 11) {
+      return const ['Русский язык', 'Математика'];
+    }
+    return const ['Русский язык', 'Математика', 'Окружающий мир'];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      key: const ValueKey('exams-screen'),
+      backgroundColor: const Color(0xFFF2F7FD),
+      appBar: AppBar(
+        title: const Text('Экзамены'),
+        backgroundColor: Colors.transparent,
+        foregroundColor: const Color(0xFF173B70),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFF287EDC), Color(0xFF7359D9)],
+              ),
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.assignment_rounded,
+                    color: Colors.white, size: 34),
+                const SizedBox(height: 10),
+                const Text(
+                  'Готовься уверенно',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                const Text(
+                  'Выбери класс и посмотри, к какой итоговой проверке готовиться.',
+                  style: TextStyle(color: Colors.white, height: 1.35),
+                ),
+                const SizedBox(height: 14),
+                DropdownButtonFormField<int>(
+                  key: const ValueKey('exam-class-selector'),
+                  value: _schoolClass,
+                  decoration: InputDecoration(
+                    filled: true,
+                    fillColor: Colors.white,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                  items: [
+                    for (var grade = 1; grade <= 11; grade++)
+                      DropdownMenuItem(
+                        value: grade,
+                        child: Text('$grade класс'),
+                      ),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) setState(() => _schoolClass = value);
+                  },
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            _examTitle,
+            key: const ValueKey('exam-type-title'),
+            style: const TextStyle(
+              color: Color(0xFF173B70),
+              fontSize: 21,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(height: 10),
+          for (final subject in _subjects)
+            Card(
+              color: Colors.white,
+              margin: const EdgeInsets.only(bottom: 9),
+              child: ListTile(
+                leading: const CircleAvatar(
+                  backgroundColor: Color(0xFFE7F1FF),
+                  child: Icon(Icons.menu_book_rounded,
+                      color: Color(0xFF347BC0)),
+                ),
+                title: Text(
+                  subject,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+                subtitle: const Text('Материалы и тренировочные варианты'),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => _showSubjectInfo(subject),
+              ),
+            ),
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFF5DF),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: const Color(0xFFFFE4A8)),
+            ),
+            child: const Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.info_outline_rounded,
+                    color: Color(0xFF9A6814)),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Официальные варианты и критерии оценки будут добавляться после проверки актуальных требований и источников. Этот раздел не выдаёт демонстрационные материалы за официальные экзаменационные задания.',
+                    style: TextStyle(
+                      color: Color(0xFF795719),
+                      fontSize: 12,
+                      height: 1.4,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showSubjectInfo(String subject) {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) => Container(
+        padding: const EdgeInsets.all(22),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              subject,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w900,
+                color: Color(0xFF173B70),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text('Класс: $_schoolClass • $_examTitle'),
+            const SizedBox(height: 12),
+            const Text(
+              'Раздел подготовки создан. Наполнение проверенными заданиями, критериями и вариантами будет подключаться отдельными наборами материалов.',
+              style: TextStyle(height: 1.4),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Понятно'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
