@@ -37,7 +37,15 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen>{
  int _class=7,_tab=0;
  final GlobalKey<ScaffoldState> _scaffoldKey=GlobalKey<ScaffoldState>();
- @override void initState(){super.initState();_class=SaveManager.instance.schoolClass;}
+ @override void initState(){
+  super.initState();
+  _class=SaveManager.instance.schoolClass;
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+ }
+ @override void dispose(){
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  super.dispose();
+ }
  void _open(Widget page)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>page)).then((_){if(mounted)setState((){});});
  @override Widget build(BuildContext context){
   final pages=<Widget>[
@@ -175,6 +183,78 @@ class _HomeScreenState extends State<HomeScreen>{
     Positioned(
      left:-railWidth,top:0,width:sourceWidth,height:designHeight,
      child:Image.asset('assets/images/figma_home_reference.png',fit:BoxFit.fill,filterQuality:FilterQuality.high),
+    ),
+    // Replace the framed hero artwork with the Figma scene:
+    // navy-suited schoolboy, white-blue robot and orange kitten.
+    Positioned(
+     left:x(670),top:0,width:580,height:350,
+     child:ShaderMask(
+      blendMode:BlendMode.dstIn,
+      shaderCallback:(bounds)=>const RadialGradient(
+       center:Alignment.center,radius:1.0,
+       colors:[Colors.white,Colors.white,Colors.transparent],
+       stops:[0.68,0.86,1.0],
+      ).createShader(bounds),
+      child:Image.asset(
+       'assets/images/figma/b927293c8fcb9b9220269ffafee11a2218dacebe.png',
+       fit:BoxFit.cover,filterQuality:FilterQuality.high,
+      ),
+     ),
+    ),
+    // Orange kitten on the lower-right encouragement card.
+    Positioned(
+     left:x(1320),top:650,width:260,height:135,
+     child:ClipRRect(
+      borderRadius:BorderRadius.circular(14),
+      child:Image.asset(
+       'assets/images/figma/b927293c8fcb9b9220269ffafee11a2218dacebe.png',
+       fit:BoxFit.cover,alignment:const Alignment(1.0,0.15),
+       filterQuality:FilterQuality.high,
+      ),
+     ),
+    ),
+    // Crown, points and green bonus badge.
+    Positioned(
+     left:x(1334),top:140,width:226,height:38,
+     child:Container(
+      padding:const EdgeInsets.symmetric(horizontal:8,vertical:4),
+      decoration:BoxDecoration(color:const Color(0xFFE8F4FF),borderRadius:BorderRadius.circular(12)),
+      child:Row(children:[
+       const Icon(Icons.workspace_premium_rounded,color:Color(0xFFFFB928),size:23),
+       const SizedBox(width:5),
+       const Text('1280',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+       const Spacer(),
+       Container(
+        padding:const EdgeInsets.symmetric(horizontal:9,vertical:5),
+        decoration:BoxDecoration(color:const Color(0xFF20B86A),borderRadius:BorderRadius.circular(10)),
+        child:const Text('+50',style:TextStyle(fontSize:12,fontWeight:FontWeight.w900,color:Colors.white)),
+       ),
+      ]),
+     ),
+    ),
+    Positioned(
+     left:x(1334),top:184,width:226,height:42,
+     child:Container(
+      padding:const EdgeInsets.symmetric(horizontal:8,vertical:4),
+      decoration:BoxDecoration(color:const Color(0xFFE8F4FF),borderRadius:BorderRadius.circular(12)),
+      child:Row(children:[
+       const Icon(Icons.star_rounded,color:Color(0xFFFFB928),size:20),
+       const SizedBox(width:5),
+       Expanded(child:ClipRRect(
+        borderRadius:BorderRadius.circular(8),
+        child:const LinearProgressIndicator(
+         value:.85,minHeight:7,backgroundColor:Color(0xFFD4E3F4),
+         valueColor:AlwaysStoppedAnimation(Color(0xFFFFB928)),
+        ),
+       )),
+       const SizedBox(width:8),
+       const Text('85%',style:TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),
+      ]),
+     ),
+    ),
+    Positioned(
+     left:x(1532),top:320,
+     child:const Icon(Icons.insights_rounded,color:Color(0xFF347BC0),size:23),
     ),
     Positioned(left:12,top:12,child:Material(
      color:Colors.white.withOpacity(.94),borderRadius:BorderRadius.circular(14),
@@ -460,7 +540,7 @@ class _HomeScreenState extends State<HomeScreen>{
   children:[
    Container(key:const ValueKey('profile-summary-card'),padding:const EdgeInsets.all(18),
     decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFEAF5FF),Color(0xFFF4EDFF)]),borderRadius:BorderRadius.circular(22),border:Border.all(color:Colors.white,width:2)),
-    child:Row(children:[ClipOval(child:Image.asset('assets/images/figma/e792dd36001cd2401395acf9a826e550ce80fd07.png',width:60,height:60,fit:BoxFit.cover,errorBuilder:(_,__,___)=>const CircleAvatar(radius:30,backgroundColor:Color(0xFFFFE7AE),child:Icon(Icons.face_rounded,color:Color(0xFFB97828),size:36)))),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Мой профиль',style:TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),Text('$_class класс • Знайка',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w700,color:Color(0xFF71829B)))]))]),
+    child:Row(children:[ClipOval(child:Image.asset('assets/images/figma/b927293c8fcb9b9220269ffafee11a2218dacebe.png',width:60,height:60,fit:BoxFit.cover,alignment:const Alignment(-0.9,-0.55),errorBuilder:(_,__,___)=>const CircleAvatar(radius:30,backgroundColor:Color(0xFFFFE7AE),child:Icon(Icons.face_rounded,color:Color(0xFFB97828),size:36)))),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Мой профиль',style:TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),Text('$_class класс • Знайка',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w700,color:Color(0xFF71829B)))]))]),
    ),
    const SizedBox(height:12),
    Row(children:[Expanded(child:_profileMetric('Звёзды','${SaveManager.instance.stars}',Icons.stars_rounded,const Color(0xFFFFB82E))),const SizedBox(width:10),Expanded(child:_profileMetric('Прогресс','78%',Icons.insights_rounded,const Color(0xFF19B9E8)))]),
@@ -673,7 +753,7 @@ class _HomeScreenState extends State<HomeScreen>{
     child:Stack(children:[
      Positioned.fill(child:CustomPaint(painter:_ZnaykaSkyPainter())),
      Positioned(right:landscapePhone?-8:compact?-28:-2,bottom:landscapePhone?-4:compact?-12:-20,width:landscapePhone?145:compact?205:width<800?250:330,height:landscapePhone?165:compact?230:width<800?275:330,
-      child:younger?Image.asset('assets/images/figma/1c31d8ce71d3800c4a4dc5b1e1e7f7deeb602739.png',fit:BoxFit.contain,filterQuality:FilterQuality.high):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
+      child:younger?Image.asset('assets/images/figma/b927293c8fcb9b9220269ffafee11a2218dacebe.png',fit:BoxFit.contain,filterQuality:FilterQuality.high):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
 
      Positioned(left:compact?13:22,top:compact?14:20,right:landscapePhone?150:compact?100:width<760?130:190,
       child:Container(
