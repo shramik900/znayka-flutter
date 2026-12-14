@@ -7,6 +7,7 @@ import 'package:znayka/data/curriculum.dart';
 import 'package:znayka/data/lesson_materials.dart';
 import 'package:znayka/screens/exams/exams_screen.dart';
 import 'package:znayka/screens/parent/parent_screen.dart';
+import 'package:znayka/core/widgets/screen_time_guard.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -817,4 +818,50 @@ void main() {
     expect(find.byIcon(Icons.sports_esports_outlined), findsNothing);
     expect(find.text('Игры'), findsNothing);
   });
+
+  String usageDayKey(DateTime date) =>
+      '${date.year.toString().padLeft(4, '0')}-'
+      '${date.month.toString().padLeft(2, '0')}-'
+      '${date.day.toString().padLeft(2, '0')}';
+
+  testWidgets('screen time guard blocks app at the saved daily limit', (tester) async {
+    await SaveManager.instance.setDailyLimitMinutes(30);
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setString('screen_time_date', usageDayKey(DateTime.now()));
+    await preferences.setInt('screen_time_seconds', 30 * 60);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: ScreenTimeGuard(
+          child: Scaffold(body: Text('Учебный экран')),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Дневной лимит исчерпан'), findsOneWidget);
+    expect(find.textContaining('снова станет доступна'), findsOneWidget);
+  });
+
+  testWidgets('screen time guard resets usage from a previous day', (tester) async {
+    await SaveManager.instance.setDailyLimitMinutes(30);
+    final preferences = await SharedPreferences.getInstance();
+    final yesterday = DateTime.now().subtract(const Duration(days: 1));
+    await preferences.setString('screen_time_date', usageDayKey(yesterday));
+    await preferences.setInt('screen_time_seconds', 60 * 60);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: ScreenTimeGuard(
+          child: Scaffold(body: Text('Учебный экран')),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Дневной лимит исчерпан'), findsNothing);
+    expect(preferences.getInt('screen_time_seconds'), 0);
+    expect(preferences.getString('screen_time_date'), usageDayKey(DateTime.now()));
+  });
+
 }
