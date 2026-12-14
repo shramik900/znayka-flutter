@@ -47,7 +47,14 @@ class _HomeScreenState extends State<HomeScreen>{
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   super.dispose();
  }
- void _open(Widget page)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>page)).then((_){if(mounted)setState((){});});
+ void _open(Widget page){
+  if(_scaffoldKey.currentState?.isDrawerOpen??false){
+   _scaffoldKey.currentState?.closeDrawer();
+  }
+  Navigator.push(context,MaterialPageRoute(builder:(_)=>page)).then((_){
+   if(mounted)setState((){});
+  });
+ }
  @override Widget build(BuildContext context){
   final pages=<Widget>[
    _school(),
