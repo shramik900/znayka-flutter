@@ -864,4 +864,27 @@ void main() {
     expect(preferences.getString('screen_time_date'), usageDayKey(DateTime.now()));
   });
 
+
+  testWidgets('lowering the daily limit blocks an already-used session', (tester) async {
+    await SaveManager.instance.setDailyLimitMinutes(60);
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setString('screen_time_date', usageDayKey(DateTime.now()));
+    await preferences.setInt('screen_time_seconds', 40 * 60);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: ScreenTimeGuard(
+          child: Scaffold(body: Text('Учебный экран')),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Дневной лимит исчерпан'), findsNothing);
+
+    await SaveManager.instance.setDailyLimitMinutes(30);
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.text('Дневной лимит исчерпан'), findsOneWidget);
+  });
+
 }

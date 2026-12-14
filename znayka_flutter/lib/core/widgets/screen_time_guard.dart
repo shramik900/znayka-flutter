@@ -27,6 +27,7 @@ class _ScreenTimeGuardState extends State<ScreenTimeGuard>
   int _sessionBaseSeconds = 0;
   int _lastSavedSeconds = 0;
   bool _ready = false;
+  bool _lastLimitReached = false;
   String _trackedDate = _dayKey(DateTime.now());
 
   static String _dayKey(DateTime date) =>
@@ -61,6 +62,8 @@ class _ScreenTimeGuardState extends State<ScreenTimeGuard>
     _trackedDate = today;
     _sessionBaseSeconds = preferences.getInt(_secondsKey) ?? 0;
     _lastSavedSeconds = _sessionBaseSeconds;
+    _lastLimitReached =
+        _sessionBaseSeconds >= SaveManager.instance.dailyLimitMinutes * 60;
     setState(() => _ready = true);
 
     if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
@@ -97,6 +100,7 @@ class _ScreenTimeGuardState extends State<ScreenTimeGuard>
       _trackedDate = today;
       _sessionBaseSeconds = 0;
       _lastSavedSeconds = 0;
+      _lastLimitReached = false;
       _stopwatch?.reset();
       final preferences = _preferences;
       if (preferences != null) {
@@ -108,8 +112,10 @@ class _ScreenTimeGuardState extends State<ScreenTimeGuard>
     }
 
     final current = _currentSeconds;
-    final limit = SaveManager.instance.dailyLimitMinutes * 60;
-    if (current >= limit && _sessionBaseSeconds < limit) {
+    final limitReached =
+        current >= SaveManager.instance.dailyLimitMinutes * 60;
+    if (limitReached != _lastLimitReached) {
+      _lastLimitReached = limitReached;
       _saveCurrentUsage();
       if (mounted) setState(() {});
       return;
