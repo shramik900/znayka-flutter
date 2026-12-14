@@ -5,6 +5,8 @@ import 'package:znayka/app/znayka_app.dart';
 import 'package:znayka/core/services/save_manager.dart';
 import 'package:znayka/data/curriculum.dart';
 import 'package:znayka/data/lesson_materials.dart';
+import 'package:znayka/screens/exams/exams_screen.dart';
+import 'package:znayka/screens/parent/parent_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -749,4 +751,46 @@ void main() {
   });
 
 
+
+
+  test('parent control preferences persist and enforce valid bounds', () async {
+    expect(SaveManager.instance.dailyLimitMinutes, 210);
+    expect(SaveManager.instance.gamesHidden, isFalse);
+
+    await SaveManager.instance.setDailyLimitMinutes(0);
+    await SaveManager.instance.setGamesHidden(true);
+
+    expect(SaveManager.instance.dailyLimitMinutes, 30);
+    expect(SaveManager.instance.gamesHidden, isTrue);
+
+    await SaveManager.instance.setDailyLimitMinutes(2000);
+    expect(SaveManager.instance.dailyLimitMinutes, 1440);
+  });
+
+  testWidgets('exams have an independent preparation screen', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ExamsScreen(schoolClass: 9)),
+    );
+
+    expect(find.byKey(const ValueKey('exams-screen')), findsOneWidget);
+    expect(find.text('Подготовка к ОГЭ'), findsOneWidget);
+    expect(find.text('Русский язык'), findsOneWidget);
+    expect(find.text('Математика'), findsOneWidget);
+    expect(find.text('Олимпиады России и Татарстана'), findsNothing);
+  });
+
+  testWidgets('parent controls save hidden games setting', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: ParentScreen()));
+
+    expect(find.text('3 ч 30 мин'), findsOneWidget);
+    final gamesSwitch = find.byKey(
+      const ValueKey('parent-hide-games-switch'),
+    );
+    expect(gamesSwitch, findsOneWidget);
+    await tester.tap(gamesSwitch);
+    await tester.pumpAndSettle();
+
+    expect(SaveManager.instance.gamesHidden, isTrue);
+    expect(tester.widget<SwitchListTile>(gamesSwitch).value, isTrue);
+  });
 }
