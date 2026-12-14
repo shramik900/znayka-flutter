@@ -191,7 +191,7 @@ class _HomeScreenState extends State<HomeScreen>{
     _figmaHit(x(292),730,w(1013),143,()=>_selectTab(6),key:const ValueKey('figma-home-quick-access')),
     _figmaHit(x(1320),40,w(260),250,()=>_selectTab(7),key:const ValueKey('figma-home-profile')),
     _figmaHit(x(1320),310,w(260),320,()=>_selectTab(7),key:const ValueKey('figma-home-achievements')),
-   ]))),
+   ])),
    )),
   );
  });
