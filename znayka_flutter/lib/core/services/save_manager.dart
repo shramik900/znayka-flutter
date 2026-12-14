@@ -40,6 +40,18 @@ class SaveManager {
     await _prefs.setBool('voice_enabled', value);
   }
 
+  int get dailyLimitMinutes => _prefs.getInt('daily_limit_minutes') ?? 210;
+
+  Future<void> setDailyLimitMinutes(int value) async {
+    await _prefs.setInt('daily_limit_minutes', value.clamp(30, 1440));
+  }
+
+  bool get gamesHidden => _prefs.getBool('games_hidden') ?? false;
+
+  Future<void> setGamesHidden(bool value) async {
+    await _prefs.setBool('games_hidden', value);
+  }
+
   String get curriculum => _prefs.getString('curriculum') ?? 'Русская программа';
 
   Future<void> setCurriculum(String value) async {
