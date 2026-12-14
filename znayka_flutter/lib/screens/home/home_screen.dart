@@ -52,7 +52,8 @@ class _HomeScreenState extends State<HomeScreen>{
    child:LayoutBuilder(builder:(context,viewport){
     // Landscape phones use the approved full Figma composition; portrait phones keep the compact app navigation.
     final landscapePhone = viewport.maxHeight <= 500 && viewport.maxWidth >= 600 && viewport.maxWidth / viewport.maxHeight >= 1.35;
-    final wide = viewport.maxWidth >= 760 && viewport.maxWidth / viewport.maxHeight >= 1.5 && !landscapePhone;
+    // This build targets phones only. Keep tablet/desktop-specific layout disabled.
+    const wide = false;
     final background=BoxDecoration(
      gradient:LinearGradient(
       begin:Alignment.topLeft,end:Alignment.bottomRight,
