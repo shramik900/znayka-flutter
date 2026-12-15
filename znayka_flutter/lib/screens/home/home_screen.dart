@@ -36,12 +36,14 @@ class HomeScreen extends StatefulWidget {
  const HomeScreen({super.key});
  @override State<HomeScreen> createState()=>_HomeScreenState();
 }
-class _HomeScreenState extends State<HomeScreen>{
+class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
  int _class=7,_tab=0;
  final GlobalKey<ScaffoldState> _scaffoldKey=GlobalKey<ScaffoldState>();
+  late final AnimationController _heroFloat=AnimationController(vsync:this,duration:const Duration(seconds:4));
  @override void initState(){
   super.initState();
   _class=SaveManager.instance.schoolClass;
+   _heroFloat.repeat(reverse:true);
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
  }
  @override void dispose(){
@@ -765,8 +767,14 @@ class _HomeScreenState extends State<HomeScreen>{
     borderRadius:BorderRadius.circular(28),
     child:Stack(children:[
      Positioned.fill(child:CustomPaint(painter:_ZnaykaSkyPainter())),
-     Positioned(right:landscapePhone?-8:compact?-28:-2,bottom:landscapePhone?-4:compact?-12:-20,width:landscapePhone?145:compact?205:width<800?250:330,height:landscapePhone?165:compact?230:width<800?275:330,
-      child:younger?Image.asset('assets/images/figma/b927293c8fcb9b9220269ffafee11a2218dacebe.png',fit:BoxFit.contain,filterQuality:FilterQuality.high):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
+      AnimatedBuilder(
+       animation: _heroFloat,
+       builder: (context, child) => Positioned(
+        right:landscapePhone?-8:compact?-28:-2,bottom:landscapePhone?-4:compact?-12:-20+_heroFloat.value*8,width:landscapePhone?145:compact?205:width<800?250:330,height:landscapePhone?165:compact?230:width<800?275:330,
+         child: child,
+        ),
+       child: younger?Image.asset('assets/images/figma/b927293c8fcb9b9220269ffafee11a2218dacebe.png',fit:BoxFit.contain,filterQuality:FilterQuality.high):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
+      ),
 
      Positioned(left:compact?13:22,top:compact?14:20,right:landscapePhone?150:compact?100:width<760?130:190,
       child:Container(
