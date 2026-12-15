@@ -664,8 +664,7 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
                         textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: Colors.black54)),
                   ),
                 ],
-              )
-            : const SizedBox.shrink(),
+              ),
       ),
     );
   }

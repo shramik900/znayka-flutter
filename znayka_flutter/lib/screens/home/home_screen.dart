@@ -772,7 +772,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
        animation: _heroFloat,
        builder: (context, child) => Positioned(
         right:landscapePhone?-8:compact?-28:-2,bottom:landscapePhone?-4:compact?-12:-20+_heroFloat.value*8,width:landscapePhone?145:compact?205:width<800?250:330,height:landscapePhone?165:compact?230:width<800?275:330,
-         child: child,
+         child: child!,
         ),
        child: younger?Image.asset('assets/images/figma/b927293c8fcb9b9220269ffafee11a2218dacebe.png',fit:BoxFit.contain,filterQuality:FilterQuality.high):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
 
