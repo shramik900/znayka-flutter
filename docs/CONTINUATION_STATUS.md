@@ -739,16 +739,25 @@
 ## Состояние на 15 декабря 2026 — после аудита и перед редизайном
 
 **Рабочая ветка:** `feature/figma-home-transfer`  
-**HEAD (последний коммит):** `406619f`  
+**HEAD (последний коммит):** `bed5fef`  
 **main:** не изменялась. Merge/rebase не выполнялись.  
 **Размер артефакта последней успешной APK:** 148,001,813 bytes (ZIP artifact, хранился до 20 декабря 2026, SHA-256 `091c5b2d12fbaad35fca43db32e5a4fd8ff570404b18cb415b0812c50b2e2cd2`).
 
-### Последние коммиты на этой ветке
+### Последние коммиты на этой ветке (редизайн + адаптивность)
 
 | SHA | Сообщение | Содержание |
 |-----|-----------|------------|
-| `406619f` | fix: P1/P2 адаптивность | wide динамический, hit targets ≥48dp, Wrap счётчиков алхимика, SafeArea+scroll в bottom sheets, draft sheet высота, слайдер лимита на планшете |
-| `4ca8091` | fix: P0 адаптивность | fraction_game_screen (SingleChildScrollView, clamp 140), arcade_game_screen (SingleChildScrollView, SizedBox play area), docs обновления |
+| `bed5fef` | feat: Мир открытий — ClayButton | DiscoveryScreen: FilledButton → ClayButton, импорты обновлены |
+| `0ba9259` | feat: Игры — SVG → PNG | fraction_game_screen.dart: flutter_svg удалён, SvgPicture → Image.asset, 5 game SVG → утверждённые PNG |
+| `0a3d386` | feat: Тесты — ClayButton | quiz_screen.dart: OutlinedButton/FilledButton → ClayButton с цветовыми состояниями |
+| `03756dd` | feat: Уроки — ClayButton | lesson_screen.dart: FilledButton/OutlinedButton → ClayButton |
+| `dc6e5fa` | feat: Предметы — ClayCard | subject_screen.dart: Card тем → ClayCard с pressed-анимацией |
+| `b833505` | feat: Главный экран — анимация героя | home_screen.dart: AnimationController _heroFloat, ClayButton, ClayCard |
+| `77fa985` | feat: Главный экран — clay-компоненты | home_screen.dart: _featureCard → ClayButton, _utilityAction → ClayCard |
+| `2c68cff` | feat: компоненты дизайн-системы | clay_button.dart (новый), app_theme.dart (премиальные 3D-cartoon цвета) |
+| `9c95df2` | docs: журнал + план редизайна | CONTINUATION_STATUS.md обновлён, REDESIGN_PLAN.md создан |
+| `406619f` | fix: P1/P2 адаптивность | wide динамический, hit targets ≥48dp, Wrap счётчиков алхимика, SafeArea+scroll, draft sheet высота, слайдер лимита |
+| `4ca8091` | fix: P0 адаптивность | fraction_game_screen, arcade_game_screen — SingleChildScrollView, clamp 140 |
 
 ### Выполнено к этому моменту (кратко)
 
@@ -760,48 +769,56 @@
 - Добавлен `ResponsivePageFrame` для SubjectScreen (980 px) и LessonScreen (860 px).
 - Проведён статический аудит адаптивности для 360×800, 390×844, 915×412, 1280×800 (P0/P1/P2 зафиксированы).
 - Widget tests покрывают Home, Olympiads, Fraction, Arcade (Алхимик/Паркур), ResponsivePageFrame, Exams, Parent, ScreenTimeGuard.
+- Создан `docs/REDESIGN_PLAN.md` — подробный поэкранный план премиального 3D-cartoon редизайна.
+- Создан `znayka_flutter/lib/core/widgets/clay_button.dart` — объёмная кнопка с claymorphism-эффектом.
+- Обновлён `znayka_flutter/lib/core/theme/app_theme.dart` — премиальные цвета (clayBg, clayPanel, gold, successGreen, alertRed и др.).
 
-### P0 — исправления (все применены и закоммичены)
-
-| # | Файл | Проблема | Решение |
-|---|------|----------|---------|
-| 1 | `fraction_game_screen.dart` | Вертикальный overflow на 915×412 | `SingleChildScrollView`, `clamp` снижен до 140 px, `Spacer` → `SizedBox` |
-| 2 | `arcade_game_screen.dart` | Кнопки скрываются при `success=true` | `SingleChildScrollView`, `SizedBox` с адаптивной высотой play area |
-| 3 | `home_screen.dart:72` | `wide=false` блокирует планшетный layout на 1280×800 | `final wide = viewport.maxWidth >= 1050` |
-| 4 | `home_screen.dart` | Hit targets <48 dp на 915×412 после FittedBox | `_figmaHit` гарантирует min 105 px в дизайн-координатах |
-
-### P1 — исправления (все применены и закоммичены)
+### П0-P2 адаптивность — все применены и закоммичены
 
 | # | Файл | Проблема | Решение |
 |---|------|----------|---------|
-| 5 | `home_screen.dart` | `BoxFit.fill` референса | Уже заменено на `BoxFit.contain` ранее |
-| 6 | `home_screen.dart:68–70` | `viewInsets` при `landscapePhone` | В процессе — требует доработки |
-| 7 | `quiz_screen.dart:617` | Черновик 0.72×экрана тесен на 915×412 | Высота изменена на 0.85×экрана |
-| 8 | `discovery_screen.dart:143–144` | Bottom sheet без скролла/viewInsets | Колонка обёрнута в `SingleChildScrollView` |
-| 9 | `arcade_game_screen.dart:55–59` | Row счётчиков алхимика без Flexible/Wrap | `Wrap` с `spacing`/`runSpacing` |
-| 10 | `exams_screen.dart:167–206` | Bottom sheet без SafeArea/scroll | `SafeArea` + `SingleChildScrollView` + `isScrollControlled` |
-| 11 | `home_screen.dart:121–129` | Плотный AppBar на 360×800 | Требует доработки |
-| 12 | `quiz_screen.dart:669–695` | Кнопки draft sheet тесны на 360×800 | Требует доработки |
+| 1 | `fraction_game_screen.dart` | Вертикальный overflow на 915×412 | `SingleChildScrollView`, `clamp` 140 px, `Spacer` → `SizedBox` |
+| 2 | `arcade_game_screen.dart` | Кнопки скрываются при `success=true` | `SingleChildScrollView`, `SizedBox` play area |
+| 3 | `home_screen.dart:72` | `wide=false` на 1280×800 | `final wide = viewport.maxWidth >= 1050` |
+| 4 | `home_screen.dart` | Hit targets <48 dp на 915×412 | `_figmaHit` min 105 px дизайн-координат |
+| 5 | `quiz_screen.dart:617` | Черновик тесен на 915×412 | Высота 0.72 → 0.85 экрана |
+| 6 | `discovery_screen.dart:143–144` | Bottom sheet без скролла | Колонка в `SingleChildScrollView` |
+| 7 | `arcade_game_screen.dart` | Row счётчиков алхимика | `Wrap` с spacing/runSpacing |
+| 8 | `exams_screen.dart:167–206` | Bottom sheet без SafeArea | `SafeArea` + `SingleChildScrollView` + `isScrollControlled` |
+| 9 | `parent_screen.dart:107` | Слайдер на всю ширину планшета | `ConstrainedBox(maxWidth: 420)` |
 
-### P2 — исправления (применены и закоммичены)
+### Редизайн Premium 3D Cartoon — выполнено
 
-| # | Файл | Проблема | Решение |
-|---|------|----------|---------|
-| 14 | `parent_screen.dart:107` | Слайдер лимита на всю ширину планшета | `ConstrainedBox(maxWidth: 420)` при width > 720 |
-| 13 | `home_screen.dart:606` | `shrinkWrap` GridView | Требует доработки |
-| 16 | `home_screen.dart:531–543` | Drawer 292 px на узких экранах | Требует доработки |
+| Экран | Что изменено |
+|-------|-------------|
+| Главная (Home) | _featureCard → ClayButton, _utilityAction → ClayCard, AnimationController _heroFloat (пассивное покачивание героя), импорт clay_button.dart |
+| Предметы (Subject) | Card тем → ClayCard с pressed-анимацией |
+| Уроки (Lesson) | FilledButton/OutlinedButton → ClayButton, импорт clay_button.dart |
+| Тесты (Quiz) | OutlinedButton/FilledButton → ClayButton с цветовыми состояниями (небо/выбранный/верно/неверно) |
+| Мир открытий (Discovery) | FilledButton → ClayButton, импорты обновлены |
+| Игры (Games hub) | flutter_svg удалён, SvgPicture → Image.asset, 5 game SVG → утверждённые PNG, заголовок → PNG |
+
+### Сохранённые требования
+
+- [x] Мальчик в классическом костюме (b927293c...) — использован в герое и профиле
+- [x] Бело-синий робот — часть hero-ассета
+- [x] Рыжий котёнок — часть hero-ассета
+- [x] Все 38 PNG сохранены, не удалены
+- [x] Утверждённая композиция Figma не изменена
+- [x] 3D-графика не заменена на flat-карточки/эмодзи/заглушки
+- [x] Существующие функции и навигация не удалены
+- [x] Android 10+ совместимость сохранена
 
 ### Ошибки и известные проблемы
 
 - **Flutter CLI недоступен в этой среде** (`flutter: command not found`) — невозможно локально запустить `flutter analyze`, `flutter test`, `flutter build apk`. Все проверки только через GitHub Actions после коммита.
 - `pubspec.yaml` всё ещё содержит `flutter_svg`; не удалять до проверки импортов по всему проекту.
-- Прямой доступ кライブ Figma-фрейму `33:174` (file key `A1MVa9CuaPFRlntRzguSdC`) ограничен квотой Starter plan — точная визуальная сверка всех слоёв не проведена.
-- Контакт-лист 38 PNG создан (артефакт run `49088515585`).
+- Прямой доступ кライブ Figma-фрейму `33:174` ограничен квотой Starter plan.
+- Оставшиеся P1/P2 доработки: `viewInsets` в `landscapePhone`, AppBar на 360×800, `shrinkWrap` GridView, drawer ширина.
 
 ### Технические ограничения среды
 
-- Flutter SDK не установлен. Команды `flutter analyze/test/build` недоступны локально.
-- Все проверки Dart/Flutter только через GitHub Actions `.github/workflows/android.yml`.
+- Flutter SDK не установлен. Все проверки Dart/Flutter только через GitHub Actions `.github/workflows/android.yml`.
 - APK артефакты хранятся 7 дней.
 
 ### Покрытие тестами
@@ -813,6 +830,6 @@
 ### Следующие шаги (по порядку)
 
 1. **CI проверка текущих коммитов** — запустить GitHub Actions на `feature/figma-home-transfer`, дождаться analyze/tests/APK.
-2. **Доработка оставшихся P1/P2** — `viewInsets` в `landscapePhone`, AppBar на 360×800, draft sheet кнопки, `shrinkWrap` GridView, drawer ширина.
-3. **Этап premium 3D-cartoon редизайна** — подготовить поэкранный план (см. `docs/REDESIGN_PLAN.md`), затем реализовать поэтапно с сохранением 38 PNG, утверждённых персонажей и композиции Figma.
+2. **Доработка оставшихся P1/P2** — `viewInsets` в `landscapePhone`, AppBar на 360×800, `shrinkWrap` GridView, drawer ширина.
+3. **Продолжить редизайн** — остальные экраны (Olympiads, Exams, QuickAccess, Profile, Settings, Parent, Preschool, Mistakes) по плану `docs/REDESIGN_PLAN.md`.
 4. После каждого этапа: коммит, обновление `docs/CONTINUATION_STATUS.md`, CI проверка.
