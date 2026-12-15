@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/clay_button.dart';
 import '../../data/generated_practice.dart';
 
 class _Question {
@@ -160,23 +161,20 @@ class _QuizScreenState extends State<QuizScreen> {
             for (var i = 0; i < question.options.length; i++)
               Padding(
                 padding: const EdgeInsets.only(bottom: 10),
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.all(16),
-                    backgroundColor: _checked && i == question.correctIndex
-                        ? Colors.green.shade100
-                        : _checked && i == _answer
-                            ? Colors.red.shade100
-                            : _answer == i
-                                ? const Color(0xFFEAF4FF)
-                                : null,
-                    side: BorderSide(
-                      color: _answer == i ? Colors.blue : Colors.blueGrey.shade200,
-                      width: _answer == i ? 2 : 1,
-                    ),
-                  ),
+                child: ClayButton(
+                  color: _checked && i == question.correctIndex
+                      ? const Color(0xFF20B86A)
+                      : _checked && i == _answer
+                          ? const Color(0xFFE95B68)
+                          : _answer == i
+                              ? AppTheme.blue
+                              : AppTheme.sky,
+                  foregroundColor: _answer == i || _checked ? Colors.white : AppTheme.ink,
+                  borderRadius: 16,
+                  padding: const EdgeInsets.all(16),
+                  minSize: const Size(48, 48),
                   onPressed: _checked ? null : () => setState(() => _answer = i),
-                  child: Text(question.options[i], style: const TextStyle(fontSize: 18)),
+                  child: Text(question.options[i], style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                 ),
               ),
             if (_checked) ...[
@@ -201,7 +199,12 @@ class _QuizScreenState extends State<QuizScreen> {
               ),
             ],
             const SizedBox(height: 12),
-            FilledButton(
+            ClayButton(
+              color: _checked ? AppTheme.successGreen : AppTheme.blue,
+              foregroundColor: Colors.white,
+              borderRadius: 18,
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              minSize: const Size(48, 48),
               onPressed: _answer < 0
                   ? null
                   : () async {
@@ -230,7 +233,7 @@ class _QuizScreenState extends State<QuizScreen> {
                         Navigator.pop(context);
                       }
                     },
-              child: Text(_checked ? 'Завершить' : 'Проверить ответ'),
+              child: Text(_checked ? 'Завершить' : 'Проверить ответ', style: const TextStyle(fontWeight: FontWeight.w900)),
             ),
           ],
         ),
