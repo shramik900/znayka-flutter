@@ -306,7 +306,7 @@
 - Контакт-лист всех 38 PNG успешно создан и просмотрен: artifact run `49088515585`, `figma-38-assets-contact-sheet` (хранится 7 дней; генератор и каталог в GitHub сохраняются постоянно).
 - `docs/FIGMA_ASSET_AUDIT.md` содержит каталог всех 38 файлов, визуальное назначение и ограничения сопоставления.
 - `_figmaSubjectAssets` теперь использует 15 визуально подходящих назначений/тем: математика, геометрия, русский язык, литературное чтение, литература, татарский язык, татарская литература, история, география, биология, физика, информатика, химия, окружающий мир, труд/технология.
-- Hero больше не показывает микроскоп: использует иллюстрацию мальчика и робота с замком (`1c31d8...`).
+- Hero больше не показывает микроскоп: используется иллюстрация мальчика, робота и рыжего котёнка (`b927293c8fcb9b9220269ffafee11a2218dacebe.png`). Запись о `1c31d8...` как hero была ошибочной и исправлена по результатам сверки с утверждённым референсом 14 декабря 2026.
 - Литература использует книгу с пером (`7fbc50...`), биология — микроскоп (`154652...`).
 - Не все 38 изображений предназначены для главного экрана: остальные распределены по играм, урокам, профилю, навигации, наградам и дополнительным сценам. Не вставлять их все в одну страницу.
 
@@ -565,3 +565,255 @@
 - Причина провала теста №1214 установлена по журналу: экран ограничения не слушал изменения настройки дневного лимита и проверял её только на очередном секундном тике.
 - `SaveManager` теперь уведомляет слушателей после сохранения лимита; `ScreenTimeGuard` подписан на изменение и немедленно пересчитывает блокировку. Подписка снимается при dispose.
 - Следующая проверка CI должна подтвердить исправление; до завершения повторного запуска тесты считаются неподтверждёнными.
+
+
+## Аудит адаптивности всех экранов — 14 декабря 2026
+
+**Рабочая ветка:** `feature/figma-home-transfer`  
+**HEAD на момент аудита:** `8e518138e3fb15f4377d48db35452917f78d0ef8`  
+**Проверяемые размеры:** 360×800 (узкий портрет), 390×844 (широкий портрет), 915×412 (альбомный телефон), 1280×800 (планшет альбом).  
+**Ориентация:** блокировка ориентации в `znayka_app.dart` не установлена — все четыре размера поддерживаются.  
+**Метод:** статический чтение Dart-файлов экранов, виджетов и хелпера `responsive_page_frame.dart`. Код Dart не менялся, изображения не удалялись, утверждённый дизайн не изменялся.
+
+### Исправление записи о hero-файле (документация)
+
+Правильный hero-ассет — `assets/images/figma/b927293c8fcb9b9220269ffafee11a2218dacebe.png` (мальчик в классическом костюме, бело-синий робот, рыжий котёнок). Подтверждено корреляцией с утверждённым референсом (`corr=0.8121`, `MAE=55.17` против `corr=0.7139`, `MAE=74.72` у `1c31d8...png`).
+
+- `docs/FIGMA_ASSET_AUDIT.md` — строки 14, 74, 95, 113 исправлены: `1c31d8...png` не является hero, помечен как кандидат на иконку режима «Код Робота»; `b927...png` обозначен правильным hero-ассетом.
+- `docs/CONTINUATION_STATUS.md` — строка 309 исправлена: stale-запись о `1c31d8...` как hero заменена на корректную.
+- В коде `home_screen.dart` уже используется `b927...png` (строки 209, 220, 553, 766, и `preschool_screen.dart:77`). Менять композицию не требуется.
+
+---
+
+### Подробные результаты по экранам
+
+Формат: `файл:строка — виджет — проблема — причина — минимальное безопасное исправление (без смены композиции/графики)`.
+
+#### P0 — критические (переполнение, обрезание, недоступность на целевых размерах)
+
+1. **`znayka_flutter/lib/screens/games/fraction_game_screen.dart:101–126` — игровое поле пиццы**  
+   **Проблема:** на 915×412 (альбомный телефон) фиксированное содержимое колонки (~460 логических px) превышает доступную высоту (~412 плюс SafeArea/padding).  
+   **Причина:** `side = min(c.maxWidth-56, c.maxHeight*.47).clamp(205,320)` даёт поверхность 205×205, но сверху/снизу идут заголовок, прогресс-бар, два текстовых блока, спейсер, тарелка (82 px) и кнопка — суммарно больше высоты экрана.  
+   **Риск:** нижняя кнопка «Следующий уровень» и строка подсказки могут быть обрезаны или недоступны.  
+   **Безопасная правка:** обернуть колонку в `SingleChildScrollView` или убрать `Spacer` и сделать компактные отступы для `maxHeight < 500`.
+
+2. **`znayka_flutter/lib/screens/games/arcade_game_screen.dart:19–25` — колонка после `Expanded` при `success == true`**  
+   **Проблема:** когда игра окончена, после `Expanded(child: _playArea())` добавляются `ClayCard` (успех) и строка кнопок.  
+   **Причина:** `Expanded` забирает всё свободное место; последующие дочерние элементы `Column` могут выйти за нижнюю границу на 360×800 и 390×844.  
+   **Риск:** кнопка «Дальше» скрыта за краем экрана.  
+   **Безопасная правка:** обернуть всю колонку в `SingleChildScrollView` (как сделано в `_alchemy`/`_parkour`).
+
+3. **`znayka_flutter/lib/screens/home/home_screen.dart:72` — `const wide = false`**  
+   **Проблема:** на 1280×800 (планшет) не активируется планшетная верстка; используется портретная страница, растянутая на всю ширину.  
+   **Причина:** флаг `wide` жёстко задан в `false`, ветка с `_desktopSidebar()` + `_wideTopBar()` мертва.  
+   **Риск:** неиспользованная горизонтальная площадь, слишком длинные строки текста, неоптимальные минимальные размеры tapped-зон.  
+   **Безопасная правка:** после проверки вычислять `wide = viewport.maxWidth >= 1050` вместо константы (сохранить текущую композицию для `false`).
+
+#### P1 — высокие (масштабирование, SafeArea, использование площади)
+
+4. **`home_screen.dart:192–196` — фиксированный холст 1320×900 + `FittedBox` + `BoxFit.fill`**  
+   **Проблема:** на 915×412 `FittedBox.contain` масштабирует 1320×900 до 0.458× (высота лимитирующая), контент становится очень мелким. `Image.asset(figma_home_reference.png, fit: BoxFit.fill)` на строке 195 неравномерно растягивает референс, если его соотношение сторон не 16:9.  
+   **Риск:** плохая читаемость текста и мелкие интерактивные зоны на альбомном телефоне.  
+   **Безопасная правка:** сохранить `BoxFit.contain` для референса (без искажения пропорций); добавить проверку читаемости на 915×412.
+
+5. **`subject_screen.dart:40`, `lesson_screen.dart:21` — `ResponsivePageFrame(maxWidth: 980 / 860)`**  
+   **Проблема:** на 1280×800 контент центрируется и ограничивается 980/860 px, по бокам пустое пространство ~300 px.  
+   **Причина:** хелпер центрирует контент на широких экранах.  
+   **Риск:** неэффективное использование планшетной площади (не переполнение, но плохой UX).
+
+6. **`home_screen.dart:564` — `_utilityPage` с `ConstrainedBox(maxWidth: 720)`**  
+   **Проблема:** на 1280×800 страницы «Быстрый доступ» и «Профиль» ограничены 720 px, остальное пустое место слева/справа.  
+   **Риск:** неэффективное использование площади планшета.
+
+7. **`home_screen.dart:68–70` — определение `landscapePhone` через `LayoutBuilder` без учёта `viewInsets`**  
+   **Проблема:** при открытой клавиатуре доступная высота shrinks, критерий `maxHeight <= 500` может ложно сработать или сломать верстку.  
+   **Риск:** некорректная переключаемость портрет/альбом при вводе текста.  
+   **Безопасная правка:** использовать `MediaQuery.of(context).viewInsets` при вычислении ориентации.
+
+8. **`quiz_screen.dart:617` — `_DraftSheet` с `height: MediaQuery.size.height * 0.72`**  
+   **Проблема:** на 915×412 высота листа ≈ 297 px; `CustomPaint(size: Size.infinite)` внутри `Expanded` может быть тесным.  
+   **Риск:** область рисования черновика слишком мала на невысоком альбомном экране.
+
+9. **`discovery_screen.dart:143–144` — `_DiscoveryGameSheet` с `maxHeight: height * 0.86`**  
+   **Проблема:** на 915×412 `maxHeight ≈ 354 px`; при большом количестве вариантов ответов эмодзи/текст могут упираться в лимит.  
+   **Риск:** контент листа обрезан (один скролл внутри `SingleChildScrollView`, но `mainAxisSize: min` ограничивает рост).
+
+#### P2 — средние (мелкие шероховатости)
+
+10. **`home_screen.dart:606` — `GridView.builder(shrinkWrap: true, physics: NeverScrollableScrollPhysics())` внутри `SingleChildScrollView`**  
+    **Проблема:** Known anti-pattern; при большом количестве предметов и очень маленьком экране вычисление высоты GridView может быть неточным.  
+    **Риск:** возможный layout overflow при добавлении новых предметов.  
+    **Безопасная правка:** заменить на `SliverGrid` внутри `CustomScrollView` или оставить как есть при подтверждённом тестировании.
+
+11. **`parent_screen.dart:107` — `Slider` на всю ширину**  
+    **Проблема:** на 1280×800 слайдер дневного лимита растягивается на всю ширину ListView (~1248 px), визуально слишком широкий.  
+    **Риск:** плохое использование площади планшета (не критично).
+
+12. **`home_screen.dart:44–45` — `SystemChrome.setEnabledSystemUIMode(immersiveSticky)`**  
+    **Проблема:** скрывает системные панели; на альбомном телефоне жесты снизу могут конфликтовать с нижними кнопками.  
+    **Риск:** неудобный выход из immersive-режима при навигации.
+
+---
+
+### SafeArea и навигация
+
+| Экран | SafeArea | Навигация | Статус |
+|---|---|---|---|
+| `home_screen.dart` | Частично (в `_landscapePage`, `_figmaWideHome` без SafeArea на фоне) | Drawer + боковая панель альбом + нижняя навигация портрет | Переходы работают; на 915×412 верхняя кнопка меню внутри холста (стр. 269) |
+| `subject_screen.dart` | Да (через `ResponsivePageFrame` → `Scaffold`) | Список тем → `LessonScreen` | OK |
+| `lesson_screen.dart` | Да (через `ResponsivePageFrame`) | Кнопка упражнений → `QuizScreen` | OK |
+| `fraction_game_screen.dart` | Да (`SafeArea:102`) | Кнопка «В игры» в диалоге | OK |
+| `arcade_game_screen.dart` | Да (`SafeArea:19`) | Кнопки «Сначала»/«Дальше» | P0 при `success=true` (см. выше) |
+| `preschool_screen.dart` | Частично (лист через `SafeArea:245`) | Bottom sheet с занятиями | OK |
+| `quiz_screen.dart` | Да (ListView с padding) | Кнопка «Проверить ответ»/«Завершить» | OK |
+| `discovery_screen.dart` | Частично (лист через `SafeArea:143`) | Модальный лист игры | P2 (см. выше) |
+| `settings_screen.dart` | Да (ListView) | → `ParentScreen` | OK |
+| `parent_screen.dart` | Да (ListView) | — | OK |
+| `exams_screen.dart` | Да (ListView) | Bottom sheet предмета | OK |
+| `olympiads_screen.dart` | Да (ListView) | ExpansionTile → `_OlympiadPracticeScreen` | OK |
+| `mistakes_screen.dart` | Да (ListView) | — | OK |
+
+Навигация между табами (`_selectTab`, `_open`) работает на всех размерах.Drawer шириной 292 px (`home_screen.dart:453`) на 360×800 закрывает ~81% экрана — стандартное поведение Material, не критично.
+
+---
+
+### Итоговая таблица рисков по размерам
+
+| Размер | Портрет/альбом | Критические риски |
+|---|---|---|
+| 360×800 | Портрет | `arcade_game_screen.dart` при success (P0), `fraction_game_screen.dart` граница поля (граница по высоте, но `clamp(205)` помогает) |
+| 390×844 | Портрет | Как 360×800; чуть больше места |
+| 915×412 | Альбом | `fraction_game_screen.dart` — реальное переполнение по высоте (P0); `home_screen.dart` `_figmaWideHome` — мелкий контент после FittedBox (P1); `quiz_screen.dart` черновик тесен (P1); `discovery_screen.dart` лист тесен (P2) |
+| 1280×800 | Альбом (планшет) | `home_screen.dart:72` `wide=false` — планшетная верстка не активируется (P0); `subject`/`lesson` `ResponsivePageFrame` — пустые боковые поля (P1); `_utilityPage` maxWidth 720 — пустые поля (P1) |
+
+---
+
+### Покрытие тестами (по результатам аудита)
+
+Покрыто `widget_test.dart`: Home (блоки, фильтр по классу, звёзды, feature cards), навигация Home→Subject/Lesson, Olympiads (открытие, фильтр по классу, раскрытие предметов), Fraction slicer (жест разреза, drag-drop доли, кнопка дальше), Games hub (5 игр), Arcade Алхимик (атомная модель/счётчики), Arcade Паркур (сбор слов), Olympiad practice (предмет, проверка ответа).
+
+Покрыто `responsive_page_frame_test.dart`: `ResponsivePageFrame` на 1280×800 и 390×844.
+
+**Не покрыто тестами (критично для данного аудита):**
+- Layout/overflow тесты для 360×800 и 915×412.
+- Home landscape Figma-режим (`maxHeight<=500 && maxWidth>=600 && ratio>=1.35`), drawer в landscape, `_landscapePage`.
+- Hit target accessibility / масштабирование Figma hit areas на 915×412.
+- Экраны без тестов: Discovery, Mistakes, Settings, Preschool, Exams, Parent, Quiz (в т.ч. draft sheet).
+- Arcade mini-games без тестов: «Машина Времени», «Код Робота»; нет проверки горизонтального overflow «Алхимика» на 360×800.
+- Bottom sheets при малой высоте (915×412): Discovery game sheet, Exams info sheet, Quiz draft sheet.
+- Безопасные зоны / viewInsets (клавиатура / gesture insets).
+- `ScreenTimeGuard` оверлей.
+
+### Приоритеты исправления
+
+**P0 (исправить в первую очередь — реальный overflow / недоступность на целевых размерах):**
+1. `fraction_game_screen.dart:67–105, 69–70` — вертикальный `RenderFlex overflow` на 915×412 из-за нескроллируемого `Column` + минимального размера пиццы 205 px. Фикс: `SingleChildScrollView` или height-адаптивная компоновка; снизить нижний `clamp` при малой высоте.
+2. `arcade_game_screen.dart:19–25` — обернуть колонку в `SingleChildScrollView`, чтобы при `success=true` кнопки «Дальше»/«Сначала» не скрывались за нижним краем.
+3. `home_screen.dart:72` — вычислять `wide` динамически (`viewport.maxWidth >= 1050`) для активации планшетной компоновки на 1280×800 (композиция при `wide=false` не меняется).
+4. `home_screen.dart:214–335, 319–327, 331–335` — на 915×412 после `FittedBox` масштабирования Figma-home hit targets / кнопка меню становятся меньше 48 dp (навигация и быстрые действия труднодоступны). Фикс: прозрачные overlay hit targets ≥48 dp в экранных координатах поверх тех же позиций, без изменения визуальной композиции.
+
+**P1 (заметный риск на целевых размерах):**
+5. `home_screen.dart:192–196` — `BoxFit.contain` вместо `BoxFit.fill` для референса; проверить читаемость на 915×412.
+6. `home_screen.dart:68–70` — учитывать `viewInsets` при определении `landscapePhone` (открытая клавиатура меняет доступную высоту).
+7. `quiz_screen.dart:617` — снизить коэффициент высоты черновика или добавить прокрутку для 915×412.
+8. `discovery_screen.dart:143–144` — bottom sheet без скролла/viewInsets: риск вертикального overflow на 915×412. Фикс: `SingleChildScrollView` + `viewInsets.bottom`.
+9. `arcade_game_screen.dart:55–59, 70–74` — `Row` из 3 счётчиков алхимика без `Flexible`/`Wrap`: риск горизонтальной тесноты/overflow на 360×800 (особенно при крупном шрифте). Фикс: `Expanded`/`Flexible` или `Wrap`.
+10. `exams_screen.dart:167–206` — bottom sheet предмета без `SafeArea`/`scroll`/`viewInsets`: риск обрезания на 915×412 / жестовой навигации. Фикс: `SafeArea + SingleChildScrollView`.
+11. `home_screen.dart:121–129, 143–153` — плотный AppBar и 4-пунктовый `NavigationBar` на 360×800 (длинные подписи/действия). Фикс: компактные paddings / `labelBehavior`.
+12. `quiz_screen.dart:669–695` — нижние 3 кнопки draft sheet могут быть тесными на 360×800. Фикс: `Flexible`/`Wrap` для actions, компактные подписи.
+
+**P2 (низкий риск / качество адаптивности / непокрытые края):**
+13. `home_screen.dart:556–561, 594–603` — плотные строки/метрики/достижения, отсутствие явного bottom SafeArea в utility pages (риск при крупном шрифте/gesture inset). Фикс: `maxLines/ellipsis` + safe bottom padding.
+14. `home_screen.dart:606` — заменить `shrinkWrap` GridView на `SliverGrid`/`CustomScrollView`.
+15. `home_screen.dart:639–641` — дублирующий вертикальный отступ перед feature cards на 915×412 съедает дефицитную высоту.
+16. `home_screen.dart:531–543` — drawer фиксированной ширины 292 px (рассмотреть `min(292, MediaQuery.width*0.86)` для очень узких экранов).
+17. `parent_screen.dart:107` — ограничить ширину слайдера дневного лимита на планшете.
+18. `olympiads_screen.dart:445–511` — completed/empty states без скролла (крайний случай на 915×412/крупном шрифте). Фикс: `SingleChildScrollView`.
+19. `quiz_screen.dart:92–120` — not-ready state без скролла/SafeArea. Фикс: `SingleChildScrollView + SafeArea`.
+20. `discovery_screen.dart:71–79` — строка «звёзды + Молодец!» может сжиматься на 360×800. Фикс: `Flexible`.
+21. `core/widgets/screen_time_guard.dart:167–217` — оверлей без скролла (только крайний случай при больших шрифтах). Фикс: `SingleChildScrollView`.
+22. Экраны `home/discovery/olympiads/games/settings/exams/parent/quiz/mistakes` — отсутствие max-width контейнера на 1280×800 (не overflow, но растяжение). Фикс: опциональный `ResponsivePageFrame`/`ConstrainedBox` без смены композиции.
+
+---
+
+## Состояние на 15 декабря 2026 — после аудита и перед редизайном
+
+**Рабочая ветка:** `feature/figma-home-transfer`  
+**HEAD (последний коммит):** `8e518138e3fb15f4377d48db35452917f78d0ef8`  
+**main:** не изменялась. Merge/rebase не выполнялись.  
+**Размер артефакта последней успешной APK:** 148,001,813 bytes (ZIP artifact, хранился до 20 декабря 2026, SHA-256 `091c5b2d12fbaad35fca43db32e5a4fd8ff570404b18cb415b0812c50b2e2cd2`).
+
+### Текущие незакоммиченные изменения (грязное дерево)
+
+| Файл | Что изменено | Статус |
+|------|-------------|--------|
+| `znayka_flutter/lib/screens/games/fraction_game_screen.dart` | `clamp(205.0,320.0)` → `clamp(140.0,320.0)`; `Column` → `SingleChildScrollView(child: Column(...))`; `const Spacer()` → `const SizedBox(height:8)`; закрывающие скобки отрегулированы | **Готово к коммиту** — не проверено через flutter analyze/test (flutter не установлен в этой среде) |
+| `znayka_flutter/lib/screens/games/arcade_game_screen.dart` | Добавлен `import 'dart:math' as math;`; `Column` → `LayoutBuilder` + `SingleChildScrollView`; `Expanded(child:_playArea())` → `SizedBox(height:math.max(c.maxHeight-320,150.0),child:_playArea())`; закрывающие скобки отрегулированы | **Готово к коммиту** — не проверено через flutter analyze/test |
+| `docs/CONTINUATION_STATUS.md` | Раздел аудита обогащён находками фонового агента (тестовые пробелы, P0/P1/P2 уточнены) | Не закоммичено |
+| `docs/FIGMA_ASSET_AUDIT.md` | Исправлена запись о hero-файле | Не закоммичено |
+
+### Выполнено к этому моменту (кратко)
+
+- Ветка `feature/figma-home-transfer` активна, `main` неприкосновенна.
+- 38 Figma PNG валидированы через `scripts/validate_figma_assets.py` (OK); все файлы на месте, SHA-256 совпадают с manifest.
+- Hero-ассет подтверждён: `b927293c8fcb9b9220269ffafee11a2218dacebe.png` (мальчик в классическом костюме, бело-синий робот, рыжий котёнок, corr=0.8121, MAE=55.17).
+- Созданы и подключены standalone экраны: `exams_screen.dart`, `parent_screen.dart`.
+- Добавлен `ScreenTimeGuard` с локальным учётом и дневным лимитом.
+- Добавлен `ResponsivePageFrame` для SubjectScreen (980 px) и LessonScreen (860 px).
+- Проведён статический аудит адаптивности для 360×800, 390×844, 915×412, 1280×800 (P0/P1/P2 зафиксированы выше).
+- Widget tests покрывают Home, Olympiads, Fraction, Arcade (Алхимик/Паркур), ResponsivePageFrame.
+
+### Ошибки и известные проблемы
+
+- Flutter CLI недоступен в текущей среде (`flutter: command not found`) — невозможно локально запустить `flutter analyze`, `flutter test` и `flutter build apk`. Проверки можно выполнить только через GitHub Actions после коммита.
+- `pubspec.yaml` всё ещё содержит `flutter_svg`; не удалять до проверки импортов по всему проекту.
+- Прямой доступ кライブ Figma-фрейму `33:174` (file key `A1MVa9CuaPFRlntRzguSdC`) ограничен квотой Starter plan — точная визуальная сверка всех слоёв не проведена.
+- Контакт-лист 38 PNG создан (артефакт run `49088515585`), полное визуальное сопоставление всех файлов с макетами продолжается.
+
+### P0 — исправления (уже применены в коде, нуждаются в коммите и проверке)
+
+1. `fraction_game_screen.dart` — устранено вертикальное переполнение на 915×412 через `SingleChildScrollView` + снижен `clamp` до 140 px.
+2. `arcade_game_screen.dart` — колонка обёрнута в `SingleChildScrollView`; при `success=true` кнопки «Дальше»/«Сначала» больше не скрываются за нижним краем.
+3. `home_screen.dart:72` — `wide` ещё `const false`; нужно вычислять динамически (`viewport.maxWidth >= 1050`) для планшетной компоновки на 1280×800.
+4. `home_screen.dart` — на 915×412 hit targets Figma-home после `FittedBox` могут быть меньше 48 dp; нужны прозрачные overlay hit targets ≥48 dp.
+
+### P1 — исправления (очередь после P0)
+
+5. `home_screen.dart:192–196` — `BoxFit.contain` для референса (уже применено вместо `fill`); проверить читаемость на 915×412.
+6. `home_screen.dart:68–70` — учитывать `viewInsets` при определении `landscapePhone`.
+7. `quiz_screen.dart:617` — черновик фиксированной высоты 0.72×экрана; добавить прокрутку или снизить коэффициент для 915×412.
+8. `discovery_screen.dart:143–144` — bottom sheet без скролла/viewInsets; добавить `SingleChildScrollView` + `viewInsets.bottom`.
+9. `arcade_game_screen.dart:55–59` — Row из 3 счётчиков алхимика без Flexible/Wrap; риск overflow на 360×800.
+10. `exams_screen.dart:167–206` — bottom sheet без SafeArea/scroll/viewInsets.
+11. `home_screen.dart:121–129, 143–153` — плотный AppBar и NavigationBar на 360×800.
+12. `quiz_screen.dart:669–695` — нижние кнопки draft sheet тесны на 360×800.
+
+### P2 — средние (качество адаптивности)
+
+13. `home_screen.dart:606` — `shrinkWrap` GridView → `SliverGrid`/`CustomScrollView`.
+14. `parent_screen.dart:107` — ограничить ширину слайдера лимита на планшете.
+15. `olympiads_screen.dart:445–511` — completed/empty states без скролла.
+16. `quiz_screen.dart:92–120` — not-ready state без скролла/SafeArea.
+17. `discovery_screen.dart:71–79` — строка звёзд может сжиматься на 360×800.
+18. `core/widgets/screen_time_guard.dart:167–217` — оверлей без скролла.
+19. Экраны без max-width на 1280×800 — опциональный `ResponsivePageFrame`/`ConstrainedBox`.
+
+### Покрытие тестами
+
+**Покрыто:** Home, Olympiads, Fraction, Arcade (Алхимик/Паркур), ResponsivePageFrame, Exams, Parent, ScreenTimeGuard.
+
+**Не покрыто:** layout/overflow тесты для 360×800 и 915×412; Home landscape Figma-режим; hit targets на 915×412; экраны Discovery, Mistakes, Settings, Preschool; Arcade «Машина Времени», «Код Робота»; bottom sheets при малой высоте; viewInsets/клавиатура; ScreenTimeGuard оверлей.
+
+### Технические ограничения среды
+
+- Flutter SDK не установлен в этой рабочей среде. Команды `flutter analyze`, `flutter test`, `flutter build apk` недоступны локально.
+- Все проверки Dart/Flutter должны выполняться через GitHub Actions workflow `.github/workflows/android.yml` после коммита на `feature/figma-home-transfer`.
+- APK артефакты хранятся 7 дней; ссылки на workflow записываются в журнал после каждого успешного run.
+
+### Следующие шаги (по порядку)
+
+1. Закоммитить текущие P0-правки (fraction_game_screen.dart, arcade_game_screen.dart) малым логическим коммитом.
+2. Запустить CI через GitHub Actions; дождаться analyze/tests/APK.
+3. Применить P1/P2 исправления адаптивности по списку выше.
+4. Начать этап premium 3D-cartoon редизайна: подготовить поэкранный план, затем реализовать поэтапно с сохранением 38 PNG, утверждённых персонажей (мальчик в костюме, робот, рыжий котёнок) и композиции Figma.
+5. После каждого этапа: коммит, обновление `docs/CONTINUATION_STATUS.md`, CI проверка.

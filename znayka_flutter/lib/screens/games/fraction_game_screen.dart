@@ -100,8 +100,9 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
   appBar:AppBar(title:const Text('Дробный Слайсер',style:TextStyle(fontWeight:FontWeight.w900)),actions:[Padding(padding:const EdgeInsets.only(right:14),child:Center(child:Chip(avatar:const Icon(Icons.star_rounded,color:Colors.amber),label:Text('$score'))))]),
   body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFFEAF5FF),Color(0xFFFFF4E9)])),
    child:SafeArea(child:LayoutBuilder(builder:(context,c){
-    final side=math.min(c.maxWidth-56,c.maxHeight*.47).clamp(205.0,320.0).toDouble();
-    return Padding(padding:const EdgeInsets.fromLTRB(18,8,18,14),child:Column(children:[
+    final side=math.min(c.maxWidth-56,c.maxHeight*.47).clamp(140.0,320.0).toDouble();
+    return Padding(padding:const EdgeInsets.fromLTRB(18,8,18,14),child:SingleChildScrollView(
+     child:Column(children:[
      Row(children:[Expanded(child:Text('УРОВЕНЬ '+(level+1).toString()+' ИЗ '+targets.length.toString(),style:const TextStyle(fontWeight:FontWeight.w900))),
       Text('Комбо x'+(combo+1).toString(),style:const TextStyle(color:Color(0xFFB36B25),fontWeight:FontWeight.w900))]),
      const SizedBox(height:7),ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(value:(level+(done?1:0))/targets.length,minHeight:9)),
@@ -110,7 +111,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
      const SizedBox(height:8),
      Center(child:GestureDetector(key:const ValueKey('fraction-slice-surface'),onPanStart:(d){setState((){start=d.localPosition;last=d.localPosition;trail..clear()..add(d.localPosition);});},onPanUpdate:(d){setState((){last=d.localPosition;trail.add(d.localPosition);if(trail.length>28)trail.removeAt(0);});},onPanEnd:(d){finishCut(Size(side,side));setState(()=>trail.clear());},
       child:SizedBox(width:side,height:side,child:CustomPaint(painter:PizzaPainter(cuts:cuts,done:done,parts:parts,trail:trail))))),
-     const Spacer(),
+     const SizedBox(height:8),
      Row(children:[
       Expanded(child:Draggable<String>(key:const ValueKey('fraction-token'),data:fraction,maxSimultaneousDrags:done||cuts.length<requiredCuts?0:1,
        feedback:FractionToken(value:fraction),childWhenDragging:Opacity(opacity:.25,child:FractionToken(value:fraction)),child:FractionToken(value:fraction))),
@@ -122,7 +123,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
      const SizedBox(height:10),
      if(done)SizedBox(width:double.infinity,child:FilledButton.icon(key:const ValueKey('fraction-next'),onPressed:next,icon:const Icon(Icons.arrow_forward_rounded),label:Text(level==targets.length-1?'Завершить игру':'Следующий уровень')))
      else const Text('Подсказка: веди нож по пунктирной линии. Дольки будут равными.',style:TextStyle(fontSize:11,color:Color(0xFF74849B))),
-    ]));
+    ])));
    }))),
  );
 }

@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/services/voice_manager.dart';
@@ -16,13 +17,18 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
  int score=0,level=1,robot=0,protons=0,neutrons=0,electrons=0; bool success=false;
  @override void initState(){super.initState();timeline=List.of(shuffled);}
  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text(titles[widget.gameIndex],style:const TextStyle(fontWeight:FontWeight.w900)),actions:[Padding(padding:const EdgeInsets.only(right:14),child:Center(child:Text('⭐ '+score.toString(),style:const TextStyle(fontWeight:FontWeight.w900))))]),
- body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFFEAF5FF),Color(0xFFF9F1FF)])),child:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:Column(children:[
+ body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFFEAF5FF),Color(0xFFF9F1FF)])),child:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:LayoutBuilder(builder:(context,c){
+ return SingleChildScrollView(
+  child:Column(children:[
  Row(children:[Expanded(child:Text('УРОВЕНЬ '+level.toString(),style:const TextStyle(fontWeight:FontWeight.w900))),Text('Комбо x'+(score>0?'2':'1'),style:TextStyle(color:colors[widget.gameIndex],fontWeight:FontWeight.w900))]),
  const SizedBox(height:8),ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(value:success?1:.45,minHeight:9,color:colors[widget.gameIndex])),
- const SizedBox(height:14),Expanded(child:_playArea()),
+ const SizedBox(height:14),
+    SizedBox(height:math.max(c.maxHeight-320,150.0),child:_playArea()),
  if(success)const ClayCard(color:Color(0xFFB8F2C2),child:Row(children:[Icon(Icons.stars_rounded,color:Color(0xFF299B4B),size:34),SizedBox(width:10),Expanded(child:Text('Правильно! Отличная работа! +10 ⭐',style:TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF176B36))))])),
  const SizedBox(height:12),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:_reset,icon:const Icon(Icons.refresh),label:const Text('Сначала'))),const SizedBox(width:10),Expanded(child:FilledButton.icon(onPressed:success?_next:null,icon:const Icon(Icons.arrow_forward),label:const Text('Дальше')))])
- ])))));
+ ]),
+  );
+ })))));
  Widget _playArea(){switch(widget.gameIndex){case 1:return _alchemy();case 2:return _parkour();case 3:return _timeMachine();default:return _robot();}}
  Widget _alchemy(){
   final targets=[
