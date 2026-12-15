@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/clay_button.dart';
 import '../../core/theme/app_theme.dart';
 import '../parent/parent_screen.dart';
 
@@ -44,55 +45,151 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ]),
       ),
       const SizedBox(height: 8),
-      Card(child: Column(children: [
-        RadioListTile<String>(
-          value: 'Русская программа',
-          groupValue: _curriculum,
-          title: const Text('Русская программа'),
-          subtitle: const Text('Учебные материалы на русском языке'),
-          onChanged: (value) { if (value != null) _setCurriculum(value); },
+      ClayCard(
+        color: Colors.white,
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            InkWell(
+              onTap: () => _setCurriculum('Русская программа'),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Row(
+                  children: [
+                    Radio<String>(
+                      value: 'Русская программа',
+                      groupValue: _curriculum,
+                      onChanged: (value) { if (value != null) _setCurriculum(value); },
+                      activeColor: AppTheme.blue,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('Русская программа',
+                            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                        const SizedBox(height: 2),
+                        const Text('Учебные материалы на русском языке',
+                            style: TextStyle(fontSize: 12, color: AppTheme.muted)),
+                      ],
+                    )),
+                    if (_curriculum == 'Русская программа')
+                      const Icon(Icons.check_circle, color: AppTheme.blue, size: 20),
+                  ],
+                ),
+              ),
+            ),
+            const Divider(height: 1, indent: 16, endIndent: 16),
+            InkWell(
+              onTap: () => _setCurriculum('Татарская программа'),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Row(
+                  children: [
+                    Radio<String>(
+                      value: 'Татарская программа',
+                      groupValue: _curriculum,
+                      onChanged: (value) { if (value != null) _setCurriculum(value); },
+                      activeColor: AppTheme.blue,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('Татарская программа',
+                            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                        const SizedBox(height: 2),
+                        const Text('Татарский язык и литература',
+                            style: TextStyle(fontSize: 12, color: AppTheme.muted)),
+                      ],
+                    )),
+                    if (_curriculum == 'Татарская программа')
+                      const Icon(Icons.check_circle, color: AppTheme.blue, size: 20),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
-        const Divider(height: 1, indent: 16, endIndent: 16),
-        RadioListTile<String>(
-          value: 'Татарская программа',
-          groupValue: _curriculum,
-          title: const Text('Татарская программа'),
-          subtitle: const Text('Татарский язык и литература'),
-          onChanged: (value) { if (value != null) _setCurriculum(value); },
-        ),
-      ])),
+      ),
       const SizedBox(height: 16),
-      Card(child: SwitchListTile(
-        value: _voice,
-        title: const Text('Голосовой помощник', style: TextStyle(fontWeight: FontWeight.w800)),
-        subtitle: const Text('Озвучивание заданий и подсказок'),
-        secondary: const Icon(Icons.volume_up_rounded, size: 27),
-        onChanged: _setVoice,
-      )),
+      ClayCard(
+        color: Colors.white,
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            const Icon(Icons.volume_up_rounded, size: 27, color: AppTheme.blue),
+            const SizedBox(width: 12),
+            Expanded(child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Голосовой помощник',
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                const SizedBox(height: 2),
+                const Text('Озвучивание заданий и подсказок',
+                    style: TextStyle(fontSize: 12, color: AppTheme.muted)),
+              ],
+            )),
+            Switch(
+              value: _voice,
+              onChanged: _setVoice,
+              activeColor: AppTheme.blue,
+            ),
+          ],
+        ),
+      ),
       const SizedBox(height: 16),
       const Text('Семья и приложение',
         style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppTheme.navy)),
       const SizedBox(height: 8),
-      Card(
-        child: ListTile(
-          key: const ValueKey('open-parent-controls'),
-          leading: const Icon(Icons.shield_rounded),
-          title: const Text('Родительский контроль',
-              style: TextStyle(fontWeight: FontWeight.w800)),
-          subtitle: const Text('Лимит времени и доступность игр'),
-          trailing: const Icon(Icons.chevron_right_rounded),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => const ParentScreen(),
-            ),
+      ClayCard(
+        key: const ValueKey('open-parent-controls'),
+        color: Colors.white,
+        padding: const EdgeInsets.all(16),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const ParentScreen(),
           ),
         ),
+        child: Row(
+          children: [
+            const Icon(Icons.shield_rounded, color: AppTheme.blue),
+            const SizedBox(width: 12),
+            Expanded(child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Родительский контроль',
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                const SizedBox(height: 2),
+                const Text('Лимит времени и доступность игр',
+                    style: TextStyle(fontSize: 12, color: AppTheme.muted)),
+              ],
+            )),
+            const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+          ],
+        ),
       ),
-      Card(child: const ListTile(
-        leading: Icon(Icons.info_rounded),
-        title: Text('О приложении', style: TextStyle(fontWeight: FontWeight.w800)),
-        subtitle: Text('Знайка • Flutter • версия 1.0.0'),
-      )),
+      ClayCard(
+        color: Colors.white,
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            const Icon(Icons.info_rounded, color: AppTheme.blue),
+            const SizedBox(width: 12),
+            Expanded(child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('О приложении',
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                const SizedBox(height: 2),
+                const Text('Знайка • Flutter • версия 1.0.0',
+                    style: TextStyle(fontSize: 12, color: AppTheme.muted)),
+              ],
+            )),
+          ],
+        ),
+      ),
     ],
   );
 }
