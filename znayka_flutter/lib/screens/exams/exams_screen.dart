@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/clay_button.dart';
+import '../../core/theme/app_theme.dart';
 
 /// Independent exam-preparation hub. Official exam materials are added only
 /// after their source and current requirements have been verified.
@@ -113,32 +116,44 @@ class _ExamsScreenState extends State<ExamsScreen> {
           ),
           const SizedBox(height: 10),
           for (final subject in _subjects)
-            Card(
-              color: Colors.white,
-              margin: const EdgeInsets.only(bottom: 9),
-              child: ListTile(
-                leading: const CircleAvatar(
-                  backgroundColor: Color(0xFFE7F1FF),
-                  child: Icon(Icons.menu_book_rounded,
-                      color: Color(0xFF347BC0)),
-                ),
-                title: Text(
-                  subject,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-                subtitle: const Text('Материалы и тренировочные варианты'),
-                trailing: const Icon(Icons.chevron_right_rounded),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 9),
+              child: ClayCard(
+                color: Colors.white,
+                padding: const EdgeInsets.all(14),
                 onTap: () => _showSubjectInfo(subject),
+                child: Row(children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE7F1FF),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Icon(Icons.menu_book_rounded,
+                        color: Color(0xFF347BC0), size: 26),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        subject,
+                        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: AppTheme.navy),
+                      ),
+                      const SizedBox(height: 3),
+                      const Text('Материалы и тренировочные варианты',
+                          style: TextStyle(fontSize: 12, color: AppTheme.muted, fontWeight: FontWeight.w600)),
+                    ],
+                  )),
+                  const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+                ]),
               ),
             ),
-          const SizedBox(height: 8),
-          Container(
+          const SizedBox(height: 12),
+          ClayCard(
+            color: const Color(0xFFFFF5DF),
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFF5DF),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFFFE4A8)),
-            ),
             child: const Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -198,9 +213,14 @@ class _ExamsScreenState extends State<ExamsScreen> {
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
-                  child: FilledButton(
+                  child: ClayButton(
+                    color: AppTheme.blue,
+                    foregroundColor: Colors.white,
+                    borderRadius: 18,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    minSize: const Size(48, 48),
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Понятно'),
+                    child: const Text('Понятно', style: TextStyle(fontWeight: FontWeight.w900)),
                   ),
                 ),
               ],
