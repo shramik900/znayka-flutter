@@ -286,7 +286,7 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
-    await tester.tap(historyChip);
+    await tester.tap(historyChip.first);
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('Шёлковый путь'));
@@ -792,7 +792,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(SaveManager.instance.gamesHidden, isTrue);
-    expect(tester.widget<SwitchListTile>(gamesSwitch).value, isTrue);
+    expect(tester.widget<Switch>(gamesSwitch).value, isTrue);
   });
 
 
