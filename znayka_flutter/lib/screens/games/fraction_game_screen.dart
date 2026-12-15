@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/theme/app_theme.dart';
@@ -9,26 +8,34 @@ import 'arcade_game_screen.dart';
 class GamesScreen extends StatelessWidget {
  const GamesScreen({super.key});
  @override Widget build(BuildContext context) {
-  final games=< (String,String,String,Color) >[
-   ('Дробный Слайсер','Разрезай пиццу и собирай доли','game_pizza.svg',Color(0xFF368EE8)),
-   ('Алхимик Элементов','Смешивай реагенты в лаборатории','game_alchemy.svg',Color(0xFF48B98A)),
-   ('Словесный Паркур','Беги и собирай буквы','game_parkour.svg',Color(0xFFFF9B45)),
-   ('Машина Времени','Собирай события на шкале времени','game_time.svg',Color(0xFF9278DE)),
-   ('Код Робота','Программируй маршрут робота','game_robot.svg',Color(0xFF36AFC0)),
+  static const _gamePng = <String,String>{
+   'Дробный Слайсер':'assets/images/figma/d76336e1c5f5419a88ed083549fc1fbe640ced95.png',
+   'Алхимик Элементов':'assets/images/figma/fa58b801baa971501f34de1fb27dcff37574a5f0.png',
+   'Словесный Паркур':'assets/images/figma/46c07f9032845d7e0a96da2e7b6565066459eca0.png',
+   'Машина Времени':'assets/images/figma/9a2cbf6efb06ad19047562c2e8c6c883733ae530.png',
+   'Код Робота':'assets/images/figma/1c31d8ce71d3800c4a4dc5b1e1e7f7deeb602739.png',
+  };
+  static const _robotHeaderPng='assets/images/figma/b9e4942a4621afff5760910a3fc9e43a582b0ecd.png';
+  final games=< (String,String,Color) >[
+   ('Дробный Слайсер','Разрезай пиццу и собирай доли',Color(0xFF368EE8)),
+   ('Алхимик Элементов','Смешивай реагенты в лаборатории',Color(0xFF48B98A)),
+   ('Словесный Паркур','Беги и собирай буквы',Color(0xFFFF9B45)),
+   ('Машина Времени','Собирай события на шкале времени',Color(0xFF9278DE)),
+   ('Код Робота','Программируй маршрут робота',Color(0xFF36AFC0)),
   ];
   return ListView(padding:const EdgeInsets.all(16),children:[
    ClayCard(color:const Color(0xFF287FC4),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    SizedBox(width:58,height:58,child:SvgPicture.asset('assets/images/game_robot.svg')),SizedBox(height:8),
+    SizedBox(width:58,height:58,child:Image.asset(_robotHeaderPng,fit:BoxFit.contain)),SizedBox(height:8),
     Text('Большая игровая площадка',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900)),
     Text('Все пять приключений открыты! Играй, экспериментируй и собирай звёзды.',style:TextStyle(color:Colors.white)),
    ])),
    const SizedBox(height:18),const Text('ВЫБИРАЙ ПРИКЛЮЧЕНИЕ',style:TextStyle(fontSize:19,fontWeight:FontWeight.w900)),
    const SizedBox(height:12),
-   for(var i=0;i<games.length;i++) Padding(padding:const EdgeInsets.only(bottom:13),child:ClayCard(color:games[i].$4,onTap:(){
+   for(var i=0;i<games.length;i++) Padding(padding:const EdgeInsets.only(bottom:13),child:ClayCard(color:games[i].$3,onTap:(){
     if(i==0){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const FractionGameScreen()));}
     else{Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>ArcadeGameScreen(gameIndex:i)));}
    },child:Row(children:[
-    Container(width:62,height:62,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(19),border:Border.all(color:Colors.white70,width:1.5)),child:Padding(padding:const EdgeInsets.all(4),child:SvgPicture.asset('assets/images/'+games[i].$3,fit:BoxFit.contain))),
+    Container(width:62,height:62,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(19),border:Border.all(color:Colors.white70,width:1.5)),child:Padding(padding:const EdgeInsets.all(4),child:Image.asset(_gamePng[games[i].$1]!,fit:BoxFit.contain))),
     const SizedBox(width:13),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
      Text(games[i].$1,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:17)),
      Text(games[i].$2,style:const TextStyle(color:Colors.white,fontSize:12)),
