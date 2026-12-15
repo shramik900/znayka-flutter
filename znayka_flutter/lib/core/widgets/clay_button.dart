@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// Объёмная кнопка в стиле Premium 3D Cartoon / Claymorphism.
 /// При нажатии вдавливается (scale + внутренняя тень), при отпускании — возвращается с отскоком.
@@ -78,7 +79,10 @@ class _ClayButtonState extends State<ClayButton> {
               onTap: widget.onPressed,
               onHighlightChanged: (v) {
                 if (!isEnabled) return;
-                if (mounted && _pressed != v) setState(() => _pressed = v);
+                if (mounted && _pressed != v) {
+                  setState(() => _pressed = v);
+                  if (v) HapticFeedback.lightImpact().ignore();
+                }
               },
               child: Stack(
                 children: [

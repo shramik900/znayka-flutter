@@ -58,8 +58,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.assignment_rounded,
-                    color: Colors.white, size: 34),
+                ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.asset('assets/images/3d/trophy.png', width: 56, height: 56, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.assignment_rounded, color: Colors.white, size: 34))),
                 const SizedBox(height: 10),
                 const Text(
                   'Готовься уверенно',

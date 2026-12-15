@@ -6,6 +6,29 @@ import '../../core/widgets/clay_card.dart';
 import '../../data/curriculum.dart';
 import '../lesson/lesson_screen.dart';
 
+const Map<String, String> _subject3dArtwork = {
+  'Математика': 'assets/images/3d/subj_math.png',
+  'Геометрия': 'assets/images/3d/subj_geometry.png',
+  'Русский язык': 'assets/images/3d/subj_russian.png',
+  'Литературное чтение': 'assets/images/3d/subj_reading.png',
+  'Литература': 'assets/images/3d/subj_literature.png',
+  'Татарский язык': 'assets/images/3d/subj_tatar_lang.png',
+  'Татарская литература': 'assets/images/3d/subj_tatar_lit.png',
+  'История': 'assets/images/3d/subj_history.png',
+  'География': 'assets/images/3d/subj_geography.png',
+  'Биология': 'assets/images/3d/subj_biology.png',
+  'Физика': 'assets/images/3d/subj_physics.png',
+  'Информатика': 'assets/images/3d/subj_informatics.png',
+  'Химия': 'assets/images/3d/subj_chemistry.png',
+  'Окружающий мир': 'assets/images/3d/subj_nature.png',
+  'Труд (технология)': 'assets/images/3d/subj_tech.png',
+  'Обществознание': 'assets/images/3d/subj_society.png',
+  'Иностранный язык': 'assets/images/3d/subj_foreign.png',
+  'Музыка': 'assets/images/3d/subj_music.png',
+  'Изобразительное искусство': 'assets/images/3d/subj_art.png',
+  'Физическая культура': 'assets/images/3d/subj_pe.png',
+};
+
 const Map<String, String> _subjectArtwork = {
   'Математика': '26ea0ba3e3c292db775cfb59f53a65d6adf80990.png',
   'Геометрия': '26ea0ba3e3c292db775cfb59f53a65d6adf80990.png',
@@ -34,6 +57,7 @@ class SubjectScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final topics = topicsFor(subject.title, schoolClass);
     final artwork = _subjectArtwork[subject.title];
+    final artwork3d = _subject3dArtwork[subject.title];
 
     return Scaffold(
       appBar: AppBar(title: Text(subject.title)),
@@ -63,7 +87,18 @@ class SubjectScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                if (artwork != null)
+                if (artwork3d != null)
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Image.asset(artwork3d,
+                      width: 104, height: 104, fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => artwork != null
+                        ? Image.asset('assets/images/figma/$artwork',
+                            width: 104, height: 104, fit: BoxFit.contain,
+                            errorBuilder: (_, __, ___) => Icon(subject.icon, color: Colors.white, size: 66))
+                        : Icon(subject.icon, color: Colors.white, size: 66)),
+                  )
+                else if (artwork != null)
                   Image.asset('assets/images/figma/$artwork',
                     width: 104, height: 104, fit: BoxFit.contain,
                     errorBuilder: (_, __, ___) => Icon(subject.icon, color: Colors.white, size: 66))

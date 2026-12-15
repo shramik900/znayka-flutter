@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
+import '../../core/widgets/glass_card.dart';
 import '../../core/theme/app_theme.dart';
 
 class ParentScreen extends StatefulWidget {
@@ -45,9 +46,11 @@ class _ParentScreenState extends State<ParentScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
         children: [
-          ClayCard(
-            color: const Color(0xFFEAF4FF).withOpacity(0.95),
+          GlassCard(
             padding: const EdgeInsets.all(18),
+            borderRadius: 24,
+            opacity: 0.75,
+            blur: 12,
             child: const Row(
               children: [
                 Icon(Icons.family_restroom_rounded,

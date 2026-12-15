@@ -33,7 +33,8 @@ class LessonScreen extends StatelessWidget {
               ]),
               const SizedBox(height: 9),
               Text(topic, style: const TextStyle(fontSize: 24, height: 1.15,
-                fontWeight: FontWeight.w900, color: AppTheme.navy)),
+                fontWeight: FontWeight.w900, color: AppTheme.navy,
+                fontFamily: 'Fredoka', fontFamilyFallback: AppTheme.displayFallback)),
               const SizedBox(height: 8),
               Text(material.introduction, style: const TextStyle(color: AppTheme.ink, height: 1.45)),
             ]),
@@ -95,7 +96,8 @@ class LessonScreen extends StatelessWidget {
 
   Widget _sectionTitle(IconData icon, String title) => Row(children: [
     Icon(icon, color: AppTheme.blue, size: 21), const SizedBox(width: 8),
-    Text(title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: AppTheme.navy)),
+    Text(title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: AppTheme.navy,
+      fontFamily: 'Fredoka', fontFamilyFallback: AppTheme.displayFallback)),
   ]);
 
   Widget _materialPending() => ListView(

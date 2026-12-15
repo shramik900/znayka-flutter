@@ -23,6 +23,16 @@ class AppTheme {
   static const warmSun = Color(0xFFFFF3F4);       // тёплый фон для младших классов
   static const coolSky = Color(0xFFEAF2FA);       // прохладный фон для старших классов
 
+  // Glass / 3D-акценты (Modern Claymorphism + Glass).
+  static const glassWhite = Color(0x8CFFFFFF);   // полупрозрачное стекло ~0.55
+  static const glassBorder = Color(0x99FFFFFF);  // светлая окантовка стекла
+  static const displayBlue = Color(0xFF1689F5);
+  static const displayViolet = Color(0xFF7654E8);
+
+  /// Display-заголовки: Fredoka первым (латиница/цифры), Nunito — кириллица.
+  static const displayFallback = <String>['Fredoka', 'Nunito', 'Roboto', 'sans-serif'];
+  static const bodyFallback = <String>['Nunito', 'Roboto', 'sans-serif'];
+
   static ThemeData get light {
     final scheme = ColorScheme.fromSeed(
       seedColor: blue,
@@ -39,6 +49,8 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      fontFamily: 'Nunito',
+      fontFamilyFallback: const ['Fredoka', 'Roboto', 'sans-serif'],
       scaffoldBackgroundColor: const Color(0xFFF5F9FE),
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
@@ -64,6 +76,7 @@ class AppTheme {
         centerTitle: false,
         titleTextStyle: TextStyle(
           fontSize: 21, fontWeight: FontWeight.w900, color: navy,
+          fontFamily: 'Fredoka', fontFamilyFallback: displayFallback,
         ),
         iconTheme: IconThemeData(color: blue),
       ),

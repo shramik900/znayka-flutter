@@ -26,7 +26,7 @@ class DiscoveryScreen extends StatelessWidget {
             SizedBox(height: 7),
             Text('Играй, пробуй, исследуй — читать необязательно!', style: TextStyle(color: Colors.white, height: 1.35)),
           ])),
-          const Icon(Icons.explore_rounded, color: Colors.white, size: 52),
+          ClipRRect(borderRadius: BorderRadius.circular(18), child: Image.asset('assets/images/3d/robot_white.png', width: 64, height: 64, fit: BoxFit.cover, alignment: Alignment.topCenter, errorBuilder: (_, __, ___) => const Icon(Icons.explore_rounded, color: Colors.white, size: 52))),
         ])),
         const SizedBox(height: 18),
         const Text('Выбери приключение', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: AppTheme.navy)),

@@ -25,7 +25,7 @@ class GamesScreen extends StatelessWidget {
   ];
   return ListView(padding:const EdgeInsets.all(16),children:[
    ClayCard(color:const Color(0xFF287FC4),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    SizedBox(width:58,height:58,child:Image.asset(_robotHeaderPng,fit:BoxFit.contain)),SizedBox(height:8),
+    ClipRRect(borderRadius:BorderRadius.circular(16),child:SizedBox(width:62,height:62,child:Image.asset('assets/images/3d/robot_white.png',fit:BoxFit.cover,alignment:Alignment.topCenter,errorBuilder:(_,__,___)=>Image.asset(_robotHeaderPng,fit:BoxFit.contain)))),SizedBox(height:8),
     Text('Большая игровая площадка',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900)),
     Text('Все пять приключений открыты! Играй, экспериментируй и собирай звёзды.',style:TextStyle(color:Colors.white)),
    ])),

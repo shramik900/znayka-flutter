@@ -4,6 +4,7 @@ import '../../core/services/voice_manager.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
+import '../../core/widgets/glass_card.dart';
 
 class PreschoolScreen extends StatefulWidget {
   const PreschoolScreen({super.key});
@@ -66,16 +67,14 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Container(
+            GlassCard(
               padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(26),
-                boxShadow: const [BoxShadow(color: Color(0x18345B91), blurRadius: 18, offset: Offset(0, 7))],
-              ),
+              borderRadius: 26,
+              opacity: 0.72,
+              blur: 12,
               child: Row(
                 children: [
-                  Image.asset('assets/images/figma/b927293c8fcb9b9220269ffafee11a2218dacebe.png', width: 92, height: 92, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const Icon(Icons.child_care_rounded, size: 62, color: AppTheme.blue)),
+                  ClipRRect(borderRadius: BorderRadius.circular(20), child: Image.asset('assets/images/3d/robot_white.png', width: 88, height: 88, fit: BoxFit.cover, alignment: Alignment.topCenter, errorBuilder: (_, __, ___) => Image.asset('assets/images/figma/b927293c8fcb9b9220269ffafee11a2218dacebe.png', width: 92, height: 92, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const Icon(Icons.child_care_rounded, size: 62, color: AppTheme.blue)))),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

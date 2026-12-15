@@ -144,7 +144,8 @@ class _QuizScreenState extends State<QuizScreen> {
                   const SizedBox(height: 14),
                   Text(
                     question.prompt,
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700,
+                      fontFamily: 'Fredoka', fontFamilyFallback: AppTheme.displayFallback),
                     textAlign: TextAlign.center,
                   ),
                   IconButton(

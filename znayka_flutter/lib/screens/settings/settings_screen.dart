@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
+import '../../core/widgets/glass_card.dart';
 import '../../core/theme/app_theme.dart';
 import '../parent/parent_screen.dart';
 
@@ -143,10 +144,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       const Text('Семья и приложение',
         style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppTheme.navy)),
       const SizedBox(height: 8),
-      ClayCard(
+      GlassCard(
         key: const ValueKey('open-parent-controls'),
-        color: Colors.white,
         padding: const EdgeInsets.all(16),
+        borderRadius: 24,
+        opacity: 0.7,
+        blur: 12,
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => const ParentScreen(),

@@ -27,7 +27,7 @@ class _MistakesScreenState extends State<MistakesScreen> {
           ClayCard(
             color: Color(0xFFE4F6EA),
             child: Column(children: [
-              Icon(Icons.emoji_events_rounded, size: 54, color: Color(0xFF32A56A)),
+              ClipRRect(borderRadius: BorderRadius.circular(20), child: Image.asset('assets/images/3d/medal_gold.png', width: 76, height: 76, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.emoji_events_rounded, size: 54, color: Color(0xFF32A56A)))),
               SizedBox(height: 12),
               Text('Пока нет ошибок. Так держать!',
                 textAlign: TextAlign.center,
