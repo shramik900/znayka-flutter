@@ -1,9 +1,10 @@
 # Знайка — журнал состояния и передача следующей сессии
 
-**Обновлено:** 13 декабря 2026  
+**Обновлено:** 15 декабря 2026  
 **Рабочая ветка:** `feature/figma-home-transfer`  
-**Последний проверенный HEAD до этого документа:** `8b88bdd23b1cedc2727f9da35e0f99b8f7a2d839`  
-**Репозиторий:** https://github.com/shramik900/znayka-flutter
+**HEAD (последний коммит):** `694c2ad` (отправлен в origin)  
+**Репозиторий:** https://github.com/shramik900/znayka-flutter  
+**GitHub Actions:** запускается автоматически после push на feature/figma-home-transfer
 
 > Этот документ — обязательная точка входа для следующей сессии работы над «Знайкой». Сначала прочитать его, проверить текущую ветку и HEAD, затем продолжать с раздела «Следующие задачи». Не начинать дизайн заново.
 
@@ -23,8 +24,9 @@
 
 ### Репозиторий и ветка
 - Рабочая ветка: `feature/figma-home-transfer`.
-- Последнее исправление кода: commit `8b88bdd23b1cedc2727f9da35e0f99b8f7a2d839`.
-- Изменения вносились в feature-ветку; `main` не менялась.
+- HEAD: `694c2ad` (12 коммитов редизайна + адаптивности, отправлено в origin).
+- `main` не менялась. Merge/rebase не выполнялись.
+- Все 12 коммитов отправлены: `git push origin feature/figma-home-transfer` — OK.
 
 ### Figma assets
 - Оригинальные PNG из Figma сохранены в:
@@ -37,6 +39,38 @@
 ### Flutter экран
 - Файл главного экрана: `znayka_flutter/lib/screens/home/home_screen.dart`.
 - Для широкого главного экрана подключён Figma reference layout с изображением `assets/images/figma_home_reference.png`.
+
+### Премиальный 3D-cartoon редизайн — состояние
+
+#### Новые компоненты дизайн-системы
+- `znayka_flutter/lib/core/widgets/clay_button.dart` — объёмная кнопка с claymorphism-эффектом, pressed-анимация (scale 0.96), minSize 48dp, градиентная поверхность, мягкая тень
+- `znayka_flutter/lib/core/theme/app_theme.dart` — премиальные цвета: clayBg (#F5F9FE), clayPanel (#FFFFFF), clayShadow, clayHighlight, gold (#FFB928), successGreen (#20B86A), alertRed (#E95B68), warmSun, coolSky
+
+#### Переделанные экраны (claymorphism)
+| Экран | Файл | Что изменено |
+|-------|------|-------------|
+| Главная | home_screen.dart | _featureCard → ClayButton, _utilityAction → ClayCard, AnimationController _heroFloat (пассивное покачивание героя), _utilityPage → ResponsivePageFrame, _profileMetric → ClayCard, _AchievementMedal → ClayCard |
+| Предметы | subject_screen.dart | Card тем → ClayCard с pressed-анимацией |
+| Уроки | lesson_screen.dart | FilledButton/OutlinedButton → ClayButton |
+| Тесты | quiz_screen.dart | OutlinedButton/FilledButton → ClayButton с цветовыми состояниями (небо/выбранный/верно/неверно) |
+| Мир открытий | discovery_screen.dart | FilledButton → ClayButton |
+| Игры (хаб) | fraction_game_screen.dart | flutter_svg удалён, SvgPicture → Image.asset, 5 game SVG → утверждённые PNG, заголовок → PNG |
+| Олимпиады | olympiads_screen.dart | Card → ClayCard, ActionChip → ClayButton, InkWell → ClayButton, FilledButton → ClayButton, текст ответа → ClayCard |
+| Экзамены | exams_screen.dart | Card + ListTile → ClayCard, Info Container → ClayCard, FilledButton → ClayButton |
+| Ошибки | mistakes_screen.dart | Card + ListTile + IconButton → ClayCard + ClayButton |
+| Настройки | settings_screen.dart | Card + RadioListTile → ClayCard, Card + SwitchListTile → ClayCard + Switch, Card + ListTile → ClayCard |
+| Родительский кабинет | parent_screen.dart | Container/Card → ClayCard, SwitchListTile → ClayCard + Switch, ListTile → ClayCard |
+| Дошкольный раздел | preschool_screen.dart | ChoiceChip → ClayButton, SwitchListTile → ClayCard + Switch, OutlinedButton → ClayButton, FilledButton → ClayButton, IconButton → ClayButton |
+
+#### Сохранённые требования
+- [x] Мальчик в классическом костюме (b927293c...) — герой и профиль
+- [x] Бело-синий робот — часть hero-ассета
+- [x] Рыжий котёнок — часть hero-ассета
+- [x] Все 38 PNG сохранены, не удалены
+- [x] Утверждённая композиция Figma не изменена
+- [x] 3D-графика не заменена на flat-карточки/эмодзи/заглушки (эмодзи только в вариантах ответов дошкольного раздела, как в оригинале)
+- [x] Существующие функции и навигация не удалены
+- [x] Android 10+ совместимость сохранена
 - Добавлены прозрачные интерактивные зоны поверх ключевых областей макета, чтобы связать их с существующими Flutter-разделами.
 - В коде присутствуют заготовки сопоставления PNG для отдельных предметных карточек; это нужно проверить и довести по реальным изображениям, а не считать завершённым.
 - Один PNG из папки Figma уже использован вместо прежней SVG-картинки маскота.
@@ -820,6 +854,14 @@
 
 - Flutter SDK не установлен. Все проверки Dart/Flutter только через GitHub Actions `.github/workflows/android.yml`.
 - APK артефакты хранятся 7 дней.
+- Коммиты отправлены в origin — GitHub Actions должен запуститься автоматически.
+
+### CI статус (на момент записи)
+
+- Последний push: `694c2ad` → `feature/figma-home-transfer`
+- GitHub Actions workflow: `.github/workflows/android.yml` (jobs: analyze, tests, build)
+- Ссылка на запуски: https://github.com/shramik900/znayka-flutter/actions?query=branch%3Afeature%2Ffigma-home-transfer
+- Результат CI: ожидается (нужно проверить после push)
 
 ### Покрытие тестами
 
@@ -829,7 +871,9 @@
 
 ### Следующие шаги (по порядку)
 
-1. **CI проверка текущих коммитов** — запустить GitHub Actions на `feature/figma-home-transfer`, дождаться analyze/tests/APK.
+1. **Проверить GitHub Actions** — дождаться analyze/tests/APK для коммита `694c2ad`, исправить ошибки если есть.
 2. **Доработка оставшихся P1/P2** — `viewInsets` в `landscapePhone`, AppBar на 360×800, `shrinkWrap` GridView, drawer ширина.
-3. **Продолжить редизайн** — остальные экраны (Olympiads, Exams, QuickAccess, Profile, Settings, Parent, Preschool, Mistakes) по плану `docs/REDESIGN_PLAN.md`.
-4. После каждого этапа: коммит, обновление `docs/CONTINUATION_STATUS.md`, CI проверка.
+3. **Финальная полировка редизайна** — проверить все экраны на соответствие premium 3D cartoon стилю, добавить анимации переходов.
+4. **Layout тесты** для 360×800, 390×844, 915×412, 1280×800.
+5. **APK build** через GitHub Actions, проверить размер и результат.
+6. После каждого этапа: коммит, обновление `docs/CONTINUATION_STATUS.md`, CI проверка.
