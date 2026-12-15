@@ -3,6 +3,7 @@ import 'dart:ui' show PointMode;
 import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
 import '../../data/generated_practice.dart';

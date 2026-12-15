@@ -18,7 +18,7 @@ class ClayButton extends StatefulWidget {
   });
 
   final Widget child;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final Color color;
   final Color foregroundColor;
   final EdgeInsets padding;
@@ -37,6 +37,7 @@ class _ClayButtonState extends State<ClayButton> {
 
   @override
   Widget build(BuildContext context) {
+    final isEnabled = widget.onPressed != null;
     final hi = Color.lerp(widget.color, Colors.white, 0.34)!;
     final ledge = Color.lerp(widget.color, Colors.black, 0.20)!;
     final grad = widget.gradient ??
@@ -48,7 +49,7 @@ class _ClayButtonState extends State<ClayButton> {
         );
 
     return AnimatedScale(
-      scale: _pressed ? 0.96 : 1.0,
+      scale: !isEnabled ? 1.0 : _pressed ? 0.96 : 1.0,
       duration: const Duration(milliseconds: 120),
       curve: Curves.easeOutBack,
       child: AnimatedContainer(
@@ -76,6 +77,7 @@ class _ClayButtonState extends State<ClayButton> {
             child: InkWell(
               onTap: widget.onPressed,
               onHighlightChanged: (v) {
+                if (!isEnabled) return;
                 if (mounted && _pressed != v) setState(() => _pressed = v);
               },
               child: Stack(

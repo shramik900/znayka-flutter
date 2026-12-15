@@ -201,6 +201,7 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
             child: const Text('Проверить', style: TextStyle(fontWeight: FontWeight.w900)),
           )),
         ],
+        ],
       ),
     ),  // close SingleChildScrollView
   ));  // close Container + SafeArea

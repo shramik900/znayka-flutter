@@ -8,14 +8,14 @@ import 'arcade_game_screen.dart';
 class GamesScreen extends StatelessWidget {
  const GamesScreen({super.key});
  @override Widget build(BuildContext context) {
-  static const _gamePng = <String,String>{
+  const _gamePng = <String,String>{
    'Дробный Слайсер':'assets/images/figma/d76336e1c5f5419a88ed083549fc1fbe640ced95.png',
    'Алхимик Элементов':'assets/images/figma/fa58b801baa971501f34de1fb27dcff37574a5f0.png',
    'Словесный Паркур':'assets/images/figma/46c07f9032845d7e0a96da2e7b6565066459eca0.png',
    'Машина Времени':'assets/images/figma/9a2cbf6efb06ad19047562c2e8c6c883733ae530.png',
    'Код Робота':'assets/images/figma/1c31d8ce71d3800c4a4dc5b1e1e7f7deeb602739.png',
   };
-  static const _robotHeaderPng='assets/images/figma/b9e4942a4621afff5760910a3fc9e43a582b0ecd.png';
+  const _robotHeaderPng='assets/images/figma/b9e4942a4621afff5760910a3fc9e43a582b0ecd.png';
   final games=< (String,String,Color) >[
    ('Дробный Слайсер','Разрезай пиццу и собирай доли',Color(0xFF368EE8)),
    ('Алхимик Элементов','Смешивай реагенты в лаборатории',Color(0xFF48B98A)),

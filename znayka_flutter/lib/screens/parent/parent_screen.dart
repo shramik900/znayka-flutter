@@ -198,33 +198,6 @@ class _ParentScreenState extends State<ParentScreen> {
               ],
             ),
           ),
-              key: const ValueKey('parent-hide-games-switch'),
-              value: _gamesHidden,
-              onChanged: _setGamesHidden,
-              secondary: const Icon(Icons.sports_esports_rounded,
-                  color: Color(0xFF347BC0)),
-              title: const Text(
-                'Скрыть игры',
-                style: TextStyle(fontWeight: FontWeight.w900),
-              ),
-              subtitle: const Text(
-                'Убрать раздел игр из меню и нижней навигации',
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          const Card(
-            color: Colors.white,
-            child: ListTile(
-              leading: Icon(Icons.cloud_sync_rounded,
-                  color: Color(0xFF347BC0)),
-              title: Text('Семейная синхронизация',
-                  style: TextStyle(fontWeight: FontWeight.w900)),
-              subtitle: Text(
-                'Пока настройки хранятся локально на этом устройстве.',
-              ),
-            ),
-          ),
         ],
       ),
     );

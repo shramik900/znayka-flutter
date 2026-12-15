@@ -325,11 +325,11 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    const Align(
+                    Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
                         'Предметы для $_schoolClass класса',
-                        style: TextStyle(fontWeight: FontWeight.w800, color: AppTheme.muted, fontSize: 12),
+                        style: const TextStyle(fontWeight: FontWeight.w800, color: AppTheme.muted, fontSize: 12),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -629,7 +629,6 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
                                 ]),
                               ),
                             ),
-                          ),
                         if (_checked) ...[
                           const SizedBox(height: 10),
                           ClayCard(
@@ -659,14 +658,14 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
                         ),
                       ]),
                     ),
-                  ),
                   const Padding(
                     padding: EdgeInsets.all(8),
                     child: Text('Задания составлены для тренировки и не являются официальными вариантами организаторов.',
                         textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: Colors.black54)),
                   ),
                 ],
-              ),
+              )
+            : const SizedBox.shrink(),
       ),
     );
   }
