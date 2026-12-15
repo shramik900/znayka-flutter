@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
+import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/clay_button.dart';
+import '../../core/theme/app_theme.dart';
 
 class ParentScreen extends StatefulWidget {
   const ParentScreen({super.key});
@@ -42,15 +45,9 @@ class _ParentScreenState extends State<ParentScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
         children: [
-          Container(
+          ClayCard(
+            color: const Color(0xFFEAF4FF).withOpacity(0.95),
             padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFFEAF4FF), Color(0xFFF3EDFF)],
-              ),
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: Colors.white, width: 2),
-            ),
             child: const Row(
               children: [
                 Icon(Icons.family_restroom_rounded,
@@ -70,40 +67,39 @@ class _ParentScreenState extends State<ParentScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          Card(
+          ClayCard(
             color: Colors.white,
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Row(
-                    children: [
-                      Icon(Icons.schedule_rounded,
-                          color: Color(0xFF347BC0)),
-                      SizedBox(width: 9),
-                      Expanded(
-                        child: Text(
-                          'Дневной лимит',
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w900,
-                            color: Color(0xFF173B70),
-                          ),
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Row(
+                  children: [
+                    Icon(Icons.schedule_rounded,
+                        color: Color(0xFF347BC0)),
+                    SizedBox(width: 9),
+                    Expanded(
+                      child: Text(
+                        'Дневной лимит',
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w900,
+                          color: Color(0xFF173B70),
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    _formatLimit(_dailyLimit),
-                    key: const ValueKey('parent-daily-limit-value'),
-                    style: const TextStyle(
-                      color: Color(0xFF287EDC),
-                      fontSize: 26,
-                      fontWeight: FontWeight.w900,
                     ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  _formatLimit(_dailyLimit),
+                  key: const ValueKey('parent-daily-limit-value'),
+                  style: const TextStyle(
+                    color: Color(0xFF287EDC),
+                    fontSize: 26,
+                    fontWeight: FontWeight.w900,
                   ),
+                ),
                   ConstrainedBox(
                     constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width > 720 ? 420 : double.infinity),
                     child: Slider(
@@ -138,12 +134,70 @@ class _ParentScreenState extends State<ParentScreen> {
                   ),
                 ],
               ),
+          ),
+          const SizedBox(height: 12),
+          ClayCard(
+            color: Colors.white,
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.sports_esports_rounded,
+                        color: Color(0xFF347BC0)),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Скрыть игры',
+                            style: TextStyle(fontWeight: FontWeight.w900),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            'Убрать раздел игр из меню и нижней навигации',
+                            style: TextStyle(fontSize: 12, color: AppTheme.muted),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Switch(
+                      key: const ValueKey('parent-hide-games-switch'),
+                      value: _gamesHidden,
+                      onChanged: _setGamesHidden,
+                      activeColor: AppTheme.blue,
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 12),
-          Card(
+          ClayCard(
             color: Colors.white,
-            child: SwitchListTile(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                const Icon(Icons.cloud_sync_rounded,
+                    color: Color(0xFF347BC0)),
+                const SizedBox(width: 12),
+                Expanded(child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Семейная синхронизация',
+                        style: TextStyle(fontWeight: FontWeight.w900)),
+                    const SizedBox(height: 3),
+                    Text(
+                      'Пока настройки хранятся локально на этом устройстве.',
+                      style: TextStyle(fontSize: 12, color: AppTheme.muted),
+                    ),
+                  ],
+                )),
+              ],
+            ),
+          ),
               key: const ValueKey('parent-hide-games-switch'),
               value: _gamesHidden,
               onChanged: _setGamesHidden,
