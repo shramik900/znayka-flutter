@@ -566,9 +566,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
    _utilityAction('Настройки','Язык и параметры обучения',Icons.settings_rounded,()=>_selectTab(4)),
   ],
  );
- Widget _utilityPage({required String keyName,required String title,required String subtitle,required List<Widget> children})=>SingleChildScrollView(key:ValueKey(keyName),padding:const EdgeInsets.fromLTRB(16,16,16,28),child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:720),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[Text(title,style:const TextStyle(fontSize:25,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),const SizedBox(height:5),Text(subtitle,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w600,color:Color(0xFF71829B))),const SizedBox(height:18),...children])));
+ Widget _utilityPage({required String keyName,required String title,required String subtitle,required List<Widget> children})=>SingleChildScrollView(key:ValueKey(keyName),padding:const EdgeInsets.fromLTRB(16,16,16,28),child:ResponsivePageFrame(maxWidth:760,child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[Text(title,style:const TextStyle(fontSize:25,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),const SizedBox(height:5),Text(subtitle,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w600,color:Color(0xFF71829B))),const SizedBox(height:18),...children])));
  Widget _utilityAction(String title,String subtitle,IconData icon,VoidCallback onTap,{String? assetPath})=>Padding(padding:const EdgeInsets.only(bottom:10),child:ClayCard(color:Colors.white,padding:const EdgeInsets.all(15),onTap:onTap,child:Row(children:[Container(width:56,height:56,decoration:BoxDecoration(color:const Color(0xFFEAF4FF),borderRadius:BorderRadius.circular(15)),padding:const EdgeInsets.all(4),child:assetPath==null?Icon(icon,color:const Color(0xFF347BC0),size:25):Image.asset(assetPath,fit:BoxFit.contain,errorBuilder:(_,__,___)=>Icon(icon,color:const Color(0xFF347BC0),size:25))),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68))),const SizedBox(height:3),Text(subtitle,style:const TextStyle(fontSize:11,fontWeight:FontWeight.w600,color:Color(0xFF71829B)))])),const Icon(Icons.chevron_right_rounded,color:Color(0xFF8BA2BD))])));
- Widget _profileMetric(String label,String value,IconData icon,Color color)=>Container(padding:const EdgeInsets.all(15),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(18),border:Border.all(color:const Color(0xFFE1EAF6))),child:Row(children:[Icon(icon,color:color,size:25),const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(label,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w700,color:Color(0xFF71829B))),Text(value,style:const TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF173B70)))]))]));
+ Widget _profileMetric(String label,String value,IconData icon,Color color)=>ClayCard(color:Colors.white,padding:const EdgeInsets.all(15),child:Row(children:[Icon(icon,color:color,size:25),const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(label,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w700,color:Color(0xFF71829B))),Text(value,style:const TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF173B70)))]))])));
  Widget _school()=>LayoutBuilder(builder:(context,c){
   if(c.maxWidth>=1050){
    return Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -842,12 +842,10 @@ class _AchievementMedal extends StatelessWidget {
  const _AchievementMedal({required this.assetPath,required this.label});
  final String assetPath;
  final String label;
- @override Widget build(BuildContext context)=>Column(mainAxisSize:MainAxisSize.min,children:[
+ @override Widget build(BuildContext context)=>ClayCard(color:Colors.white,padding:const EdgeInsets.all(10),child:Column(mainAxisSize:MainAxisSize.min,children:[
   Image.asset(assetPath,width:42,height:42,fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.workspace_premium_rounded,color:Color(0xFFFFB82E),size:34)),
   const SizedBox(height:5),
-  Text(label,textAlign:TextAlign.center,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w800,color:Color(0xFF536B8A))),
- ]);
-}
+  Text(label,textAlign:TextAlign.center,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w800,color:Color(0xFF536B8A))),]));}
 
 class _ZnaykaSkyPainter extends CustomPainter {
  @override
