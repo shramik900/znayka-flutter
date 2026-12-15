@@ -859,10 +859,11 @@
 
 ### CI статус (на момент записи)
 
-- Последний push: `694c2ad` → `feature/figma-home-transfer`
+- Последний push: `93024fc` → `feature/figma-home-transfer`
 - GitHub Actions workflow: `.github/workflows/android.yml` (jobs: analyze, tests, build)
 - Ссылка на запуски: https://github.com/shramik900/znayka-flutter/actions?query=branch%3Afeature%2Ffigma-home-transfer
-- Результат CI: ожидается (нужно проверить после push)
+- Run #1220 (commit `6916b91`): **In progress** (Build Znayka Android APK)
+- Run #1221 (commit `93024fc`): **Waiting** (concurrency group, will start after #1220 completes)
 
 ### Покрытие тестами
 
