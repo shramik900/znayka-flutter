@@ -68,8 +68,8 @@ class _HomeScreenState extends State<HomeScreen>{
    child:LayoutBuilder(builder:(context,viewport){
     // Landscape phones use the approved full Figma composition; portrait phones keep the compact app navigation.
     final landscapePhone = viewport.maxHeight <= 500 && viewport.maxWidth >= 600 && viewport.maxWidth / viewport.maxHeight >= 1.35;
-    // This build targets phones only. Keep tablet/desktop-specific layout disabled.
-    const wide = false;
+    // Tablet/desktop layout activates on wide screens (>=1050 logical px) without changing the approved Figma composition.
+    final wide = viewport.maxWidth >= 1050;
     final background=BoxDecoration(
      gradient:LinearGradient(
       begin:Alignment.topLeft,end:Alignment.bottomRight,
@@ -313,7 +313,9 @@ class _HomeScreenState extends State<HomeScreen>{
   ]),
  );
  Widget _figmaHit(double left,double top,double width,double height,VoidCallback onTap,{Key? key})=>Positioned(
-  left:left,top:top,width:width,height:height,
+  left:left,top:top,
+  width:width<105?105:width,
+  height:height<105?105:height,
   child:Material(key:key,color:Colors.transparent,child:InkWell(
    onTap:onTap,
    splashColor:const Color(0x332B82FF),

@@ -104,16 +104,19 @@ class _ParentScreenState extends State<ParentScreen> {
                       fontWeight: FontWeight.w900,
                     ),
                   ),
-                  Slider(
-                    key: const ValueKey('parent-daily-limit-slider'),
-                    value: _dailyLimit.toDouble(),
-                    min: 30,
-                    max: 1440,
-                    divisions: 47,
-                    label: _formatLimit(_dailyLimit),
-                    onChanged: (value) =>
-                        setState(() => _dailyLimit = value.round()),
-                    onChangeEnd: (value) => _saveLimit(value.round()),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width > 720 ? 420 : double.infinity),
+                    child: Slider(
+                      key: const ValueKey('parent-daily-limit-slider'),
+                      value: _dailyLimit.toDouble(),
+                      min: 30,
+                      max: 1440,
+                      divisions: 47,
+                      label: _formatLimit(_dailyLimit),
+                      onChanged: (value) =>
+                          setState(() => _dailyLimit = value.round()),
+                      onChangeEnd: (value) => _saveLimit(value.round()),
+                    ),
                   ),
                   const Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,

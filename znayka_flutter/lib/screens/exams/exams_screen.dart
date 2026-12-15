@@ -166,41 +166,46 @@ class _ExamsScreenState extends State<ExamsScreen> {
   void _showSubjectInfo(String subject) {
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) => Container(
-        padding: const EdgeInsets.all(22),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              subject,
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w900,
-                color: Color(0xFF173B70),
-              ),
+      builder: (context) => SafeArea(
+        child: SingleChildScrollView(
+          child: Container(
+            padding: const EdgeInsets.all(22),
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             ),
-            const SizedBox(height: 8),
-            Text('Класс: $_schoolClass • $_examTitle'),
-            const SizedBox(height: 12),
-            const Text(
-              'Раздел подготовки создан. Наполнение проверенными заданиями, критериями и вариантами будет подключаться отдельными наборами материалов.',
-              style: TextStyle(height: 1.4),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  subject,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                    color: Color(0xFF173B70),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text('Класс: $_schoolClass • $_examTitle'),
+                const SizedBox(height: 12),
+                const Text(
+                  'Раздел подготовки создан. Наполнение проверенными заданиями, критериями и вариантами будет подключаться отдельными наборами материалов.',
+                  style: TextStyle(height: 1.4),
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Понятно'),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Понятно'),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

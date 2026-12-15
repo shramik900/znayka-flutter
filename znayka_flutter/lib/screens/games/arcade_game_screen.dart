@@ -58,7 +58,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
      for(var i=0;i<electrons.clamp(0,8);i++)Transform.rotate(angle:(i*2*3.14159/8),child:Transform.translate(offset:const Offset(0,-95),child:Container(width:17,height:17,decoration:const BoxDecoration(color:Color(0xFF348FE5),shape:BoxShape.circle,boxShadow:[BoxShadow(color:Color(0x55348FE5),blurRadius:7)])))),
      DragTarget<String>(onWillAcceptWithDetails:(d)=>d.data=='e',onAcceptWithDetails:(d){setState(()=>electrons++);},builder:(ctx,candidates,rejected)=>const SizedBox(width:190,height:190)),
     ])))),
-    Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[
+    Wrap(alignment:WrapAlignment.center,spacing:8,runSpacing:8,children:[
      _dropCounter('Ядро: протоны',protons,Color(0xFFE95B68), (v)=>setState(()=>protons=v)),
      _dropCounter('Ядро: нейтроны',neutrons,Color(0xFF68758B), (v)=>setState(()=>neutrons=v)),
      _dropCounter('Оболочка: e⁻',electrons,Color(0xFF348FE5), (v)=>setState(()=>electrons=v)),

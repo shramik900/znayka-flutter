@@ -144,14 +144,15 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .86),
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
       decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Row(children: [
-          Text(widget.game.emoji, style: const TextStyle(fontSize: 30)),
-          const SizedBox(width: 10),
-          Expanded(child: Text(widget.game.title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900))),
-          IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close)),
-        ]),
-        const SizedBox(height: 12),
+      child: SingleChildScrollView(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Row(children: [
+            Text(widget.game.emoji, style: const TextStyle(fontSize: 30)),
+            const SizedBox(width: 10),
+            Expanded(child: Text(widget.game.title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900))),
+            IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close)),
+          ]),
+          const SizedBox(height: 12),
         if (_done) ...[
           const Text('🎉', style: TextStyle(fontSize: 72)),
           const Text('Ты молодец!', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
@@ -195,7 +196,8 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
             child: const Text('Проверить'),
           )),
         ],
-      ]),
-    ));
+      ),
+    ),  // close SingleChildScrollView
+  ));  // close Container + SafeArea
   }
 }

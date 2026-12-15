@@ -615,7 +615,7 @@ class _DraftSheetState extends State<_DraftSheet> {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: MediaQuery.of(context).size.height * .72,
+        height: MediaQuery.of(context).size.height * .85,
         child: Column(
           children: [
             Padding(
