@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/clay_button.dart';
 import '../../core/theme/app_theme.dart';
 
 class MistakesScreen extends StatefulWidget {
@@ -50,18 +51,33 @@ class _MistakesScreenState extends State<MistakesScreen> {
           style: const TextStyle(color: AppTheme.muted)),
         const SizedBox(height: 12),
         for (final item in items)
-          Card(
-            child: ListTile(
-              leading: const CircleAvatar(
-                backgroundColor: Color(0xFFFFE9CF),
-                child: Icon(Icons.refresh_rounded, color: Color(0xFFD77A22)),
-              ),
-              title: Text(item, style: const TextStyle(fontWeight: FontWeight.w800)),
-              trailing: IconButton(
-                tooltip: 'Отметить выполненным',
-                icon: const Icon(Icons.check_circle_rounded, color: Color(0xFF2EAA70)),
-                onPressed: () => _markDone(item),
-              ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 9),
+            child: ClayCard(
+              color: Colors.white,
+              padding: const EdgeInsets.all(14),
+              child: Row(children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFE9CF),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Icon(Icons.refresh_rounded, color: Color(0xFFD77A22), size: 26),
+                ),
+                const SizedBox(width: 12),
+                Expanded(child: Text(item, style: const TextStyle(fontWeight: FontWeight.w800))),
+                ClayButton(
+                  color: Colors.transparent,
+                  foregroundColor: const Color(0xFF2EAA70),
+                  borderRadius: 14,
+                  padding: EdgeInsets.zero,
+                  minSize: const Size(40, 40),
+                  onPressed: () => _markDone(item),
+                  child: const Icon(Icons.check_circle_rounded, size: 24),
+                ),
+              ]),
             ),
           ),
       ],
