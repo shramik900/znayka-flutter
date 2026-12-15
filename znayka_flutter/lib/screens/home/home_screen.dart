@@ -44,10 +44,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
  @override void initState(){
   super.initState();
   _class=SaveManager.instance.schoolClass;
-   _heroFloat.repeat(reverse:true);
+   _heroFloat.repeat(reverse:true,count:20);
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
  }
  @override void dispose(){
+  _heroFloat.dispose();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   super.dispose();
  }

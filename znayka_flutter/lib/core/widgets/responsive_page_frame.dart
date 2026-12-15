@@ -17,16 +17,16 @@ class ResponsivePageFrame extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final availableWidth = constraints.maxWidth;
-        final contentWidth = availableWidth < maxWidth
-            ? availableWidth
+        final contentWidth = availableWidth.isFinite
+            ? (availableWidth < maxWidth ? availableWidth : maxWidth)
             : maxWidth;
+        final frame = SizedBox(width: contentWidth, child: child);
+        if (!constraints.maxHeight.isFinite) {
+          return Align(alignment: Alignment.topCenter, child: frame);
+        }
         return Align(
           alignment: Alignment.topCenter,
-          child: SizedBox(
-            width: contentWidth,
-            height: constraints.maxHeight,
-            child: child,
-          ),
+          child: SizedBox(height: constraints.maxHeight, child: frame),
         );
       },
     );
