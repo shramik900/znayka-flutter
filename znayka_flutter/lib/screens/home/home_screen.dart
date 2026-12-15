@@ -4,6 +4,7 @@ import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../data/subjects.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/clay_button.dart';
 import '../subject/subject_screen.dart';
 import '../olympiads/olympiads_screen.dart';
 import '../exams/exams_screen.dart';
@@ -564,7 +565,7 @@ class _HomeScreenState extends State<HomeScreen>{
   ],
  );
  Widget _utilityPage({required String keyName,required String title,required String subtitle,required List<Widget> children})=>SingleChildScrollView(key:ValueKey(keyName),padding:const EdgeInsets.fromLTRB(16,16,16,28),child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:720),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[Text(title,style:const TextStyle(fontSize:25,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),const SizedBox(height:5),Text(subtitle,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w600,color:Color(0xFF71829B))),const SizedBox(height:18),...children])));
- Widget _utilityAction(String title,String subtitle,IconData icon,VoidCallback onTap,{String? assetPath})=>Padding(padding:const EdgeInsets.only(bottom:10),child:Material(color:Colors.white,borderRadius:BorderRadius.circular(19),child:InkWell(onTap:onTap,borderRadius:BorderRadius.circular(19),child:Padding(padding:const EdgeInsets.all(15),child:Row(children:[Container(width:56,height:56,decoration:BoxDecoration(color:const Color(0xFFEAF4FF),borderRadius:BorderRadius.circular(15)),padding:const EdgeInsets.all(4),child:assetPath==null?Icon(icon,color:const Color(0xFF347BC0),size:25):Image.asset(assetPath,fit:BoxFit.contain,errorBuilder:(_,__,___)=>Icon(icon,color:const Color(0xFF347BC0),size:25))),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68))),const SizedBox(height:3),Text(subtitle,style:const TextStyle(fontSize:11,fontWeight:FontWeight.w600,color:Color(0xFF71829B)))])),const Icon(Icons.chevron_right_rounded,color:Color(0xFF8BA2BD))])))));
+ Widget _utilityAction(String title,String subtitle,IconData icon,VoidCallback onTap,{String? assetPath})=>Padding(padding:const EdgeInsets.only(bottom:10),child:ClayCard(color:Colors.white,padding:const EdgeInsets.all(15),onTap:onTap,child:Row(children:[Container(width:56,height:56,decoration:BoxDecoration(color:const Color(0xFFEAF4FF),borderRadius:BorderRadius.circular(15)),padding:const EdgeInsets.all(4),child:assetPath==null?Icon(icon,color:const Color(0xFF347BC0),size:25):Image.asset(assetPath,fit:BoxFit.contain,errorBuilder:(_,__,___)=>Icon(icon,color:const Color(0xFF347BC0),size:25))),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:Color(0xFF1C3D68))),const SizedBox(height:3),Text(subtitle,style:const TextStyle(fontSize:11,fontWeight:FontWeight.w600,color:Color(0xFF71829B)))])),const Icon(Icons.chevron_right_rounded,color:Color(0xFF8BA2BD))])));
  Widget _profileMetric(String label,String value,IconData icon,Color color)=>Container(padding:const EdgeInsets.all(15),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(18),border:Border.all(color:const Color(0xFFE1EAF6))),child:Row(children:[Icon(icon,color:color,size:25),const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(label,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w700,color:Color(0xFF71829B))),Text(value,style:const TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:Color(0xFF173B70)))]))]));
  Widget _school()=>LayoutBuilder(builder:(context,c){
   if(c.maxWidth>=1050){
@@ -715,22 +716,22 @@ class _HomeScreenState extends State<HomeScreen>{
   ];
   return compact?Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[for(var i=0;i<cards.length;i++)Padding(padding:EdgeInsets.only(bottom:i==cards.length-1?0:10),child:cards[i])]):Row(crossAxisAlignment:CrossAxisAlignment.start,children:[for(var i=0;i<cards.length;i++)Expanded(child:Padding(padding:EdgeInsets.only(right:i==cards.length-1?0:10),child:cards[i]))]);
  });
- Widget _featureCard(String title,String subtitle,IconData icon,List<Color> colors,VoidCallback onTap)=>Material(
-  color:Colors.transparent,
-  child:InkWell(onTap:onTap,borderRadius:BorderRadius.circular(23),child:Ink(
-   padding:const EdgeInsets.all(15),
-   decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:colors),borderRadius:BorderRadius.circular(23),boxShadow:const[BoxShadow(color:Color(0x283D4D9A),blurRadius:13,offset:Offset(0,6))]),
-   child:Row(children:[
-    Container(width:49,height:49,decoration:BoxDecoration(color:Colors.white.withOpacity(.18),borderRadius:BorderRadius.circular(16)),child:Icon(icon,color:Colors.white,size:27)),
-    const SizedBox(width:11),
-    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-     Text(title,style:const TextStyle(color:Colors.white,fontSize:13,fontWeight:FontWeight.w900)),
-     const SizedBox(height:3),
-     Text(subtitle,style:TextStyle(color:Colors.white.withOpacity(.9),fontSize:10,fontWeight:FontWeight.w600)),
-    ])),
-    const Icon(Icons.arrow_forward_rounded,color:Colors.white,size:19),
-   ]),
-  )),
+ Widget _featureCard(String title,String subtitle,IconData icon,List<Color> colors,VoidCallback onTap)=>ClayButton(
+  color:colors.first,
+  gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:colors),
+  borderRadius:23,
+  padding:const EdgeInsets.all(15),
+  onPressed:onTap,
+  child:Row(children:[
+   Container(width:49,height:49,decoration:BoxDecoration(color:Colors.white.withOpacity(.18),borderRadius:BorderRadius.circular(16)),child:Icon(icon,color:Colors.white,size:27)),
+   const SizedBox(width:11),
+   Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    Text(title,style:const TextStyle(color:Colors.white,fontSize:13,fontWeight:FontWeight.w900)),
+    const SizedBox(height:3),
+    Text(subtitle,style:TextStyle(color:Colors.white.withOpacity(.9),fontSize:10,fontWeight:FontWeight.w600)),
+   ])),
+   const Icon(Icons.arrow_forward_rounded,color:Colors.white,size:19),
+  ]),
  );
  Widget _progressCard()=>Container(
   padding:const EdgeInsets.all(17),
