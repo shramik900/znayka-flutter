@@ -102,27 +102,33 @@ class SubjectScreen extends StatelessWidget {
             for (var index = 0; index < topics.length; index++)
               Padding(
                 padding: const EdgeInsets.only(bottom: 9),
-                child: Card(
-                  child: ListTile(
-                    leading: CircleAvatar(
+                child: ClayCard(
+                  color: Color.lerp(subject.color, Colors.white, 0.10)!,
+                  padding: const EdgeInsets.all(14),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => LessonScreen(
+                        subject: subject.title,
+                        topic: topics[index],
+                        schoolClass: schoolClass,
+                      ),
+                    ),
+                  ),
+                  child: Row(children: [
+                    CircleAvatar(
                       backgroundColor: Color.lerp(subject.color, Colors.white, .82),
                       child: Text('${index + 1}',
                         style: TextStyle(color: subject.color, fontWeight: FontWeight.w900)),
                     ),
-                    title: Text(topics[index], style: const TextStyle(fontWeight: FontWeight.w800)),
-                    subtitle: const Text('Объяснение • пример • упражнения'),
-                    trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => LessonScreen(
-                          subject: subject.title,
-                          topic: topics[index],
-                          schoolClass: schoolClass,
-                        ),
-                      ),
-                    ),
-                  ),
+                    const SizedBox(width: 12),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(topics[index], style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                      const SizedBox(height: 2),
+                      Text('Объяснение • пример • упражнения', style: const TextStyle(fontSize: 12, color: AppTheme.muted, fontWeight: FontWeight.w600)),
+                    ])),
+                    const Icon(Icons.arrow_forward_ios_rounded, size: 16, color: AppTheme.muted),
+                  ]),
                 ),
               ),
         ],
