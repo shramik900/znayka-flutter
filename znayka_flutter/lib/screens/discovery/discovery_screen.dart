@@ -3,6 +3,7 @@ import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/clay_button.dart';
 
 class DiscoveryScreen extends StatelessWidget {
   const DiscoveryScreen({super.key});
@@ -158,7 +159,7 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
           const Text('Ты молодец!', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
           const Text('Ты выполнил задание и получил звезду.', textAlign: TextAlign.center),
           const SizedBox(height: 18),
-          FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Продолжить')),
+          ClayButton(color: AppTheme.successGreen,foregroundColor: Colors.white,borderRadius: 18,onPressed: () => Navigator.pop(context),child: const Text('Продолжить',style: TextStyle(fontWeight: FontWeight.w900))),
         ] else ...[
           Row(children: [
             Expanded(child: Text(_prompt, textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: Color(0xFF203B60)))),
@@ -184,7 +185,11 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
             ),
           )),
           const SizedBox(height: 18),
-          SizedBox(width: double.infinity, child: FilledButton(
+          SizedBox(width: double.infinity, child: ClayButton(
+            color: _choice == _correct ? AppTheme.successGreen : AppTheme.blue,
+            foregroundColor: Colors.white,
+            borderRadius: 18,
+            minSize: const Size(48, 48),
             onPressed: _choice == null ? null : () {
               if (_choice == _correct) {
                 _finish();
@@ -193,7 +198,7 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
                 setState(() => _choice = null);
               }
             },
-            child: const Text('Проверить'),
+            child: const Text('Проверить', style: TextStyle(fontWeight: FontWeight.w900)),
           )),
         ],
       ),
