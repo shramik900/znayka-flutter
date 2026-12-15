@@ -209,7 +209,7 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              IgnorePointer(child: ClipRRect(borderRadius: BorderRadius.circular(18), child: Image.asset('assets/images/3d/trophy.png', width: 64, height: 64, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.emoji_events_rounded, size: 42, color: Colors.amber)))),
+              ClipRRect(borderRadius: BorderRadius.circular(18), child: Image.asset('assets/images/3d/trophy.png', width: 42, height: 42, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.emoji_events_rounded, size: 42, color: Colors.amber))),
               const SizedBox(height: 8),
               const Text(
                 'Олимпиады России и Татарстана',

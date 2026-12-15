@@ -248,7 +248,7 @@ void main() {
 
     await tester.tap(find.text('Эверест'));
     await tester.pumpAndSettle();
-    final mathChip = find.widgetWithText(ActionChip, 'Математика');
+    final mathChip = find.widgetWithText(ActionChip, 'Математика').first;
     await tester.ensureVisible(mathChip);
     await tester.pumpAndSettle();
     await tester.tap(mathChip, warnIfMissed: false);
