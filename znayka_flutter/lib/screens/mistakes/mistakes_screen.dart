@@ -22,7 +22,7 @@ class _MistakesScreenState extends State<MistakesScreen> {
     if (items.isEmpty) {
       return ListView(
         padding: const EdgeInsets.all(20),
-        children: const [
+        children: [
           SizedBox(height: 36),
           ClayCard(
             color: Color(0xFFE4F6EA),

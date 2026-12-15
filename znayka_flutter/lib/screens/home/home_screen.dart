@@ -682,7 +682,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
             :_figmaSubjectAssets[subject.title]!=null
              ?Image.asset(_figmaSubjectAssets[subject.title]!,fit:BoxFit.contain,filterQuality:FilterQuality.high,errorBuilder:(_,__,___)=>Container(width:54,height:54,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(17),border:Border.all(color:Colors.white.withOpacity(.4))),child:Icon(subject.icon,color:Colors.white,size:30)))
              :Container(width:54,height:54,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(17),border:Border.all(color:Colors.white.withOpacity(.4))),child:Icon(subject.icon,color:Colors.white,size:30)),
-           :Container(width:54,height:54,decoration:BoxDecoration(color:Colors.white.withOpacity(.24),borderRadius:BorderRadius.circular(17),border:Border.all(color:Colors.white.withOpacity(.4))),child:Icon(subject.icon,color:Colors.white,size:30)),
          ),
         ),
         Row(children:[
@@ -892,7 +891,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
     Text(value,maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w900,color:Color(0xFF1D3F6C))),
    ])),
   ]),
- )),
+ ));
 }
 
 
