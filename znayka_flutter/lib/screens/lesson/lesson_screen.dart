@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/clay_button.dart';
 import '../../core/widgets/responsive_page_frame.dart';
 import '../../data/lesson_materials.dart';
 import '../quiz/quiz_screen.dart';
@@ -56,16 +57,36 @@ class LessonScreen extends StatelessWidget {
           ],
           const SizedBox(height: 20),
           Wrap(spacing: 9, runSpacing: 9, children: [
-            OutlinedButton.icon(
+            ClayButton(
+              color: AppTheme.sky,
+              foregroundColor: AppTheme.navy,
+              borderRadius: 18,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              minSize: const Size(48, 48),
               onPressed: () => VoiceManager.instance.speak(
                 '${material.introduction} Правило. ${material.rule} Пример. ${material.example}',
                 character: VoiceCharacter.owl),
-              icon: const Icon(Icons.volume_up_rounded), label: const Text('Прослушать')),
-            FilledButton.icon(
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                const Icon(Icons.volume_up_rounded, size: 20),
+                const SizedBox(width: 8),
+                const Text('Прослушать', style: TextStyle(fontWeight: FontWeight.w900)),
+              ]),
+            ),
+            ClayButton(
               key: const ValueKey('lesson-open-exercises'),
+              color: AppTheme.blue,
+              foregroundColor: Colors.white,
+              borderRadius: 18,
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+              minSize: const Size(48, 48),
               onPressed: () => Navigator.push(context, MaterialPageRoute(
                 builder: (_) => QuizScreen(subject: subject, topic: topic, schoolClass: schoolClass))),
-              icon: const Icon(Icons.play_arrow_rounded), label: const Text('Перейти к упражнениям')),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                const Icon(Icons.play_arrow_rounded, size: 20),
+                const SizedBox(width: 8),
+                const Text('Перейти к упражнениям', style: TextStyle(fontWeight: FontWeight.w900)),
+              ]),
+            ),
           ]),
         ],
       )),
