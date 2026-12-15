@@ -163,11 +163,14 @@ class _ParentScreenState extends State<ParentScreen> {
                         ],
                       ),
                     ),
-                    Switch(
+                    SwitchListTile(
                       key: const ValueKey('parent-hide-games-switch'),
                       value: _gamesHidden,
                       onChanged: _setGamesHidden,
                       activeColor: AppTheme.blue,
+                      contentPadding: EdgeInsets.zero,
+                      title: const SizedBox.shrink(),
+                      subtitle: const SizedBox.shrink(),
                     ),
                   ],
                 ),

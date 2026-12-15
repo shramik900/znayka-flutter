@@ -846,7 +846,7 @@ class _AchievementMedal extends StatelessWidget {
  @override Widget build(BuildContext context)=>ClayCard(color:Colors.white,padding:const EdgeInsets.all(10),child:Column(mainAxisSize:MainAxisSize.min,children:[
   Image.asset(assetPath,width:42,height:42,fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.workspace_premium_rounded,color:Color(0xFFFFB82E),size:34)),
   const SizedBox(height:5),
-  Text(label,textAlign:TextAlign.center,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w800,color:Color(0xFF536B8A))),]));}
+  Flexible(child:Text(label,textAlign:TextAlign.center,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w800,color:Color(0xFF536B8A)))),]));}
 
 class _ZnaykaSkyPainter extends CustomPainter {
  @override

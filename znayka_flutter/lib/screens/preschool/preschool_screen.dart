@@ -112,6 +112,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
             ClayCard(
               color: Colors.white,
               padding: const EdgeInsets.all(16),
+              onTap: () => setState(() => _pictureMode = !_pictureMode),
               child: Row(
                 children: [
                   Expanded(child: Column(

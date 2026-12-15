@@ -338,12 +338,13 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
                       runSpacing: 8,
                       children: [
                         for (final subject in olympiad.subjectsFor(_schoolClass))
-                          ClayButton(
-                            color: AppTheme.blue.withOpacity(0.12),
-                            foregroundColor: AppTheme.blue,
-                            borderRadius: 14,
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                            minSize: const Size(44, 40),
+                          ActionChip(
+                            avatar: const Icon(Icons.menu_book_rounded, size: 16, color: AppTheme.blue),
+                            label: Text(subject, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppTheme.blue)),
+                            backgroundColor: AppTheme.blue.withOpacity(0.12),
+                            side: BorderSide.none,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                             onPressed: () => Navigator.of(context).push(
                               MaterialPageRoute(
                                 builder: (_) => _OlympiadPracticeScreen(
@@ -352,14 +353,6 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
                                   schoolClass: _schoolClass,
                                 ),
                               ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                const Icon(Icons.menu_book_rounded, size: 16),
-                                const SizedBox(width: 6),
-                                Text(subject, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
-                              ],
                             ),
                           ),
                       ],
