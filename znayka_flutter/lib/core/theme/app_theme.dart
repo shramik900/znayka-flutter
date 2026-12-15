@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// Shared visual foundation for the approved Znayka sky-blue / dimensional UI.
+/// Shared visual foundation for the approved Znayka Premium 3D Cartoon / Claymorphism UI.
+/// Цвета подобраны для объёмного мягкого освещения: небо, градиенты, материалы, аккуратные тени.
 class AppTheme {
+  // Базовые цвета бренда
   static const navy = Color(0xFF123A80);
   static const blue = Color(0xFF1689F5);
   static const sky = Color(0xFFEAF4FF);
@@ -9,6 +11,17 @@ class AppTheme {
   static const muted = Color(0xFF667C9C);
   static const border = Color(0xFFDCE9F8);
   static const violet = Color(0xFF7654E8);
+
+  // Премиальные 3D-cartoon цвета
+  static const clayBg = Color(0xFFF5F9FE);      // цельный мягкий фон приложения
+  static const clayPanel = Color(0xFFFFFFFF);     // объёмная панель/карточка
+  static const clayShadow = Color(0x1A2B4788);    // мягкая тень объёмного объекта
+  static const clayHighlight = Color(0x33FFFFFF); // блик сверху-слева
+  static const gold = Color(0xFFFFB928);          // акцент золота (награды, звёзды)
+  static const successGreen = Color(0xFF20B86A);  // успех (кнопки, галочки)
+  static const alertRed = Color(0xFFE95B68);      // ошибка/предупреждение
+  static const warmSun = Color(0xFFFFF3F4);       // тёплый фон для младших классов
+  static const coolSky = Color(0xFFEAF2FA);       // прохладный фон для старших классов
 
   static ThemeData get light {
     final scheme = ColorScheme.fromSeed(
@@ -26,7 +39,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: const Color(0xFFF1F7FF),
+      scaffoldBackgroundColor: const Color(0xFFF5F9FE),
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
           fontSize: 30, height: 1.12, fontWeight: FontWeight.w900, color: navy,
