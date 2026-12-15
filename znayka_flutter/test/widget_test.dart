@@ -250,7 +250,8 @@ void main() {
     await tester.pumpAndSettle();
     final mathChip = find.widgetWithText(ActionChip, 'Математика');
     await tester.ensureVisible(mathChip);
-    await tester.tap(mathChip);
+    await tester.pumpAndSettle();
+    await tester.tap(mathChip, warnIfMissed: false);
     await tester.pumpAndSettle();
 
     expect(find.textContaining('учебная тренировка'), findsOneWidget);
