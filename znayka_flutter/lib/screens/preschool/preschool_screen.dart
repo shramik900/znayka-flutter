@@ -3,6 +3,7 @@ import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/clay_button.dart';
 
 class PreschoolScreen extends StatefulWidget {
   const PreschoolScreen({super.key});
@@ -95,20 +96,41 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
             const SizedBox(height: 9),
             Wrap(
               spacing: 8,
-              children: List.generate(_ages.length, (index) => ChoiceChip(
-                label: Text(_ages[index]),
-                selected: _age == index,
-                onSelected: (_) => setState(() { _age = index; if (index == 0) _pictureMode = true; }),
+              runSpacing: 8,
+              children: List.generate(_ages.length, (index) => ClayButton(
+                key: ValueKey('preschool-age-$index'),
+                color: _age == index ? AppTheme.blue : AppTheme.clayPanel,
+                foregroundColor: _age == index ? Colors.white : AppTheme.ink,
+                borderRadius: 14,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                minSize: const Size(44, 40),
+                onPressed: () => setState(() { _age = index; if (index == 0) _pictureMode = true; }),
+                child: Text(_ages[index], style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
               )),
             ),
             const SizedBox(height: 12),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              value: _pictureMode,
-              onChanged: (value) => setState(() => _pictureMode = value),
-              title: const Text('Я пока не читаю', style: TextStyle(fontWeight: FontWeight.w900)),
-              subtitle: const Text('Картинки и голосовые подсказки вместо текста'),
-              secondary: const Text('🔊', style: TextStyle(fontSize: 28)),
+            ClayCard(
+              color: Colors.white,
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Expanded(child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('Я пока не читаю',
+                          style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
+                      const SizedBox(height: 2),
+                      const Text('Картинки и голосовые подсказки вместо текста',
+                          style: TextStyle(fontSize: 12, color: AppTheme.muted)),
+                    ],
+                  )),
+                  Switch(
+                    value: _pictureMode,
+                    onChanged: (value) => setState(() => _pictureMode = value),
+                    activeColor: AppTheme.blue,
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 8),
             const Text('Чему будем учиться?', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppTheme.navy)),
@@ -256,7 +278,15 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
               Text(widget.activity.emoji, style: const TextStyle(fontSize: 30)),
               const SizedBox(width: 10),
               Expanded(child: Text(widget.activity.title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900))),
-              IconButton(onPressed: () => Navigator.pop(context, _correct == widget.activity.questions.length), icon: const Icon(Icons.close)),
+              ClayButton(
+                color: Colors.transparent,
+                foregroundColor: AppTheme.muted,
+                borderRadius: 14,
+                padding: EdgeInsets.zero,
+                minSize: const Size(40, 40),
+                onPressed: () => Navigator.pop(context, _correct == widget.activity.questions.length),
+                child: const Icon(Icons.close, size: 22),
+              ),
             ]),
             Text('Задание ${_questionIndex + 1} из ${widget.activity.questions.length}', style: const TextStyle(color: Colors.blueGrey)),
             const SizedBox(height: 14),
@@ -267,14 +297,14 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
             const SizedBox(height: 12),
             ...List.generate(question.answers.length, (index) => Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: OutlinedButton(
+              child: ClayButton(
                 key: ValueKey('preschool-answer-$index'),
+                color: _selected == index ? const Color(0xFFEAF3FF) : Colors.white,
+                foregroundColor: AppTheme.ink,
+                borderRadius: 16,
+                padding: const EdgeInsets.symmetric(vertical: 13),
+                minSize: const Size(48, 48),
                 onPressed: _checked ? null : () => setState(() => _selected = index),
-                style: OutlinedButton.styleFrom(
-                  backgroundColor: _selected == index ? const Color(0xFFEAF3FF) : Colors.white,
-                  side: BorderSide(color: _selected == index ? const Color(0xFF2785DF) : const Color(0xFFD6E0ED), width: 1.5),
-                  padding: const EdgeInsets.symmetric(vertical: 13),
-                ),
                 child: Text(widget.pictureMode ? _answerPicture(question.answers[index]) : question.answers[index], style: TextStyle(fontSize: widget.pictureMode ? 34 : 17, fontWeight: FontWeight.w800)),
               ),
             )),
@@ -286,7 +316,12 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                 style: TextStyle(fontWeight: FontWeight.w700, color: isCorrect ? Colors.green.shade700 : Colors.deepOrange.shade700),
               ),
             ),
-            FilledButton(
+            ClayButton(
+              color: AppTheme.blue,
+              foregroundColor: Colors.white,
+              borderRadius: 18,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              minSize: const Size(48, 48),
               onPressed: _selected == null ? null : () {
                 if (!_checked) {
                   setState(() {
@@ -303,7 +338,7 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                   });
                 }
               },
-              child: Text(!_checked ? 'Проверить' : isLast ? 'Завершить' : 'Дальше'),
+              child: Text(!_checked ? 'Проверить' : isLast ? 'Завершить' : 'Дальше', style: const TextStyle(fontWeight: FontWeight.w900)),
             ),
           ],
         ),
