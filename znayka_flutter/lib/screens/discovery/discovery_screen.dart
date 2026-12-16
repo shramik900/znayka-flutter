@@ -60,6 +60,14 @@ class DiscoveryScreen extends StatelessWidget {
             ),
           ),
         )),
+        ClayCard(color: const Color(0xFFFFF7E6), padding: const EdgeInsets.all(15), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Row(children: [Icon(Icons.lightbulb_rounded, color: Color(0xFFB97828), size: 24), SizedBox(width: 8), Text('Интересный факт', style: TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF8B5715)))]),
+          const SizedBox(height: 8),
+          const Text('Пчёлы узнают цветы по форме и запаху, а роботы — по датчикам! Выбери игру выше и узнай ещё.', style: TextStyle(height: 1.4, color: Color(0xFF5C4A2A))),
+          const SizedBox(height: 10),
+          ClayButton(color: AppTheme.successGreen, foregroundColor: Colors.white, borderRadius: 16, onPressed: () => VoiceManager.instance.speak('Пчёлы узнают цветы по форме и запаху, а роботы — по датчикам!', character: VoiceCharacter.owl), child: const Text('Узнать ещё', style: TextStyle(fontWeight: FontWeight.w900))),
+        ])),
+        const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(15),
           decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppTheme.border), boxShadow: const [BoxShadow(color: Color(0x18315B91), blurRadius: 12, offset: Offset(0, 4))]),

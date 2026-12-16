@@ -104,15 +104,15 @@
 - [x] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
 
 ### Шаг 6: Полноценные Интерактивные 3D‑Игры (games_screen.dart) и «Мир открытий»
-- [ ] **6.1** `games_screen.dart`:
+- [x] **6.1** `games_screen.dart`:
   - Header «Игры» + blue glass plaque.
   - Grid of 9 mini‑game tiles (Algebra scales, Word constructor, Labyrinth, Globe search, History by order, Robot route, Chemistry particles, Knowledge puzzles, Time marathon) – all `GlossySubjectTile` style.
   - Bottom bar: blue glass «Учись играя!» + right‑aligned `icon_gamepad.png` + record badge.
-- [ ] **6.2** Each mini‑game opens a **real interactive screen** (not a stub) in 3D Pixar style:
+- [x] **6.2** Each mini‑game opens a **real interactive screen** (not a stub) in 3D Pixar style:
   - Animated 3D control buttons, class‑adapted difficulty (1‑4 simple numbers/words, 5‑11 complex), timer, score, star awarding, winning 3D screen.
-- [ ] **6.3** `discoveries_screen.dart`:
+- [x] **6.3** `discoveries_screen.dart`:
   - 3D style: fact cards with 3D illustrations, “Узнать ещё” button, bonus‑star check.
-- [ ] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
+- [x] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
 
 ### Шаг 7: Олимпиады, Экзамены и «Дошкольники» в 3D‑стиле Pixar
 - [ ] **7.1** `olympiads_screen.dart`:

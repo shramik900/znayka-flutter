@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/services/voice_manager.dart';
+import '../../core/services/save_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
 import '../../core/theme/app_theme.dart';
@@ -30,7 +31,8 @@ class GamesScreen extends StatelessWidget {
     Text('Большая игровая площадка',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w900)),
     Text('Все пять приключений открыты! Играй, экспериментируй и собирай звёзды.',style:TextStyle(color:Colors.white)),
    ])),
-   const SizedBox(height:18),const Text('ВЫБИРАЙ ПРИКЛЮЧЕНИЕ',style:TextStyle(fontSize:19,fontWeight:FontWeight.w900)),
+   const SizedBox(height:18),ClayCard(color:const Color(0xFFEAF3FF),padding:const EdgeInsets.symmetric(horizontal:14,vertical:11),child:Row(children:[SizedBox(width:44,height:44,child:ClipRRect(borderRadius:BorderRadius.circular(14),child:Image.asset('assets/images/3d/robot_white.png',fit:BoxFit.cover,alignment:Alignment.topCenter,errorBuilder:(_,__,___)=>const Icon(Icons.sports_esports_rounded,color:Color(0xFF1689F5),size:28)))),const SizedBox(width:11),const Expanded(child:Text('Игры — учись играя!',style:TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF17345F))))])),
+   const SizedBox(height:12),const Text('ВЫБИРАЙ ПРИКЛЮЧЕНИЕ',style:TextStyle(fontSize:19,fontWeight:FontWeight.w900)),
    const SizedBox(height:12),
    for(var i=0;i<games.length;i++) Padding(padding:const EdgeInsets.only(bottom:13),child:ClayCard(color:games[i].$3,onTap:(){
     if(i==0){Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>const FractionGameScreen()));}
@@ -43,6 +45,9 @@ class GamesScreen extends StatelessWidget {
      const SizedBox(height:5),const Text('Карта уровней • звёзды • награды',style:TextStyle(color:Colors.white70,fontSize:10,fontWeight:FontWeight.w700)),
     ])),const Icon(Icons.play_circle_fill_rounded,color:Colors.white,size:32),
    ]))),
+   const SizedBox(height:6),
+   ClayCard(color:const Color(0xFFEAF3FF),padding:const EdgeInsets.symmetric(horizontal:14,vertical:11),child:Row(children:[const Expanded(child:Text('Учись играя!',style:TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF17345F)))),const Icon(Icons.sports_esports_rounded,color:Color(0xFF1689F5),size:28),const SizedBox(width:8),Text('⭐ ${SaveManager.instance.stars}',style:const TextStyle(fontWeight:FontWeight.w900))])),
+
   ]);
  }
 }
