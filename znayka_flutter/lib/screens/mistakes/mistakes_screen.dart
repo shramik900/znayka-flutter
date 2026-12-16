@@ -50,6 +50,12 @@ class _MistakesScreenState extends State<MistakesScreen> {
         Text('Заданий для повторения: ${items.length}',
           style: const TextStyle(color: AppTheme.muted)),
         const SizedBox(height: 12),
+        Row(children: [
+          const Icon(Icons.smart_toy_rounded, color: Color(0xFF1689F5), size: 22),
+          const SizedBox(width: 8),
+          const Expanded(child: Text('Повтори задания ниже и отметь выполненные галочкой.', style: TextStyle(color: Color(0xFF667C9C), fontWeight: FontWeight.w700))),
+        ]),
+        const SizedBox(height: 12),
         for (final item in items)
           Padding(
             padding: const EdgeInsets.only(bottom: 9),
@@ -80,6 +86,19 @@ class _MistakesScreenState extends State<MistakesScreen> {
               ]),
             ),
           ),
+        const SizedBox(height: 14),
+        ClayButton(
+          color: const Color(0xFF20B86A),
+          foregroundColor: Colors.white,
+          borderRadius: 20,
+          onPressed: () async {
+            for (final item in List<String>.from(items)) {
+              await SaveManager.instance.removeMistake(item);
+            }
+            if (mounted) setState(() {});
+          },
+          child: const Text('Исправить ошибки', style: TextStyle(fontWeight: FontWeight.w900)),
+        ),
       ],
     );
   }

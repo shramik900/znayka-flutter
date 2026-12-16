@@ -14,6 +14,7 @@ import '../olympiads/olympiads_screen.dart';
 import '../exams/exams_screen.dart';
 import '../games/games_screen.dart';
 import '../mistakes/mistakes_screen.dart';
+import '../mistakes/favorites_screen.dart';
 import '../settings/settings_screen.dart';
 import '../preschool/preschool_screen.dart';
 import '../discovery/discovery_screen.dart';
@@ -514,7 +515,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
    _drawerItem('Настройки','⚙️',4),
    _drawerItem('Работа над ошибками','🎯',3),
    const SizedBox(height:10),
-   _drawerItem('Избранное','💙',0),
+   _drawerItem('Избранное','💙',-1,onTap:(){Navigator.pop(context);_open(const FavoritesScreen());}),
    _drawerItem('Быстрый доступ','⚡',6),
    _drawerItem('Профиль и достижения','🏅',7),
    _drawerItem('Помощь','❓',-1,onTap:_openHelp),

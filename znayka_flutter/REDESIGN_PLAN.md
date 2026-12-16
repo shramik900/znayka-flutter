@@ -89,19 +89,19 @@
 - [x] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
 
 ### Шаг 5: Прокачка Заданий (Викторин), «Работа над ошибками» и «Избранное»
-- [ ] **5.1** `quiz_screen.dart`:
+- [x] **5.1** `quiz_screen.dart`:
   - Header: blue glass plaque «Задание X из Y» + 3D heart/star button to add lesson to favourites.
   - Center: white glass card with large question text/example.
   - 2×2 grid of four big glowing blue 3D answer buttons (Pressable3DWrapper, #93C5FD → #60A5FA with lower step #2563EB). On press: physical inset, highlight correct green with star animation, incorrect coral‑red with haptic + brief explanation.
   - Bottom row: left `icon_timer.png` + live 00:45 timer + green progress bar; right: blue `VolumeActionButton "Проверить"` (turns green «Дальше >» after answer).
   - Final screen after test: animated 3D cup, stars earned, % correct, green `VolumeActionButton "Повторить"` / «К списку тем».
-- [ ] **5.2** `mistakes_screen.dart` (from drawer):
+- [x] **5.2** `mistakes_screen.dart` (from drawer):
   - List of missed tasks per subject/class, `mascot_robot_hint.png` badge.
   - If no mistakes: celebratory 3D cup card.
   - Bottom: green `VolumeActionButton "Исправить ошибки"` → launches targeted training.
-- [ ] **5.3** `favorites_screen.dart` / `quick_access_screen.dart`:
+- [x] **5.3** `favorites_screen.dart` / `quick_access_screen.dart`:
   - 3D style with `GlassPanel` + `GlossySubjectTile` for quick jump to favourite lessons or unfinished ones.
-- [ ] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
+- [x] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
 
 ### Шаг 6: Полноценные Интерактивные 3D‑Игры (games_screen.dart) и «Мир открытий»
 - [ ] **6.1** `games_screen.dart`:

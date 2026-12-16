@@ -73,6 +73,16 @@ class _QuizScreenState extends State<QuizScreen> {
         title: const Text('Проверка знаний'),
         actions: [
           IconButton(
+            tooltip: 'В избранное',
+            onPressed: () async {
+              await SaveManager.instance.toggleFavorite('${widget.subject}: ${widget.topic}');
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Урок сохранён в «Избранное»')));
+              }
+            },
+            icon: const Icon(Icons.favorite_border_rounded),
+          ),
+          IconButton(
             tooltip: 'Черновик',
             onPressed: () => showModalBottomSheet<void>(
               context: context,
@@ -130,6 +140,17 @@ class _QuizScreenState extends State<QuizScreen> {
               widget.subject,
               style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
             ),
+            const SizedBox(height: 6),
+            ClayCard(
+              color: const Color(0xFFEAF3FF),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+              child: Row(children: [
+                const Icon(Icons.assignment_rounded, color: Color(0xFF1689F5), size: 20),
+                const SizedBox(width: 8),
+                const Expanded(child: Text('Задание 1 из 1', style: TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF17345F)))),
+                const Icon(Icons.favorite_rounded, color: Color(0xFFE95B68), size: 20),
+              ]),
+            ),
             const SizedBox(height: 8),
             const LinearProgressIndicator(value: 1),
             const SizedBox(height: 24),
@@ -180,6 +201,16 @@ class _QuizScreenState extends State<QuizScreen> {
                 ),
               ),
             if (_checked) ...[
+              const SizedBox(height: 8),
+              ClayCard(
+                color: _answer == question.correctIndex ? const Color(0xFFE7F7EC) : const Color(0xFFFFF0E8),
+                padding: const EdgeInsets.all(14),
+                child: Row(children: [
+                  ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.asset('assets/images/3d/trophy.png', width: 56, height: 56, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.emoji_events_rounded, size: 40, color: Color(0xFFB97828)))),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(_answer == question.correctIndex ? 'Ты получил +5 ⭐ за верный ответ!' : 'Не сдавайся — разбери объяснение ниже!', style: const TextStyle(fontWeight: FontWeight.w900))),
+                ]),
+              ),
               const SizedBox(height: 8),
               ClayCard(
                 color: _answer == question.correctIndex

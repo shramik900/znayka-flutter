@@ -35,6 +35,19 @@ class SaveManager extends ChangeNotifier {
     await _prefs.setStringList('mistakes', items);
   }
 
+  List<String> get favorites => _prefs.getStringList('favorites') ?? <String>[];
+
+  Future<void> toggleFavorite(String value) async {
+    final items = favorites;
+    if (items.contains(value)) {
+      items.remove(value);
+    } else {
+      items.insert(0, value);
+    }
+    await _prefs.setStringList('favorites', items.take(100).toList());
+    notifyListeners();
+  }
+
   bool get voiceEnabled => _prefs.getBool('voice_enabled') ?? true;
 
   Future<void> setVoiceEnabled(bool value) async {
