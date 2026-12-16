@@ -58,20 +58,20 @@
 - [x] **Commit**, push, watch CI, download APK, mark step **[x]**, move on.
 
 ### Шаг 3: Главный экран (home_screen.dart) и Полное Боковое Меню (Drawer) по выбранному классу
-- [ ] **3.1** Home portrait layout (per 3rd mock‑up):
+- [x] **3.1** Home portrait layout (per 3rd mock‑up):
   - Top: left `Знайка` logo (3D book+star, Fredoka), right interactive speech cloud `"Привет, Знайка! Сегодня отличный день для новых открытий!"` with notification badge; tapping mascots makes them bounce + haptic.
   - Below characters: wide orange `VolumeActionButton "Начать обучение >"` → opens first subject of selected class.
   - Grid: **3‑column** of `GlossySubjectTile` for the **current class** (includes Tatar language/literature).
   - Class pill at bottom‑center: round 3D pill showing selected class (e.g., «5 класс»).
   - Bottom banner inside `Pressable3DWrapper`: icon_trophy «Олимпиады и соревнования — Покажи свои знания! →».
   - **Floating Glass NavBar** (4 destinations: School, Olympiads, Games, Discoveries) wrapped around `NavigationBar` (preserve test anchors).
-- [ ] **3.2** Drawer (full list from prompt, every item wrapped in `Pressable3DWrapper` with its 3D icon):
+- [x] **3.2** Drawer (full list from prompt, every item wrapped in `Pressable3DWrapper` with its 3D icon):
   - Ice‑glassy background, top‑right ✕ close button.
   - Profile card (`key: Key('drawer-profile-card')`): avatar `mascot_avatar.png`, name, interactive class dropdown (preschool‑11), crown+stars progress bar.
   - Items: **Главная**, **Школа**, **Классы** (opens 3D class‑selector modal with big animated class tiles), **Дошкольникам**, **Олимпиады**, **Экзамены**, **Игры**, **Мир открытий**, **Работа над ошибками**, **Избранное**, **Быстрый доступ**, **Достижения**, **Настройки**, **Помощь**.
   - **Bottom of drawer**: purple `VolumeActionButton "Бонусы и награды >"` with `icon_gift.png`.
-- [ ] **3.3** Wide/landscape variant (width > 700dp): left permanent menu, 3‑column subject grid, profile panel right with circular progress indicator 78% and medals shelf.
-- [ ] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
+- [x] **3.3** Wide/landscape variant (width > 700dp): left permanent menu, 3‑column subject grid, profile panel right with circular progress indicator 78% and medals shelf.
+- [x] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
 
 ### Шаг 4: Экран «Школа» и Полноценные Уроки (Теория + Примеры по классам)
 - [ ] **4.1** `school_screen.dart` in `ZnaykaSkyScaffold`:

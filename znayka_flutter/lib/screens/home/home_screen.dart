@@ -537,7 +537,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
   final active=_tab==tab && title!='Экзамены';
   return Padding(padding:const EdgeInsets.only(bottom:8),child:Material(color:active?const Color(0xFF1689F5):Colors.white.withOpacity(.5),borderRadius:BorderRadius.circular(21),elevation:active?7:1,
    child:InkWell(borderRadius:BorderRadius.circular(21),onTap:onTap??(){
-    _selectTab(tab);
+    HapticFeedback.lightImpact().ignore();_selectTab(tab);
    },child:Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:10),child:Row(children:[
     Container(width:44,height:44,decoration:BoxDecoration(gradient:const LinearGradient(colors:[Colors.white,Color(0xFFE1EEFF)]),borderRadius:BorderRadius.circular(15),boxShadow:const[BoxShadow(color:Color(0x223B69A4),blurRadius:7,offset:Offset(0,3))]),child:Center(child:Text(emoji,style:const TextStyle(fontSize:26)))),
     const SizedBox(width:12),Expanded(child:Text(title,style:TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:active?Colors.white:const Color(0xFF18345F)))),
@@ -564,6 +564,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
    _utilityAction('Мои достижения','Первые шаги, Исследователь и Знаток',Icons.workspace_premium_rounded,(){Navigator.of(context).pop();_selectTab(7);},assetPath:'assets/images/3d/trophy.png'),
    _utilityAction('Подарок за учёбу','Заходи каждый день и проверяй награды',Icons.card_giftcard_rounded,(){Navigator.of(context).pop();_selectTab(0);},assetPath:'assets/images/3d/gift_box.png'),
    _utilityAction('Мой профиль','Класс, звёзды и прогресс',Icons.account_circle_rounded,(){Navigator.of(context).pop();_selectTab(7);}),
+   const SizedBox(height:12),
+   ClayButton(color:const Color(0xFF20B86A),foregroundColor:Colors.white,borderRadius:20,onPressed:()async{await SaveManager.instance.addStars(50);if(context.mounted){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('🎁 +50 звёзд! Продолжай учиться!')));}setState((){});},child:const Row(mainAxisSize:MainAxisSize.min,children:[Icon(Icons.card_giftcard_rounded,size:20),SizedBox(width:8),Text('Забрать награду',style:TextStyle(fontWeight:FontWeight.w900))])),
  ])));}
  int _bottomNavigationIndex(){
   if(_tab==1)return 1;
@@ -630,7 +632,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
   final available=subjects.where((s)=>s.isAvailableFor(_class)).toList();
   final landscapePhone=MediaQuery.sizeOf(context).height<=500 && MediaQuery.sizeOf(context).width>=600;
   final compact=width<560 || landscapePhone;
-  final columns=landscapePhone?3:width>780?5:width>560?3:2;
+  final columns=landscapePhone?3:width>780?5:3;
   return SingleChildScrollView(
    padding:EdgeInsets.fromLTRB(compact?14:22,compact?12:16,compact?14:22,28),
    child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -660,7 +662,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
      shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),
      gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(
       crossAxisCount:columns,crossAxisSpacing:compact?11:14,mainAxisSpacing:compact?12:14,
-      childAspectRatio:landscapePhone?1.0:width>780 ? .88 : width>560 ? 1.0 : .94,
+      childAspectRatio:landscapePhone?1.0:width>780 ? .88 : .92,
      ),
      itemCount:available.length,
      itemBuilder:(ctx,i){
@@ -693,6 +695,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
     const SizedBox(height:13),
     _featureCards(),
     if(compact)...[const SizedBox(height:13),_progressCard()],
+    const SizedBox(height:14),
+    Center(child:ClayButton(color:const Color(0xFF1689F5),foregroundColor:Colors.white,borderRadius:24,padding:const EdgeInsets.symmetric(horizontal:18,vertical:11),onPressed:_chooseClass,child:Row(mainAxisSize:MainAxisSize.min,children:[const Icon(Icons.school_rounded,size:18),const SizedBox(width:8),Text('$_class класс',style:const TextStyle(fontWeight:FontWeight.w900)),const SizedBox(width:6),const Icon(Icons.expand_more_rounded,size:18)]))),
    ]),
   );
  }
@@ -824,10 +828,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
         right:landscapePhone?-8:compact?-28:-2,bottom:landscapePhone?-4:compact?-12:-20+_heroFloat.value*8,width:landscapePhone?145:compact?205:width<800?250:330,height:landscapePhone?165:compact?230:width<800?275:330,
          child: child!,
         ),
-       child: younger?Stack(clipBehavior:Clip.none,children:[
+       child: younger?GestureDetector(onTap:(){HapticFeedback.lightImpact().ignore();VoiceManager.instance.speak('Привет! Сегодня отличный день для новых открытий!',character:VoiceCharacter.owl);},child:Stack(clipBehavior:Clip.none,children:[
         Image.asset('assets/images/3d/boy_z.png',fit:BoxFit.contain,filterQuality:FilterQuality.high,errorBuilder:(_,__,___)=>Image.asset('assets/images/figma/b927293c8fcb9b9220269ffafee11a2218dacebe.png',fit:BoxFit.contain,filterQuality:FilterQuality.high)),
         Positioned(right:-6,bottom:2,width:landscapePhone?70:compact?86:110,height:landscapePhone?80:compact?96:120,child:ClipRRect(borderRadius:BorderRadius.circular(18),child:Image.asset('assets/images/3d/robot_white.png',fit:BoxFit.cover,alignment:Alignment.topCenter,errorBuilder:(_,__,___)=>const SizedBox.shrink()))),
-       ]):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
+       ])):const Icon(Icons.auto_graph_rounded,color:Color(0x66FFFFFF),size:220)),
 
      Positioned(left:compact?13:22,top:compact?14:20,right:landscapePhone?150:compact?100:width<760?130:190,
       child:GlassCard(
