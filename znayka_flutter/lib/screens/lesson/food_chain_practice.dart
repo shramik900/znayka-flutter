@@ -81,13 +81,10 @@ class _FoodChainPracticeState extends State<FoodChainPractice> {
               runSpacing: 8,
               children: _organisms.map((organism) {
                 final used = _chain.contains(organism);
-                return ClayButton(
-                  color: used ? const Color(0xFFD7E9FF) : const Color(0xFFF1F6FD),
-                  foregroundColor: const Color(0xFF203B60),
-                  borderRadius: 16,
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                  onPressed: used ? null : () => _add(organism),
-                  child: Text(organism),
+                return ChoiceChip(
+                  label: Text(organism),
+                  selected: used,
+                  onSelected: used ? null : (_) => _add(organism),
                 );
               }).toList(),
             ),
@@ -95,12 +92,12 @@ class _FoodChainPracticeState extends State<FoodChainPractice> {
             Wrap(
               spacing: 8,
               children: [
-                ClayButton(
+                FilledButton(
                   key: const ValueKey('food-chain-check'),
                   onPressed: _chain.length == 3 ? _check : null,
                   child: const Text('Проверить цепь'),
                 ),
-                ClayButton(
+                TextButton(
                   key: const ValueKey('food-chain-reset'),
                   onPressed: _reset,
                   child: const Text('Начать заново'),

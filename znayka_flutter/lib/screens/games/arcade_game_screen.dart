@@ -117,8 +117,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
    const SizedBox(height:8),
    Wrap(spacing:9,runSpacing:9,alignment:WrapAlignment.center,children:[
     for(final letter in choices)if(!selectedLetters.contains(letter)||choices.where((x)=>x==letter).length>1)
-     ClayButton(
-      color:const Color(0xFFFFA64D),padding:const EdgeInsets.symmetric(horizontal:14,vertical:14),minSize:const Size(52,52),borderRadius:15,
+     ElevatedButton(
       onPressed:success||selectedLetters.length>=word.length||selectedLetters.contains(letter)?null:(){
        final next=[...selectedLetters,letter];
        if(next.length==word.length){
@@ -131,6 +130,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
         }
        }else{setState(()=>selectedLetters.add(letter));}
       },
+      style:ElevatedButton.styleFrom(backgroundColor:const Color(0xFFFFA64D),foregroundColor:Colors.white,minimumSize:const Size(52,52),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(15))),
       child:Text(letter,style:const TextStyle(fontSize:24,fontWeight:FontWeight.w900)),
      )
    ]),
