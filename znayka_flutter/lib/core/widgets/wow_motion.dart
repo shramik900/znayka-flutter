@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 /// Airy animated sky layer with drifting cloud shapes and a distant storybook
 /// castle silhouette. The content is kept fully interactive above the art.
@@ -37,7 +38,7 @@ class _SkyBackgroundState extends State<SkyBackground>
   @override
   Widget build(BuildContext context) {
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
-    return Stack(
+    final sky = Stack(
       fit: StackFit.expand,
       children: [
         DecoratedBox(
@@ -50,6 +51,18 @@ class _SkyBackgroundState extends State<SkyBackground>
                 const Color(0xFFBDEAFF).withValues(alpha: .60 * widget.opacity),
                 const Color(0xFFF7FCFF).withValues(alpha: .94 * widget.opacity),
               ],
+            ),
+          ),
+        ),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: Opacity(
+              opacity: .14 * widget.opacity,
+              child: Image.asset(
+                'assets/pixar_fresh/subj_math.png',
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.high,
+              ),
             ),
           ),
         ),
@@ -92,6 +105,11 @@ class _SkyBackgroundState extends State<SkyBackground>
         widget.child,
       ],
     );
+    if (reduceMotion) return sky;
+    return sky
+        .animate()
+        .fadeIn(duration: 280.ms)
+        .slideY(begin: .02, duration: 280.ms, curve: Curves.easeOutCubic);
   }
 }
 

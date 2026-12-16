@@ -251,7 +251,7 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
             subtitle:
                 'Выбери класс — увидишь только доступные олимпиады и предметы',
             color: Color(0xFF287FC4),
-            asset: 'assets/images/3d/trophy_cup.png',
+            asset: 'assets/pixar_fresh/subj_math.png',
             icon: Icons.emoji_events_rounded,
           ),
           const SizedBox(height: 12),

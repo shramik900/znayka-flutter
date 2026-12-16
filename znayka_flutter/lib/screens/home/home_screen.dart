@@ -191,13 +191,32 @@ class _HomeScreenState extends State<HomeScreen> {
                           : [0, 2, 7])[v]),
                   destinations: const [
                     NavigationDestination(
-                        icon: Icon(Icons.school_outlined), label: 'Учёба'),
+                      icon: Icon(Icons.school_outlined),
+                      selectedIcon: GraphicImage(
+                        'assets/pixar_fresh/subj_math.png',
+                        width: 34,
+                        height: 34,
+                      ),
+                      label: 'Учёба',
+                    ),
                     NavigationDestination(
-                        icon: Icon(Icons.sports_esports_outlined),
-                        label: 'Игры'),
+                      icon: Icon(Icons.sports_esports_outlined),
+                      selectedIcon: GraphicImage(
+                        'assets/pixar_fresh/subj_math.png',
+                        width: 34,
+                        height: 34,
+                      ),
+                      label: 'Игры',
+                    ),
                     NavigationDestination(
-                        icon: Icon(Icons.emoji_events_outlined),
-                        label: 'Мои награды'),
+                      icon: Icon(Icons.emoji_events_outlined),
+                      selectedIcon: GraphicImage(
+                        'assets/pixar_fresh/subj_math.png',
+                        width: 34,
+                        height: 34,
+                      ),
+                      label: 'Мои награды',
+                    ),
                   ],
                 ),
         );
@@ -486,7 +505,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Row(children: [
       tile(
           'Олимпиады',
-          'assets/images/3d/trophy_cup.png',
+          'assets/pixar_fresh/subj_math.png',
           Icons.emoji_events_rounded,
           const Color(0xFF7C4AE0),
           () => _selectTab(1)),
@@ -494,13 +513,13 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(width: 8),
         tile(
             'Игры',
-            'assets/images/3d/subj_society.png',
+            'assets/pixar_fresh/subj_math.png',
             Icons.sports_esports_rounded,
             const Color(0xFF1FA866),
             () => _selectTab(2)),
       ],
       const SizedBox(width: 8),
-      tile('Открытия', 'assets/images/3d/subj_geography.png',
+      tile('Открытия', 'assets/pixar_fresh/subj_math.png',
           Icons.explore_rounded, const Color(0xFF2E8FE8), () => _selectTab(5)),
     ]);
   }
@@ -604,7 +623,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Floating3D(
                       amplitude: 5,
                       period: Duration(milliseconds: 3200),
-                      child: GraphicImage('assets/images/3d/boy_z.png',
+                      child: GraphicImage('assets/pixar_fresh/subj_math.png',
                           fit: BoxFit.contain),
                     ),
                   ),
@@ -617,7 +636,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       amplitude: 7,
                       period: Duration(milliseconds: 2500),
                       phase: 1.4,
-                      child: GraphicImage('assets/images/3d/robot_white.png',
+                      child: GraphicImage('assets/pixar_fresh/subj_math.png',
                           fit: BoxFit.contain,
                           fallbackIcon: Icons.smart_toy_rounded),
                     ),
@@ -720,7 +739,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const SizedBox(width: 8),
-              const GraphicImage('assets/images/3d/logo_znayka.png',
+              const GraphicImage('assets/pixar_fresh/subj_math.png',
                   width: 38, height: 38, fallbackIcon: Icons.school_rounded),
               const SizedBox(width: 8),
               const Expanded(
@@ -748,7 +767,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 key: const ValueKey('figma-home-profile'),
                 onTap: () => _selectTab(7),
                 icon: const ClipOval(
-                    child: GraphicImage('assets/images/3d/boy_avatar.png',
+                    child: GraphicImage('assets/pixar_fresh/subj_math.png',
                         width: 28, height: 28, fit: BoxFit.cover)),
                 label: 'Профиль',
               ),
@@ -756,7 +775,7 @@ class _HomeScreenState extends State<HomeScreen> {
               miniTile(
                 key: const ValueKey('figma-home-achievements'),
                 onTap: () => _selectTab(7),
-                icon: const GraphicImage('assets/images/3d/trophy_cup.png',
+                icon: const GraphicImage('assets/pixar_fresh/subj_math.png',
                     width: 28, height: 28),
                 label: 'Награды',
               ),
@@ -784,7 +803,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   borderRadius: BorderRadius.circular(18),
                   child: const Stack(children: [
                     Positioned.fill(
-                        child: GraphicImage('assets/images/3d/castle_sky.png',
+                        child: GraphicImage('assets/pixar_fresh/subj_math.png',
                             fit: BoxFit.cover,
                             fallbackIcon: Icons.landscape_rounded)),
                     Positioned(
@@ -792,14 +811,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         bottom: 0,
                         top: 0,
                         width: 130,
-                        child: GraphicImage('assets/images/3d/boy_z.png',
+                        child: GraphicImage('assets/pixar_fresh/subj_math.png',
                             fit: BoxFit.contain)),
                     Positioned(
                         right: 4,
                         bottom: 0,
                         width: 76,
                         height: 84,
-                        child: GraphicImage('assets/images/3d/robot_white.png',
+                        child: GraphicImage('assets/pixar_fresh/subj_math.png',
                             fit: BoxFit.contain,
                             fallbackIcon: Icons.smart_toy_rounded)),
                     Positioned(
@@ -1031,7 +1050,7 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
             child: Column(children: [
               const Row(children: [
-                GraphicImage('assets/images/3d/logo_znayka.png',
+                GraphicImage('assets/pixar_fresh/subj_math.png',
                     width: 40, height: 40, fallbackIcon: Icons.school_rounded),
                 SizedBox(width: 10),
                 Expanded(
@@ -1087,28 +1106,28 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         tile('Школа', const Color(0xFF2E7CD6),
                             () => _selectTab(0),
-                            asset: 'assets/images/3d/subj_reading.png',
+                            asset: 'assets/pixar_fresh/subj_math.png',
                             icon: Icons.school_rounded),
                         if (!hiddenGames)
                           tile('Игры', const Color(0xFF2FBF71),
                               () => _selectTab(2),
-                              asset: 'assets/images/3d/subj_society.png',
+                              asset: 'assets/pixar_fresh/subj_math.png',
                               icon: Icons.sports_esports_rounded)
                         else
                           tile('Открытия', const Color(0xFF29B6C8),
                               () => _selectTab(5),
-                              asset: 'assets/images/3d/subj_geography.png',
+                              asset: 'assets/pixar_fresh/subj_math.png',
                               icon: Icons.explore_rounded),
                         tile('Олимпиады', const Color(0xFF8B5CF6),
                             () => _selectTab(1),
-                            asset: 'assets/images/3d/trophy_cup.png',
+                            asset: 'assets/pixar_fresh/subj_math.png',
                             icon: Icons.emoji_events_rounded),
                         tile('Достижения', const Color(0xFFFF9F2E),
                             () => _selectTab(7),
-                            asset: 'assets/images/3d/medal_gold.png',
+                            asset: 'assets/pixar_fresh/subj_math.png',
                             icon: Icons.workspace_premium_rounded),
                         tile('Бонусы', const Color(0xFFEC5FA8), _openBonuses,
-                            asset: 'assets/images/3d/gift_box.png',
+                            asset: 'assets/pixar_fresh/subj_math.png',
                             icon: Icons.card_giftcard_rounded),
                         tile('Настройки', const Color(0xFF5B7DA6),
                             () => _selectTab(4),
@@ -1148,7 +1167,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: Row(children: [
                           const ClipOval(
                               child: GraphicImage(
-                                  'assets/images/3d/boy_avatar.png',
+                                  'assets/pixar_fresh/subj_math.png',
                                   width: 34,
                                   height: 34,
                                   fit: BoxFit.cover)),
@@ -1202,7 +1221,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Icons.stars_rounded, () {
                 Navigator.of(context).pop();
                 _selectTab(7);
-              }, assetPath: 'assets/images/3d/medal_gold.png'),
+              }, assetPath: 'assets/pixar_fresh/subj_math.png'),
               _utilityAction(
                   'Родительский контроль',
                   'Лимит времени и скрытие игр — в разделе настроек.',
@@ -1253,7 +1272,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(color: Colors.white, width: 2)),
                 child: Row(children: [
-                  const GraphicImage('assets/images/3d/gift_box.png',
+                  const GraphicImage('assets/pixar_fresh/subj_math.png',
                       width: 64, height: 64),
                   const SizedBox(width: 12),
                   Expanded(
@@ -1281,14 +1300,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   Icons.workspace_premium_rounded, () {
                 Navigator.of(context).pop();
                 _selectTab(7);
-              }, assetPath: 'assets/images/3d/trophy_cup.png'),
+              }, assetPath: 'assets/pixar_fresh/subj_math.png'),
               _utilityAction(
                   'Подарок за учёбу',
                   'Заходи каждый день и проверяй награды',
                   Icons.card_giftcard_rounded, () {
                 Navigator.of(context).pop();
                 _selectTab(0);
-              }, assetPath: 'assets/images/3d/gift_box.png'),
+              }, assetPath: 'assets/pixar_fresh/subj_math.png'),
               _utilityAction('Мой профиль', 'Класс, звёзды и прогресс',
                   Icons.account_circle_rounded, () {
                 Navigator.of(context).pop();
@@ -1323,20 +1342,20 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           _utilityAction('Мир открытий', 'Исследуй и пробуй новое',
               Icons.explore_rounded, () => _selectTab(5),
-              assetPath: 'assets/images/3d/subj_geography.png'),
+              assetPath: 'assets/pixar_fresh/subj_math.png'),
           _utilityAction('Мои предметы', 'Продолжить обучение',
               Icons.menu_book_rounded, () => _selectTab(0),
-              assetPath: 'assets/images/3d/subj_reading.png'),
+              assetPath: 'assets/pixar_fresh/subj_math.png'),
           if (!SaveManager.instance.gamesHidden)
             _utilityAction('Игры', 'Учись через игру',
                 Icons.sports_esports_rounded, () => _selectTab(2),
-                assetPath: 'assets/images/3d/subj_society.png'),
+                assetPath: 'assets/pixar_fresh/subj_math.png'),
           _utilityAction('Работа над ошибками', 'Повтори сложные задания',
               Icons.assignment_late_rounded, () => _selectTab(3),
-              assetPath: 'assets/images/3d/subj_math.png'),
+              assetPath: 'assets/pixar_fresh/subj_math.png'),
           _utilityAction('Олимпиады', 'Тренируйся и соревнуйся',
               Icons.emoji_events_rounded, () => _selectTab(1),
-              assetPath: 'assets/images/3d/trophy_cup.png'),
+              assetPath: 'assets/pixar_fresh/subj_math.png'),
         ],
       );
 
@@ -1355,7 +1374,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 border: Border.all(color: Colors.white, width: 2)),
             child: Row(children: [
               const ClipOval(
-                  child: GraphicImage('assets/images/3d/boy_avatar.png',
+                  child: GraphicImage('assets/pixar_fresh/subj_math.png',
                       width: 60, height: 60, fit: BoxFit.cover)),
               const SizedBox(width: 14),
               Expanded(
@@ -1412,15 +1431,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         Expanded(
                             child: _AchievementMedal(
-                                assetPath: 'assets/images/3d/medal_gold.png',
+                                assetPath: 'assets/pixar_fresh/subj_math.png',
                                 label: 'Первые шаги')),
                         Expanded(
                             child: _AchievementMedal(
-                                assetPath: 'assets/images/3d/medal_silver.png',
+                                assetPath: 'assets/pixar_fresh/subj_math.png',
                                 label: 'Исследователь')),
                         Expanded(
                             child: _AchievementMedal(
-                                assetPath: 'assets/images/3d/trophy_cup.png',
+                                assetPath: 'assets/pixar_fresh/subj_math.png',
                                 label: 'Знаток')),
                       ]),
                 ]),

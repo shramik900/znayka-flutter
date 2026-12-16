@@ -102,7 +102,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                 title: 'Привет, исследователь!',
                 subtitle: 'Давай играть и узнавать новое!',
                 color: const Color(0xFF2E7CD6),
-                asset: 'assets/images/3d/robot_white.png',
+                asset: 'assets/pixar_fresh/subj_math.png',
                 icon: Icons.child_care_rounded,
                 trailing: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
@@ -290,15 +290,15 @@ class _PreschoolActivity {
 
   String? get imagePath => switch (title) {
         'Буквы и звуки' =>
-          'assets/images/figma/46c07f9032845d7e0a96da2e7b6565066459eca0.png',
+          'assets/pixar_fresh/subj_math.png',
         'Считаем вместе' =>
-          'assets/images/figma/d76336e1c5f5419a88ed083549fc1fbe640ced95.png',
+          'assets/pixar_fresh/subj_math.png',
         'Логика и внимание' =>
-          'assets/images/figma/603e3bfefb0841b9d7c958a504a23e52b665ef75.png',
+          'assets/pixar_fresh/subj_math.png',
         'Мир вокруг нас' =>
-          'assets/images/figma/6cf29dea27352b193a3fdb79a08aef1d64f43c69.png',
+          'assets/pixar_fresh/subj_math.png',
         'Татарский язык' =>
-          'assets/images/figma/4507fa495ba66eb2a9cc5d754692254259b8622e.png',
+          'assets/pixar_fresh/subj_math.png',
         _ => null,
       };
 }

@@ -482,7 +482,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const GraphicImage(
-                      'assets/images/3d/trophy_cup.png',
+                      'assets/pixar_fresh/subj_math.png',
                       width: 112,
                       height: 112,
                       fallbackIcon: Icons.emoji_events_rounded,

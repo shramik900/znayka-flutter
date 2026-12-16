@@ -102,7 +102,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
               subtitle:
                   'Выбери класс и посмотри, к какой итоговой проверке готовиться.',
               color: Color(0xFF287EDC),
-              asset: 'assets/images/3d/trophy.png',
+              asset: 'assets/pixar_fresh/subj_math.png',
               icon: Icons.assignment_rounded,
             ),
             const SizedBox(height: 10),
@@ -213,7 +213,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
                                   padding: const EdgeInsets.all(5),
                                   child: GraphicImage(
                                       subjectAssetPath(subjects[i]) ??
-                                          'assets/images/3d/subj_russian.png',
+                                          'assets/pixar_fresh/subj_math.png',
                                       width: 34,
                                       height: 34,
                                       fallbackIcon: Icons.menu_book_rounded,

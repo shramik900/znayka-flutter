@@ -28,7 +28,7 @@ class _MistakesScreenState extends State<MistakesScreen> {
             title: 'Повтори и закрепи',
             subtitle: 'Заданий для повторения: ${items.length}',
             color: const Color(0xFF287FC4),
-            asset: 'assets/images/3d/medal_gold.png',
+            asset: 'assets/pixar_fresh/subj_math.png',
             icon: Icons.refresh_rounded,
           ),
           const SizedBox(height: 12),
@@ -44,7 +44,7 @@ class _MistakesScreenState extends State<MistakesScreen> {
                       ClipRRect(
                           borderRadius: BorderRadius.circular(20),
                           child: const GraphicImage(
-                              'assets/images/3d/medal_gold.png',
+                              'assets/pixar_fresh/subj_math.png',
                               width: 76,
                               height: 76,
                               fit: BoxFit.cover)),

@@ -22,10 +22,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/
-    - assets/images/
-    - assets/images/figma/
-    - assets/images/3d/
-    - assets/wow_pixar/
+    - assets/pixar_fresh/
   fonts:
     - family: Nunito
       fonts:

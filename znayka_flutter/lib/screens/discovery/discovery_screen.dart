@@ -38,7 +38,7 @@ class DiscoveryScreen extends StatelessWidget {
             title: 'Мир открытий',
             subtitle: 'Играй, пробуй, исследуй — читать необязательно!',
             color: Color(0xFF287FC4),
-            asset: 'assets/images/3d/robot_white.png',
+            asset: 'assets/pixar_fresh/subj_math.png',
             icon: Icons.explore_rounded,
           ),
           const SizedBox(height: 14),

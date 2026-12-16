@@ -14,15 +14,15 @@ class GamesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     const gamePng = <String, String>{
       'Дробный Слайсер':
-          'assets/images/figma/d76336e1c5f5419a88ed083549fc1fbe640ced95.png',
+          'assets/pixar_fresh/subj_math.png',
       'Алхимик Элементов':
-          'assets/images/figma/fa58b801baa971501f34de1fb27dcff37574a5f0.png',
+          'assets/pixar_fresh/subj_math.png',
       'Словесный Паркур':
-          'assets/images/figma/46c07f9032845d7e0a96da2e7b6565066459eca0.png',
+          'assets/pixar_fresh/subj_math.png',
       'Машина Времени':
-          'assets/images/figma/9a2cbf6efb06ad19047562c2e8c6c883733ae530.png',
+          'assets/pixar_fresh/subj_math.png',
       'Код Робота':
-          'assets/images/figma/1c31d8ce71d3800c4a4dc5b1e1e7f7deeb602739.png',
+          'assets/pixar_fresh/subj_math.png',
     };
     final games = <(String, String, Color)>[
       (
@@ -66,7 +66,7 @@ class GamesScreen extends StatelessWidget {
             subtitle:
                 'Все пять приключений открыты! Играй, экспериментируй и собирай звёзды.',
             color: Color(0xFF287FC4),
-            asset: 'assets/images/3d/robot_white.png',
+            asset: 'assets/pixar_fresh/subj_math.png',
             icon: Icons.sports_esports_rounded,
           ),
           const SizedBox(height: 14),

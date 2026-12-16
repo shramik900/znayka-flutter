@@ -232,7 +232,7 @@ class _LessonScreenState extends State<LessonScreen> {
           const Align(
             alignment: Alignment.center,
             child: GraphicImage(
-              'assets/images/3d/boy_avatar.png',
+              'assets/pixar_fresh/subj_math.png',
               width: 76,
               height: 76,
               fit: BoxFit.cover,

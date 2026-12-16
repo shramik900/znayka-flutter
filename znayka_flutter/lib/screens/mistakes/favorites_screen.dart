@@ -25,7 +25,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               title: 'Твоё избранное',
               subtitle: 'Уроки, сохранённые сердечком',
               color: Color(0xFFEC5FA8),
-              asset: 'assets/images/3d/medal_silver.png',
+              asset: 'assets/pixar_fresh/subj_math.png',
               icon: Icons.favorite_rounded,
             ),
             const SizedBox(height: 12),
@@ -41,7 +41,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                         ClipRRect(
                             borderRadius: BorderRadius.circular(20),
                             child: const GraphicImage(
-                                'assets/images/3d/medal_silver.png',
+                                'assets/pixar_fresh/subj_math.png',
                                 width: 76,
                                 height: 76,
                                 fit: BoxFit.cover)),
