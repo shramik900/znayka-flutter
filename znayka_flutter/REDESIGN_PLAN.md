@@ -115,19 +115,19 @@
 - [x] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
 
 ### Шаг 7: Олимпиады, Экзамены и «Дошкольники» в 3D‑стиле Pixar
-- [ ] **7.1** `olympiads_screen.dart`:
+- [x] **7.1** `olympiads_screen.dart`:
   - Top `icon_trophy.png` + «Проверь свои знания и получи награды!» plaque.
   - Horizontal scrollable filtered tabs (Все, РТО, Всерос., Мiędznar.) – glassy 3D chips.
   - Interactive glassy 3D cards for each olympiad (Эверест, РОЦ РТ, ВсОШ, КФУ, Иннополис, Международный татарский язык) with class badge, medal stickers, "Начать олимпиаду" green button → opens olympiad‑mode quiz for that class.
-- [ ] **7.2** `exams_screen.dart` (from drawer):
+- [x] **7.2** `exams_screen.dart` (from drawer):
   - Top `icon_exam.png` + scrollable glassy cards: ОГЭ, ЕГЭ, ВПР, Итоговые. Auto‑highlight current class (OGÉ‑9, ЕГЭ‑11, ВПР‑4‑8).
   - "Подготовиться" green button → subject picker + training mode with timer.
-- [ ] **7.3** `preschool_screen.dart` (complete rewrite):
+- [x] **7.3** `preschool_screen.dart` (complete rewrite):
   - Bright Pixar style: large glossy tiles for Азбука, Счёт до 10, Цвета и фигуры, Времена года, Животные, Логика.
   - Large 3D buttons, `mascot_boy_grad.png` prominence.
   - Text «Я пока не читаю» tappable → picture‑mode with symbols 🦢 🐙 ☂️ (whole‑card `ClayCard.onTap`).
   - Dynamic keys `preschool-$title` and `preschool-answer-$index` as before (preserve test anchors).
-- [ ] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
+- [x] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
 
 ### Шаг 8: Достижения, Профиль, Настройки, Помощь и Бонусы и награды
 - [ ] **8.1** `achievements_screen.dart`:

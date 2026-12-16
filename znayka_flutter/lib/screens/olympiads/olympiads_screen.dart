@@ -225,6 +225,11 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
                 'Выбери класс — увидишь только доступные олимпиады и их предметы',
                 style: const TextStyle(color: Colors.white, height: 1.3),
               ),
+              const SizedBox(height: 4),
+              const Text(
+                'Проверь свои знания и получи награды!',
+                style: TextStyle(color: Colors.white, height: 1.3, fontWeight: FontWeight.w700),
+              ),
             ],
           ),
         ),

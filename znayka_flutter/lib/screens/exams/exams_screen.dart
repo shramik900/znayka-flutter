@@ -73,6 +73,11 @@ class _ExamsScreenState extends State<ExamsScreen> {
                   'Выбери класс и посмотри, к какой итоговой проверке готовиться.',
                   style: TextStyle(color: Colors.white, height: 1.35),
                 ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Подготовься к ОГЭ, ЕГЭ и ВПР по своему классу.',
+                  style: TextStyle(color: Colors.white, height: 1.35, fontWeight: FontWeight.w700),
+                ),
                 const SizedBox(height: 14),
                 DropdownButtonFormField<int>(
                   key: const ValueKey('exam-class-selector'),

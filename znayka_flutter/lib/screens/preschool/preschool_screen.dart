@@ -84,6 +84,8 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                         const SizedBox(height: 5),
                         const Text('Давай играть и узнавать новое!', style: TextStyle(color: AppTheme.muted)),
                         Text('⭐ Звёзды: $_stars', key: const ValueKey('preschool-stars'), style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFFB17A00))),
+                        const SizedBox(height: 4),
+                        const Text('Нажми на карточку — робот Знайка подскажет!', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppTheme.muted)),
                       ],
                     ),
                   ),
