@@ -37,14 +37,14 @@
 ## ✅ Step‑by‑Step Checklist
 
 ### Шаг 1: Чистая 3D‑графика Pixar без серых рамок и офлайн‑шрифты
-- [ ] **1.1** Verify fonts: `assets/fonts/Nunito-{400,600,700,800}.ttf` and `assets/fonts/Fredoka-{400,600,700}.ttf` exist and are listed in `pubspec.yaml` under `fonts:`.
-- [ ] **1.2** Run the generation script (or manually generate via `pollinations.ai` flux model) for **every** asset in the list above, **always on pure white `#FFFFFF`**.
-- [ ] **1.3** Clean each PNG with `rembg` or flood‑fill alpha‑removal script; confirm **zero gray pixels** on the edges (script can check with ImageMagick `identify -format '%r' info:`).
-- [ ] **1.4** After cleaning, place the final PNGs in `assets/images/3d/` and **commit** the folder.
-- [ ] **1.5** `git add .` → `git commit -m "redesign: step 1 – fonts & 3D assets"` → `git push`.
-- [ ] **1.6** `gh run watch --exit-status`. On failure: debug, fix, re‑push until **success**.
-- [ ] **1.7** `gh run download -D /sdcard/Download` → verify APK size/SHA‑256.
-- [ ] **1.8** Mark **[x] Шаг 1** in this file and **immediately proceed to Шаг 2** without committing unrelated changes.
+- [x] **1.1** Verify fonts: `assets/fonts/Nunito-{400,600,700,800}.ttf` and `assets/fonts/Fredoka-{400,600,700}.ttf` exist and are listed in `pubspec.yaml` under `fonts:`.
+- [x] **1.2** Run the generation script (or manually generate via `pollinations.ai` flux model) for **every** asset in the list above, **always on pure white `#FFFFFF`**.
+- [x] **1.3** Clean each PNG with `rembg` or flood‑fill alpha‑removal script; confirm **zero gray pixels** on the edges (script can check with ImageMagick `identify -format '%r' info:`).
+- [x] **1.4** After cleaning, place the final PNGs in `assets/images/3d/` and **commit** the folder.
+- [x] **1.5** `git add .` → `git commit -m "redesign: step 1 – fonts & 3D assets"` → `git push`.
+- [x] **1.6** `gh run watch --exit-status`. On failure: debug, fix, re‑push until **success**.
+- [x] **1.7** `gh run download -D /sdcard/Download` → verify APK size/SHA‑256.
+- [x] **1.8** Mark **[x] Шаг 1** in this file and **immediately proceed to Шаг 2** without committing unrelated changes.
 
 ### Шаг 2: Единая 3D UI‑библиотека с физикой нажатия
 - [ ] Create `lib/core/widgets/znayka_3d_ui.dart` (or split into separate files) exporting:
