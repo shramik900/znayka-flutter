@@ -173,6 +173,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
         ),
       ),
+      const SizedBox(height: 12),
+      ClayCard(color: const Color(0xFFEAF3FF), child: Row(children: [const Expanded(child: Text('Нужна подсказка? Робот Знайка всегда рядом!', style: TextStyle(fontWeight: FontWeight.w800, color: AppTheme.navy))), ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.asset('assets/images/3d/robot_white.png', width: 52, height: 52, fit: BoxFit.cover, alignment: Alignment.topCenter, errorBuilder: (_, __, ___) => const Icon(Icons.smart_toy_rounded, color: AppTheme.blue, size: 34)))])),
+      const SizedBox(height: 12),
       ClayCard(
         color: Colors.white,
         padding: const EdgeInsets.all(16),

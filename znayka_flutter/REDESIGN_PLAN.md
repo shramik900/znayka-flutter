@@ -130,24 +130,24 @@
 - [x] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
 
 ### Шаг 8: Достижения, Профиль, Настройки, Помощь и Бонусы и награды
-- [ ] **8.1** `achievements_screen.dart`:
+- [x] **8.1** `achievements_screen.dart`:
   - Top `icon_trophy.png` on cloud ribbon «Твой прогресс».
   - Two glass cards: total points + star, opened achievements + medal count.
   - Shelf below: large clickable 3D medals (gold/silver/bronze) → opens card with condition of earning.
-- [ ] **8.2** `profile_screen.dart`:
+- [x] **8.2** `profile_screen.dart`:
   - Top: circular `mascot_avatar.png`, name, current class with live 3D class‑change button.
   - Glass block with large circular progress indicator (e.g., 78% Success), rows: Points, Achievements, Lessons completed, Training time.
   - Bottom: blue `VolumeActionButton "Редактировать"` → opens 3D dialog for name/avatar/class change.
-- [ ] **8.3** `settings_screen.dart`:
+- [x] **8.3** `settings_screen.dart`:
   - `GlassPanel` rows: Select class (instant change), Language (RU/TT), Parental control, Notifications (animated 3D Switch), Sound & music, Vibration, About app.
   - Right‑bottom `mascot_robot_hint.png`.
-- [ ] **8.4** `help_screen.dart`:
+- [x] **8.4** `help_screen.dart`:
   - Glass panel with accordion‑style question cards, answers expand smoothly, `mascot_robot_hint.png`, bottom blue `VolumeActionButton "Написать нам"` → opens feedback form.
-- [ ] **8.5** `bonuses_screen.dart`:
+- [x] **8.5** `bonuses_screen.dart`:
   - Top large gift box `icon_gift.png` ribbon «Ты молодец! Зарабатывай звёзды и получай награды!».
   - Three animated glossy daily‑reward cards (+50 stars, +100 crown, +200 crystal).
   - Bottom big green `VolumeActionButton "Забрать награду"` → realy credits stars in `SaveManager`, shows celebratory animation, blocks repeat collect for today.
-- [ ] **Commit**, push, watch CI, download APK, mark **[x]**, **ALL 8 STEPS DONE** → project is fully redesigned.
+- [x] **Commit**, push, watch CI, download APK, mark **[x]**, **ALL 8 STEPS DONE** → project is fully redesigned.
 
 ---
 ## 🚀 How to Start Right Now (Step 1)

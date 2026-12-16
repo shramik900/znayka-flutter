@@ -550,7 +550,17 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
    _utilityAction('Где мои звёзды?','Звёзды начисляются за верные ответы в упражнениях, олимпиадах и играх.',Icons.stars_rounded,(){Navigator.of(context).pop();_selectTab(7);},assetPath:'assets/images/3d/medal_gold.png'),
    _utilityAction('Родительский контроль','Лимит времени и скрытие игр — в разделе настроек.',Icons.shield_rounded,(){Navigator.of(context).pop();_selectTab(4);}),
    _utilityAction('О приложении','Знайка • версия 1.0.0 • учимся интересно!',Icons.info_rounded,(){Navigator.of(context).pop();_selectTab(4);}),
- ])));}
+   const SizedBox(height:12),
+   ClayButton(
+    color:const Color(0xFF1689F5),
+    foregroundColor:Colors.white,
+    borderRadius:20,
+    onPressed:(){
+     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Спасибо! Мы ответим в ближайшем обновлении.')));
+    },
+    child:const Row(mainAxisSize:MainAxisSize.min,children:[Icon(Icons.send_rounded,size:20),SizedBox(width:8),Text('Написать нам',style:TextStyle(fontWeight:FontWeight.w900))]),
+   ),
+  ])));}
  void _openBonuses(){_open(Scaffold(appBar:AppBar(title:const Text('Бонусы и награды')),body:_utilityPage(keyName:'bonuses-page',title:'Бонусы и награды',subtitle:'Твои звёзды, медали и подарки за учёбу.',children:[
    Container(padding:const EdgeInsets.all(16),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFFFFF2CF),Color(0xFFFFE3A0)]),borderRadius:BorderRadius.circular(24),border:Border.all(color:Colors.white,width:2)),child:Row(children:[
     SizedBox(width:64,height:64,child:ClipRRect(borderRadius:BorderRadius.circular(16),child:Image.asset('assets/images/3d/cat_helper.png',fit:BoxFit.cover,errorBuilder:(_,__,___)=>const Center(child:Text('🐱',style:TextStyle(fontSize:44)))))),
@@ -615,6 +625,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
    const SizedBox(height:12),
    _utilityAction('Выбрать класс','Сейчас: $_class класс',Icons.school_rounded,_chooseClass),
    _utilityAction('Настройки','Язык и параметры обучения',Icons.settings_rounded,()=>_selectTab(4)),
+   const SizedBox(height:12),
+   ClayButton(color:const Color(0xFF1689F5),foregroundColor:Colors.white,borderRadius:20,onPressed:()=>_chooseClass(),child:const Row(mainAxisSize:MainAxisSize.min,children:[Icon(Icons.edit_rounded,size:20),SizedBox(width:8),Text('Редактировать',style:TextStyle(fontWeight:FontWeight.w900))])),
   ],
  );
  Widget _utilityPage({required String keyName,required String title,required String subtitle,required List<Widget> children})=>SingleChildScrollView(key:ValueKey(keyName),padding:const EdgeInsets.fromLTRB(16,16,16,28),child:ResponsivePageFrame(maxWidth:760,child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[Text(title,style:const TextStyle(fontSize:25,fontWeight:FontWeight.w900,color:Color(0xFF173B70))),const SizedBox(height:5),Text(subtitle,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w600,color:Color(0xFF71829B))),const SizedBox(height:18),...children])));
@@ -902,10 +914,22 @@ class _AchievementMedal extends StatelessWidget {
  const _AchievementMedal({required this.assetPath,required this.label});
  final String assetPath;
  final String label;
- @override Widget build(BuildContext context)=>ClayCard(color:Colors.white,padding:const EdgeInsets.all(10),child:Column(mainAxisSize:MainAxisSize.min,children:[
+ @override Widget build(BuildContext context)=>ClayCard(color:Colors.white,padding:const EdgeInsets.all(10),onTap:()=>_showMedal(context),child:Column(mainAxisSize:MainAxisSize.min,children:[
   Image.asset(assetPath,width:42,height:42,fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.workspace_premium_rounded,color:Color(0xFFFFB82E),size:34)),
   const SizedBox(height:5),
-  Flexible(child:Text(label,textAlign:TextAlign.center,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w800,color:Color(0xFF536B8A)))),]));}
+  Flexible(child:Text(label,textAlign:TextAlign.center,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w800,color:Color(0xFF536B8A))))]));
+ void _showMedal(BuildContext context){
+  showDialog<void>(context:context,builder:(context)=>AlertDialog(
+   title:Text(label),
+   content:Column(mainAxisSize:MainAxisSize.min,children:[
+    Image.asset(assetPath,width:96,height:96,fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.workspace_premium_rounded,color:Color(0xFFFFB82E),size:72)),
+    const SizedBox(height:12),
+    Text('Условие получения: продолжай учиться и собирать звёзды в медаль $label.',textAlign:TextAlign.center),
+   ]),
+   actions:[TextButton(onPressed:()=>Navigator.of(context).pop(),child:const Text('Понятно'))],
+  ));
+ }
+}
 
 class _ZnaykaSkyPainter extends CustomPainter {
  @override
