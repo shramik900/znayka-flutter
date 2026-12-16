@@ -318,7 +318,7 @@ class GlossySubjectTile extends StatelessWidget {
                       end: Alignment.bottomCenter,
                       colors: [Colors.transparent, ledge.withOpacity(0.70)],
                     ),
-                    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(borderRadius)),
+                    borderRadius: BorderRadius.vertical(bottom: Radius.circular(borderRadius)),
                   ),
                   child: Center(
                     child: Padding(
@@ -468,7 +468,7 @@ class VolumeActionButton extends StatelessWidget {
                         end: Alignment.bottomCenter,
                         colors: [stepColor.withOpacity(0.65), stepColor],
                       ),
-                      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(borderRadius)),
+                      borderRadius: BorderRadius.vertical(bottom: Radius.circular(borderRadius)),
                     ),
                   ),
                 ),
