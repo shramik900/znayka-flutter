@@ -38,5 +38,5 @@
 - [x] `flutter analyze --no-pub` — No issues found.
 - [x] `flutter test --no-pub` — все 41 тест прошёл.
 - [x] Проверить текущие widget tests для портретной и альбомной компоновки; ошибок/overflow в прогоне нет.
-- [ ] Собрать APK и скопировать в папку загрузок. Блокер окружения: Android SDK отсутствует (`flutter doctor`), а Android-платформы/каталога `android/` в репозитории нет.
+- [ ] Собрать APK и скопировать в папку загрузок. Локально Android SDK отсутствует (`flutter build apk` не запускался); commit `1abf951` отправлен в feature-ветку, GitHub Actions должен запустить APK workflow автоматически. Результат CI не подтверждён через GitHub API из-за TLS handshake timeout.
 - [ ] После доступности референсов и Android toolchain сверить итоговый список обновлённых ассетов/экранов, APK и SHA-256.
