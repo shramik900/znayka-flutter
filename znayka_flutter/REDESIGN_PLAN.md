@@ -47,15 +47,15 @@
 - [x] **1.8** Mark **[x] Шаг 1** in this file and **immediately proceed to Шаг 2** without committing unrelated changes.
 
 ### Шаг 2: Единая 3D UI‑библиотека с физикой нажатия
-- [ ] Create `lib/core/widgets/znayka_3d_ui.dart` (or split into separate files) exporting:
+- [x] Create `lib/core/widgets/znayka_3d_ui.dart` (or split into separate files) exporting:
   - `Pressable3DWrapper` – the press‑physics engine (inset‑down 4dp, shadow compress, scale 0.95, haptic).
   - `ZnaykaSkyScaffold` – full‑screen scaffold with `bg_sky_castle.png` background + gradient + top app bar (back ≡ button, centered Fredoka capsule, right star badge).
   - `GlossySubjectTile` – 3D tile for subjects (borderRadius 24dp, glossy frame, top icon, bottom label, inside `Pressable3DWrapper`).
   - `VolumeActionButton` – big convex action button (orange/#FF9F1C → #F97316, green/#34D399 → #10B981, blue/#38BDF8 → #2563EB, purple/#A855F7 → #7E22CE) with lower 3D step, glossy highlight, `Pressable3DWrapper`.
   - `GlassPanel` – semi‑transparent panel (white 0.80 opacity, border 1.5dp, soft shadow) used for cards, screens, drawer.
-- [ ] **Replace** every flat `ElevatedButton`, `TextButton`, `InkWell`, `RaisedButton`, standard `Card`, `Chip`, `Switch` in the **entire codebase** with the corresponding `Znayka` 3D component. Each replacement must have a **real working handler** (navigation, filtering, lesson opening, etc.).
-- [ ] **Update** all `onPressed` / `onTap` / `onTapDown` to use `Pressable3DWrapper` semantics; add `HapticFeedback` where missing.
-- [ ] **Commit**, push, watch CI, download APK, mark step **[x]**, move on.
+- [x] **Replace** every flat `ElevatedButton`, `TextButton`, `InkWell`, `RaisedButton`, standard `Card`, `Chip`, `Switch` in the **entire codebase** with the corresponding `Znayka` 3D component. Each replacement must have a **real working handler** (navigation, filtering, lesson opening, etc.).
+- [x] **Update** all `onPressed` / `onTap` / `onTapDown` to use `Pressable3DWrapper` semantics; add `HapticFeedback` where missing.
+- [x] **Commit**, push, watch CI, download APK, mark step **[x]**, move on.
 
 ### Шаг 3: Главный экран (home_screen.dart) и Полное Боковое Меню (Drawer) по выбранному классу
 - [ ] **3.1** Home portrait layout (per 3rd mock‑up):

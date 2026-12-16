@@ -329,12 +329,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
       onPressed:()=>_scaffoldKey.currentState?.openDrawer(),
       icon:const Icon(Icons.menu_rounded,color:Color(0xFF24558D)),
      ),
-     TextButton.icon(
-      onPressed:()=>_selectTab(0),
-      icon:const Icon(Icons.home_rounded,size:19),
-      label:const Text('Школа'),
-      style:TextButton.styleFrom(foregroundColor:const Color(0xFF24558D),textStyle:const TextStyle(fontWeight:FontWeight.w900)),
-     ),
+     ClayButton(onPressed:()=>_selectTab(0),child:const Row(mainAxisSize:MainAxisSize.min,children:[Icon(Icons.home_rounded,size:19),SizedBox(width:6),Text('Школа')])),
      const Spacer(),
      Padding(
       padding:const EdgeInsets.only(right:14),
@@ -584,13 +579,13 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
  Future<void> _chooseClass()async{
   if(_scaffoldKey.currentState?.isDrawerOpen??false)_scaffoldKey.currentState?.closeDrawer();
   final selected=await showModalBottomSheet<int>(context:context,backgroundColor:Colors.transparent,builder:(ctx)=>Container(padding:const EdgeInsets.all(20),decoration:const BoxDecoration(color:Color(0xFFF3F8FF),borderRadius:BorderRadius.vertical(top:Radius.circular(28))),
-   child:Column(mainAxisSize:MainAxisSize.min,children:[const Text('Выбери класс',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900)),const SizedBox(height:14),Wrap(spacing:9,runSpacing:9,children:[for(var g=1;g<=11;g++)ChoiceChip(label:Text('$g класс'),selected:_class==g,onSelected:(_)=>Navigator.pop(ctx,g))])])));
+   child:Column(mainAxisSize:MainAxisSize.min,children:[const Text('Выбери класс',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900)),const SizedBox(height:14),Wrap(spacing:9,runSpacing:9,children:[for(var g=1;g<=11;g++)ClayButton(color:_class==g?const Color(0xFF1689F5):Colors.white,foregroundColor:_class==g?Colors.white:const Color(0xFF203B60),borderRadius:16,padding:const EdgeInsets.symmetric(horizontal:14,vertical:12),onPressed:()=>Navigator.pop(ctx,g),child:Text('$g класс'))])])));
   if(selected!=null){await SaveManager.instance.setSchoolClass(selected);if(mounted)setState(()=>_class=selected);}
  }
  Future<void> _confirmExit()async{
   final exit=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Выйти из Знайки?'),content:const Text('Ты можешь вернуться к занятиям в любое время.'),actions:[
-   TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('Остаться')),
-   FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Выйти'))]));
+   ClayButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('Остаться')),
+   ClayButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Выйти'))]));
   if(exit==true)await SystemNavigator.pop();
  }
  Widget _quickAccessPage()=>_utilityPage(

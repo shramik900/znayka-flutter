@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/clay_button.dart';
 import '../../core/services/voice_manager.dart';
 class ArcadeGameScreen extends StatefulWidget {
  const ArcadeGameScreen({super.key,required this.gameIndex}); final int gameIndex;
@@ -25,7 +26,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
  const SizedBox(height:14),
     SizedBox(height:math.max(c.maxHeight-320,150.0),child:_playArea()),
  if(success)const ClayCard(color:Color(0xFFB8F2C2),child:Row(children:[Icon(Icons.stars_rounded,color:Color(0xFF299B4B),size:34),SizedBox(width:10),Expanded(child:Text('Правильно! Отличная работа! +10 ⭐',style:TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF176B36))))])),
- const SizedBox(height:12),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:_reset,icon:const Icon(Icons.refresh),label:const Text('Сначала'))),const SizedBox(width:10),Expanded(child:FilledButton.icon(onPressed:success?_next:null,icon:const Icon(Icons.arrow_forward),label:const Text('Дальше')))])
+ const SizedBox(height:12),Row(children:[Expanded(child:ClayButton(onPressed:_reset,child:const Row(mainAxisSize:MainAxisSize.min,children:[Icon(Icons.refresh,size:18),SizedBox(width:6),Text('Сначала')]))),const SizedBox(width:10),Expanded(child:ClayButton(onPressed:success?_next:null,child:const Row(mainAxisSize:MainAxisSize.min,children:[Icon(Icons.arrow_forward,size:18),SizedBox(width:6),Text('Дальше')])))])
  ]),
   );
  })))));
@@ -65,7 +66,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
     ]),
    ]))),
    const SizedBox(height:12),
-   SizedBox(width:double.infinity,child:FilledButton.icon(onPressed:success?null:()=>_checkAtom(t),icon:const Icon(Icons.science),label:const Text('Проверить строение атома'))),
+   SizedBox(width:double.infinity,child:ClayButton(onPressed:success?null:()=>_checkAtom(t),child:const Row(mainAxisSize:MainAxisSize.min,children:[Icon(Icons.science,size:18),SizedBox(width:6),Text('Проверить строение атома')]))),
    const SizedBox(height:5),
    const Text('Подсказка: число протонов определяет химический элемент.',style:TextStyle(fontSize:12,color:Colors.blueGrey,fontWeight:FontWeight.w700),textAlign:TextAlign.center),
   ]));
@@ -76,7 +77,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
  Widget _dropCounter(String label,int count,Color color,ValueChanged<int> update)=>Column(children:[
   Text(label,style:const TextStyle(fontSize:10,fontWeight:FontWeight.w800),textAlign:TextAlign.center),
   const SizedBox(height:4),Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:5),decoration:BoxDecoration(color:color.withOpacity(.12),borderRadius:BorderRadius.circular(12)),child:Text(count.toString(),style:TextStyle(fontWeight:FontWeight.w900,fontSize:18,color:color))),
-  TextButton(onPressed:count==0?null:()=>update(count-1),child:const Text('− убрать',style:TextStyle(fontSize:10))),
+  ClayButton(onPressed:count==0?null:()=>update(count-1),child:const Text('− убрать',style:TextStyle(fontSize:10))),
  ]);
  void _checkAtom(Map<String,Object> target){
   final ok=protons==target['p']&&neutrons==target['n']&&electrons==target['e'];
@@ -116,7 +117,8 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
    const SizedBox(height:8),
    Wrap(spacing:9,runSpacing:9,alignment:WrapAlignment.center,children:[
     for(final letter in choices)if(!selectedLetters.contains(letter)||choices.where((x)=>x==letter).length>1)
-     ElevatedButton(
+     ClayButton(
+      color:const Color(0xFFFFA64D),padding:const EdgeInsets.symmetric(horizontal:14,vertical:14),minSize:const Size(52,52),borderRadius:15,
       onPressed:success||selectedLetters.length>=word.length||selectedLetters.contains(letter)?null:(){
        final next=[...selectedLetters,letter];
        if(next.length==word.length){
@@ -129,7 +131,6 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
         }
        }else{setState(()=>selectedLetters.add(letter));}
       },
-      style:ElevatedButton.styleFrom(backgroundColor:const Color(0xFFFFA64D),foregroundColor:Colors.white,minimumSize:const Size(52,52),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(15))),
       child:Text(letter,style:const TextStyle(fontSize:24,fontWeight:FontWeight.w900)),
      )
    ]),
@@ -144,13 +145,13 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
  Widget _timeMachine()=>Column(children:[
  const Text('Расставь события от древнего к новому',style:TextStyle(fontSize:18,fontWeight:FontWeight.w900),textAlign:TextAlign.center),const SizedBox(height:14),
  Expanded(child:ReorderableListView(children:[for(var i=0;i<timeline.length;i++)Container(key:ValueKey(timeline[i]),margin:const EdgeInsets.only(bottom:9),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x22345A82),blurRadius:8,offset:Offset(0,4))]),child:ListTile(leading:CircleAvatar(backgroundColor:colors[3],child:Text((i+1).toString(),style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900))),title:Text(timeline[i],style:const TextStyle(fontWeight:FontWeight.w800)),trailing:const Icon(Icons.drag_handle)))],onReorder:(a,b){setState((){if(b>a)b--;final item=timeline.removeAt(a);timeline.insert(b,item);});})),
- const SizedBox(height:12),FilledButton(onPressed:(){if(timeline.join('|')==events.join('|')){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Хронология верна!');}else{ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Попробуй ещё раз: вспомни порядок событий.')));}},child:const Text('Проверить хронологию'))]);
+ const SizedBox(height:12),ClayButton(onPressed:(){if(timeline.join('|')==events.join('|')){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Хронология верна!');}else{ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Попробуй ещё раз: вспомни порядок событий.')));}},child:const Text('Проверить хронологию'))]);
  Widget _robot()=>Column(children:[
  const Text('Составь программу, чтобы робот дошёл до звезды',style:TextStyle(fontSize:18,fontWeight:FontWeight.w900),textAlign:TextAlign.center),const SizedBox(height:12),
  Expanded(child:GridView.builder(itemCount:9,gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:3,crossAxisSpacing:7,mainAxisSpacing:7),itemBuilder:(ctx,i)=>Container(decoration:BoxDecoration(color:i==8?const Color(0xFFFFE58B):Colors.white,borderRadius:BorderRadius.circular(18),boxShadow:const[BoxShadow(color:Color(0x22345A82),blurRadius:7,offset:Offset(0,4))]),child:Center(child:Text(i==robot?'🤖':i==8?'⭐':'',style:const TextStyle(fontSize:30)))))),
- Wrap(spacing:8,children:[for(final cmd in ['↑','↓','←','→'])FilledButton(onPressed:()=>setState(()=>commandsQueue.add(cmd)),child:Text(cmd,style:const TextStyle(fontSize:22)))]),
+ Wrap(spacing:8,children:[for(final cmd in ['↑','↓','←','→'])ClayButton(onPressed:()=>setState(()=>commandsQueue.add(cmd)),child:Text(cmd,style:const TextStyle(fontSize:22)))]),
  const SizedBox(height:8),Text('Команды: '+(commandsQueue.isEmpty?'—':commandsQueue.join(' ')),style:const TextStyle(fontWeight:FontWeight.w900)),
- Row(children:[TextButton(onPressed:()=>setState(()=>commandsQueue.clear()),child:const Text('Очистить')),const Spacer(),FilledButton(onPressed:(){var pos=0;for(final cmd in commandsQueue){if(cmd=='↑')pos-=3;if(cmd=='↓')pos+=3;if(cmd=='←')pos--;if(cmd=='→')pos++;}pos=pos.clamp(0,8).toInt();setState(()=>robot=pos);if(pos==8){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Робот нашёл звезду!');}else{ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Робот не дошёл. Измени команды!')));}},child:const Text('Запустить ▶'))])]);
+ Row(children:[ClayButton(onPressed:()=>setState(()=>commandsQueue.clear()),child:const Text('Очистить')),const Spacer(),ClayButton(onPressed:(){var pos=0;for(final cmd in commandsQueue){if(cmd=='↑')pos-=3;if(cmd=='↓')pos+=3;if(cmd=='←')pos--;if(cmd=='→')pos++;}pos=pos.clamp(0,8).toInt();setState(()=>robot=pos);if(pos==8){setState(()=>success=true);score+=10;VoiceManager.instance.speak('Робот нашёл звезду!');}else{ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Робот не дошёл. Измени команды!')));}},child:const Text('Запустить ▶'))])]);
  void _reset(){setState((){success=false;ingredients.clear();selectedLetters.clear();commandsQueue.clear();timeline=List.of(shuffled);robot=0;protons=0;neutrons=0;electrons=0;});}
  void _next(){setState((){success=false;level++;ingredients.clear();selectedLetters.clear();commandsQueue.clear();timeline=List.of(shuffled);robot=0;});}
 }

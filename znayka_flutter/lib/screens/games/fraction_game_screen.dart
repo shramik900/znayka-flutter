@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/widgets/clay_card.dart';
+import '../../core/widgets/clay_button.dart';
 import '../../core/theme/app_theme.dart';
 import 'arcade_game_screen.dart';
 
@@ -98,8 +99,8 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
  void reset(){cuts.clear();trail.clear();start=null;last=null;done=false;wrong=false;message='Проведи ножом через центр пиццы от края до края!';}
  void next(){
   if(level==targets.length-1){showDialog<void>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Пицца спасена! 🎉'),content:Text('Ты набрал $score очков. Отличная работа!'),actions:[
-   FilledButton(onPressed:(){Navigator.pop(ctx);Navigator.pop(context);},child:const Text('В игры')),
-   TextButton(onPressed:(){Navigator.pop(ctx);setState((){level=0;score=0;combo=0;reset();});},child:const Text('Ещё раз')),
+   ClayButton(onPressed:(){Navigator.pop(ctx);Navigator.pop(context);},child:const Text('В игры')),
+   ClayButton(onPressed:(){Navigator.pop(ctx);setState((){level=0;score=0;combo=0;reset();});},child:const Text('Ещё раз')),
   ]));return;}
   setState((){level++;reset();});
  }
@@ -128,7 +129,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
        child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(done?Icons.check_circle_rounded:Icons.restaurant_rounded,size:29,color:done?Colors.green:AppTheme.blue),Text(done?'На тарелке!':'Тарелка',style:const TextStyle(fontWeight:FontWeight.w900))])))),
      ]),
      const SizedBox(height:10),
-     if(done)SizedBox(width:double.infinity,child:FilledButton.icon(key:const ValueKey('fraction-next'),onPressed:next,icon:const Icon(Icons.arrow_forward_rounded),label:Text(level==targets.length-1?'Завершить игру':'Следующий уровень')))
+     if(done)SizedBox(width:double.infinity,child:ClayButton(key:const ValueKey('fraction-next'),onPressed:next,child:Row(mainAxisSize:MainAxisSize.min,children:[const Icon(Icons.arrow_forward_rounded,size:20),const SizedBox(width:8),Text(level==targets.length-1?'Завершить игру':'Следующий уровень',style:const TextStyle(fontWeight:FontWeight.w900))])))
      else const Text('Подсказка: веди нож по пунктирной линии. Дольки будут равными.',style:TextStyle(fontSize:11,color:Color(0xFF74849B))),
     ])));
    }))),

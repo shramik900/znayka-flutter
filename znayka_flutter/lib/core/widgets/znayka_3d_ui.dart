@@ -12,7 +12,7 @@ class Pressable3DWrapper extends StatefulWidget {
   const Pressable3DWrapper({
     super.key,
     required this.child,
-    required this.onTap,
+    this.onTap,
     this.inset = 4.0,
     this.scale = 0.95,
     this.pressDuration = const Duration(milliseconds: 110),
@@ -25,7 +25,7 @@ class Pressable3DWrapper extends StatefulWidget {
   });
 
   final Widget child;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final double inset;
   final double scale;
   final Duration pressDuration;
@@ -46,7 +46,7 @@ class _Pressable3DWrapperState extends State<Pressable3DWrapper> {
   void _onHighlight(bool v) {
     if (!mounted || _pressed == v || !widget.haptic) return;
     setState(() => _pressed = v);
-    if (v) HapticFeedback.lightImpact().ignore();
+    if (v && widget.onTap != null) HapticFeedback.lightImpact().ignore();
   }
 
   @override
@@ -235,7 +235,7 @@ class GlossySubjectTile extends StatelessWidget {
     final ledge = Color.lerp(color, Colors.black, 0.20)!;
 
     return Pressable3DWrapper(
-      onTap: onTap ?? () {},
+      onTap: onTap,
       borderRadius: borderRadius,
       shadowElevation: 5,
       shadowPressedElevation: 1,
@@ -370,7 +370,7 @@ class VolumeActionButton extends StatelessWidget {
   const VolumeActionButton({
     super.key,
     required this.text,
-    required this.onPressed,
+    this.onPressed,
     this.color = const Color(0xFFFF9F1C),
     this.secondColor = const Color(0xFFF97316),
     this.stepColor = const Color(0xFFC2410C),
@@ -383,7 +383,7 @@ class VolumeActionButton extends StatelessWidget {
   });
 
   final String text;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final Color color;
   final Color secondColor;
   final Color stepColor;
@@ -396,6 +396,7 @@ class VolumeActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final enabled = onPressed != null;
     return Pressable3DWrapper(
       onTap: onPressed,
       borderRadius: borderRadius,
@@ -404,6 +405,7 @@ class VolumeActionButton extends StatelessWidget {
       child: Container(
         height: height,
         width: double.infinity,
+        foregroundDecoration: enabled ? null : BoxDecoration(color: const Color(0x66000000), borderRadius: BorderRadius.circular(borderRadius)),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(borderRadius),
           boxShadow: [

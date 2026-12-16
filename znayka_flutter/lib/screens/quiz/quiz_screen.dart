@@ -112,7 +112,7 @@ class _QuizScreenState extends State<QuizScreen> {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 20),
-              FilledButton(
+              ClayButton(
                 onPressed: () => Navigator.pop(context),
                 child: const Text('Вернуться к теме'),
               ),
@@ -674,25 +674,31 @@ class _DraftSheetState extends State<_DraftSheet> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                TextButton.icon(
+                ClayButton(
                   onPressed: () {
                     setState(_strokes.clear);
                     _notifyChanged();
                   },
-                  icon: const Icon(Icons.delete_outline),
-                  label: const Text('Очистить'),
+                  child: const Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(Icons.delete_outline, size: 18),
+                    SizedBox(width: 6),
+                    Text('Очистить'),
+                  ]),
                 ),
-                TextButton.icon(
+                ClayButton(
                   onPressed: () {
                     if (_strokes.isNotEmpty) {
                       setState(_strokes.removeLast);
                       _notifyChanged();
                     }
                   },
-                  icon: const Icon(Icons.undo),
-                  label: const Text('Отменить'),
+                  child: const Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(Icons.undo, size: 18),
+                    SizedBox(width: 6),
+                    Text('Отменить'),
+                  ]),
                 ),
-                TextButton(
+                ClayButton(
                   onPressed: () => Navigator.pop(context),
                   child: const Text('Готово'),
                 ),

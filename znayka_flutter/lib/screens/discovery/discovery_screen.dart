@@ -174,14 +174,14 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
             const Text('🐱', style: TextStyle(fontSize: 65)),
           const SizedBox(height: 18),
           Wrap(alignment: WrapAlignment.center, spacing: 10, runSpacing: 10, children: List.generate(_options.length, (i) =>
-            ChoiceChip(
+            ClayButton(
               key: ValueKey('discovery-choice-$i'),
-              selected: _choice == i,
-              label: Text(_options[i], style: const TextStyle(fontSize: 27)),
-              onSelected: (_) => setState(() => _choice = i),
+              color: _choice == i ? const Color(0xFFD7E9FF) : const Color(0xFFF1F6FD),
+              foregroundColor: const Color(0xFF203B60),
+              borderRadius: 18,
               padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
-              backgroundColor: const Color(0xFFF1F6FD),
-              selectedColor: const Color(0xFFD7E9FF),
+              onPressed: () => setState(() => _choice = i),
+              child: Text(_options[i], style: const TextStyle(fontSize: 27)),
             ),
           )),
           const SizedBox(height: 18),
