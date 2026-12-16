@@ -74,19 +74,19 @@
 - [x] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
 
 ### Шаг 4: Экран «Школа» и Полноценные Уроки (Теория + Примеры по классам)
-- [ ] **4.1** `school_screen.dart` in `ZnaykaSkyScaffold`:
+- [x] **4.1** `school_screen.dart` in `ZnaykaSkyScaffold`:
   - Top banner: left `icon_books.png` + header «Школьные предметы — Изучай, решай, узнавай!».
   - Filter chips (1‑4 классы, 5‑9 классы, 10‑11 классы) with 3D press.
   - Class number selector beneath chips, applying instantly.
   - Grid of `GlossySubjectTile` filtered by selected class.
   - Bottom bar: blue glass panel «Выбери предмет и начни урок!» + right‑aligned `mascot_robot_hint.png` (pressable → shows hint).
-- [ ] **4.2** `lesson_theory_screen.dart` (or integrated):
+- [x] **4.2** `lesson_theory_screen.dart` (or integrated):
   - Header with subject + topic name (Fredoka capsule).
   - Central `GlassPanel` with large explanatory text, highlighted rules/formulas, step‑by‑step examples, illustrations adapted to class age.
   - Right side: `mascot_boy_grad.png`.
   - Bottom: dot‑pagination for theory slides, left/right glossy blue 3D arrows (Pressable3DWrapper), and big `VolumeActionButton "Перейти к заданию"`.
   - Ensure **at least 2‑3 theory slides per subject per class** (no empty placeholders).
-- [ ] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
+- [x] **Commit**, push, watch CI, download APK, mark **[x]**, proceed.
 
 ### Шаг 5: Прокачка Заданий (Викторин), «Работа над ошибками» и «Избранное»
 - [ ] **5.1** `quiz_screen.dart`:

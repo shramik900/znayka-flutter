@@ -639,6 +639,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
     _hero(width),
     if(!landscapePhone && (compact || width < 1050))...[const SizedBox(height:12),_heroStats()],
     const SizedBox(height:20),
+    if(!landscapePhone)Padding(padding:const EdgeInsets.only(bottom:12),child:ClayCard(color:const Color(0xFFEAF3FF),padding:const EdgeInsets.symmetric(horizontal:14,vertical:12),child:Row(children:[SizedBox(width:44,height:44,child:ClipRRect(borderRadius:BorderRadius.circular(14),child:Image.asset('assets/images/3d/subj_reading.png',fit:BoxFit.cover,errorBuilder:(_,__,___)=>const Icon(Icons.menu_book_rounded,color:Color(0xFF1689F5),size:30)))),const SizedBox(width:11),const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('Школьные предметы',style:TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF17345F),fontSize:15)),Text('Изучай, решай, узнавай!',style:TextStyle(color:Color(0xFF71829B),fontWeight:FontWeight.w700,fontSize:11))]))]))),
     Row(children:[
      const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       Text('Открой свой предмет',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:Color(0xFF17345F))),
@@ -697,6 +698,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin{
     if(compact)...[const SizedBox(height:13),_progressCard()],
     const SizedBox(height:14),
     Center(child:ClayButton(color:const Color(0xFF1689F5),foregroundColor:Colors.white,borderRadius:24,padding:const EdgeInsets.symmetric(horizontal:18,vertical:11),onPressed:_chooseClass,child:Row(mainAxisSize:MainAxisSize.min,children:[const Icon(Icons.school_rounded,size:18),const SizedBox(width:8),Text('$_class класс',style:const TextStyle(fontWeight:FontWeight.w900)),const SizedBox(width:6),const Icon(Icons.expand_more_rounded,size:18)]))),
+    const SizedBox(height:12),
+    GestureDetector(onTap:(){HapticFeedback.lightImpact().ignore();VoiceManager.instance.speak('Выбери предмет и начни урок!',character:VoiceCharacter.owl);},child:ClayCard(color:const Color(0xFFEAF3FF),padding:const EdgeInsets.symmetric(horizontal:14,vertical:11),child:Row(children:[const Expanded(child:Text('Выбери предмет и начни урок!',style:TextStyle(fontWeight:FontWeight.w900,color:Color(0xFF17345F)))),SizedBox(width:52,height:52,child:ClipRRect(borderRadius:BorderRadius.circular(16),child:Image.asset('assets/images/3d/robot_white.png',fit:BoxFit.cover,alignment:Alignment.topCenter,errorBuilder:(_,__,___)=>const Icon(Icons.smart_toy_rounded,color:Color(0xFF1689F5),size:34))))]))),
    ]),
   );
  }
