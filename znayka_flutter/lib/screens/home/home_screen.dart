@@ -207,20 +207,17 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   selectedIndex: _bottomNavigationIndex(),
                   onDestinationSelected: (v) => setState(() => _tab =
                       (SaveManager.instance.gamesHidden
-                          ? [0, 1, 5]
-                          : [0, 1, 2, 5])[v]),
+                          ? [0, 7, 7]
+                          : [0, 2, 7])[v]),
                   destinations: [
                     const NavigationDestination(
-                        icon: Icon(Icons.school_outlined), label: 'Школа'),
+                        icon: Icon(Icons.school_outlined), label: 'Учёба'),
+                    const NavigationDestination(
+                        icon: Icon(Icons.sports_esports_outlined),
+                        label: 'Игры'),
                     const NavigationDestination(
                         icon: Icon(Icons.emoji_events_outlined),
-                        label: 'Олимпиады'),
-                    if (!SaveManager.instance.gamesHidden)
-                      const NavigationDestination(
-                          icon: Icon(Icons.sports_esports_outlined),
-                          label: 'Игры'),
-                    const NavigationDestination(
-                        icon: Icon(Icons.explore_outlined), label: 'Открытия'),
+                        label: 'Мои награды'),
                   ],
                 ),
         );
@@ -276,9 +273,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       );
 
   int _bottomNavigationIndex() {
-    if (_tab == 1) return 1;
-    if (_tab == 2 && !SaveManager.instance.gamesHidden) return 2;
-    if (_tab == 5) return SaveManager.instance.gamesHidden ? 2 : 3;
+    if (_tab == 2 && !SaveManager.instance.gamesHidden) return 1;
+    if (_tab == 7) return 2;
     return 0;
   }
 
@@ -666,7 +662,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   }
 
   Widget _landscapePanel() {
-    final hidden = SaveManager.instance.gamesHidden;
     Widget miniTile({
       required Key key,
       required Widget icon,
@@ -870,15 +865,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             ),
             const SizedBox(height: 8),
             Row(children: [
-              Expanded(child: _navChip('Школа', 0)),
+              Expanded(child: _navChip('Учёба', 0)),
               const SizedBox(width: 6),
-              Expanded(child: _navChip('Олимпиады', 1)),
-              if (!hidden) ...[
-                const SizedBox(width: 6),
-                Expanded(child: _navChip('Игры', 2)),
-              ],
+              Expanded(child: _navChip('Игры', 2)),
               const SizedBox(width: 6),
-              Expanded(child: _navChip('Открытия', 5)),
+              Expanded(child: _navChip('Мои награды', 7)),
             ]),
           ]),
         ),

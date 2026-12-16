@@ -53,7 +53,7 @@ class FloatingGlassNav extends StatelessWidget {
                   onDestinationSelected(index);
                 },
                 destinations: destinations,
-                height: 74,
+                height: 82,
                 backgroundColor: Colors.white.withOpacity(0.72),
                 elevation: 0,
                 indicatorColor: const Color(0xFFDCEEFF),
@@ -61,6 +61,15 @@ class FloatingGlassNav extends StatelessWidget {
                   borderRadius: BorderRadius.circular(22),
                 ),
                 labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+                labelTextStyle: WidgetStateProperty.resolveWith((states) {
+                  final selected = states.contains(WidgetState.selected);
+                  return TextStyle(
+                    fontSize: 14,
+                    fontWeight: selected ? FontWeight.w900 : FontWeight.w800,
+                    color:
+                        selected ? const Color(0xFF123A80) : const Color(0xFF5B7596),
+                  );
+                }),
               ),
             ),
           ),

@@ -101,6 +101,41 @@ void main() {
         findsNothing);
   });
 
+  testWidgets('quiz screen shows hearts, speaker a 3D card and celebrate a win',
+      (tester) async {
+    await SaveManager.instance.setSchoolClass(3);
+    await tester.pumpWidget(const ZnaykaApp());
+
+    await tester.tap(find.text('Математика'));
+    await tester.pumpAndSettle();
+    for (var step = 0; step < 12; step++) {
+      if (find.text('Доли и простые дроби').evaluate().isNotEmpty) break;
+      await tapNextPage(tester);
+    }
+    await tester.tap(find.text('Доли и простые дроби'));
+    await tester.pumpAndSettle();
+    await tapNextPage(tester);
+    await tester.tap(find.byKey(const ValueKey('lesson-open-exercises')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('quiz-progress')), findsOneWidget);
+    expect(find.byKey(const ValueKey('quiz-voice-button')), findsOneWidget);
+    expect(find.text('❤️'), findsNWidgets(3));
+    for (var i = 0; i < 4; i++) {
+      final answer = find.byKey(ValueKey('quiz-answer-$i'));
+      expect(answer, findsOneWidget);
+      expect(tester.getSize(answer).height, 60);
+    }
+
+    final before = SaveManager.instance.stars;
+    await tester.tap(find.text('1/2'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('quiz-victory-screen')), findsOneWidget);
+    expect(SaveManager.instance.stars, before + 1);
+    expect(find.textContaining('+1 ⭐'), findsWidgets);
+  });
+
   testWidgets('olympiads show Everest and class-specific subjects',
       (tester) async {
     await SaveManager.instance.setSchoolClass(7);
@@ -192,13 +227,12 @@ void main() {
     expect(find.byKey(const ValueKey('fraction-next')), findsOneWidget);
   });
 
-  testWidgets('bottom navigation opens olympiads section', (tester) async {
+  testWidgets('home olympiads shortcut opens olympiads section', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
     await tester.tap(find.text('Олимпиады').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('Олимпиады'), findsWidgets);
     expect(find.text('Олимпиады России и Татарстана'), findsOneWidget);
     expect(find.text('Эверест'), findsOneWidget);
   });
@@ -734,7 +768,7 @@ void main() {
     await swipeCarouselToText(tester, 'Считай предметы');
     expect(find.text('Считай предметы'), findsOneWidget);
 
-    await tester.tap(find.text('Школа').last);
+    await tester.tap(find.text('Учёба').last);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('figma-home-profile')));
     await tester.pumpAndSettle();
@@ -757,7 +791,7 @@ void main() {
             .widget<NavigationBar>(find.byType(NavigationBar))
             .destinations
             .length,
-        4);
+        3);
 
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
@@ -863,8 +897,12 @@ void main() {
     await SaveManager.instance.setGamesHidden(true);
     await tester.pumpWidget(const ZnaykaApp());
 
-    expect(find.byIcon(Icons.sports_esports_outlined), findsNothing);
-    expect(find.text('Игры'), findsNothing);
+    expect(find.byIcon(Icons.sports_esports_outlined), findsOneWidget);
+    expect(find.text('Игры'), findsOneWidget);
+    await tester.tap(find.text('Игры').last);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('profile-achievements-page')),
+        findsOneWidget);
   });
 
   String usageDayKey(DateTime date) =>
