@@ -45,17 +45,27 @@ class _ClayButtonState extends State<ClayButton> {
         LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [hi, widget.color, Color.lerp(widget.color, Colors.black, 0.04)!, ledge],
+          colors: [
+            hi,
+            widget.color,
+            Color.lerp(widget.color, Colors.black, 0.04)!,
+            ledge
+          ],
           stops: const [0, 0.34, 0.82, 1],
         );
 
     return AnimatedScale(
-      scale: !isEnabled ? 1.0 : _pressed ? 0.96 : 1.0,
+      scale: !isEnabled
+          ? 1.0
+          : _pressed
+              ? 0.96
+              : 1.0,
       duration: const Duration(milliseconds: 120),
       curve: Curves.easeOutBack,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
-        constraints: BoxConstraints(minWidth: widget.minSize.width, minHeight: widget.minSize.height),
+        constraints: BoxConstraints(
+            minWidth: widget.minSize.width, minHeight: widget.minSize.height),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(widget.borderRadius),
           boxShadow: [
@@ -90,8 +100,10 @@ class _ClayButtonState extends State<ClayButton> {
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: grad,
-                        border: Border.all(color: Colors.white.withOpacity(0.92), width: 1.5),
-                        borderRadius: BorderRadius.circular(widget.borderRadius),
+                        border: Border.all(
+                            color: Colors.white.withOpacity(0.92), width: 1.5),
+                        borderRadius:
+                            BorderRadius.circular(widget.borderRadius),
                       ),
                     ),
                   ),
@@ -103,14 +115,19 @@ class _ClayButtonState extends State<ClayButton> {
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
-                          colors: [Colors.white.withOpacity(0.48), Colors.white.withOpacity(0)],
+                          colors: [
+                            Colors.white.withOpacity(0.48),
+                            Colors.white.withOpacity(0)
+                          ],
                         ),
-                        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
+                        borderRadius: const BorderRadius.vertical(
+                            bottom: Radius.circular(18)),
                       ),
                     ),
                   ),
                   Padding(
-                    padding: widget.padding.copyWith(bottom: widget.padding.bottom + 6),
+                    padding: widget.padding
+                        .copyWith(bottom: widget.padding.bottom + 6),
                     child: DefaultTextStyle(
                       style: TextStyle(
                         color: widget.foregroundColor,

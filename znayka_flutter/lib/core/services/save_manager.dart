@@ -11,10 +11,11 @@ class SaveManager extends ChangeNotifier {
     _prefs = await SharedPreferences.getInstance();
   }
 
-  int get schoolClass => _prefs.getInt('school_class') ?? 7;
+  int get schoolClass => (_prefs.getInt('school_class') ?? 7).clamp(1, 11);
 
   Future<void> setSchoolClass(int value) async {
-    await _prefs.setInt('school_class', value);
+    await _prefs.setInt('school_class', value.clamp(1, 11));
+    notifyListeners();
   }
 
   int get stars => _prefs.getInt('stars') ?? 0;
@@ -26,7 +27,9 @@ class SaveManager extends ChangeNotifier {
   List<String> get mistakes => _prefs.getStringList('mistakes') ?? <String>[];
 
   Future<void> addMistake(String value) async {
-    final items = mistakes..remove(value)..insert(0, value);
+    final items = mistakes
+      ..remove(value)
+      ..insert(0, value);
     await _prefs.setStringList('mistakes', items.take(100).toList());
   }
 
@@ -67,7 +70,8 @@ class SaveManager extends ChangeNotifier {
     await _prefs.setBool('games_hidden', value);
   }
 
-  String get curriculum => _prefs.getString('curriculum') ?? 'Русская программа';
+  String get curriculum =>
+      _prefs.getString('curriculum') ?? 'Русская программа';
 
   Future<void> setCurriculum(String value) async {
     await _prefs.setString('curriculum', value);

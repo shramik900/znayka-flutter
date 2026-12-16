@@ -12,7 +12,11 @@ import 'food_chain_practice.dart';
 /// Полноценный урок: 3 слайда теории (введение → правило → пример) с точками‑пагинацией.
 /// Сохраняет тестовые якоря: тексты «Правило»/«Пример», ключ `lesson-open-exercises`.
 class LessonScreen extends StatefulWidget {
-  const LessonScreen({super.key, required this.subject, required this.topic, required this.schoolClass});
+  const LessonScreen(
+      {super.key,
+      required this.subject,
+      required this.topic,
+      required this.schoolClass});
   final String subject;
   final String topic;
   final int schoolClass;
@@ -27,7 +31,8 @@ class _LessonScreenState extends State<LessonScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final material = lessonMaterialFor(widget.subject, widget.topic, widget.schoolClass);
+    final material =
+        lessonMaterialFor(widget.subject, widget.topic, widget.schoolClass);
     return Scaffold(
       appBar: AppBar(title: Text(widget.topic)),
       body: ResponsivePageFrame(
@@ -38,7 +43,8 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   Widget _lessonBody(LessonMaterial material) {
-    final isFoodChain = widget.subject == 'Биология' && widget.topic.toLowerCase().contains('пищевые цепи');
+    final isFoodChain = widget.subject == 'Биология' &&
+        widget.topic.toLowerCase().contains('пищевые цепи');
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
       children: [
@@ -46,37 +52,48 @@ class _LessonScreenState extends State<LessonScreen> {
           color: const Color(0xFFE7F2FF),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(children: [
-                  const Icon(Icons.menu_book_rounded, color: AppTheme.blue, size: 19),
-                  const SizedBox(width: 7),
-                  Text('${widget.subject} • ${widget.schoolClass} класс',
-                      style: const TextStyle(fontWeight: FontWeight.w900, color: AppTheme.blue)),
-                ]),
-                const SizedBox(height: 9),
-                Text(widget.topic,
-                    style: const TextStyle(
-                        fontSize: 24,
-                        height: 1.15,
-                        fontWeight: FontWeight.w900,
-                        color: AppTheme.navy,
-                        fontFamily: 'Fredoka',
-                        fontFamilyFallback: AppTheme.displayFallback)),
-                const SizedBox(height: 8),
-                Text(material.introduction, style: const TextStyle(color: AppTheme.ink, height: 1.45)),
-              ]),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(children: [
+                      const Icon(Icons.menu_book_rounded,
+                          color: AppTheme.blue, size: 19),
+                      const SizedBox(width: 7),
+                      Text('${widget.subject} • ${widget.schoolClass} класс',
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w900,
+                              color: AppTheme.blue)),
+                    ]),
+                    const SizedBox(height: 9),
+                    Text(widget.topic,
+                        style: const TextStyle(
+                            fontSize: 24,
+                            height: 1.15,
+                            fontWeight: FontWeight.w900,
+                            color: AppTheme.navy,
+                            fontFamily: 'Fredoka',
+                            fontFamilyFallback: AppTheme.displayFallback)),
+                    const SizedBox(height: 8),
+                    Text(material.introduction,
+                        style:
+                            const TextStyle(color: AppTheme.ink, height: 1.45)),
+                  ]),
             ),
             const SizedBox(width: 10),
             GestureDetector(
               onTap: () {
                 HapticFeedback.lightImpact().ignore();
-                VoiceManager.instance.speak(widget.topic, character: VoiceCharacter.owl);
+                VoiceManager.instance
+                    .speak(widget.topic, character: VoiceCharacter.owl);
               },
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(18),
                 child: Image.asset('assets/images/3d/boy_avatar.png',
-                    width: 72, height: 72, fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const Icon(Icons.face_rounded, size: 56, color: AppTheme.blue)),
+                    width: 72,
+                    height: 72,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const Icon(Icons.face_rounded,
+                        size: 56, color: AppTheme.blue)),
               ),
             ),
           ]),
@@ -87,24 +104,37 @@ class _LessonScreenState extends State<LessonScreen> {
         ClayCard(
             color: const Color(0xFFFFF5D9),
             child: Text(material.rule,
-                style: const TextStyle(fontSize: 15, height: 1.5, color: AppTheme.ink))),
+                style: const TextStyle(
+                    fontSize: 15, height: 1.5, color: AppTheme.ink))),
         const SizedBox(height: 16),
         _sectionTitle(Icons.auto_stories_rounded, 'Пример'),
         const SizedBox(height: 7),
         ClayCard(
             color: const Color(0xFFF0E9FF),
             child: Text(material.example,
-                style: const TextStyle(fontSize: 15, height: 1.5, color: AppTheme.ink))),
+                style: const TextStyle(
+                    fontSize: 15, height: 1.5, color: AppTheme.ink))),
         const SizedBox(height: 16),
         _sectionTitle(Icons.edit_rounded, 'Попробуй сам'),
         const SizedBox(height: 7),
-        Text(material.practiceHint, style: const TextStyle(color: AppTheme.muted, height: 1.4)),
+        Text(material.practiceHint,
+            style: const TextStyle(color: AppTheme.muted, height: 1.4)),
         if (isFoodChain) ...[
           const SizedBox(height: 12),
           const FoodChainPractice(),
         ],
         const SizedBox(height: 20),
-        Text(_page == 0 ? 'Слайд 1 из 3 • Введение' : _page == 1 ? 'Слайд 2 из 3 • Правило' : 'Слайд 3 из 3 • Пример', textAlign: TextAlign.center, style: const TextStyle(color: AppTheme.muted, fontWeight: FontWeight.w800, fontSize: 12)),
+        Text(
+            _page == 0
+                ? 'Слайд 1 из 3 • Введение'
+                : _page == 1
+                    ? 'Слайд 2 из 3 • Правило'
+                    : 'Слайд 3 из 3 • Пример',
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+                color: AppTheme.muted,
+                fontWeight: FontWeight.w800,
+                fontSize: 12)),
         const SizedBox(height: 8),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -133,7 +163,9 @@ class _LessonScreenState extends State<LessonScreen> {
                       width: _page == i ? 22 : 10,
                       height: 10,
                       decoration: BoxDecoration(
-                        color: _page == i ? AppTheme.blue : const Color(0xFFC7D8EE),
+                        color: _page == i
+                            ? AppTheme.blue
+                            : const Color(0xFFC7D8EE),
                         borderRadius: BorderRadius.circular(6),
                       ),
                     ),
@@ -146,7 +178,9 @@ class _LessonScreenState extends State<LessonScreen> {
               borderRadius: 20,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               minSize: const Size(48, 48),
-              onPressed: _page < _pagesCount - 1 ? () => setState(() => _page++) : null,
+              onPressed: _page < _pagesCount - 1
+                  ? () => setState(() => _page++)
+                  : null,
               child: const Icon(Icons.arrow_forward_rounded, size: 22),
             ),
           ],
@@ -179,11 +213,14 @@ class _LessonScreenState extends State<LessonScreen> {
                 context,
                 MaterialPageRoute(
                     builder: (_) => QuizScreen(
-                        subject: widget.subject, topic: widget.topic, schoolClass: widget.schoolClass))),
+                        subject: widget.subject,
+                        topic: widget.topic,
+                        schoolClass: widget.schoolClass))),
             child: const Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.play_arrow_rounded, size: 20),
               SizedBox(width: 8),
-              Text('Перейти к упражнениям', style: TextStyle(fontWeight: FontWeight.w900)),
+              Text('Перейти к упражнениям',
+                  style: TextStyle(fontWeight: FontWeight.w900)),
             ]),
           ),
         ]),
@@ -210,10 +247,14 @@ class _LessonScreenState extends State<LessonScreen> {
           ClayCard(
               color: const Color(0xFFEAF4FF),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                const Icon(Icons.menu_book_rounded, size: 54, color: AppTheme.blue),
+                const Icon(Icons.menu_book_rounded,
+                    size: 54, color: AppTheme.blue),
                 const SizedBox(height: 16),
                 Text(widget.topic,
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppTheme.navy),
+                    style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w900,
+                        color: AppTheme.navy),
                     textAlign: TextAlign.center),
                 const SizedBox(height: 12),
                 const Text(

@@ -1,0 +1,23 @@
+# Flutter / Dart build artifacts
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+pubspec.lock.d
+build/
+coverage/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Android / iOS generated (CI генерирует платформу через flutter create)
+**/android/**/GeneratedPluginRegistrant.java
+**/android/**/gradlew
+**/android/**/gradlew.bat
+**/android/**/local.properties
+**/ios/**/GeneratedPluginRegistrant.*
+*.log

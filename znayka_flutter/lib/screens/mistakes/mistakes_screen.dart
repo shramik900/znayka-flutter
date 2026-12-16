@@ -27,15 +27,28 @@ class _MistakesScreenState extends State<MistakesScreen> {
           ClayCard(
             color: Color(0xFFE4F6EA),
             child: Column(children: [
-              ClipRRect(borderRadius: BorderRadius.circular(20), child: Image.asset('assets/images/3d/medal_gold.png', width: 76, height: 76, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.emoji_events_rounded, size: 54, color: Color(0xFF32A56A)))),
+              ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: Image.asset('assets/images/3d/medal_gold.png',
+                      width: 76,
+                      height: 76,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => const Icon(
+                          Icons.emoji_events_rounded,
+                          size: 54,
+                          color: Color(0xFF32A56A)))),
               SizedBox(height: 12),
               Text('Пока нет ошибок. Так держать!',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: AppTheme.navy)),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontSize: 19,
+                      fontWeight: FontWeight.w900,
+                      color: AppTheme.navy)),
               SizedBox(height: 6),
-              Text('Ошибки из упражнений появятся здесь. Их можно будет разобрать и пройти повторно.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppTheme.muted)),
+              Text(
+                  'Ошибки из упражнений появятся здесь. Их можно будет разобрать и пройти повторно.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: AppTheme.muted)),
             ]),
           ),
         ],
@@ -45,15 +58,22 @@ class _MistakesScreenState extends State<MistakesScreen> {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
       children: [
         const Text('Повтори и закрепи',
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppTheme.navy)),
+            style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w900,
+                color: AppTheme.navy)),
         const SizedBox(height: 5),
         Text('Заданий для повторения: ${items.length}',
-          style: const TextStyle(color: AppTheme.muted)),
+            style: const TextStyle(color: AppTheme.muted)),
         const SizedBox(height: 12),
         Row(children: [
-          const Icon(Icons.smart_toy_rounded, color: Color(0xFF1689F5), size: 22),
+          const Icon(Icons.smart_toy_rounded,
+              color: Color(0xFF1689F5), size: 22),
           const SizedBox(width: 8),
-          const Expanded(child: Text('Повтори задания ниже и отметь выполненные галочкой.', style: TextStyle(color: Color(0xFF667C9C), fontWeight: FontWeight.w700))),
+          const Expanded(
+              child: Text('Повтори задания ниже и отметь выполненные галочкой.',
+                  style: TextStyle(
+                      color: Color(0xFF667C9C), fontWeight: FontWeight.w700))),
         ]),
         const SizedBox(height: 12),
         for (final item in items)
@@ -70,10 +90,13 @@ class _MistakesScreenState extends State<MistakesScreen> {
                     color: const Color(0xFFFFE9CF),
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: const Icon(Icons.refresh_rounded, color: Color(0xFFD77A22), size: 26),
+                  child: const Icon(Icons.refresh_rounded,
+                      color: Color(0xFFD77A22), size: 26),
                 ),
                 const SizedBox(width: 12),
-                Expanded(child: Text(item, style: const TextStyle(fontWeight: FontWeight.w800))),
+                Expanded(
+                    child: Text(item,
+                        style: const TextStyle(fontWeight: FontWeight.w800))),
                 ClayButton(
                   color: Colors.transparent,
                   foregroundColor: const Color(0xFF2EAA70),
@@ -97,7 +120,8 @@ class _MistakesScreenState extends State<MistakesScreen> {
             }
             if (mounted) setState(() {});
           },
-          child: const Text('Исправить ошибки', style: TextStyle(fontWeight: FontWeight.w900)),
+          child: const Text('Исправить ошибки',
+              style: TextStyle(fontWeight: FontWeight.w900)),
         ),
       ],
     );

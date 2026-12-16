@@ -78,8 +78,7 @@ class _ParentScreenState extends State<ParentScreen> {
               children: [
                 const Row(
                   children: [
-                    Icon(Icons.schedule_rounded,
-                        color: Color(0xFF347BC0)),
+                    Icon(Icons.schedule_rounded, color: Color(0xFF347BC0)),
                     SizedBox(width: 9),
                     Expanded(
                       child: Text(
@@ -103,40 +102,42 @@ class _ParentScreenState extends State<ParentScreen> {
                     fontWeight: FontWeight.w900,
                   ),
                 ),
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width > 720 ? 420 : double.infinity),
-                    child: Slider(
-                      key: const ValueKey('parent-daily-limit-slider'),
-                      value: _dailyLimit.toDouble(),
-                      min: 30,
-                      max: 1440,
-                      divisions: 47,
-                      label: _formatLimit(_dailyLimit),
-                      onChanged: (value) =>
-                          setState(() => _dailyLimit = value.round()),
-                      onChangeEnd: (value) => _saveLimit(value.round()),
-                    ),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                      maxWidth: MediaQuery.of(context).size.width > 720
+                          ? 420
+                          : double.infinity),
+                  child: Slider(
+                    key: const ValueKey('parent-daily-limit-slider'),
+                    value: _dailyLimit.toDouble(),
+                    min: 30,
+                    max: 1440,
+                    divisions: 47,
+                    label: _formatLimit(_dailyLimit),
+                    onChanged: (value) =>
+                        setState(() => _dailyLimit = value.round()),
+                    onChangeEnd: (value) => _saveLimit(value.round()),
                   ),
-                  const Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('30 минут',
-                          style: TextStyle(color: Color(0xFF71829B))),
-                      Text('24 часа',
-                          style: TextStyle(color: Color(0xFF71829B))),
-                    ],
+                ),
+                const Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('30 минут',
+                        style: TextStyle(color: Color(0xFF71829B))),
+                    Text('24 часа', style: TextStyle(color: Color(0xFF71829B))),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Учёт идёт, пока Знайка открыта на экране. После достижения лимита приложение закрывает доступ к разделам до начала следующего дня. Это ограничение внутри приложения, а не системная блокировка устройства.',
+                  style: TextStyle(
+                    color: Color(0xFF71829B),
+                    fontSize: 11,
+                    height: 1.35,
                   ),
-                  const SizedBox(height: 6),
-                  const Text(
-                    'Учёт идёт, пока Знайка открыта на экране. После достижения лимита приложение закрывает доступ к разделам до начала следующего дня. Это ограничение внутри приложения, а не системная блокировка устройства.',
-                    style: TextStyle(
-                      color: Color(0xFF71829B),
-                      fontSize: 11,
-                      height: 1.35,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 12),
           ClayCard(
@@ -161,7 +162,8 @@ class _ParentScreenState extends State<ParentScreen> {
                           const SizedBox(height: 3),
                           Text(
                             'Убрать раздел игр из меню и нижней навигации',
-                            style: TextStyle(fontSize: 12, color: AppTheme.muted),
+                            style:
+                                TextStyle(fontSize: 12, color: AppTheme.muted),
                           ),
                         ],
                       ),
@@ -183,10 +185,10 @@ class _ParentScreenState extends State<ParentScreen> {
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                const Icon(Icons.cloud_sync_rounded,
-                    color: Color(0xFF347BC0)),
+                const Icon(Icons.cloud_sync_rounded, color: Color(0xFF347BC0)),
                 const SizedBox(width: 12),
-                Expanded(child: Column(
+                Expanded(
+                    child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Семейная синхронизация',

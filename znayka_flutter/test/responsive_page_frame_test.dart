@@ -3,7 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:znayka/core/widgets/responsive_page_frame.dart';
 
 void main() {
-  testWidgets('wide pages are centered and constrained for readability', (tester) async {
+  testWidgets('wide pages are centered and constrained for readability',
+      (tester) async {
     await tester.binding.setSurfaceSize(const Size(1280, 800));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
@@ -19,7 +20,8 @@ void main() {
       ),
     ));
 
-    final rect = tester.getRect(find.byKey(const ValueKey('responsive-content')));
+    final rect =
+        tester.getRect(find.byKey(const ValueKey('responsive-content')));
     expect(rect.width, 860);
     expect(rect.height, 800);
     expect(rect.center.dx, 640);

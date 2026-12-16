@@ -31,7 +31,11 @@ class _DraftStroke {
 }
 
 class QuizScreen extends StatefulWidget {
-  const QuizScreen({super.key, required this.subject, required this.topic, required this.schoolClass});
+  const QuizScreen(
+      {super.key,
+      required this.subject,
+      required this.topic,
+      required this.schoolClass});
 
   final String subject;
   final String topic;
@@ -75,9 +79,11 @@ class _QuizScreenState extends State<QuizScreen> {
           IconButton(
             tooltip: 'В избранное',
             onPressed: () async {
-              await SaveManager.instance.toggleFavorite('${widget.subject}: ${widget.topic}');
+              await SaveManager.instance
+                  .toggleFavorite('${widget.subject}: ${widget.topic}');
               if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Урок сохранён в «Избранное»')));
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                    content: Text('Урок сохранён в «Избранное»')));
               }
             },
             icon: const Icon(Icons.favorite_border_rounded),
@@ -96,9 +102,7 @@ class _QuizScreenState extends State<QuizScreen> {
           ),
         ],
       ),
-      body: question == null
-          ? _notReady()
-          : _buildQuestion(question),
+      body: question == null ? _notReady() : _buildQuestion(question),
     );
   }
 
@@ -108,11 +112,13 @@ class _QuizScreenState extends State<QuizScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.menu_book_rounded, size: 56, color: Colors.blueGrey),
+              const Icon(Icons.menu_book_rounded,
+                  size: 56, color: Colors.blueGrey),
               const SizedBox(height: 16),
               Text(
                 widget.topic,
-                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+                style:
+                    const TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
@@ -138,17 +144,24 @@ class _QuizScreenState extends State<QuizScreen> {
           children: [
             Text(
               widget.subject,
-              style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                  color: Colors.blue, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
             ClayCard(
               color: const Color(0xFFEAF3FF),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
               child: Row(children: [
-                const Icon(Icons.assignment_rounded, color: Color(0xFF1689F5), size: 20),
+                const Icon(Icons.assignment_rounded,
+                    color: Color(0xFF1689F5), size: 20),
                 const SizedBox(width: 8),
-                const Expanded(child: Text('Задание 1 из 1', style: TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF17345F)))),
-                const Icon(Icons.favorite_rounded, color: Color(0xFFE95B68), size: 20),
+                const Expanded(
+                    child: Text('Задание 1 из 1',
+                        style: TextStyle(
+                            fontWeight: FontWeight.w900,
+                            color: Color(0xFF17345F)))),
+                const Icon(Icons.favorite_rounded,
+                    color: Color(0xFFE95B68), size: 20),
               ]),
             ),
             const SizedBox(height: 8),
@@ -159,14 +172,18 @@ class _QuizScreenState extends State<QuizScreen> {
                 children: [
                   Text(
                     widget.topic,
-                    style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 22),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w900, fontSize: 22),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 14),
                   Text(
                     question.prompt,
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700,
-                      fontFamily: 'Fredoka', fontFamilyFallback: AppTheme.displayFallback),
+                    style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        fontFamily: 'Fredoka',
+                        fontFamilyFallback: AppTheme.displayFallback),
                     textAlign: TextAlign.center,
                   ),
                   IconButton(
@@ -192,23 +209,43 @@ class _QuizScreenState extends State<QuizScreen> {
                           : _answer == i
                               ? AppTheme.blue
                               : AppTheme.sky,
-                  foregroundColor: _answer == i || _checked ? Colors.white : AppTheme.ink,
+                  foregroundColor:
+                      _answer == i || _checked ? Colors.white : AppTheme.ink,
                   borderRadius: 16,
                   padding: const EdgeInsets.all(16),
                   minSize: const Size(48, 48),
-                  onPressed: _checked ? null : () => setState(() => _answer = i),
-                  child: Text(question.options[i], style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  onPressed:
+                      _checked ? null : () => setState(() => _answer = i),
+                  child: Text(question.options[i],
+                      style: const TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.w800)),
                 ),
               ),
             if (_checked) ...[
               const SizedBox(height: 8),
               ClayCard(
-                color: _answer == question.correctIndex ? const Color(0xFFE7F7EC) : const Color(0xFFFFF0E8),
+                color: _answer == question.correctIndex
+                    ? const Color(0xFFE7F7EC)
+                    : const Color(0xFFFFF0E8),
                 padding: const EdgeInsets.all(14),
                 child: Row(children: [
-                  ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.asset('assets/images/3d/trophy.png', width: 56, height: 56, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.emoji_events_rounded, size: 40, color: Color(0xFFB97828)))),
+                  ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Image.asset('assets/images/3d/trophy.png',
+                          width: 56,
+                          height: 56,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => const Icon(
+                              Icons.emoji_events_rounded,
+                              size: 40,
+                              color: Color(0xFFB97828)))),
                   const SizedBox(width: 12),
-                  Expanded(child: Text(_answer == question.correctIndex ? 'Ты получил +5 ⭐ за верный ответ!' : 'Не сдавайся — разбери объяснение ниже!', style: const TextStyle(fontWeight: FontWeight.w900))),
+                  Expanded(
+                      child: Text(
+                          _answer == question.correctIndex
+                              ? 'Ты получил +5 ⭐ за верный ответ!'
+                              : 'Не сдавайся — разбери объяснение ниже!',
+                          style: const TextStyle(fontWeight: FontWeight.w900))),
                 ]),
               ),
               const SizedBox(height: 8),
@@ -266,7 +303,8 @@ class _QuizScreenState extends State<QuizScreen> {
                         Navigator.pop(context);
                       }
                     },
-              child: Text(_checked ? 'Завершить' : 'Проверить ответ', style: const TextStyle(fontWeight: FontWeight.w900)),
+              child: Text(_checked ? 'Завершить' : 'Проверить ответ',
+                  style: const TextStyle(fontWeight: FontWeight.w900)),
             ),
           ],
         ),
@@ -282,7 +320,8 @@ class _QuizScreenState extends State<QuizScreen> {
             prompt: 'Сколько будет 4 + 3?',
             options: ['6', '7', '8', '9'],
             correctIndex: 1,
-            explanation: 'Если к четырём прибавить три, получится семь: 4 + 3 = 7.',
+            explanation:
+                'Если к четырём прибавить три, получится семь: 4 + 3 = 7.',
           );
         }
         if (grade == 2) {
@@ -313,7 +352,8 @@ class _QuizScreenState extends State<QuizScreen> {
           prompt: 'Сколько будет 1/4 + 1/4?',
           options: ['1/4', '1/2', '3/4', '1'],
           correctIndex: 1,
-          explanation: 'Знаменатель одинаковый: складываем числители. 1/4 + 1/4 = 2/4 = 1/2.',
+          explanation:
+              'Знаменатель одинаковый: складываем числители. 1/4 + 1/4 = 2/4 = 1/2.',
         );
       }
       if (normalized.contains('квадратные уравнения')) {
@@ -337,7 +377,8 @@ class _QuizScreenState extends State<QuizScreen> {
           prompt: 'Чему равно sin 30°?',
           options: ['0', '1/2', '√2/2', '1'],
           correctIndex: 1,
-          explanation: 'Это одно из основных значений тригонометрических функций: sin 30° = 1/2.',
+          explanation:
+              'Это одно из основных значений тригонометрических функций: sin 30° = 1/2.',
         );
       }
       if (normalized.contains('производн')) {
@@ -345,18 +386,21 @@ class _QuizScreenState extends State<QuizScreen> {
           prompt: 'Найди производную функции y = x².',
           options: ['x', '2x', 'x³', '2'],
           correctIndex: 1,
-          explanation: 'По правилу степени производная xⁿ равна n·xⁿ⁻¹, поэтому (x²)′ = 2x.',
+          explanation:
+              'По правилу степени производная xⁿ равна n·xⁿ⁻¹, поэтому (x²)′ = 2x.',
         );
       }
     }
 
     if (subject == 'Русский язык') {
-      if (normalized.contains('части речи') || normalized.contains('существительное')) {
+      if (normalized.contains('части речи') ||
+          normalized.contains('существительное')) {
         return const _Question(
           prompt: 'Какое слово является именем существительным?',
           options: ['Бежать', 'Красивый', 'Книга', 'Быстро'],
           correctIndex: 2,
-          explanation: 'Существительное называет предмет и отвечает на вопросы «кто?» или «что?». Книга — что?',
+          explanation:
+              'Существительное называет предмет и отвечает на вопросы «кто?» или «что?». Книга — что?',
         );
       }
       if (normalized.contains('состав слова') ||
@@ -364,12 +408,19 @@ class _QuizScreenState extends State<QuizScreen> {
           normalized.contains('корень')) {
         return const _Question(
           prompt: 'В какой паре слова являются однокоренными?',
-          options: ['Лесной и лесник', 'Лес и лестница', 'Вода и водитель', 'Гора и гореть'],
+          options: [
+            'Лесной и лесник',
+            'Лес и лестница',
+            'Вода и водитель',
+            'Гора и гореть'
+          ],
           correctIndex: 0,
-          explanation: 'Слова «лесной» и «лесник» имеют общий корень -лес- и связаны по смыслу.',
+          explanation:
+              'Слова «лесной» и «лесник» имеют общий корень -лес- и связаны по смыслу.',
         );
       }
-      if (normalized.contains('правописан') || normalized.contains('орфограф')) {
+      if (normalized.contains('правописан') ||
+          normalized.contains('орфограф')) {
         return const _Question(
           prompt: 'Выбери слово, написанное правильно.',
           options: ['Чюдо', 'Чудо', 'Чюда', 'Чюддо'],
@@ -377,7 +428,8 @@ class _QuizScreenState extends State<QuizScreen> {
           explanation: 'В сочетании ЧУ пишется буква У: чудо.',
         );
       }
-      if (normalized.contains('предложен') || normalized.contains('синтаксис')) {
+      if (normalized.contains('предложен') ||
+          normalized.contains('синтаксис')) {
         return const _Question(
           prompt: 'Что обычно выражает законченную мысль?',
           options: ['Слог', 'Звук', 'Предложение', 'Буква'],
@@ -397,30 +449,36 @@ class _QuizScreenState extends State<QuizScreen> {
             'Мышь → трава → сова',
           ],
           correctIndex: 1,
-          explanation: 'Мышь может питаться растительной пищей, а сова — охотиться на мышей. Стрелка показывает направление передачи вещества и энергии: от пищи к тому, кто её ест.',
+          explanation:
+              'Мышь может питаться растительной пищей, а сова — охотиться на мышей. Стрелка показывает направление передачи вещества и энергии: от пищи к тому, кто её ест.',
         );
       }
 
       if (normalized.contains('клеточн')) {
         return const _Question(
-          prompt: 'Какая структура клетки хранит основную наследственную информацию у большинства эукариот?',
+          prompt:
+              'Какая структура клетки хранит основную наследственную информацию у большинства эукариот?',
           options: ['Клеточная мембрана', 'Ядро', 'Цитоплазма', 'Вакуоль'],
           correctIndex: 1,
-          explanation: 'В ядре эукариотической клетки находятся хромосомы с основной частью наследственной информации.',
+          explanation:
+              'В ядре эукариотической клетки находятся хромосомы с основной частью наследственной информации.',
         );
       }
       if (normalized.contains('строение и функции органов растений')) {
         return const _Question(
-          prompt: 'Какой орган растения поглощает воду и минеральные вещества из почвы?',
+          prompt:
+              'Какой орган растения поглощает воду и минеральные вещества из почвы?',
           options: ['Цветок', 'Лист', 'Корень', 'Плод'],
           correctIndex: 2,
-          explanation: 'Корень закрепляет растение в почве и поглощает из неё воду с растворёнными минеральными веществами.',
+          explanation:
+              'Корень закрепляет растение в почве и поглощает из неё воду с растворёнными минеральными веществами.',
         );
       }
     }
 
     if (subject == 'Физика') {
-      if (normalized.contains('движение') || normalized.contains('кинематика')) {
+      if (normalized.contains('движение') ||
+          normalized.contains('кинематика')) {
         return const _Question(
           prompt: 'Тело прошло 120 м за 20 с. Чему равна его средняя скорость?',
           options: ['4 м/с', '5 м/с', '6 м/с', '8 м/с'],
@@ -430,10 +488,17 @@ class _QuizScreenState extends State<QuizScreen> {
       }
       if (normalized.contains('давление')) {
         return const _Question(
-          prompt: 'Как изменится давление при той же силе, если площадь опоры увеличить?',
-          options: ['Увеличится', 'Уменьшится', 'Не изменится', 'Станет равным нулю'],
+          prompt:
+              'Как изменится давление при той же силе, если площадь опоры увеличить?',
+          options: [
+            'Увеличится',
+            'Уменьшится',
+            'Не изменится',
+            'Станет равным нулю'
+          ],
           correctIndex: 1,
-          explanation: 'По формуле p = F / S при неизменной силе увеличение площади опоры уменьшает давление.',
+          explanation:
+              'По формуле p = F / S при неизменной силе увеличение площади опоры уменьшает давление.',
         );
       }
     }
@@ -444,15 +509,18 @@ class _QuizScreenState extends State<QuizScreen> {
           prompt: 'Что из перечисленного является смесью?',
           options: ['Кислород', 'Медь', 'Дистиллированная вода', 'Воздух'],
           correctIndex: 3,
-          explanation: 'Воздух — смесь газов, главным образом азота и кислорода, с небольшими количествами других компонентов.',
+          explanation:
+              'Воздух — смесь газов, главным образом азота и кислорода, с небольшими количествами других компонентов.',
         );
       }
       if (normalized.contains('периодический закон')) {
         return const _Question(
-          prompt: 'Сколько протонов в ядре нейтрального атома кислорода с порядковым номером 8?',
+          prompt:
+              'Сколько протонов в ядре нейтрального атома кислорода с порядковым номером 8?',
           options: ['6', '8', '10', '16'],
           correctIndex: 1,
-          explanation: 'Порядковый номер элемента равен заряду ядра и числу протонов. У кислорода он равен 8.',
+          explanation:
+              'Порядковый номер элемента равен заряду ядра и числу протонов. У кислорода он равен 8.',
         );
       }
     }
@@ -463,7 +531,8 @@ class _QuizScreenState extends State<QuizScreen> {
           prompt: 'Как назывался город-государство в Древней Греции?',
           options: ['Полис', 'Провинция', 'Империя', 'Вотчина'],
           correctIndex: 0,
-          explanation: 'Полис — самостоятельная община-город и прилегающая к нему территория со своими законами и управлением.',
+          explanation:
+              'Полис — самостоятельная община-город и прилегающая к нему территория со своими законами и управлением.',
         );
       }
       if (normalized.contains('великая отечественная война')) {
@@ -471,7 +540,8 @@ class _QuizScreenState extends State<QuizScreen> {
           prompt: 'В каком году началась Великая Отечественная война?',
           options: ['1939', '1941', '1943', '1945'],
           correctIndex: 1,
-          explanation: 'Великая Отечественная война началась 22 июня 1941 года.',
+          explanation:
+              'Великая Отечественная война началась 22 июня 1941 года.',
         );
       }
     }
@@ -479,10 +549,12 @@ class _QuizScreenState extends State<QuizScreen> {
     if (subject == 'География') {
       if (normalized.contains('план местности')) {
         return const _Question(
-          prompt: 'На плане масштаба 1:10 000 расстояние равно 2 см. Каково расстояние на местности?',
+          prompt:
+              'На плане масштаба 1:10 000 расстояние равно 2 см. Каково расстояние на местности?',
           options: ['20 м', '100 м', '200 м', '2 км'],
           correctIndex: 2,
-          explanation: '1 см соответствует 10 000 см (100 м), значит 2 см соответствуют 200 м.',
+          explanation:
+              '1 см соответствует 10 000 см (100 м), значит 2 см соответствуют 200 м.',
         );
       }
       if (normalized.contains('географическое положение россии')) {
@@ -490,7 +562,8 @@ class _QuizScreenState extends State<QuizScreen> {
           prompt: 'На каком материке расположена Россия?',
           options: ['Африка', 'Евразия', 'Австралия', 'Южная Америка'],
           correctIndex: 1,
-          explanation: 'Россия расположена в северной части материка Евразия, в Европе и Азии.',
+          explanation:
+              'Россия расположена в северной части материка Евразия, в Европе и Азии.',
         );
       }
     }
@@ -498,10 +571,17 @@ class _QuizScreenState extends State<QuizScreen> {
     if (subject == 'Информатика') {
       if (normalized.contains('алгоритм')) {
         return const _Question(
-          prompt: 'Какое свойство алгоритма означает, что он должен завершиться за конечное число шагов?',
-          options: ['Массовость', 'Результативность', 'Дискретность', 'Понятность'],
+          prompt:
+              'Какое свойство алгоритма означает, что он должен завершиться за конечное число шагов?',
+          options: [
+            'Массовость',
+            'Результативность',
+            'Дискретность',
+            'Понятность'
+          ],
           correctIndex: 1,
-          explanation: 'Результативность означает, что выполнение алгоритма за конечное число шагов приводит к результату.',
+          explanation:
+              'Результативность означает, что выполнение алгоритма за конечное число шагов приводит к результату.',
         );
       }
       if (normalized.contains('системы счисления')) {
@@ -520,10 +600,10 @@ class _QuizScreenState extends State<QuizScreen> {
         prompt: 'Что относится к живой природе?',
         options: ['Гранит', 'Облако', 'Берёза', 'Река'],
         correctIndex: 2,
-        explanation: 'Берёза — живой организм: она растёт, дышит, питается и размножается.',
+        explanation:
+            'Берёза — живой организм: она растёт, дышит, питается и размножается.',
       );
     }
-
 
     if (subject == 'Татарский язык') {
       if (normalized.contains('алфавит') || normalized.contains('звуки')) {
@@ -531,7 +611,8 @@ class _QuizScreenState extends State<QuizScreen> {
           prompt: 'В каком слове есть особая татарская буква Ә?',
           options: ['әни', 'китап', 'су', 'кош'],
           correctIndex: 0,
-          explanation: 'В слове әни (мама) первая буква — Ә, особая буква татарского алфавита.',
+          explanation:
+              'В слове әни (мама) первая буква — Ә, особая буква татарского алфавита.',
         );
       }
       if (normalized.contains('гласные и согласные')) {
@@ -539,7 +620,8 @@ class _QuizScreenState extends State<QuizScreen> {
           prompt: 'Какой звук является гласным в слове «бала»?',
           options: ['б', 'л', 'а', 'все звуки согласные'],
           correctIndex: 2,
-          explanation: 'Звук а произносится голосом без преграды, поэтому он гласный.',
+          explanation:
+              'Звук а произносится голосом без преграды, поэтому он гласный.',
         );
       }
       if (normalized.contains('слоги')) {
@@ -552,37 +634,59 @@ class _QuizScreenState extends State<QuizScreen> {
       }
       if (normalized.contains('единственное и множественное число')) {
         return const _Question(
-          prompt: 'Как образовать множественное число слова «дәфтәр» (тетрадь)?',
+          prompt:
+              'Как образовать множественное число слова «дәфтәр» (тетрадь)?',
           options: ['дәфтәрләр', 'дәфтәрлар', 'дәфтәрчы', 'дәфтәрдә'],
           correctIndex: 0,
-          explanation: 'В слове дәфтәр мягкие гласные, поэтому используется вариант окончания -ләр: дәфтәрләр.',
+          explanation:
+              'В слове дәфтәр мягкие гласные, поэтому используется вариант окончания -ләр: дәфтәрләр.',
         );
       }
       if (normalized.contains('имя существительное')) {
         return const _Question(
           prompt: 'Какой вопрос подходит к слову «укытучы» (учитель)?',
-          options: ['нәрсә? (что?)', 'кем? (кто?)', 'ничек? (как?)', 'кайда? (где?)'],
+          options: [
+            'нәрсә? (что?)',
+            'кем? (кто?)',
+            'ничек? (как?)',
+            'кайда? (где?)'
+          ],
           correctIndex: 1,
-          explanation: 'Укытучы называет человека, поэтому к нему задают вопрос кем? (кто?).',
+          explanation:
+              'Укытучы называет человека, поэтому к нему задают вопрос кем? (кто?).',
         );
       }
     }
 
     if (subject == 'Татарская литература') {
-      if (normalized.contains('народные сказки') || normalized.contains('народное творчество') || normalized.contains('фольклор')) {
+      if (normalized.contains('народные сказки') ||
+          normalized.contains('народное творчество') ||
+          normalized.contains('фольклор')) {
         return const _Question(
           prompt: 'Что относится к устному народному творчеству?',
-          options: ['Пословица', 'Инструкция к прибору', 'Расписание уроков', 'Объявление'],
+          options: [
+            'Пословица',
+            'Инструкция к прибору',
+            'Расписание уроков',
+            'Объявление'
+          ],
           correctIndex: 0,
-          explanation: 'Пословицы относятся к фольклору и передают народную мудрость в краткой форме.',
+          explanation:
+              'Пословицы относятся к фольклору и передают народную мудрость в краткой форме.',
         );
       }
       if (normalized.contains('загадки')) {
         return const _Question(
           prompt: 'Что помогает найти ответ на загадку?',
-          options: ['Случайное число', 'Образные признаки и подсказки', 'Имя автора учебника', 'Номер страницы'],
+          options: [
+            'Случайное число',
+            'Образные признаки и подсказки',
+            'Имя автора учебника',
+            'Номер страницы'
+          ],
           correctIndex: 1,
-          explanation: 'Загадка описывает предмет или явление через признаки, по которым читатель отгадывает ответ.',
+          explanation:
+              'Загадка описывает предмет или явление через признаки, по которым читатель отгадывает ответ.',
         );
       }
       if (normalized.contains('стих') || normalized.contains('поэз')) {
@@ -593,20 +697,34 @@ class _QuizScreenState extends State<QuizScreen> {
           explanation: 'Рифма — созвучие окончаний строк стихотворения.',
         );
       }
-      if (normalized.contains('тема и основная мысль') || normalized.contains('основная мысль')) {
+      if (normalized.contains('тема и основная мысль') ||
+          normalized.contains('основная мысль')) {
         return const _Question(
           prompt: 'Что помогает определить основную мысль произведения?',
-          options: ['Только число страниц', 'Смысл текста и поступки героев', 'Цвет обложки', 'Размер шрифта'],
+          options: [
+            'Только число страниц',
+            'Смысл текста и поступки героев',
+            'Цвет обложки',
+            'Размер шрифта'
+          ],
           correctIndex: 1,
-          explanation: 'Основную мысль формулируют по смыслу произведения, опираясь на события и поступки персонажей.',
+          explanation:
+              'Основную мысль формулируют по смыслу произведения, опираясь на события и поступки персонажей.',
         );
       }
       if (normalized.contains('героя')) {
         return const _Question(
-          prompt: 'На чём следует основывать характеристику литературного героя?',
-          options: ['На догадках без текста', 'На его поступках и речи в произведении', 'На цвете книги', 'На количестве глав'],
+          prompt:
+              'На чём следует основывать характеристику литературного героя?',
+          options: [
+            'На догадках без текста',
+            'На его поступках и речи в произведении',
+            'На цвете книги',
+            'На количестве глав'
+          ],
           correctIndex: 1,
-          explanation: 'Характер героя раскрывается через его поступки, речь, мысли и отношения с другими персонажами.',
+          explanation:
+              'Характер героя раскрывается через его поступки, речь, мысли и отношения с другими персонажами.',
         );
       }
     }
@@ -661,7 +779,8 @@ class _DraftSheetState extends State<_DraftSheet> {
                   const Expanded(
                     child: Text(
                       'Черновик',
-                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+                      style:
+                          TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
                     ),
                   ),
                   IconButton(
@@ -687,7 +806,8 @@ class _DraftSheetState extends State<_DraftSheet> {
                 },
                 onPanUpdate: (details) {
                   if (_strokes.isEmpty) return;
-                  setState(() => _strokes.last.points.add(details.localPosition));
+                  setState(
+                      () => _strokes.last.points.add(details.localPosition));
                   _notifyChanged();
                 },
                 onPanEnd: (_) {

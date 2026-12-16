@@ -62,9 +62,16 @@ class _Pressable3DWrapperState extends State<Pressable3DWrapper> {
           borderRadius: BorderRadius.circular(widget.borderRadius),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity((_pressed ? widget.shadowPressedElevation : widget.shadowElevation) / 30.0),
+              color: Colors.black.withOpacity((_pressed
+                      ? widget.shadowPressedElevation
+                      : widget.shadowElevation) /
+                  30.0),
               blurRadius: _pressed ? 4 : 18,
-              offset: Offset(0, _pressed ? widget.shadowPressedElevation : widget.shadowElevation),
+              offset: Offset(
+                  0,
+                  _pressed
+                      ? widget.shadowPressedElevation
+                      : widget.shadowElevation),
             ),
             BoxShadow(
               color: Colors.white.withOpacity(0.92),
@@ -80,8 +87,10 @@ class _Pressable3DWrapperState extends State<Pressable3DWrapper> {
             child: InkWell(
               onTap: widget.onTap,
               onHighlightChanged: _onHighlight,
-              highlightColor: widget.highlightColor ?? Colors.white.withOpacity(0.20),
-              splashColor: widget.highlightColor ?? Colors.white.withOpacity(0.30),
+              highlightColor:
+                  widget.highlightColor ?? Colors.white.withOpacity(0.20),
+              splashColor:
+                  widget.highlightColor ?? Colors.white.withOpacity(0.30),
               borderRadius: BorderRadius.circular(widget.borderRadius),
               child: widget.child,
             ),
@@ -133,21 +142,27 @@ class ZnaykaSkyScaffold extends StatelessWidget {
         title: title == null
             ? null
             : Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [Color(0xFF3B9EFF), Color(0xFF1A6DFF)],
                   ),
                   borderRadius: BorderRadius.circular(30),
-                  border: Border.all(color: Colors.white.withOpacity(0.6), width: 1.5),
+                  border: Border.all(
+                      color: Colors.white.withOpacity(0.6), width: 1.5),
                   boxShadow: const [
-                    BoxShadow(color: Color(0x33000000), blurRadius: 8, offset: Offset(0, 3)),
+                    BoxShadow(
+                        color: Color(0x33000000),
+                        blurRadius: 8,
+                        offset: Offset(0, 3)),
                   ],
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.school_rounded, color: Colors.white, size: 20),
+                    const Icon(Icons.school_rounded,
+                        color: Colors.white, size: 20),
                     const SizedBox(width: 8),
                     Text(
                       title!,
@@ -156,29 +171,43 @@ class ZnaykaSkyScaffold extends StatelessWidget {
                         fontSize: 18,
                         fontWeight: FontWeight.w900,
                         fontFamily: 'Fredoka',
-                        fontFamilyFallback: ['Fredoka', 'Nunito', 'Roboto', 'sans-serif'],
+                        fontFamilyFallback: [
+                          'Fredoka',
+                          'Nunito',
+                          'Roboto',
+                          'sans-serif'
+                        ],
                       ),
                     ),
                   ],
                 ),
               ),
         centerTitle: true,
-        leading: leading ?? (showBack ? Pressable3DWrapper(
-          onTap: () => Navigator.maybePop(context),
-          borderRadius: 22,
-          child: Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Color(0xFF3B9EFF), Color(0xFF1A6DFF)]),
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: Colors.white.withOpacity(0.6), width: 1.5),
-              boxShadow: const [
-                BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 2)),
-              ],
-            ),
-            child: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 22),
-          ),
-        ) : null),
+        leading: leading ??
+            (showBack
+                ? Pressable3DWrapper(
+                    onTap: () => Navigator.maybePop(context),
+                    borderRadius: 22,
+                    child: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                            colors: [Color(0xFF3B9EFF), Color(0xFF1A6DFF)]),
+                        borderRadius: BorderRadius.circular(22),
+                        border: Border.all(
+                            color: Colors.white.withOpacity(0.6), width: 1.5),
+                        boxShadow: const [
+                          BoxShadow(
+                              color: Color(0x33000000),
+                              blurRadius: 6,
+                              offset: Offset(0, 2)),
+                        ],
+                      ),
+                      child: const Icon(Icons.arrow_back_rounded,
+                          color: Colors.white, size: 22),
+                    ),
+                  )
+                : null),
         actions: actions,
       ),
       body: Container(
@@ -267,10 +296,16 @@ class GlossySubjectTile extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [hi, color, Color.lerp(color, Colors.black, 0.04)!, ledge],
+                      colors: [
+                        hi,
+                        color,
+                        Color.lerp(color, Colors.black, 0.04)!,
+                        ledge
+                      ],
                       stops: const [0, 0.34, 0.82, 1],
                     ),
-                    border: Border.all(color: Colors.white.withOpacity(0.92), width: 2.5),
+                    border: Border.all(
+                        color: Colors.white.withOpacity(0.92), width: 2.5),
                     borderRadius: BorderRadius.circular(borderRadius),
                   ),
                 ),
@@ -284,9 +319,13 @@ class GlossySubjectTile extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [Colors.white.withOpacity(0.48), Colors.white.withOpacity(0)],
+                      colors: [
+                        Colors.white.withOpacity(0.48),
+                        Colors.white.withOpacity(0)
+                      ],
                     ),
-                    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(20)),
+                    borderRadius: const BorderRadius.vertical(
+                        bottom: Radius.circular(20)),
                   ),
                 ),
               ),
@@ -298,7 +337,8 @@ class GlossySubjectTile extends StatelessWidget {
                       ? Image.asset(
                           assetPath!,
                           fit: BoxFit.contain,
-                          errorBuilder: (_, __, ___) => Icon(icon, color: Colors.white, size: 42),
+                          errorBuilder: (_, __, ___) =>
+                              Icon(icon, color: Colors.white, size: 42),
                         )
                       : Icon(icon, color: Colors.white, size: 42),
                 ),
@@ -316,11 +356,13 @@ class GlossySubjectTile extends StatelessWidget {
                       end: Alignment.bottomCenter,
                       colors: [Colors.transparent, ledge.withOpacity(0.70)],
                     ),
-                    borderRadius: BorderRadius.vertical(bottom: Radius.circular(borderRadius)),
+                    borderRadius: BorderRadius.vertical(
+                        bottom: Radius.circular(borderRadius)),
                   ),
                   child: Center(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 2),
                       child: Text(
                         title,
                         textAlign: TextAlign.center,
@@ -331,7 +373,12 @@ class GlossySubjectTile extends StatelessWidget {
                           fontSize: 13,
                           fontWeight: FontWeight.w900,
                           fontFamily: 'Fredoka',
-                          fontFamilyFallback: ['Fredoka', 'Nunito', 'Roboto', 'sans-serif'],
+                          fontFamilyFallback: [
+                            'Fredoka',
+                            'Nunito',
+                            'Roboto',
+                            'sans-serif'
+                          ],
                         ),
                       ),
                     ),
@@ -405,7 +452,11 @@ class VolumeActionButton extends StatelessWidget {
       child: Container(
         height: height,
         width: double.infinity,
-        foregroundDecoration: enabled ? null : BoxDecoration(color: const Color(0x66000000), borderRadius: BorderRadius.circular(borderRadius)),
+        foregroundDecoration: enabled
+            ? null
+            : BoxDecoration(
+                color: const Color(0x66000000),
+                borderRadius: BorderRadius.circular(borderRadius)),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(borderRadius),
           boxShadow: [
@@ -431,10 +482,16 @@ class VolumeActionButton extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [Color.lerp(color, Colors.white, 0.30)!, color, secondColor, stepColor],
+                      colors: [
+                        Color.lerp(color, Colors.white, 0.30)!,
+                        color,
+                        secondColor,
+                        stepColor
+                      ],
                       stops: const [0, 0.30, 0.82, 1],
                     ),
-                    border: Border.all(color: Colors.white.withOpacity(0.92), width: 1.5),
+                    border: Border.all(
+                        color: Colors.white.withOpacity(0.92), width: 1.5),
                     borderRadius: BorderRadius.circular(borderRadius),
                   ),
                 ),
@@ -448,9 +505,13 @@ class VolumeActionButton extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [Colors.white.withOpacity(0.45), Colors.white.withOpacity(0)],
+                      colors: [
+                        Colors.white.withOpacity(0.45),
+                        Colors.white.withOpacity(0)
+                      ],
                     ),
-                    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
+                    borderRadius: const BorderRadius.vertical(
+                        bottom: Radius.circular(24)),
                   ),
                 ),
               ),
@@ -468,7 +529,8 @@ class VolumeActionButton extends StatelessWidget {
                         end: Alignment.bottomCenter,
                         colors: [stepColor.withOpacity(0.65), stepColor],
                       ),
-                      borderRadius: BorderRadius.vertical(bottom: Radius.circular(borderRadius)),
+                      borderRadius: BorderRadius.vertical(
+                          bottom: Radius.circular(borderRadius)),
                     ),
                   ),
                 ),
@@ -481,7 +543,12 @@ class VolumeActionButton extends StatelessWidget {
                       fontSize: fontSize,
                       fontWeight: FontWeight.w900,
                       fontFamily: 'Fredoka',
-                      fontFamilyFallback: ['Fredoka', 'Nunito', 'Roboto', 'sans-serif'],
+                      fontFamilyFallback: [
+                        'Fredoka',
+                        'Nunito',
+                        'Roboto',
+                        'sans-serif'
+                      ],
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -532,7 +599,8 @@ class GlassPanel extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(opacity),
         borderRadius: BorderRadius.circular(borderRadius),
-        border: Border.all(color: Colors.white.withOpacity(0.6), width: borderWidth),
+        border: Border.all(
+            color: Colors.white.withOpacity(0.6), width: borderWidth),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.08),
@@ -569,13 +637,15 @@ class StarBadge extends StatelessWidget {
           borderRadius: BorderRadius.circular(24),
           border: Border.all(color: Colors.white, width: 1.2),
           boxShadow: const [
-            BoxShadow(color: Color(0x443C70D2), blurRadius: 12, offset: Offset(0, 5)),
+            BoxShadow(
+                color: Color(0x443C70D2), blurRadius: 12, offset: Offset(0, 5)),
           ],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.card_giftcard_rounded, color: Color(0xFFFFE18A), size: 20),
+            const Icon(Icons.card_giftcard_rounded,
+                color: Color(0xFFFFE18A), size: 20),
             const SizedBox(width: 6),
             Text(
               '⭐ $stars',
@@ -584,7 +654,12 @@ class StarBadge extends StatelessWidget {
                 fontWeight: FontWeight.w900,
                 fontSize: 14,
                 fontFamily: 'Fredoka',
-                fontFamilyFallback: ['Fredoka', 'Nunito', 'Roboto', 'sans-serif'],
+                fontFamilyFallback: [
+                  'Fredoka',
+                  'Nunito',
+                  'Roboto',
+                  'sans-serif'
+                ],
               ),
             ),
           ],

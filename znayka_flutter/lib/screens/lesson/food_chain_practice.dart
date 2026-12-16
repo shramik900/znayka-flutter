@@ -30,8 +30,10 @@ class _FoodChainPracticeState extends State<FoodChainPractice> {
   void _check() {
     if (_chain.length != 3) return;
     setState(() {
-      _isCorrect = _validChains.any((answer) =>
-          answer.asMap().entries.every((entry) => _chain[entry.key] == entry.value));
+      _isCorrect = _validChains.any((answer) => answer
+          .asMap()
+          .entries
+          .every((entry) => _chain[entry.key] == entry.value));
     });
   }
 
@@ -55,22 +57,27 @@ class _FoodChainPracticeState extends State<FoodChainPractice> {
             const Text('Собери пищевую цепь',
                 style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
             const SizedBox(height: 6),
-            const Text('Нажимай на организмы в порядке передачи пищи: от того, кого едят, к тому, кто ест.'),
+            const Text(
+                'Нажимай на организмы в порядке передачи пищи: от того, кого едят, к тому, кто ест.'),
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: List.generate(3, (index) {
-                final value = index < _chain.length ? _chain[index] : 'Звено ${index + 1}';
+                final value = index < _chain.length
+                    ? _chain[index]
+                    : 'Звено ${index + 1}';
                 return Container(
                   constraints: const BoxConstraints(minWidth: 88),
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: const Color(0xFF8AB8F8)),
                   ),
-                  child: Text(value, textAlign: TextAlign.center,
+                  child: Text(value,
+                      textAlign: TextAlign.center,
                       style: const TextStyle(fontWeight: FontWeight.w700)),
                 );
               }),
@@ -105,13 +112,17 @@ class _FoodChainPracticeState extends State<FoodChainPractice> {
               ],
             ),
             if (_isCorrect == true)
-              const Text('Верно! Пища и энергия передаются по цепи в правильном направлении.',
+              const Text(
+                  'Верно! Пища и энергия передаются по цепи в правильном направлении.',
                   key: ValueKey('food-chain-correct'),
-                  style: TextStyle(color: Colors.green, fontWeight: FontWeight.w800))
+                  style: TextStyle(
+                      color: Colors.green, fontWeight: FontWeight.w800))
             else if (_isCorrect == false)
-              const Text('Пока неверно. Начни с растения, затем выбери животное, которое им питается.',
+              const Text(
+                  'Пока неверно. Начни с растения, затем выбери животное, которое им питается.',
                   key: ValueKey('food-chain-incorrect'),
-                  style: TextStyle(color: Colors.deepOrange, fontWeight: FontWeight.w700)),
+                  style: TextStyle(
+                      color: Colors.deepOrange, fontWeight: FontWeight.w700)),
           ],
         ),
       ),

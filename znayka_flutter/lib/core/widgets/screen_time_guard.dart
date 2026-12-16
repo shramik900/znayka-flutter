@@ -39,8 +39,7 @@ class _ScreenTimeGuardState extends State<ScreenTimeGuard>
       _sessionBaseSeconds + (_stopwatch?.elapsed.inSeconds ?? 0);
 
   bool get _limitReached =>
-      _ready &&
-      _currentSeconds >= SaveManager.instance.dailyLimitMinutes * 60;
+      _ready && _currentSeconds >= SaveManager.instance.dailyLimitMinutes * 60;
 
   @override
   void initState() {
@@ -124,8 +123,7 @@ class _ScreenTimeGuardState extends State<ScreenTimeGuard>
     }
 
     final current = _currentSeconds;
-    final limitReached =
-        current >= SaveManager.instance.dailyLimitMinutes * 60;
+    final limitReached = current >= SaveManager.instance.dailyLimitMinutes * 60;
     if (limitReached != _lastLimitReached) {
       _lastLimitReached = limitReached;
       _saveCurrentUsage();

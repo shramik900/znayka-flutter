@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/services/save_manager.dart';
+import '../../core/widgets/graphic_assets.dart';
+import '../../data/school_program.dart';
 
 /// Independent exam-preparation hub. Official exam materials are added only
 /// after their source and current requirements have been verified.
@@ -17,21 +20,57 @@ class ExamsScreen extends StatefulWidget {
 class _ExamsScreenState extends State<ExamsScreen> {
   late int _schoolClass = widget.schoolClass;
 
+  @override
+  void initState() {
+    super.initState();
+    SaveManager.instance.addListener(_onSaveChanged);
+  }
+
+  @override
+  void dispose() {
+    SaveManager.instance.removeListener(_onSaveChanged);
+    super.dispose();
+  }
+
+  void _onSaveChanged() {
+    if (!mounted) return;
+    final current = SaveManager.instance.schoolClass;
+    if (current != _schoolClass) setState(() => _schoolClass = current);
+  }
+
+  Future<void> _setClass(int value) async {
+    await SaveManager.instance.setSchoolClass(value);
+    if (mounted) setState(() => _schoolClass = value);
+  }
+
   String get _examTitle {
     if (_schoolClass == 9) return 'Подготовка к ОГЭ';
     if (_schoolClass == 11) return 'Подготовка к ЕГЭ';
-    if (_schoolClass == 4 || _schoolClass == 5 || _schoolClass == 6 ||
-        _schoolClass == 7 || _schoolClass == 8) {
+    if (_schoolClass == 4 ||
+        _schoolClass == 5 ||
+        _schoolClass == 6 ||
+        _schoolClass == 7 ||
+        _schoolClass == 8) {
       return 'Подготовка к ВПР';
     }
     return 'Итоговая диагностика';
   }
 
+  /// Предметы итоговой проверки берутся из единого словаря программы:
+  /// для 9/11 классов вместо «Математики» показываются Алгебра и Геометрия.
   List<String> get _subjects {
     if (_schoolClass == 9 || _schoolClass == 11) {
-      return const ['Русский язык', 'Математика'];
+      return const ['Русский язык', 'Алгебра', 'Геометрия'];
     }
-    return const ['Русский язык', 'Математика', 'Окружающий мир'];
+    final titles = SchoolProgram.subjectsForClass(_schoolClass)
+        .map((subject) => subject.title)
+        .toSet();
+    final result = <String>['Русский язык'];
+    if (titles.contains('Математика')) result.add('Математика');
+    if (_schoolClass <= 4 && titles.contains('Окружающий мир')) {
+      result.add('Окружающий мир');
+    }
+    return result;
   }
 
   @override
@@ -58,7 +97,16 @@ class _ExamsScreenState extends State<ExamsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.asset('assets/images/3d/trophy.png', width: 56, height: 56, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.assignment_rounded, color: Colors.white, size: 34))),
+                ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: Image.asset('assets/images/3d/trophy.png',
+                        width: 56,
+                        height: 56,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => const Icon(
+                            Icons.assignment_rounded,
+                            color: Colors.white,
+                            size: 34))),
                 const SizedBox(height: 10),
                 const Text(
                   'Готовься уверенно',
@@ -76,7 +124,10 @@ class _ExamsScreenState extends State<ExamsScreen> {
                 const SizedBox(height: 4),
                 const Text(
                   'Подготовься к ОГЭ, ЕГЭ и ВПР по своему классу.',
-                  style: TextStyle(color: Colors.white, height: 1.35, fontWeight: FontWeight.w700),
+                  style: TextStyle(
+                      color: Colors.white,
+                      height: 1.35,
+                      fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 14),
                 DropdownButtonFormField<int>(
@@ -102,7 +153,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
                       ),
                   ],
                   onChanged: (value) {
-                    if (value != null) setState(() => _schoolClass = value);
+                    if (value != null) _setClass(value);
                   },
                 ),
               ],
@@ -134,23 +185,36 @@ class _ExamsScreenState extends State<ExamsScreen> {
                       color: const Color(0xFFE7F1FF),
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: const Icon(Icons.menu_book_rounded,
-                        color: Color(0xFF347BC0), size: 26),
+                    child: GraphicImage(
+                        subjectAssetPath(subject) ??
+                            'assets/images/3d/subj_russian.png',
+                        width: 34,
+                        height: 34,
+                        fallbackIcon: Icons.menu_book_rounded,
+                        fallbackColor: const Color(0xFF347BC0)),
                   ),
                   const SizedBox(width: 12),
-                  Expanded(child: Column(
+                  Expanded(
+                      child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         subject,
-                        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: AppTheme.navy),
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 15,
+                            color: AppTheme.navy),
                       ),
                       const SizedBox(height: 3),
                       const Text('Материалы и тренировочные варианты',
-                          style: TextStyle(fontSize: 12, color: AppTheme.muted, fontWeight: FontWeight.w600)),
+                          style: TextStyle(
+                              fontSize: 12,
+                              color: AppTheme.muted,
+                              fontWeight: FontWeight.w600)),
                     ],
                   )),
-                  const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+                  const Icon(Icons.chevron_right_rounded,
+                      color: AppTheme.muted),
                 ]),
               ),
             ),
@@ -161,8 +225,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
             child: const Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.info_outline_rounded,
-                    color: Color(0xFF9A6814)),
+                Icon(Icons.info_outline_rounded, color: Color(0xFF9A6814)),
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -224,7 +287,8 @@ class _ExamsScreenState extends State<ExamsScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     minSize: const Size(48, 48),
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Понятно', style: TextStyle(fontWeight: FontWeight.w900)),
+                    child: const Text('Понятно',
+                        style: TextStyle(fontWeight: FontWeight.w900)),
                   ),
                 ),
               ],

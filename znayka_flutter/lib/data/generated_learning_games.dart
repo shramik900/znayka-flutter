@@ -19,6 +19,7 @@ class GeneratedLearningGame {
 
   final String title;
   final String subject;
+
   /// 0 means preschool; 1–11 are school grades.
   final int schoolClass;
   final String ageGroup;

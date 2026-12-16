@@ -56,7 +56,8 @@ class _GlassCardState extends State<GlassCard> {
           borderRadius: radius,
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF2B4788).withOpacity(_pressed ? 0.12 : 0.22),
+              color:
+                  const Color(0xFF2B4788).withOpacity(_pressed ? 0.12 : 0.22),
               blurRadius: _pressed ? 10 : 22,
               offset: Offset(0, _pressed ? 3 : 10),
             ),
@@ -70,7 +71,8 @@ class _GlassCardState extends State<GlassCard> {
         child: ClipRRect(
           borderRadius: radius,
           child: BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: widget.blur, sigmaY: widget.blur),
+            filter:
+                ui.ImageFilter.blur(sigmaX: widget.blur, sigmaY: widget.blur),
             child: Material(
               color: Colors.transparent,
               child: InkWell(
@@ -88,7 +90,8 @@ class _GlassCardState extends State<GlassCard> {
                       ],
                     ),
                     border: Border.all(
-                      color: widget.borderColor ?? Colors.white.withOpacity(0.75),
+                      color:
+                          widget.borderColor ?? Colors.white.withOpacity(0.75),
                       width: 1.2,
                     ),
                     borderRadius: radius,

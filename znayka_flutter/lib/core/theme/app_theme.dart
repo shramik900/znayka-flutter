@@ -13,24 +13,30 @@ class AppTheme {
   static const violet = Color(0xFF7654E8);
 
   // Премиальные 3D-cartoon цвета
-  static const clayBg = Color(0xFFF5F9FE);      // цельный мягкий фон приложения
-  static const clayPanel = Color(0xFFFFFFFF);     // объёмная панель/карточка
-  static const clayShadow = Color(0x1A2B4788);    // мягкая тень объёмного объекта
+  static const clayBg = Color(0xFFF5F9FE); // цельный мягкий фон приложения
+  static const clayPanel = Color(0xFFFFFFFF); // объёмная панель/карточка
+  static const clayShadow = Color(0x1A2B4788); // мягкая тень объёмного объекта
   static const clayHighlight = Color(0x33FFFFFF); // блик сверху-слева
-  static const gold = Color(0xFFFFB928);          // акцент золота (награды, звёзды)
-  static const successGreen = Color(0xFF20B86A);  // успех (кнопки, галочки)
-  static const alertRed = Color(0xFFE95B68);      // ошибка/предупреждение
-  static const warmSun = Color(0xFFFFF3F4);       // тёплый фон для младших классов
-  static const coolSky = Color(0xFFEAF2FA);       // прохладный фон для старших классов
+  static const gold = Color(0xFFFFB928); // акцент золота (награды, звёзды)
+  static const successGreen = Color(0xFF20B86A); // успех (кнопки, галочки)
+  static const alertRed = Color(0xFFE95B68); // ошибка/предупреждение
+  static const warmSun = Color(0xFFFFF3F4); // тёплый фон для младших классов
+  static const coolSky =
+      Color(0xFFEAF2FA); // прохладный фон для старших классов
 
   // Glass / 3D-акценты (Modern Claymorphism + Glass).
-  static const glassWhite = Color(0x8CFFFFFF);   // полупрозрачное стекло ~0.55
-  static const glassBorder = Color(0x99FFFFFF);  // светлая окантовка стекла
+  static const glassWhite = Color(0x8CFFFFFF); // полупрозрачное стекло ~0.55
+  static const glassBorder = Color(0x99FFFFFF); // светлая окантовка стекла
   static const displayBlue = Color(0xFF1689F5);
   static const displayViolet = Color(0xFF7654E8);
 
   /// Display-заголовки: Fredoka первым (латиница/цифры), Nunito — кириллица.
-  static const displayFallback = <String>['Fredoka', 'Nunito', 'Roboto', 'sans-serif'];
+  static const displayFallback = <String>[
+    'Fredoka',
+    'Nunito',
+    'Roboto',
+    'sans-serif'
+  ];
   static const bodyFallback = <String>['Nunito', 'Roboto', 'sans-serif'];
 
   static ThemeData get light {
@@ -54,16 +60,26 @@ class AppTheme {
       scaffoldBackgroundColor: const Color(0xFFF5F9FE),
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
-          fontSize: 30, height: 1.12, fontWeight: FontWeight.w900, color: navy,
+          fontSize: 30,
+          height: 1.12,
+          fontWeight: FontWeight.w900,
+          color: navy,
         ),
         headlineMedium: TextStyle(
-          fontSize: 25, height: 1.15, fontWeight: FontWeight.w900, color: navy,
+          fontSize: 25,
+          height: 1.15,
+          fontWeight: FontWeight.w900,
+          color: navy,
         ),
         titleLarge: TextStyle(
-          fontSize: 19, fontWeight: FontWeight.w900, color: ink,
+          fontSize: 19,
+          fontWeight: FontWeight.w900,
+          color: ink,
         ),
         titleMedium: TextStyle(
-          fontSize: 16, fontWeight: FontWeight.w800, color: ink,
+          fontSize: 16,
+          fontWeight: FontWeight.w800,
+          color: ink,
         ),
         bodyLarge: TextStyle(fontSize: 15, height: 1.4, color: ink),
         bodyMedium: TextStyle(fontSize: 14, height: 1.4, color: ink),
@@ -75,8 +91,11 @@ class AppTheme {
         elevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
-          fontSize: 21, fontWeight: FontWeight.w900, color: navy,
-          fontFamily: 'Fredoka', fontFamilyFallback: displayFallback,
+          fontSize: 21,
+          fontWeight: FontWeight.w900,
+          color: navy,
+          fontFamily: 'Fredoka',
+          fontFamilyFallback: displayFallback,
         ),
         iconTheme: IconThemeData(color: blue),
       ),
@@ -100,13 +119,13 @@ class AppTheme {
         height: 72,
         backgroundColor: Colors.white,
         indicatorColor: const Color(0xFFDCEEFF),
-        labelTextStyle: WidgetStateProperty.resolveWith((states) =>
-          TextStyle(
-            fontSize: 11,
-            fontWeight: states.contains(WidgetState.selected)
-                ? FontWeight.w900 : FontWeight.w700,
-            color: states.contains(WidgetState.selected) ? navy : muted,
-          )),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) => TextStyle(
+              fontSize: 11,
+              fontWeight: states.contains(WidgetState.selected)
+                  ? FontWeight.w900
+                  : FontWeight.w700,
+              color: states.contains(WidgetState.selected) ? navy : muted,
+            )),
         elevation: 8,
         shadowColor: const Color(0x18315B91),
       ),
@@ -118,7 +137,8 @@ class AppTheme {
           shadowColor: const Color(0x443B82D5),
           minimumSize: const Size(48, 48),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(17)),
           textStyle: const TextStyle(fontWeight: FontWeight.w900),
         ),
       ),
@@ -127,14 +147,16 @@ class AppTheme {
           foregroundColor: navy,
           side: const BorderSide(color: border, width: 1.4),
           minimumSize: const Size(48, 46),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           textStyle: const TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: const BorderSide(color: border),
@@ -159,7 +181,9 @@ class AppTheme {
         backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
         titleTextStyle: const TextStyle(
-          color: navy, fontSize: 20, fontWeight: FontWeight.w900,
+          color: navy,
+          fontSize: 20,
+          fontWeight: FontWeight.w900,
         ),
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
@@ -170,7 +194,8 @@ class AppTheme {
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: navy,
-        contentTextStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+        contentTextStyle:
+            const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     );
