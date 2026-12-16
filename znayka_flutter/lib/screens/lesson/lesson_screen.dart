@@ -82,28 +82,19 @@ class _LessonScreenState extends State<LessonScreen> {
           ]),
         ),
         const SizedBox(height: 18),
-        if (_page == 0) ...[
-          _sectionTitle(Icons.menu_book_rounded, 'Введение'),
-          const SizedBox(height: 7),
-          ClayCard(
-              color: const Color(0xFFF0E9FF),
-              child: Text(material.introduction,
-                  style: const TextStyle(fontSize: 15, height: 1.5, color: AppTheme.ink))),
-        ] else if (_page == 1) ...[
-          _sectionTitle(Icons.lightbulb_rounded, 'Правило'),
-          const SizedBox(height: 7),
-          ClayCard(
-              color: const Color(0xFFFFF5D9),
-              child: Text(material.rule,
-                  style: const TextStyle(fontSize: 15, height: 1.5, color: AppTheme.ink))),
-        ] else ...[
-          _sectionTitle(Icons.auto_stories_rounded, 'Пример'),
-          const SizedBox(height: 7),
-          ClayCard(
-              color: const Color(0xFFF0E9FF),
-              child: Text(material.example,
-                  style: const TextStyle(fontSize: 15, height: 1.5, color: AppTheme.ink))),
-        ],
+        _sectionTitle(Icons.lightbulb_rounded, 'Правило'),
+        const SizedBox(height: 7),
+        ClayCard(
+            color: const Color(0xFFFFF5D9),
+            child: Text(material.rule,
+                style: const TextStyle(fontSize: 15, height: 1.5, color: AppTheme.ink))),
+        const SizedBox(height: 16),
+        _sectionTitle(Icons.auto_stories_rounded, 'Пример'),
+        const SizedBox(height: 7),
+        ClayCard(
+            color: const Color(0xFFF0E9FF),
+            child: Text(material.example,
+                style: const TextStyle(fontSize: 15, height: 1.5, color: AppTheme.ink))),
         const SizedBox(height: 16),
         _sectionTitle(Icons.edit_rounded, 'Попробуй сам'),
         const SizedBox(height: 7),
@@ -113,6 +104,8 @@ class _LessonScreenState extends State<LessonScreen> {
           const FoodChainPractice(),
         ],
         const SizedBox(height: 20),
+        Text(_page == 0 ? 'Слайд 1 из 3 • Введение' : _page == 1 ? 'Слайд 2 из 3 • Правило' : 'Слайд 3 из 3 • Пример', textAlign: TextAlign.center, style: const TextStyle(color: AppTheme.muted, fontWeight: FontWeight.w800, fontSize: 12)),
+        const SizedBox(height: 8),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
