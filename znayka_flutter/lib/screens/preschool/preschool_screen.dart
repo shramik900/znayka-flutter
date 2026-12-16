@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
-import '../../core/widgets/glass_card.dart';
 import '../../core/widgets/game_sx.dart';
 import '../../core/widgets/graphic_assets.dart';
 
@@ -162,14 +160,14 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                 onTap: () => setState(() => _pictureMode = !_pictureMode),
                 child: Row(
                   children: [
-                    Expanded(
+                    const Expanded(
                         child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const FitTitle('Я пока не читаю',
+                        FitTitle('Я пока не читаю',
                             fontSize: 16, color: AppTheme.navy, textAlign: TextAlign.left, maxLines: 1),
-                        const SizedBox(height: 2),
-                        const Text('Картинки и голосовые подсказки вместо текста',
+                        SizedBox(height: 2),
+                        Text('Картинки и голосовые подсказки вместо текста',
                             style: TextStyle(fontSize: 12, color: AppTheme.muted)),
                       ],
                     )),

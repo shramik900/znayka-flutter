@@ -10,6 +10,7 @@ import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
 import '../../core/widgets/game_sx.dart';
 import '../../core/widgets/graphic_assets.dart';
+import '../../core/widgets/wow_motion.dart';
 import '../../data/generated_practice.dart';
 
 class _Question {
@@ -79,7 +80,9 @@ class _QuizScreenState extends State<QuizScreen> {
   Widget build(BuildContext context) {
     final question = _question;
 
-    return Scaffold(
+    return SkyBackground(
+        child: Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: const Text('Проверка знаний'),
         actions: [
@@ -109,17 +112,8 @@ class _QuizScreenState extends State<QuizScreen> {
           ),
         ],
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFFDFF3FF), Color(0xFFEFE7FF), Color(0xFFFFF1D6)],
-          ),
-        ),
-        child: question == null ? _notReady() : _buildQuestion(question),
-      ),
-    );
+      body: question == null ? _notReady() : _buildQuestion(question),
+    ));
   }
 
   Widget _notReady() => Center(
@@ -234,13 +228,14 @@ class _QuizScreenState extends State<QuizScreen> {
                               value: progress.clamp(0, 1),
                               minHeight: 14,
                               backgroundColor: const Color(0xFFDCEBFF),
-                              valueColor:
-                                  const AlwaysStoppedAnimation(Color(0xFF20B86A)),
+                              valueColor: const AlwaysStoppedAnimation(
+                                  Color(0xFF20B86A)),
                             ),
                           ),
                         ),
                         const SizedBox(width: 12),
-                        GameStars(filled: isCorrect ? 3 : _starsEarned, fontSize: 22),
+                        GameStars(
+                            filled: isCorrect ? 3 : _starsEarned, fontSize: 22),
                       ],
                     ),
                   ],
@@ -259,98 +254,98 @@ class _QuizScreenState extends State<QuizScreen> {
                           width: 640,
                           height: 340,
                           child: Padding(
-                            padding:
-                                const EdgeInsets.fromLTRB(20, 12, 20, 14),
+                            padding: const EdgeInsets.fromLTRB(20, 12, 20, 14),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 7),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFEAF4FF),
-                                borderRadius: BorderRadius.circular(999),
-                                border: Border.all(
-                                    color: const Color(0xFFBFDCFF)),
-                              ),
-                              child: FitTitle(
-                                widget.topic,
-                                fontSize: 15,
-                                color: const Color(0xFF173B70),
-                                maxLines: 1,
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              question.prompt,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: Color(0xFF173B70),
-                                fontSize: 24,
-                                height: 1.28,
-                                fontWeight: FontWeight.w800,
-                                fontFamily: 'Fredoka',
-                                fontFamilyFallback: AppTheme.displayFallback,
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            SizedBox(
-                              width: 64,
-                              height: 64,
-                              child: GameTile(
-                                color: const Color(0xFFFFB52E),
-                                borderRadius: 26,
-                                padding: EdgeInsets.zero,
-                                onTap: () {
-                                  HapticFeedback.lightImpact().ignore();
-                                  VoiceManager.instance.speak(
-                                    question.prompt,
-                                    character: VoiceCharacter.owl,
-                                  );
-                                },
-                                child: const Center(
-                                  child: Text('🔊',
-                                      key: ValueKey('quiz-voice-button'),
-                                      style: TextStyle(fontSize: 36)),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 7),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFEAF4FF),
+                                    borderRadius: BorderRadius.circular(999),
+                                    border: Border.all(
+                                        color: const Color(0xFFBFDCFF)),
+                                  ),
+                                  child: FitTitle(
+                                    widget.topic,
+                                    fontSize: 15,
+                                    color: const Color(0xFF173B70),
+                                    maxLines: 1,
+                                  ),
                                 ),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              'Послушай вопрос',
-                              style: TextStyle(
-                                  color: Color(0xFF667C9C),
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w800),
-                            ),
-                            if (_checked) ...[
-                              const SizedBox(height: 12),
-                              Container(
-                                width: double.infinity,
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                  color: isCorrect
-                                      ? const Color(0xFFE7F7EC)
-                                      : const Color(0xFFFFF0E8),
-                                  borderRadius: BorderRadius.circular(18),
-                                  border: Border.all(
-                                      color: isCorrect
-                                          ? const Color(0xFF20B86A)
-                                          : const Color(0xFFFF8A24)),
-                                ),
-                                child: Text(
-                                  isCorrect
-                                      ? 'Верно! Отличная работа! Ты получил +1 ⭐'
-                                      : 'Пока неверно. $question.explanation',
+                                const SizedBox(height: 10),
+                                Text(
+                                  question.prompt,
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
-                                      color: Color(0xFF173B70),
-                                      fontSize: 15,
-                                      height: 1.35,
+                                    color: Color(0xFF173B70),
+                                    fontSize: 24,
+                                    height: 1.28,
+                                    fontWeight: FontWeight.w800,
+                                    fontFamily: 'Fredoka',
+                                    fontFamilyFallback:
+                                        AppTheme.displayFallback,
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                SizedBox(
+                                  width: 64,
+                                  height: 64,
+                                  child: GameTile(
+                                    color: const Color(0xFFFFB52E),
+                                    borderRadius: 26,
+                                    padding: EdgeInsets.zero,
+                                    onTap: () {
+                                      HapticFeedback.lightImpact().ignore();
+                                      VoiceManager.instance.speak(
+                                        question.prompt,
+                                        character: VoiceCharacter.owl,
+                                      );
+                                    },
+                                    child: const Center(
+                                      child: Text('🔊',
+                                          key: ValueKey('quiz-voice-button'),
+                                          style: TextStyle(fontSize: 36)),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                const Text(
+                                  'Послушай вопрос',
+                                  style: TextStyle(
+                                      color: Color(0xFF667C9C),
+                                      fontSize: 13,
                                       fontWeight: FontWeight.w800),
                                 ),
-                              ),
-                            ],
+                                if (_checked) ...[
+                                  const SizedBox(height: 12),
+                                  Container(
+                                    width: double.infinity,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: BoxDecoration(
+                                      color: isCorrect
+                                          ? const Color(0xFFE7F7EC)
+                                          : const Color(0xFFFFF0E8),
+                                      borderRadius: BorderRadius.circular(18),
+                                      border: Border.all(
+                                          color: isCorrect
+                                              ? const Color(0xFF20B86A)
+                                              : const Color(0xFFFF8A24)),
+                                    ),
+                                    child: Text(
+                                      isCorrect
+                                          ? 'Верно! Отличная работа! Ты получил +1 ⭐'
+                                          : 'Пока неверно. $question.explanation',
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                          color: Color(0xFF173B70),
+                                          fontSize: 15,
+                                          height: 1.35,
+                                          fontWeight: FontWeight.w800),
+                                    ),
+                                  ),
+                                ],
                               ],
                             ),
                           ),
@@ -374,8 +369,8 @@ class _QuizScreenState extends State<QuizScreen> {
                             : answerColors[i % answerColors.length],
                     foregroundColor: Colors.white,
                     borderRadius: 20,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     minSize: const Size(48, 60),
                     onPressed: _checked
                         ? null
@@ -455,8 +450,8 @@ class _QuizScreenState extends State<QuizScreen> {
                     onPressed: () => Navigator.pop(context),
                     child: const Text(
                       'Завершить',
-                      style: TextStyle(
-                          fontSize: 17, fontWeight: FontWeight.w900),
+                      style:
+                          TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
                     ),
                   ),
                 ),
@@ -486,12 +481,12 @@ class _QuizScreenState extends State<QuizScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    GraphicImage(
+                    const GraphicImage(
                       'assets/images/3d/trophy_cup.png',
                       width: 112,
                       height: 112,
                       fallbackIcon: Icons.emoji_events_rounded,
-                      fallbackColor: const Color(0xFFB97828),
+                      fallbackColor: Color(0xFFB97828),
                     ),
                     const SizedBox(height: 8),
                     const Text(
@@ -1078,7 +1073,9 @@ class _StarConfettiPainter extends CustomPainter {
         center.dx + math.cos(angle) * r,
         center.dy + math.sin(angle) * r,
       );
-      i == 0 ? path.moveTo(point.dx, point.dy) : path.lineTo(point.dx, point.dy);
+      i == 0
+          ? path.moveTo(point.dx, point.dy)
+          : path.lineTo(point.dx, point.dy);
     }
     path.close();
     canvas.drawPath(path, paint);

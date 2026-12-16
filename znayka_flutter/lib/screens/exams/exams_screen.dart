@@ -4,6 +4,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/widgets/game_sx.dart';
 import '../../core/widgets/graphic_assets.dart';
+import '../../core/widgets/wow_motion.dart';
 import '../../data/school_program.dart';
 
 /// Экран экзаменов без прокрутки: заголовок, селектор класса
@@ -83,9 +84,10 @@ class _ExamsScreenState extends State<ExamsScreen> {
   @override
   Widget build(BuildContext context) {
     final subjects = _subjects;
-    return Scaffold(
+    return SkyBackground(
+        child: Scaffold(
       key: const ValueKey('exams-screen'),
-      backgroundColor: const Color(0xFFF2F7FD),
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: const Text('Экзамены'),
         backgroundColor: Colors.transparent,
@@ -95,11 +97,11 @@ class _ExamsScreenState extends State<ExamsScreen> {
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
         child: Column(
           children: [
-            GameHeader(
+            const GameHeader(
               title: 'Готовься уверенно',
               subtitle:
                   'Выбери класс и посмотри, к какой итоговой проверке готовиться.',
-              color: const Color(0xFF287EDC),
+              color: Color(0xFF287EDC),
               asset: 'assets/images/3d/trophy.png',
               icon: Icons.assignment_rounded,
             ),
@@ -144,8 +146,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
                       value: _schoolClass,
                       underline: const SizedBox.shrink(),
                       isExpanded: true,
-                      icon: const Icon(
-                          Icons.keyboard_arrow_down_rounded,
+                      icon: const Icon(Icons.keyboard_arrow_down_rounded,
                           color: Color(0xFF367EC7)),
                       style: const TextStyle(
                           fontSize: 14,
@@ -196,44 +197,44 @@ class _ExamsScreenState extends State<ExamsScreen> {
                           width: 300,
                           height: 220,
                           child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            width: 52,
-                            height: 52,
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: .24),
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                  color: Colors.white.withValues(alpha: .8),
-                                  width: 1.6),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(5),
-                              child: GraphicImage(
-                                  subjectAssetPath(subjects[i]) ??
-                                      'assets/images/3d/subj_russian.png',
-                                  width: 34,
-                                  height: 34,
-                                  fallbackIcon: Icons.menu_book_rounded,
-                                  fallbackColor: Colors.white),
-                            ),
-                          ),
-                          const Spacer(),
-                          FitTitle(subjects[i],
-                              fontSize: 20, textAlign: TextAlign.left),
-                          const SizedBox(height: 5),
-                          Text(
-                            'Материалы и тренировочные варианты',
-                            style: TextStyle(
-                                color: Colors.white.withValues(alpha: .92),
-                                fontSize: 12,
-                                height: 1.3,
-                                fontWeight: FontWeight.w700),
-                          ),
-                          const SizedBox(height: 8),
-                          const GameStars(filled: 3, fontSize: 20),
-                        ],
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 52,
+                                height: 52,
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: .24),
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(
+                                      color: Colors.white.withValues(alpha: .8),
+                                      width: 1.6),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(5),
+                                  child: GraphicImage(
+                                      subjectAssetPath(subjects[i]) ??
+                                          'assets/images/3d/subj_russian.png',
+                                      width: 34,
+                                      height: 34,
+                                      fallbackIcon: Icons.menu_book_rounded,
+                                      fallbackColor: Colors.white),
+                                ),
+                              ),
+                              const Spacer(),
+                              FitTitle(subjects[i],
+                                  fontSize: 20, textAlign: TextAlign.left),
+                              const SizedBox(height: 5),
+                              Text(
+                                'Материалы и тренировочные варианты',
+                                style: TextStyle(
+                                    color: Colors.white.withValues(alpha: .92),
+                                    fontSize: 12,
+                                    height: 1.3,
+                                    fontWeight: FontWeight.w700),
+                              ),
+                              const SizedBox(height: 8),
+                              const GameStars(filled: 3, fontSize: 20),
+                            ],
                           ),
                         ),
                       ),
@@ -242,10 +243,10 @@ class _ExamsScreenState extends State<ExamsScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            GameTile(
-              color: const Color(0xFFFFF5DF),
-              padding: const EdgeInsets.all(14),
-              child: const Row(
+            const GameTile(
+              color: Color(0xFFFFF5DF),
+              padding: EdgeInsets.all(14),
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Icon(Icons.info_outline_rounded, color: Color(0xFF9A6814)),
@@ -266,7 +267,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
           ],
         ),
       ),
-    );
+    ));
   }
 
   void _showSubjectInfo(String subject) {
@@ -276,8 +277,8 @@ class _ExamsScreenState extends State<ExamsScreen> {
       backgroundColor: Colors.transparent,
       builder: (context) => SafeArea(
         child: Container(
-          constraints:
-              BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .85),
+          constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * .85),
           padding: const EdgeInsets.all(22),
           decoration: const BoxDecoration(
             color: Colors.white,

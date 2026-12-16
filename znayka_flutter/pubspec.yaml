@@ -25,6 +25,7 @@ flutter:
     - assets/images/
     - assets/images/figma/
     - assets/images/3d/
+    - assets/wow_pixar/
   fonts:
     - family: Nunito
       fonts:

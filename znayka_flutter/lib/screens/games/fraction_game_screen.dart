@@ -2,17 +2,17 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/services/save_manager.dart';
-import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/game_sx.dart';
+import '../../core/widgets/wow_motion.dart';
 import 'arcade_game_screen.dart';
 
 class GamesScreen extends StatelessWidget {
   const GamesScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    const _gamePng = <String, String>{
+    const gamePng = <String, String>{
       'Дробный Слайсер':
           'assets/images/figma/d76336e1c5f5419a88ed083549fc1fbe640ced95.png',
       'Алхимик Элементов':
@@ -24,18 +24,24 @@ class GamesScreen extends StatelessWidget {
       'Код Робота':
           'assets/images/figma/1c31d8ce71d3800c4a4dc5b1e1e7f7deeb602739.png',
     };
-    const _robotHeaderPng =
-        'assets/images/figma/b9e4942a4621afff5760910a3fc9e43a582b0ecd.png';
     final games = <(String, String, Color)>[
-      ('Дробный Слайсер', 'Разрезай пиццу и собирай доли', Color(0xFF368EE8)),
+      (
+        'Дробный Слайсер',
+        'Разрезай пиццу и собирай доли',
+        const Color(0xFF368EE8)
+      ),
       (
         'Алхимик Элементов',
         'Смешивай реагенты в лаборатории',
-        Color(0xFF48B98A)
+        const Color(0xFF48B98A)
       ),
-      ('Словесный Паркур', 'Беги и собирай буквы', Color(0xFFFF9B45)),
-      ('Машина Времени', 'Собирай события на шкале времени', Color(0xFF9278DE)),
-      ('Код Робота', 'Программируй маршрут робота', Color(0xFF36AFC0)),
+      ('Словесный Паркур', 'Беги и собирай буквы', const Color(0xFFFF9B45)),
+      (
+        'Машина Времени',
+        'Собирай события на шкале времени',
+        const Color(0xFF9278DE)
+      ),
+      ('Код Робота', 'Программируй маршрут робота', const Color(0xFF36AFC0)),
     ];
     void openGame(int i) {
       if (i == 0) {
@@ -55,11 +61,11 @@ class GamesScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       child: Column(
         children: [
-          GameHeader(
+          const GameHeader(
             title: 'Большая игровая площадка',
             subtitle:
                 'Все пять приключений открыты! Играй, экспериментируй и собирай звёзды.',
-            color: const Color(0xFF287FC4),
+            color: Color(0xFF287FC4),
             asset: 'assets/images/3d/robot_white.png',
             icon: Icons.sports_esports_rounded,
           ),
@@ -84,7 +90,7 @@ class GamesScreen extends StatelessWidget {
                     subtitle:
                         '${games[i].$2} • Карта уровней • звёзды • награды',
                     color: games[i].$3,
-                    asset: _gamePng[games[i].$1],
+                    asset: gamePng[games[i].$1],
                     icon: Icons.sports_esports_rounded,
                     stars: (i % 3) + 1,
                     badge: 'ИГРА ${i + 1}',
@@ -96,8 +102,7 @@ class GamesScreen extends StatelessWidget {
           const SizedBox(height: 10),
           GameTile(
             color: const Color(0xFFEAF3FF),
-            padding:
-                const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             child: Row(children: [
               const Expanded(
                   child: FitTitle('Учись играя!',
@@ -201,10 +206,11 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
           ? 'Готово! Перетащи долю $fraction на тарелку.'
           : 'Отлично! Повтори движение по следующей пунктирной линии.';
     });
-    if (cuts.length >= requiredCuts)
+    if (cuts.length >= requiredCuts) {
       VoiceManager.instance.speak(
           'Отлично! Пицца разделена. Перетащи одну долю на тарелку.',
           character: VoiceCharacter.owl);
+    }
   }
 
   void drop(String value) {
@@ -286,179 +292,179 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
                               color: Colors.amber),
                           label: Text('$score'))))
             ]),
-        body: Container(
-            decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0xFFEAF5FF), Color(0xFFFFF4E9)])),
+        backgroundColor: Colors.transparent,
+        body: SkyBackground(
             child: SafeArea(child: LayoutBuilder(builder: (context, c) {
-              final side = math
-                  .min(c.maxWidth - 56, c.maxHeight * .47)
-                  .clamp(140.0, 320.0)
-                  .toDouble();
-              return Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 8, 18, 14),
-                  child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.topCenter,
-                      child: SizedBox(
-                          width: (c.maxWidth - 36).clamp(300.0, 680.0),
-                          child: Column(children: [
-                    Row(children: [
-                      Expanded(
-                          child: Text(
-                              'УРОВЕНЬ ' +
-                                  (level + 1).toString() +
-                                  ' ИЗ ' +
-                                  targets.length.toString(),
+          final side = math
+              .min(c.maxWidth - 56, c.maxHeight * .47)
+              .clamp(140.0, 320.0)
+              .toDouble();
+          return Padding(
+              padding: const EdgeInsets.fromLTRB(18, 8, 18, 14),
+              child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.topCenter,
+                  child: SizedBox(
+                      width: (c.maxWidth - 36).clamp(300.0, 680.0),
+                      child: Column(children: [
+                        Row(children: [
+                          Expanded(
+                              child: Text(
+                                  'УРОВЕНЬ ${level + 1} ИЗ ${targets.length}',
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w900))),
+                          Text('Комбо x${combo + 1}',
                               style: const TextStyle(
-                                  fontWeight: FontWeight.w900))),
-                      Text('Комбо x' + (combo + 1).toString(),
-                          style: const TextStyle(
-                              color: Color(0xFFB36B25),
-                              fontWeight: FontWeight.w900))
-                    ]),
-                    const SizedBox(height: 7),
-                    ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: LinearProgressIndicator(
-                            value: (level + (done ? 1 : 0)) / targets.length,
-                            minHeight: 9)),
-                    const SizedBox(height: 12),
-                    Text('Раздели пиццу на $parts равные части',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            fontSize: 19, fontWeight: FontWeight.w900)),
-                    const SizedBox(height: 5),
-                    Text(message,
-                        key: const ValueKey('fraction-game-message'),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            fontSize: 13,
-                            color: wrong ? Colors.red : AppTheme.muted,
-                            fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 8),
-                    Center(
-                        child: GestureDetector(
-                            key: const ValueKey('fraction-slice-surface'),
-                            onPanStart: (d) {
-                              setState(() {
-                                start = d.localPosition;
-                                last = d.localPosition;
-                                trail
-                                  ..clear()
-                                  ..add(d.localPosition);
-                              });
-                            },
-                            onPanUpdate: (d) {
-                              setState(() {
-                                last = d.localPosition;
-                                trail.add(d.localPosition);
-                                if (trail.length > 28) trail.removeAt(0);
-                              });
-                            },
-                            onPanEnd: (d) {
-                              finishCut(Size(side, side));
-                              setState(() => trail.clear());
-                            },
-                            child: SizedBox(
-                                width: side,
-                                height: side,
-                                child: CustomPaint(
-                                    painter: PizzaPainter(
-                                        cuts: cuts,
-                                        done: done,
-                                        parts: parts,
-                                        trail: trail))))),
-                    const SizedBox(height: 8),
-                    Row(children: [
-                      Expanded(
-                          child: Draggable<String>(
-                              key: const ValueKey('fraction-token'),
-                              data: fraction,
-                              maxSimultaneousDrags:
-                                  done || cuts.length < requiredCuts ? 0 : 1,
-                              feedback: FractionToken(value: fraction),
-                              childWhenDragging: Opacity(
-                                  opacity: .25,
-                                  child: FractionToken(value: fraction)),
-                              child: FractionToken(value: fraction))),
-                      const SizedBox(width: 14),
-                      Expanded(
-                          child: DragTarget<String>(
-                              key: const ValueKey('fraction-plate-target'),
-                              onAcceptWithDetails: (d) => drop(d.data),
-                              builder: (context, candidates, rejected) =>
-                                  AnimatedContainer(
-                                      duration:
-                                          const Duration(milliseconds: 180),
-                                      height: 82,
-                                      decoration: BoxDecoration(
-                                          color: wrong
-                                              ? const Color(0xFFFFE1E1)
-                                              : const Color(0xFFDCEBFA),
-                                          borderRadius:
-                                              BorderRadius.circular(24),
-                                          border: Border.all(
-                                              color: candidates.isNotEmpty
-                                                  ? Colors.green
-                                                  : Colors.white,
-                                              width: 3),
-                                          boxShadow: const [
-                                            BoxShadow(
-                                                color: Color(0x22345A82),
-                                                blurRadius: 12,
-                                                offset: Offset(0, 6))
-                                          ]),
-                                      child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Icon(
-                                                done
-                                                    ? Icons.check_circle_rounded
-                                                    : Icons.restaurant_rounded,
-                                                size: 29,
-                                                color: done
-                                                    ? Colors.green
-                                                    : AppTheme.blue),
-                                            Text(
-                                                done
-                                                    ? 'На тарелке!'
-                                                    : 'Тарелка',
-                                                style: const TextStyle(
-                                                    fontWeight:
-                                                        FontWeight.w900))
-                                          ])))),
-                    ]),
-                    const SizedBox(height: 10),
-                    if (done)
-                      SizedBox(
-                          width: double.infinity,
-                          child: ClayButton(
-                              key: const ValueKey('fraction-next'),
-                              onPressed: next,
-                              child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    const Icon(Icons.arrow_forward_rounded,
-                                        size: 20),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                        level == targets.length - 1
-                                            ? 'Завершить игру'
-                                            : 'Следующий уровень',
-                                        style: const TextStyle(
-                                            fontWeight: FontWeight.w900))
-                                  ])))
-                    else
-                      const Text(
-                          'Подсказка: веди нож по пунктирной линии. Дольки будут равными.',
-                          style: TextStyle(
-                              fontSize: 11, color: Color(0xFF74849B))),
-                  ]))));
-            }))),
+                                  color: Color(0xFFB36B25),
+                                  fontWeight: FontWeight.w900))
+                        ]),
+                        const SizedBox(height: 7),
+                        ClipRRect(
+                            borderRadius: BorderRadius.circular(20),
+                            child: LinearProgressIndicator(
+                                value:
+                                    (level + (done ? 1 : 0)) / targets.length,
+                                minHeight: 9)),
+                        const SizedBox(height: 12),
+                        Text('Раздели пиццу на $parts равные части',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                                fontSize: 19, fontWeight: FontWeight.w900)),
+                        const SizedBox(height: 5),
+                        Text(message,
+                            key: const ValueKey('fraction-game-message'),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: 13,
+                                color: wrong ? Colors.red : AppTheme.muted,
+                                fontWeight: FontWeight.w700)),
+                        const SizedBox(height: 8),
+                        Center(
+                            child: GestureDetector(
+                                key: const ValueKey('fraction-slice-surface'),
+                                onPanStart: (d) {
+                                  setState(() {
+                                    start = d.localPosition;
+                                    last = d.localPosition;
+                                    trail
+                                      ..clear()
+                                      ..add(d.localPosition);
+                                  });
+                                },
+                                onPanUpdate: (d) {
+                                  setState(() {
+                                    last = d.localPosition;
+                                    trail.add(d.localPosition);
+                                    if (trail.length > 28) {
+                                      trail.removeAt(0);
+                                    }
+                                  });
+                                },
+                                onPanEnd: (d) {
+                                  finishCut(Size(side, side));
+                                  setState(() => trail.clear());
+                                },
+                                child: SizedBox(
+                                    width: side,
+                                    height: side,
+                                    child: CustomPaint(
+                                        painter: PizzaPainter(
+                                            cuts: cuts,
+                                            done: done,
+                                            parts: parts,
+                                            trail: trail))))),
+                        const SizedBox(height: 8),
+                        Row(children: [
+                          Expanded(
+                              child: Draggable<String>(
+                                  key: const ValueKey('fraction-token'),
+                                  data: fraction,
+                                  maxSimultaneousDrags:
+                                      done || cuts.length < requiredCuts
+                                          ? 0
+                                          : 1,
+                                  feedback: FractionToken(value: fraction),
+                                  childWhenDragging: Opacity(
+                                      opacity: .25,
+                                      child: FractionToken(value: fraction)),
+                                  child: FractionToken(value: fraction))),
+                          const SizedBox(width: 14),
+                          Expanded(
+                              child: DragTarget<String>(
+                                  key: const ValueKey('fraction-plate-target'),
+                                  onAcceptWithDetails: (d) => drop(d.data),
+                                  builder: (context, candidates, rejected) =>
+                                      AnimatedContainer(
+                                          duration:
+                                              const Duration(milliseconds: 180),
+                                          height: 82,
+                                          decoration: BoxDecoration(
+                                              color: wrong
+                                                  ? const Color(0xFFFFE1E1)
+                                                  : const Color(0xFFDCEBFA),
+                                              borderRadius:
+                                                  BorderRadius.circular(24),
+                                              border: Border.all(
+                                                  color: candidates.isNotEmpty
+                                                      ? Colors.green
+                                                      : Colors.white,
+                                                  width: 3),
+                                              boxShadow: const [
+                                                BoxShadow(
+                                                    color: Color(0x22345A82),
+                                                    blurRadius: 12,
+                                                    offset: Offset(0, 6))
+                                              ]),
+                                          child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                Icon(
+                                                    done
+                                                        ? Icons
+                                                            .check_circle_rounded
+                                                        : Icons
+                                                            .restaurant_rounded,
+                                                    size: 29,
+                                                    color: done
+                                                        ? Colors.green
+                                                        : AppTheme.blue),
+                                                Text(
+                                                    done
+                                                        ? 'На тарелке!'
+                                                        : 'Тарелка',
+                                                    style: const TextStyle(
+                                                        fontWeight:
+                                                            FontWeight.w900))
+                                              ])))),
+                        ]),
+                        const SizedBox(height: 10),
+                        if (done)
+                          SizedBox(
+                              width: double.infinity,
+                              child: ClayButton(
+                                  key: const ValueKey('fraction-next'),
+                                  onPressed: next,
+                                  child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const Icon(Icons.arrow_forward_rounded,
+                                            size: 20),
+                                        const SizedBox(width: 8),
+                                        Text(
+                                            level == targets.length - 1
+                                                ? 'Завершить игру'
+                                                : 'Следующий уровень',
+                                            style: const TextStyle(
+                                                fontWeight: FontWeight.w900))
+                                      ])))
+                        else
+                          const Text(
+                              'Подсказка: веди нож по пунктирной линии. Дольки будут равными.',
+                              style: TextStyle(
+                                  fontSize: 11, color: Color(0xFF74849B))),
+                      ]))));
+        }))),
       );
 }
 
@@ -621,5 +627,7 @@ class PizzaPainter extends CustomPainter {
       old.done != done ||
       old.parts != parts ||
       old.trail.length != trail.length ||
-      (!trail.isEmpty && old.trail.isNotEmpty && old.trail.last != trail.last);
+      (trail.isNotEmpty &&
+          old.trail.isNotEmpty &&
+          old.trail.last != trail.last);
 }

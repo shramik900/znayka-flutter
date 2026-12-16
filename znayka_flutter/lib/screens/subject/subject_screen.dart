@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/widgets/game_sx.dart';
 import '../../core/widgets/graphic_assets.dart';
 import '../../core/widgets/responsive_page_frame.dart';
+import '../../core/widgets/wow_motion.dart';
 import '../../models/subject.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/curriculum.dart';
@@ -44,7 +45,9 @@ class SubjectScreen extends StatelessWidget {
     final topics = topicsFor(subject.title, schoolClass);
     final artwork3d = subject.assetPath ?? subjectAssetPath(subject.title);
 
-    return Scaffold(
+    return SkyBackground(
+        child: Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: FitTitle(
           subject.title,
@@ -79,8 +82,8 @@ class SubjectScreen extends StatelessWidget {
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 7),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                     decoration: BoxDecoration(
                       color: AppTheme.sky,
                       borderRadius: BorderRadius.circular(999),
@@ -97,10 +100,10 @@ class SubjectScreen extends StatelessWidget {
               const SizedBox(height: 10),
               Expanded(
                 child: topics.isEmpty
-                    ? GameTile(
-                        color: const Color(0xFFEAF4FF),
-                        padding: const EdgeInsets.all(24),
-                        child: const Center(
+                    ? const GameTile(
+                        color: Color(0xFFEAF4FF),
+                        padding: EdgeInsets.all(24),
+                        child: Center(
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -133,8 +136,7 @@ class SubjectScreen extends StatelessWidget {
                           for (var i = 0; i < topics.length; i++)
                             CarouselLevelCard(
                               title: topics[i],
-                              subtitle:
-                                  'Объяснение • пример • упражнения',
+                              subtitle: 'Объяснение • пример • упражнения',
                               color: _palette[i % _palette.length],
                               asset: artwork3d,
                               icon: subject.icon,
@@ -157,6 +159,6 @@ class SubjectScreen extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }

@@ -9,6 +9,7 @@ import 'package:znayka/data/lesson_materials.dart';
 import 'package:znayka/screens/exams/exams_screen.dart';
 import 'package:znayka/screens/parent/parent_screen.dart';
 import 'package:znayka/core/widgets/screen_time_guard.dart';
+import 'package:znayka/core/widgets/wow_motion.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -23,8 +24,8 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> swipeCarouselToText(
-      WidgetTester tester, String text, {int maxSteps = 20}) async {
+  Future<void> swipeCarouselToText(WidgetTester tester, String text,
+      {int maxSteps = 20}) async {
     for (var step = 0; step < maxSteps; step++) {
       if (find.text(text).evaluate().isNotEmpty) return;
       await tapNextPage(tester);
@@ -227,7 +228,8 @@ void main() {
     expect(find.byKey(const ValueKey('fraction-next')), findsOneWidget);
   });
 
-  testWidgets('home olympiads shortcut opens olympiads section', (tester) async {
+  testWidgets('home olympiads shortcut opens olympiads section',
+      (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
 
     await tester.tap(find.text('Олимпиады').last);
@@ -285,7 +287,7 @@ void main() {
         findsOneWidget);
     expect(find.textContaining('Домашнее животное'), findsOneWidget);
     for (final letter in ['К', 'О', 'Т']) {
-      final letterButton = find.widgetWithText(ElevatedButton, letter).first;
+      final letterButton = find.widgetWithText(Juicy3DButton, letter).first;
       await tester.tap(letterButton);
       await tester.pumpAndSettle();
     }
@@ -296,7 +298,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Когда нет войны'), findsOneWidget);
     for (final letter in ['М', 'И', 'Р']) {
-      await tester.tap(find.widgetWithText(ElevatedButton, letter).first);
+      await tester.tap(find.widgetWithText(Juicy3DButton, letter).first);
       await tester.pumpAndSettle();
     }
     expect(find.text('Дальше'), findsOneWidget);
@@ -309,7 +311,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // В 7 классе чип «Математика» заменён на «Алгебра» (единый словарь).
-    final mathChip = find.widgetWithText(ActionChip, 'Алгебра').first;
+    final mathChip = find.widgetWithText(Juicy3DButton, 'Алгебра').first;
     await tester.tap(mathChip, warnIfMissed: false);
     await tester.pumpAndSettle();
 
@@ -336,7 +338,7 @@ void main() {
     await tester.tap(find.text('Олимпиады').last);
     await tester.pumpAndSettle();
 
-    final historyChip = find.widgetWithText(ActionChip, 'История');
+    final historyChip = find.widgetWithText(Juicy3DButton, 'История');
     await tester.tap(historyChip.first);
     await tester.pumpAndSettle();
 
@@ -592,12 +594,12 @@ void main() {
       expect(
         topicsFor('Татарский язык', schoolClass),
         isNotEmpty,
-        reason: 'Татарский язык: нет тем для ${schoolClass} класса',
+        reason: 'Татарский язык: нет тем для $schoolClass класса',
       );
       expect(
         topicsFor('Татарская литература', schoolClass),
         isNotEmpty,
-        reason: 'Татарская литература: нет тем для ${schoolClass} класса',
+        reason: 'Татарская литература: нет тем для $schoolClass класса',
       );
     }
     expect(
@@ -616,7 +618,10 @@ void main() {
     await tester.tap(find.text('Биология'));
     await tester.pumpAndSettle();
     for (var step = 0; step < 14; step++) {
-      if (find.text('Пищевые цепи и связи в экосистеме').evaluate().isNotEmpty) {
+      if (find
+          .text('Пищевые цепи и связи в экосистеме')
+          .evaluate()
+          .isNotEmpty) {
         break;
       }
       await tapNextPage(tester);
@@ -629,13 +634,16 @@ void main() {
     final practice = find.byKey(const ValueKey('food-chain-practice'));
     expect(practice, findsOneWidget);
     final check = find.byKey(const ValueKey('food-chain-check'));
-    expect(tester.widget<FilledButton>(check).onPressed, isNull);
+    expect(tester.widget<Juicy3DButton>(check).onPressed, isNull);
 
     for (final organism in ['Трава', 'Мышь', 'Сова']) {
-      final chip = find.widgetWithText(ChoiceChip, organism);
-      await tester.tap(chip);
+      final organismButton = find.widgetWithText(Juicy3DButton, organism);
+      await tester.tap(organismButton);
       await tester.pumpAndSettle();
     }
+    await tester.drag(find.byKey(const ValueKey('food-chain-practice')),
+        const Offset(0, -180));
+    await tester.pumpAndSettle();
     await tester.tap(check);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('food-chain-correct')), findsOneWidget);

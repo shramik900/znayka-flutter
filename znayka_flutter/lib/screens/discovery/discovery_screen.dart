@@ -34,10 +34,10 @@ class DiscoveryScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       child: Column(
         children: [
-          GameHeader(
+          const GameHeader(
             title: 'Мир открытий',
             subtitle: 'Играй, пробуй, исследуй — читать необязательно!',
-            color: const Color(0xFF287FC4),
+            color: Color(0xFF287FC4),
             asset: 'assets/images/3d/robot_white.png',
             icon: Icons.explore_rounded,
           ),

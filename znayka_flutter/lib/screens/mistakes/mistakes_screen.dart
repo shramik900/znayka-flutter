@@ -43,7 +43,7 @@ class _MistakesScreenState extends State<MistakesScreen> {
                     children: [
                       ClipRRect(
                           borderRadius: BorderRadius.circular(20),
-                          child: GraphicImage(
+                          child: const GraphicImage(
                               'assets/images/3d/medal_gold.png',
                               width: 76,
                               height: 76,

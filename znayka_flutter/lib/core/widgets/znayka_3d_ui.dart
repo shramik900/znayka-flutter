@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'wow_motion.dart';
+
 /// Базовый движок анимации нажатия для ВСЕХ кликабельных элементов в 3D-стиле Pixar.
 ///
 /// Физика нажатия:
@@ -210,18 +212,8 @@ class ZnaykaSkyScaffold extends StatelessWidget {
                 : null),
         actions: actions,
       ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              const Color(0xFFBCE6FF).withOpacity(backgroundOpacity),
-              const Color(0xFFE8F6FF).withOpacity(backgroundOpacity),
-              Colors.white.withOpacity(backgroundOpacity),
-            ],
-          ),
-        ),
+      body: SkyBackground(
+        opacity: backgroundOpacity,
         child: SafeArea(child: body),
       ),
       bottomNavigationBar: bottomNavigationBar,
@@ -474,96 +466,103 @@ class VolumeActionButton extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(borderRadius),
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Color.lerp(color, Colors.white, 0.30)!,
-                        color,
-                        secondColor,
-                        stepColor
-                      ],
-                      stops: const [0, 0.30, 0.82, 1],
-                    ),
-                    border: Border.all(
-                        color: Colors.white.withOpacity(0.92), width: 1.5),
-                    borderRadius: BorderRadius.circular(borderRadius),
-                  ),
-                ),
-              ),
-              // Верхний блик
-              Positioned(
-                left: 14,
-                right: 14,
-                top: 0,
-                height: 16,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        Colors.white.withOpacity(0.45),
-                        Colors.white.withOpacity(0)
-                      ],
-                    ),
-                    borderRadius: const BorderRadius.vertical(
-                        bottom: Radius.circular(24)),
-                  ),
-                ),
-              ),
-              // Нижняя ступенька тени
-              if (showStep)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  height: 8,
+          child: ShimmerSweep(
+            borderRadius: borderRadius,
+            child: Stack(
+              children: [
+                Positioned.fill(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [stepColor.withOpacity(0.65), stepColor],
-                      ),
-                      borderRadius: BorderRadius.vertical(
-                          bottom: Radius.circular(borderRadius)),
-                    ),
-                  ),
-                ),
-              // Контент
-              Positioned.fill(
-                child: Center(
-                  child: DefaultTextStyle(
-                    style: TextStyle(
-                      color: textColor,
-                      fontSize: fontSize,
-                      fontWeight: FontWeight.w900,
-                      fontFamily: 'Fredoka',
-                      fontFamilyFallback: [
-                        'Fredoka',
-                        'Nunito',
-                        'Roboto',
-                        'sans-serif'
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (icon != null) ...[
-                          Icon(icon, color: textColor, size: fontSize - 2),
-                          const SizedBox(width: 8),
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Color.lerp(color, Colors.white, 0.30)!,
+                          color,
+                          secondColor,
+                          stepColor
                         ],
-                        Text(text),
-                      ],
+                        stops: const [0, 0.30, 0.82, 1],
+                      ),
+                      border: Border.all(
+                          color: Colors.white.withOpacity(0.92), width: 1.5),
+                      borderRadius: BorderRadius.circular(borderRadius),
                     ),
                   ),
                 ),
-              ),
-            ],
+                // Верхний блик
+                Positioned(
+                  left: 14,
+                  right: 14,
+                  top: 0,
+                  height: 16,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.white.withOpacity(0.45),
+                          Colors.white.withOpacity(0)
+                        ],
+                      ),
+                      borderRadius: const BorderRadius.vertical(
+                          bottom: Radius.circular(24)),
+                    ),
+                  ),
+                ),
+                // Нижняя ступенька тени
+                if (showStep)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: 8,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [stepColor.withOpacity(0.65), stepColor],
+                        ),
+                        borderRadius: BorderRadius.vertical(
+                            bottom: Radius.circular(borderRadius)),
+                      ),
+                    ),
+                  ),
+                // Контент
+                Positioned.fill(
+                  child: Center(
+                    child: DefaultTextStyle(
+                      style: TextStyle(
+                        color: textColor,
+                        fontSize: fontSize,
+                        fontWeight: FontWeight.w900,
+                        fontFamily: 'Fredoka',
+                        fontFamilyFallback: const [
+                          'Fredoka',
+                          'Nunito',
+                          'Roboto',
+                          'sans-serif'
+                        ],
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (icon != null) ...[
+                              Icon(icon, color: textColor, size: fontSize - 2),
+                              const SizedBox(width: 8),
+                            ],
+                            Text(text, maxLines: 1),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

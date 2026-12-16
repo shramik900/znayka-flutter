@@ -5,6 +5,7 @@ import '../../core/widgets/clay_button.dart';
 import '../../core/widgets/game_sx.dart';
 import '../../core/widgets/graphic_assets.dart';
 import '../../core/widgets/responsive_page_frame.dart';
+import '../../core/widgets/wow_motion.dart';
 import '../../data/lesson_materials.dart';
 import '../quiz/quiz_screen.dart';
 import 'food_chain_practice.dart';
@@ -28,24 +29,27 @@ class LessonScreen extends StatefulWidget {
 
 class _LessonScreenState extends State<LessonScreen> {
   int _page = 0;
-  static const int _pagesCount = 3;
 
   @override
   Widget build(BuildContext context) {
     final material =
         lessonMaterialFor(widget.subject, widget.topic, widget.schoolClass);
-    return Scaffold(
+    return SkyBackground(
+        child: Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: FitTitle(
-          widget.topic, fontSize: 20, color: AppTheme.navy, textAlign: TextAlign.left,
+          widget.topic,
+          fontSize: 20,
+          color: AppTheme.navy,
+          textAlign: TextAlign.left,
         ),
       ),
       body: ResponsivePageFrame(
         maxWidth: 860,
-        child:
-            material == null ? _materialPending() : _lessonBody(material),
+        child: material == null ? _materialPending() : _lessonBody(material),
       ),
-    );
+    ));
   }
 
   Widget _lessonBody(LessonMaterial material) {
@@ -145,9 +149,9 @@ class _LessonScreenState extends State<LessonScreen> {
                 ],
               ),
               const SizedBox(height: 8),
-              Text(
+              const Text(
                 'Перейти к упражнениям',
-                style: const TextStyle(
+                style: TextStyle(
                     color: AppTheme.muted,
                     fontSize: 11,
                     fontWeight: FontWeight.w700),
@@ -199,8 +203,7 @@ class _LessonScreenState extends State<LessonScreen> {
                         height: 1.12,
                         fontWeight: FontWeight.w900,
                         fontFamily: 'Fredoka',
-                        fontFamilyFallback:
-                            AppTheme.displayFallback,
+                        fontFamilyFallback: AppTheme.displayFallback,
                       ),
                     ),
                     const SizedBox(height: 12),

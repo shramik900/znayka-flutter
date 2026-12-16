@@ -234,10 +234,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    GameTile(
-                        color: const Color(0xFFEAF3FF),
-                        padding: const EdgeInsets.all(14),
-                        child: const Row(children: [
+                    const GameTile(
+                        color: Color(0xFFEAF3FF),
+                        padding: EdgeInsets.all(14),
+                        child: Row(children: [
                           Expanded(
                               child: FitTitle(
                                   'Нужна подсказка? Робот Знайка всегда рядом!',

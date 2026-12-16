@@ -5,6 +5,7 @@ import '../../core/theme/app_theme.dart';
 import '../../data/school_program.dart';
 import '../../core/widgets/game_sx.dart';
 import '../../core/widgets/graphic_assets.dart';
+import '../../core/widgets/wow_motion.dart';
 
 class _Olympiad {
   const _Olympiad({
@@ -245,10 +246,11 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       child: Column(
         children: [
-          GameHeader(
+          const GameHeader(
             title: 'Олимпиады России и Татарстана',
-            subtitle: 'Выбери класс — увидишь только доступные олимпиады и предметы',
-            color: const Color(0xFF287FC4),
+            subtitle:
+                'Выбери класс — увидишь только доступные олимпиады и предметы',
+            color: Color(0xFF287FC4),
             asset: 'assets/images/3d/trophy_cup.png',
             icon: Icons.emoji_events_rounded,
           ),
@@ -260,12 +262,16 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: AppTheme.border),
               boxShadow: const [
-                BoxShadow(color: Color(0x18315B91), blurRadius: 10, offset: Offset(0, 3)),
+                BoxShadow(
+                    color: Color(0x18315B91),
+                    blurRadius: 10,
+                    offset: Offset(0, 3)),
               ],
             ),
             child: Row(
               children: [
-                const Icon(Icons.school_rounded, color: AppTheme.blue, size: 22),
+                const Icon(Icons.school_rounded,
+                    color: AppTheme.blue, size: 22),
                 const SizedBox(width: 9),
                 const Expanded(
                   child: FitTitle(
@@ -279,11 +285,16 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
                 DropdownButton<int>(
                   value: _schoolClass,
                   underline: const SizedBox.shrink(),
-                  icon: const Icon(Icons.keyboard_arrow_down_rounded, color: Color(0xFF367EC7)),
-                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF263746)),
+                  icon: const Icon(Icons.keyboard_arrow_down_rounded,
+                      color: Color(0xFF367EC7)),
+                  style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFF263746)),
                   items: [
                     for (final grade in _allClasses)
-                      DropdownMenuItem(value: grade, child: Text('$grade класс')),
+                      DropdownMenuItem(
+                          value: grade, child: Text('$grade класс')),
                   ],
                   onChanged: (value) {
                     if (value != null) {
@@ -316,7 +327,10 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
                       child: Text(
                         'Для этого класса олимпиады пока не добавлены.',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppTheme.muted),
+                        style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                            color: AppTheme.muted),
                       ),
                     ),
                   )
@@ -335,7 +349,10 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
           const SizedBox(height: 8),
           const Text(
             'Проверь свои знания и получи награды!',
-            style: TextStyle(color: AppTheme.muted, fontWeight: FontWeight.w700, fontSize: 12),
+            style: TextStyle(
+                color: AppTheme.muted,
+                fontWeight: FontWeight.w700,
+                fontSize: 12),
           ),
         ],
       ),
@@ -372,104 +389,128 @@ class _OlympiadLevelCard extends StatelessWidget {
               width: 560,
               height: 470,
               child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Container(
-                    width: compact ? 44 : 54,
-                    height: compact ? 44 : 54,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: .22),
-                      borderRadius: BorderRadius.circular(17),
-                      border: Border.all(color: Colors.white.withValues(alpha: .75), width: 1.6),
-                    ),
-                    child: const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 29),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        FitTitle(olympiad.name, fontSize: compact ? 19 : 23, textAlign: TextAlign.left),
-                        const SizedBox(height: 4),
-                        Text(
-                          olympiad.description,
-                          style: TextStyle(color: Colors.white.withValues(alpha: .92), fontSize: compact ? 12 : 13, fontWeight: FontWeight.w700),
+                  Row(
+                    children: [
+                      Container(
+                        width: compact ? 44 : 54,
+                        height: compact ? 44 : 54,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: .22),
+                          borderRadius: BorderRadius.circular(17),
+                          border: Border.all(
+                              color: Colors.white.withValues(alpha: .75),
+                              width: 1.6),
                         ),
-                      ],
+                        child: const Icon(Icons.workspace_premium_rounded,
+                            color: Colors.white, size: 29),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            FitTitle(olympiad.name,
+                                fontSize: compact ? 19 : 23,
+                                textAlign: TextAlign.left),
+                            const SizedBox(height: 4),
+                            Text(
+                              olympiad.description,
+                              style: TextStyle(
+                                  color: Colors.white.withValues(alpha: .92),
+                                  fontSize: compact ? 12 : 13,
+                                  fontWeight: FontWeight.w700),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  const GameStars(filled: 3, fontSize: 22),
+                  const SizedBox(height: 10),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: FitTitle(
+                      'Предметы для $schoolClass класса',
+                      fontSize: 15,
+                      textAlign: TextAlign.left,
+                      maxLines: 1,
                     ),
+                  ),
+                  const SizedBox(height: 8),
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.topLeft,
+                      child: SizedBox(
+                        width: 560,
+                        child: Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final subject in subjects)
+                              Juicy3DButton(
+                                onPressed: () => Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) => _OlympiadPracticeScreen(
+                                      olympiadName: olympiad.name,
+                                      subject: subject,
+                                      schoolClass: schoolClass,
+                                    ),
+                                  ),
+                                ),
+                                color: const Color(0xFFEAF4FF),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 8),
+                                borderRadius: 14,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    (subjectAssetPath(subject) == null)
+                                        ? const Icon(Icons.menu_book_rounded,
+                                            size: 16, color: AppTheme.blue)
+                                        : ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            child: GraphicImage(
+                                              subjectAssetPath(subject)!,
+                                              width: 24,
+                                              height: 24,
+                                              fallbackIcon:
+                                                  Icons.menu_book_rounded,
+                                              fallbackColor: AppTheme.blue,
+                                            ),
+                                          ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      subject,
+                                      style: const TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w800,
+                                          color: AppTheme.blue),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Нажми на предмет, чтобы открыть тренировку. Это учебные задания для практики, не официальные варианты олимпиады.',
+                    style: TextStyle(
+                        fontSize: 11,
+                        color: Colors.white,
+                        height: 1.3,
+                        fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
-              const GameStars(filled: 3, fontSize: 22),
-              const SizedBox(height: 10),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: FitTitle(
-                  'Предметы для $schoolClass класса',
-                  fontSize: 15,
-                  textAlign: TextAlign.left,
-                  maxLines: 1,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Expanded(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.topLeft,
-                  child: SizedBox(
-                    width: 560,
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final subject in subjects)
-                          ActionChip(
-                            avatar: (subjectAssetPath(subject) == null)
-                                ? const Icon(Icons.menu_book_rounded, size: 16, color: AppTheme.blue)
-                                : ClipRRect(
-                                    borderRadius: BorderRadius.circular(8),
-                                    child: GraphicImage(
-                                      subjectAssetPath(subject)!,
-                                      width: 24,
-                                      height: 24,
-                                      fallbackIcon: Icons.menu_book_rounded,
-                                      fallbackColor: AppTheme.blue,
-                                    ),
-                                  ),
-                            label: Text(
-                              subject,
-                              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppTheme.blue),
-                            ),
-                            backgroundColor: Colors.white.withValues(alpha: .94),
-                            side: BorderSide.none,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                            onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) => _OlympiadPracticeScreen(
-                                  olympiadName: olympiad.name,
-                                  subject: subject,
-                                  schoolClass: schoolClass,
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                'Нажми на предмет, чтобы открыть тренировку. Это учебные задания для практики, не официальные варианты олимпиады.',
-                style: TextStyle(fontSize: 11, color: Colors.white, height: 1.3, fontWeight: FontWeight.w600),
-              ),
-            ],
-          ),
             ),
           ),
         );
@@ -790,76 +831,72 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
   Widget build(BuildContext context) {
     final questions = _questions;
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
           title: Text(widget.subject,
               maxLines: 1, overflow: TextOverflow.ellipsis)),
-      body: _completed
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.emoji_events_rounded,
-                        size: 64, color: Color(0xFFFFB300)),
-                    const SizedBox(height: 12),
-                    const Text('Тренировка завершена!',
-                        style: TextStyle(
-                            fontSize: 24, fontWeight: FontWeight.w900)),
-                    const SizedBox(height: 8),
-                    Text('Правильных ответов: $_score из ${questions.length}',
-                        style: const TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 18),
-                    ClayButton(
-                      color: AppTheme.successGreen,
-                      foregroundColor: Colors.white,
-                      borderRadius: 18,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 24, vertical: 14),
-                      minSize: const Size(48, 48),
-                      onPressed: () => setState(() {
-                        _index = 0;
-                        _selected = null;
-                        _checked = false;
-                        _score = 0;
-                        _completed = false;
-                      }),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.refresh_rounded, size: 20),
-                          const SizedBox(width: 8),
-                          const Text('Пройти ещё раз',
+      body: SkyBackground(
+          child: _completed
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.emoji_events_rounded,
+                            size: 64, color: Color(0xFFFFB300)),
+                        const SizedBox(height: 12),
+                        const Text('Тренировка завершена!',
+                            style: TextStyle(
+                                fontSize: 24, fontWeight: FontWeight.w900)),
+                        const SizedBox(height: 8),
+                        Text(
+                            'Правильных ответов: $_score из ${questions.length}',
+                            style: const TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.w700)),
+                        const SizedBox(height: 18),
+                        ClayButton(
+                          color: AppTheme.successGreen,
+                          foregroundColor: Colors.white,
+                          borderRadius: 18,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 24, vertical: 14),
+                          minSize: const Size(48, 48),
+                          onPressed: () => setState(() {
+                            _index = 0;
+                            _selected = null;
+                            _checked = false;
+                            _score = 0;
+                            _completed = false;
+                          }),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.refresh_rounded, size: 20),
+                              SizedBox(width: 8),
+                              Text('Пройти ещё раз',
+                                  style:
+                                      TextStyle(fontWeight: FontWeight.w900)),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        ClayButton(
+                          color: AppTheme.clayPanel,
+                          foregroundColor: AppTheme.navy,
+                          borderRadius: 18,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 24, vertical: 14),
+                          minSize: const Size(48, 48),
+                          onPressed: () => Navigator.of(context).pop(),
+                          child: const Text('К списку олимпиад',
                               style: TextStyle(fontWeight: FontWeight.w900)),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 12),
-                    ClayButton(
-                      color: AppTheme.clayPanel,
-                      foregroundColor: AppTheme.navy,
-                      borderRadius: 18,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 24, vertical: 14),
-                      minSize: const Size(48, 48),
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('К списку олимпиад',
-                          style: TextStyle(fontWeight: FontWeight.w900)),
-                    ),
-                  ],
-                ),
-              ),
-            )
-          : Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFFEAF5FF), Color(0xFFF8FAFF)],
-                ),
-              ),
-              child: questions.isEmpty
+                  ),
+                )
+              : questions.isEmpty
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(24),
@@ -935,27 +972,35 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
                                                 fontWeight: FontWeight.w900)),
                                         const SizedBox(height: 13),
                                         for (var i = 0;
-                                            i < questions[_index].options.length;
+                                            i <
+                                                questions[_index]
+                                                    .options
+                                                    .length;
                                             i++)
                                           Padding(
-                                            padding: const EdgeInsets.only(bottom: 8),
+                                            padding: const EdgeInsets.only(
+                                                bottom: 8),
                                             child: ClayButton(
                                               color: _selected == i
                                                   ? const Color(0xFFDCEEFF)
                                                   : Colors.white,
                                               foregroundColor: AppTheme.ink,
                                               borderRadius: 14,
-                                              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 13,
+                                                      vertical: 11),
                                               minSize: const Size(48, 48),
                                               onPressed: _checked
                                                   ? null
-                                                  : () => setState(() =>
-                                                      _selected = i),
+                                                  : () => setState(
+                                                      () => _selected = i),
                                               child: Row(children: [
                                                 Icon(
                                                     _checked &&
                                                             i ==
-                                                                questions[_index]
+                                                                questions[
+                                                                        _index]
                                                                     .answer
                                                         ? Icons.check_circle
                                                         : _selected == i
@@ -965,7 +1010,8 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
                                                                 .radio_button_unchecked,
                                                     color: _checked &&
                                                             i ==
-                                                                questions[_index]
+                                                                questions[
+                                                                        _index]
                                                                     .answer
                                                         ? Colors.green
                                                         : const Color(
@@ -977,7 +1023,8 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
                                                             .options[i],
                                                         style: const TextStyle(
                                                             fontWeight:
-                                                                FontWeight.w700))),
+                                                                FontWeight
+                                                                    .w700))),
                                               ]),
                                             ),
                                           ),
@@ -1035,8 +1082,7 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
                           ),
                         ],
                       ),
-                    )
-            ),
+                    )),
     );
   }
 }

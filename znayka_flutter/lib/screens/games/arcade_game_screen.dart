@@ -1,9 +1,8 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
-import '../../core/widgets/game_sx.dart';
 import '../../core/services/voice_manager.dart';
+import '../../core/widgets/wow_motion.dart';
 
 class ArcadeGameScreen extends StatefulWidget {
   const ArcadeGameScreen({super.key, required this.gameIndex});
@@ -39,7 +38,6 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
     'Изобретение колеса',
     'Первые люди'
   ];
-  static const letters = ['К', 'О', 'Т', 'М', 'А', 'С'];
   final selectedLetters = <String>[],
       commandsQueue = <String>[],
       ingredients = <String>[];
@@ -55,6 +53,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text(
           titles[widget.gameIndex],
@@ -72,14 +71,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
           ),
         ],
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFFEAF5FF), Color(0xFFF9F1FF)],
-          ),
-        ),
+      body: SkyBackground(
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -223,155 +215,179 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
         child: SizedBox(
             width: 640,
             child: Column(children: [
-      Text('Собери атом ${t['name']} (${t['symbol']})',
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
-          textAlign: TextAlign.center),
-      const SizedBox(height: 5),
-      Text('Порядковый номер ${t['number']} • ${t['hint']}',
-          style: const TextStyle(
-              color: Colors.blueGrey, fontWeight: FontWeight.w700),
-          textAlign: TextAlign.center),
-      const SizedBox(height: 14),
-      Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-        _particle('＋', 'Протон', 'p', const Color(0xFFE95B68)),
-        _particle('●', 'Нейтрон', 'n', const Color(0xFF68758B)),
-        _particle('−', 'Электрон', 'e', const Color(0xFF348FE5)),
-      ]),
-      const SizedBox(height: 12),
-      SizedBox(
-          height: 235,
-          child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(.8),
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: Colors.white, width: 2)),
-              child: Column(children: [
-                const Text('МОДЕЛЬ АТОМА',
-                    style: TextStyle(
-                        fontWeight: FontWeight.w900,
-                        color: Color(0xFF526783),
-                        letterSpacing: 1)),
-                const SizedBox(height: 10),
-                Expanded(
-                    child: Center(
-                        child: SizedBox(
-                            width: 220,
-                            height: 220,
-                            child:
-                                Stack(alignment: Alignment.center, children: [
-                              Container(
-                                  width: 190,
-                                  height: 190,
-                                  decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                          color: const Color(0xFF7CB9EF),
-                                          width: 2),
-                                      boxShadow: const [
-                                        BoxShadow(
-                                            color: Color(0x223B8BD0),
-                                            blurRadius: 12)
-                                      ])),
-                              Container(
-                                  width: 125,
-                                  height: 125,
-                                  decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                          color: const Color(0xFF9BCDF2),
-                                          width: 2))),
-                              DragTarget<String>(
-                                  onWillAcceptWithDetails: (d) =>
-                                      d.data == 'p' || d.data == 'n',
-                                  onAcceptWithDetails: (d) {
-                                    setState(() =>
-                                        d.data == 'p' ? protons++ : neutrons++);
-                                  },
-                                  builder: (ctx, candidates, rejected) => Container(
-                                      width: 100,
-                                      height: 100,
-                                      decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          gradient: const RadialGradient(
-                                              colors: [
-                                                Color(0xFFFFE6B8),
-                                                Color(0xFFFFC96B)
-                                              ]),
-                                          border: Border.all(
-                                              color: Colors.white, width: 3),
-                                          boxShadow: const [
-                                            BoxShadow(
-                                                color: Color(0x334D6688),
-                                                blurRadius: 12,
-                                                offset: Offset(0, 4))
-                                          ]),
-                                      child: Center(
-                                          child: Text('＋ $protons\n● $neutrons',
-                                              textAlign: TextAlign.center,
-                                              style: const TextStyle(
-                                                  fontWeight: FontWeight.w900,
-                                                  fontSize: 17,
-                                                  color: Color(0xFF65451F)))))),
-                              for (var i = 0; i < electrons.clamp(0, 8); i++)
-                                Transform.rotate(
-                                    angle: (i * 2 * 3.14159 / 8),
-                                    child: Transform.translate(
-                                        offset: const Offset(0, -95),
-                                        child: Container(
-                                            width: 17,
-                                            height: 17,
-                                            decoration: const BoxDecoration(
-                                                color: Color(0xFF348FE5),
-                                                shape: BoxShape.circle,
-                                                boxShadow: [
-                                                  BoxShadow(
-                                                      color: Color(0x55348FE5),
-                                                      blurRadius: 7)
-                                                ])))),
-                              DragTarget<String>(
-                                  onWillAcceptWithDetails: (d) => d.data == 'e',
-                                  onAcceptWithDetails: (d) {
-                                    setState(() => electrons++);
-                                  },
-                                  builder: (ctx, candidates, rejected) =>
-                                      const SizedBox(width: 190, height: 190)),
-                            ])))),
-                Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      _dropCounter('Ядро: протоны', protons, Color(0xFFE95B68),
-                          (v) => setState(() => protons = v)),
-                      _dropCounter(
-                          'Ядро: нейтроны',
-                          neutrons,
-                          Color(0xFF68758B),
-                          (v) => setState(() => neutrons = v)),
-                      _dropCounter('Оболочка: e⁻', electrons, Color(0xFF348FE5),
-                          (v) => setState(() => electrons = v)),
-                    ]),
-              ]))),
-      const SizedBox(height: 12),
-      SizedBox(
-          width: double.infinity,
-          child: ClayButton(
-              onPressed: success ? null : () => _checkAtom(t),
-              child: const Row(mainAxisSize: MainAxisSize.min, children: [
-                Icon(Icons.science, size: 18),
-                SizedBox(width: 6),
-                Text('Проверить строение атома')
-              ]))),
-      const SizedBox(height: 5),
-      const Text('Подсказка: число протонов определяет химический элемент.',
-          style: TextStyle(
-              fontSize: 12,
-              color: Colors.blueGrey,
-              fontWeight: FontWeight.w700),
-          textAlign: TextAlign.center),
-    ])));
+              Text('Собери атом ${t['name']} (${t['symbol']})',
+                  style: const TextStyle(
+                      fontSize: 20, fontWeight: FontWeight.w900),
+                  textAlign: TextAlign.center),
+              const SizedBox(height: 5),
+              Text('Порядковый номер ${t['number']} • ${t['hint']}',
+                  style: const TextStyle(
+                      color: Colors.blueGrey, fontWeight: FontWeight.w700),
+                  textAlign: TextAlign.center),
+              const SizedBox(height: 14),
+              Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                _particle('＋', 'Протон', 'p', const Color(0xFFE95B68)),
+                _particle('●', 'Нейтрон', 'n', const Color(0xFF68758B)),
+                _particle('−', 'Электрон', 'e', const Color(0xFF348FE5)),
+              ]),
+              const SizedBox(height: 12),
+              SizedBox(
+                  height: 235,
+                  child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(.8),
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: Colors.white, width: 2)),
+                      child: Column(children: [
+                        const Text('МОДЕЛЬ АТОМА',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w900,
+                                color: Color(0xFF526783),
+                                letterSpacing: 1)),
+                        const SizedBox(height: 10),
+                        Expanded(
+                            child: Center(
+                                child: SizedBox(
+                                    width: 220,
+                                    height: 220,
+                                    child: Stack(
+                                        alignment: Alignment.center,
+                                        children: [
+                                          Container(
+                                              width: 190,
+                                              height: 190,
+                                              decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  border: Border.all(
+                                                      color: const Color(
+                                                          0xFF7CB9EF),
+                                                      width: 2),
+                                                  boxShadow: const [
+                                                    BoxShadow(
+                                                        color:
+                                                            Color(0x223B8BD0),
+                                                        blurRadius: 12)
+                                                  ])),
+                                          Container(
+                                              width: 125,
+                                              height: 125,
+                                              decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  border: Border.all(
+                                                      color: const Color(
+                                                          0xFF9BCDF2),
+                                                      width: 2))),
+                                          DragTarget<String>(
+                                              onWillAcceptWithDetails: (d) =>
+                                                  d.data == 'p' ||
+                                                  d.data == 'n',
+                                              onAcceptWithDetails: (d) {
+                                                setState(() => d.data == 'p'
+                                                    ? protons++
+                                                    : neutrons++);
+                                              },
+                                              builder: (ctx, candidates, rejected) => Container(
+                                                  width: 100,
+                                                  height: 100,
+                                                  decoration: BoxDecoration(
+                                                      shape: BoxShape.circle,
+                                                      gradient: const RadialGradient(
+                                                          colors: [Color(0xFFFFE6B8), Color(0xFFFFC96B)]),
+                                                      border: Border.all(color: Colors.white, width: 3),
+                                                      boxShadow: const [
+                                                        BoxShadow(
+                                                            color: Color(
+                                                                0x334D6688),
+                                                            blurRadius: 12,
+                                                            offset:
+                                                                Offset(0, 4))
+                                                      ]),
+                                                  child: Center(
+                                                      child: Text('＋ $protons\n● $neutrons',
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                          style: const TextStyle(
+                                                              fontWeight: FontWeight.w900,
+                                                              fontSize: 17,
+                                                              color: Color(0xFF65451F)))))),
+                                          for (var i = 0;
+                                              i < electrons.clamp(0, 8);
+                                              i++)
+                                            Transform.rotate(
+                                                angle: (i * 2 * 3.14159 / 8),
+                                                child: Transform.translate(
+                                                    offset:
+                                                        const Offset(0, -95),
+                                                    child: Container(
+                                                        width: 17,
+                                                        height: 17,
+                                                        decoration: const BoxDecoration(
+                                                            color: Color(
+                                                                0xFF348FE5),
+                                                            shape:
+                                                                BoxShape.circle,
+                                                            boxShadow: [
+                                                              BoxShadow(
+                                                                  color: Color(
+                                                                      0x55348FE5),
+                                                                  blurRadius: 7)
+                                                            ])))),
+                                          DragTarget<String>(
+                                              onWillAcceptWithDetails: (d) =>
+                                                  d.data == 'e',
+                                              onAcceptWithDetails: (d) {
+                                                setState(() => electrons++);
+                                              },
+                                              builder:
+                                                  (ctx, candidates, rejected) =>
+                                                      const SizedBox(
+                                                          width: 190,
+                                                          height: 190)),
+                                        ])))),
+                        Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              _dropCounter(
+                                  'Ядро: протоны',
+                                  protons,
+                                  const Color(0xFFE95B68),
+                                  (v) => setState(() => protons = v)),
+                              _dropCounter(
+                                  'Ядро: нейтроны',
+                                  neutrons,
+                                  const Color(0xFF68758B),
+                                  (v) => setState(() => neutrons = v)),
+                              _dropCounter(
+                                  'Оболочка: e⁻',
+                                  electrons,
+                                  const Color(0xFF348FE5),
+                                  (v) => setState(() => electrons = v)),
+                            ]),
+                      ]))),
+              const SizedBox(height: 12),
+              SizedBox(
+                  width: double.infinity,
+                  child: ClayButton(
+                      onPressed: success ? null : () => _checkAtom(t),
+                      child:
+                          const Row(mainAxisSize: MainAxisSize.min, children: [
+                        Icon(Icons.science, size: 18),
+                        SizedBox(width: 6),
+                        Text('Проверить строение атома')
+                      ]))),
+              const SizedBox(height: 5),
+              const Text(
+                  'Подсказка: число протонов определяет химический элемент.',
+                  style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.blueGrey,
+                      fontWeight: FontWeight.w700),
+                  textAlign: TextAlign.center),
+            ])));
   }
 
   Widget _particle(String symbol, String name, String kind, Color color) =>
@@ -468,141 +484,143 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
         child: SizedBox(
             width: 620,
             child: Column(children: [
-      Text('Уровень $level из ${tasks.length}',
-          style: const TextStyle(
-              fontWeight: FontWeight.w900, color: Color(0xFFB66B2B))),
-      const SizedBox(height: 6),
-      const Text('Собери слово и помоги герою добежать до финиша!',
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
-          textAlign: TextAlign.center),
-      const SizedBox(height: 6),
-      Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-              color: const Color(0xFFE4F4FF),
-              borderRadius: BorderRadius.circular(18)),
-          child: Row(children: [
-            const Text('💡', style: TextStyle(fontSize: 25)),
-            const SizedBox(width: 8),
-            Expanded(
-                child: Text(hint,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w800, color: Color(0xFF315777))))
-          ])),
-      const SizedBox(height: 14),
-      Container(
-          height: 112,
-          width: double.infinity,
-          decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                  colors: [Color(0xFF9CD9FF), Color(0xFFDBF4FF)]),
-              borderRadius: BorderRadius.circular(25),
-              border: Border.all(color: Colors.white, width: 3)),
-          child: Stack(children: [
-            Positioned(
-                left: 12,
-                right: 12,
-                bottom: 18,
-                child: Container(
-                    height: 13,
-                    decoration: BoxDecoration(
-                        color: const Color(0xFF3D9D59),
-                        borderRadius: BorderRadius.circular(12)))),
-            Center(
-                child: Text(success ? '🏁 🏃‍♂️ ⭐' : '🏃‍♂️',
-                    style: const TextStyle(fontSize: 42))),
-          ])),
-      const SizedBox(height: 15),
-      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        for (var i = 0; i < word.length; i++)
-          Container(
-              width: 54,
-              height: 58,
-              margin: const EdgeInsets.symmetric(horizontal: 5),
-              decoration: BoxDecoration(
-                  color: i < selectedLetters.length
-                      ? const Color(0xFFFFE0A8)
-                      : Colors.white,
-                  borderRadius: BorderRadius.circular(15),
-                  border: Border.all(color: const Color(0xFFFFA64D), width: 2),
-                  boxShadow: const [
-                    BoxShadow(
-                        color: Color(0x22345A82),
-                        blurRadius: 6,
-                        offset: Offset(0, 3))
+              Text('Уровень $level из ${tasks.length}',
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w900, color: Color(0xFFB66B2B))),
+              const SizedBox(height: 6),
+              const Text('Собери слово и помоги герою добежать до финиша!',
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+                  textAlign: TextAlign.center),
+              const SizedBox(height: 6),
+              Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                      color: const Color(0xFFE4F4FF),
+                      borderRadius: BorderRadius.circular(18)),
+                  child: Row(children: [
+                    const Text('💡', style: TextStyle(fontSize: 25)),
+                    const SizedBox(width: 8),
+                    Expanded(
+                        child: Text(hint,
+                            style: const TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFF315777))))
+                  ])),
+              const SizedBox(height: 14),
+              Container(
+                  height: 112,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                          colors: [Color(0xFF9CD9FF), Color(0xFFDBF4FF)]),
+                      borderRadius: BorderRadius.circular(25),
+                      border: Border.all(color: Colors.white, width: 3)),
+                  child: Stack(children: [
+                    Positioned(
+                        left: 12,
+                        right: 12,
+                        bottom: 18,
+                        child: Container(
+                            height: 13,
+                            decoration: BoxDecoration(
+                                color: const Color(0xFF3D9D59),
+                                borderRadius: BorderRadius.circular(12)))),
+                    Center(
+                        child: Text(success ? '🏁 🏃‍♂️ ⭐' : '🏃‍♂️',
+                            style: const TextStyle(fontSize: 42))),
+                  ])),
+              const SizedBox(height: 15),
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                for (var i = 0; i < word.length; i++)
+                  Container(
+                      width: 54,
+                      height: 58,
+                      margin: const EdgeInsets.symmetric(horizontal: 5),
+                      decoration: BoxDecoration(
+                          color: i < selectedLetters.length
+                              ? const Color(0xFFFFE0A8)
+                              : Colors.white,
+                          borderRadius: BorderRadius.circular(15),
+                          border: Border.all(
+                              color: const Color(0xFFFFA64D), width: 2),
+                          boxShadow: const [
+                            BoxShadow(
+                                color: Color(0x22345A82),
+                                blurRadius: 6,
+                                offset: Offset(0, 3))
+                          ]),
+                      child: Center(
+                          child: Text(
+                              i < selectedLetters.length
+                                  ? selectedLetters[i]
+                                  : '?',
+                              style: const TextStyle(
+                                  fontSize: 27,
+                                  fontWeight: FontWeight.w900,
+                                  color: Color(0xFF9A5724)))))
+              ]),
+              const SizedBox(height: 15),
+              const Text('Выбери буквы в правильном порядке',
+                  style: TextStyle(
+                      fontWeight: FontWeight.w800, color: Color(0xFF536681))),
+              const SizedBox(height: 8),
+              Wrap(
+                  spacing: 9,
+                  runSpacing: 9,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    for (final letter in choices)
+                      if (!selectedLetters.contains(letter) ||
+                          choices.where((x) => x == letter).length > 1)
+                        Juicy3DButton(
+                          onPressed: success ||
+                                  selectedLetters.length >= word.length ||
+                                  selectedLetters.contains(letter)
+                              ? null
+                              : () {
+                                  final next = [...selectedLetters, letter];
+                                  if (next.length == word.length) {
+                                    if (next.join() == word) {
+                                      setState(() {
+                                        selectedLetters
+                                          ..clear()
+                                          ..addAll(next);
+                                        success = true;
+                                        score += 10;
+                                      });
+                                      VoiceManager.instance.speak(
+                                          'Слово $word собрано! Отличная работа!');
+                                    } else {
+                                      setState(() => selectedLetters.clear());
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(const SnackBar(
+                                              content: Text(
+                                                  'Буквы не сложились в слово. Попробуй ещё раз!')));
+                                    }
+                                  } else {
+                                    setState(() => selectedLetters.add(letter));
+                                  }
+                                },
+                          color: const Color(0xFFFFA64D),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 10),
+                          borderRadius: 16,
+                          child: Text(letter,
+                              style: const TextStyle(
+                                  fontSize: 24, fontWeight: FontWeight.w900)),
+                        )
                   ]),
-              child: Center(
-                  child: Text(
-                      i < selectedLetters.length ? selectedLetters[i] : '?',
-                      style: const TextStyle(
-                          fontSize: 27,
-                          fontWeight: FontWeight.w900,
-                          color: Color(0xFF9A5724)))))
-      ]),
-      const SizedBox(height: 15),
-      const Text('Выбери буквы в правильном порядке',
-          style:
-              TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF536681))),
-      const SizedBox(height: 8),
-      Wrap(
-          spacing: 9,
-          runSpacing: 9,
-          alignment: WrapAlignment.center,
-          children: [
-            for (final letter in choices)
-              if (!selectedLetters.contains(letter) ||
-                  choices.where((x) => x == letter).length > 1)
-                ElevatedButton(
-                  onPressed: success ||
-                          selectedLetters.length >= word.length ||
-                          selectedLetters.contains(letter)
-                      ? null
-                      : () {
-                          final next = [...selectedLetters, letter];
-                          if (next.length == word.length) {
-                            if (next.join() == word) {
-                              setState(() {
-                                selectedLetters
-                                  ..clear()
-                                  ..addAll(next);
-                                success = true;
-                                score += 10;
-                              });
-                              VoiceManager.instance.speak(
-                                  'Слово $word собрано! Отличная работа!');
-                            } else {
-                              setState(() => selectedLetters.clear());
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                      content: Text(
-                                          'Буквы не сложились в слово. Попробуй ещё раз!')));
-                            }
-                          } else {
-                            setState(() => selectedLetters.add(letter));
-                          }
-                        },
-                  style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFFA64D),
-                      foregroundColor: Colors.white,
-                      minimumSize: const Size(52, 52),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15))),
-                  child: Text(letter,
-                      style: const TextStyle(
-                          fontSize: 24, fontWeight: FontWeight.w900)),
-                )
-          ]),
-      const SizedBox(height: 10),
-      Text(
-        success
-            ? 'Слово собрано! Нажми «Дальше», чтобы продолжить.'
-            : 'Собери слово, выбирая буквы по порядку.',
-        style: const TextStyle(
-            fontWeight: FontWeight.w800, color: Color(0xFF536681)),
-        textAlign: TextAlign.center,
-      ),
-    ])));
+              const SizedBox(height: 10),
+              Text(
+                success
+                    ? 'Слово собрано! Нажми «Дальше», чтобы продолжить.'
+                    : 'Собери слово, выбирая буквы по порядку.',
+                style: const TextStyle(
+                    fontWeight: FontWeight.w800, color: Color(0xFF536681)),
+                textAlign: TextAlign.center,
+              ),
+            ])));
   }
 
   Widget _timeMachine() => Column(children: [
@@ -610,8 +628,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
             textAlign: TextAlign.center),
         const SizedBox(height: 14),
-        Expanded(
-            child: LayoutBuilder(builder: (context, c) {
+        Expanded(child: LayoutBuilder(builder: (context, c) {
           return Column(children: [
             for (var i = 0; i < timeline.length; i++)
               Expanded(
@@ -693,8 +710,9 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
                       child: Container(
                           margin: const EdgeInsets.only(bottom: 7),
                           decoration: BoxDecoration(
-                              color:
-                                  i == 8 ? const Color(0xFFFFE58B) : Colors.white,
+                              color: i == 8
+                                  ? const Color(0xFFFFE58B)
+                                  : Colors.white,
                               borderRadius: BorderRadius.circular(18),
                               boxShadow: const [
                                 BoxShadow(
@@ -722,8 +740,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
         ]),
         const SizedBox(height: 8),
         Text(
-            'Команды: ' +
-                (commandsQueue.isEmpty ? '—' : commandsQueue.join(' ')),
+            'Команды: ${commandsQueue.isEmpty ? '—' : commandsQueue.join(' ')}',
             style: const TextStyle(fontWeight: FontWeight.w900)),
         Row(children: [
           ClayButton(

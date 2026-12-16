@@ -1,4 +1,9 @@
 analyzer:
+  errors:
+    # The current Flutter SDK marks its stable material.dart entrypoint as
+    # deprecated during the material_ui transition; keep using the SDK API until
+    # that replacement is part of the project's supported dependency set.
+    deprecated_member_use: ignore
   exclude:
     - build/**
 include: package:flutter_lints/flutter.yaml

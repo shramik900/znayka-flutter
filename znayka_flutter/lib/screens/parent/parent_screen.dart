@@ -3,6 +3,7 @@ import '../../core/services/save_manager.dart';
 import '../../core/widgets/game_sx.dart';
 import '../../core/widgets/glass_card.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/wow_motion.dart';
 
 class ParentScreen extends StatefulWidget {
   const ParentScreen({super.key});
@@ -34,9 +35,10 @@ class _ParentScreenState extends State<ParentScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return SkyBackground(
+        child: Scaffold(
       key: const ValueKey('parent-control-screen'),
-      backgroundColor: const Color(0xFFF2F7FD),
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: const Text('Родительский контроль'),
         backgroundColor: Colors.transparent,
@@ -53,12 +55,12 @@ class _ParentScreenState extends State<ParentScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: [
-                GlassCard(
-                  padding: const EdgeInsets.all(18),
+                const GlassCard(
+                  padding: EdgeInsets.all(18),
                   borderRadius: 24,
                   opacity: 0.75,
                   blur: 12,
-                  child: const Row(
+                  child: Row(
                     children: [
                       Icon(Icons.family_restroom_rounded,
                           color: Color(0xFF347BC0), size: 34),
@@ -177,13 +179,12 @@ class _ParentScreenState extends State<ParentScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                GameTile(
+                const GameTile(
                   color: Colors.white,
-                  padding: const EdgeInsets.all(16),
-                  child: const Row(
+                  padding: EdgeInsets.all(16),
+                  child: Row(
                     children: [
-                      Icon(Icons.cloud_sync_rounded,
-                          color: Color(0xFF347BC0)),
+                      Icon(Icons.cloud_sync_rounded, color: Color(0xFF347BC0)),
                       SizedBox(width: 12),
                       Expanded(
                           child: Column(
@@ -197,8 +198,8 @@ class _ParentScreenState extends State<ParentScreen> {
                           SizedBox(height: 3),
                           Text(
                             'Пока настройки хранятся локально на этом устройстве.',
-                            style: TextStyle(
-                                fontSize: 12, color: AppTheme.muted),
+                            style:
+                                TextStyle(fontSize: 12, color: AppTheme.muted),
                           ),
                         ],
                       )),
@@ -210,6 +211,6 @@ class _ParentScreenState extends State<ParentScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

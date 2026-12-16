@@ -21,10 +21,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
         child: Column(
           children: [
-            GameHeader(
+            const GameHeader(
               title: 'Твоё избранное',
               subtitle: 'Уроки, сохранённые сердечком',
-              color: const Color(0xFFEC5FA8),
+              color: Color(0xFFEC5FA8),
               asset: 'assets/images/3d/medal_silver.png',
               icon: Icons.favorite_rounded,
             ),
@@ -40,7 +40,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                       children: [
                         ClipRRect(
                             borderRadius: BorderRadius.circular(20),
-                            child: GraphicImage(
+                            child: const GraphicImage(
                                 'assets/images/3d/medal_silver.png',
                                 width: 76,
                                 height: 76,

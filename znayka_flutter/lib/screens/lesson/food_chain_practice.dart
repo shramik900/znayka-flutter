@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../core/widgets/clay_button.dart';
+
+import '../../core/widgets/wow_motion.dart';
 
 /// A short, touch-friendly exercise for assembling a valid food chain.
 class FoodChainPractice extends StatefulWidget {
@@ -46,12 +47,13 @@ class _FoodChainPracticeState extends State<FoodChainPractice> {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return Glossy3DCard(
       key: const ValueKey('food-chain-practice'),
-      color: const Color(0xFFF1F7FF),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
+      color: const Color(0xFF53A8FF),
+      padding: const EdgeInsets.all(16),
+      child: SingleChildScrollView(
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text('Собери пищевую цепь',
@@ -88,10 +90,14 @@ class _FoodChainPracticeState extends State<FoodChainPractice> {
               runSpacing: 8,
               children: _organisms.map((organism) {
                 final used = _chain.contains(organism);
-                return ChoiceChip(
-                  label: Text(organism),
-                  selected: used,
-                  onSelected: used ? null : (_) => _add(organism),
+                return Juicy3DButton(
+                  onPressed: used ? null : () => _add(organism),
+                  color:
+                      used ? const Color(0xFF7DAF3C) : const Color(0xFF168BFF),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  borderRadius: 18,
+                  child: Text(organism),
                 );
               }).toList(),
             ),
@@ -99,14 +105,18 @@ class _FoodChainPracticeState extends State<FoodChainPractice> {
             Wrap(
               spacing: 8,
               children: [
-                FilledButton(
+                Juicy3DButton(
                   key: const ValueKey('food-chain-check'),
                   onPressed: _chain.length == 3 ? _check : null,
+                  color: const Color(0xFF20B86A),
+                  borderRadius: 18,
                   child: const Text('Проверить цепь'),
                 ),
-                TextButton(
+                Juicy3DButton(
                   key: const ValueKey('food-chain-reset'),
                   onPressed: _reset,
+                  color: const Color(0xFFFF9C42),
+                  borderRadius: 18,
                   child: const Text('Начать заново'),
                 ),
               ],
