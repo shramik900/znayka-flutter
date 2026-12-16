@@ -5,6 +5,7 @@ import '../../core/services/save_manager.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/game_sx.dart';
 import 'arcade_game_screen.dart';
 
 class GamesScreen extends StatelessWidget {
@@ -36,107 +37,92 @@ class GamesScreen extends StatelessWidget {
       ('Машина Времени', 'Собирай события на шкале времени', Color(0xFF9278DE)),
       ('Код Робота', 'Программируй маршрут робота', Color(0xFF36AFC0)),
     ];
-    return ListView(padding: const EdgeInsets.all(16), children: [
-      ClayCard(
-          color: const Color(0xFF287FC4),
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: SizedBox(
-                    width: 62,
-                    height: 62,
-                    child: Image.asset('assets/images/3d/robot_white.png',
-                        fit: BoxFit.cover,
-                        alignment: Alignment.topCenter,
-                        errorBuilder: (_, __, ___) => Image.asset(
-                            _robotHeaderPng,
-                            fit: BoxFit.contain)))),
-            SizedBox(height: 8),
-            Text('Большая игровая площадка',
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 23,
-                    fontWeight: FontWeight.w900)),
-            Text(
+    void openGame(int i) {
+      if (i == 0) {
+        Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+                builder: (_) => const FractionGameScreen()));
+      } else {
+        Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+                builder: (_) => ArcadeGameScreen(gameIndex: i)));
+      }
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      child: Column(
+        children: [
+          GameHeader(
+            title: 'Большая игровая площадка',
+            subtitle:
                 'Все пять приключений открыты! Играй, экспериментируй и собирай звёзды.',
-                style: TextStyle(color: Colors.white)),
-          ])),
-      const SizedBox(height: 18),
-      const Text('ВЫБИРАЙ ПРИКЛЮЧЕНИЕ',
-          style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
-      const SizedBox(height: 12),
-      for (var i = 0; i < games.length; i++)
-        Padding(
-            padding: const EdgeInsets.only(bottom: 13),
-            child: ClayCard(
-                color: games[i].$3,
-                onTap: () {
-                  if (i == 0) {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                            builder: (_) => const FractionGameScreen()));
-                  } else {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                            builder: (_) => ArcadeGameScreen(gameIndex: i)));
-                  }
-                },
-                child: Row(children: [
-                  Container(
-                      width: 62,
-                      height: 62,
-                      decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(.24),
-                          borderRadius: BorderRadius.circular(19),
-                          border:
-                              Border.all(color: Colors.white70, width: 1.5)),
-                      child: Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: Image.asset(_gamePng[games[i].$1]!,
-                              fit: BoxFit.contain))),
-                  const SizedBox(width: 13),
-                  Expanded(
-                      child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                        Text(games[i].$1,
-                            style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w900,
-                                fontSize: 17)),
-                        Text(games[i].$2,
-                            style: const TextStyle(
-                                color: Colors.white, fontSize: 12)),
-                        const SizedBox(height: 5),
-                        const Text('Карта уровней • звёзды • награды',
-                            style: TextStyle(
-                                color: Colors.white70,
-                                fontSize: 10,
-                                fontWeight: FontWeight.w700)),
-                      ])),
-                  const Icon(Icons.play_circle_fill_rounded,
-                      color: Colors.white, size: 32),
-                ]))),
-      const SizedBox(height: 6),
-      ClayCard(
-          color: const Color(0xFFEAF3FF),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-          child: Row(children: [
-            const Expanded(
-                child: Text('Учись играя!',
-                    style: TextStyle(
-                        fontWeight: FontWeight.w900,
-                        color: Color(0xFF17345F)))),
-            const Icon(Icons.sports_esports_rounded,
-                color: Color(0xFF1689F5), size: 28),
-            const SizedBox(width: 8),
-            Text('⭐ ${SaveManager.instance.stars}',
-                style: const TextStyle(fontWeight: FontWeight.w900))
-          ])),
-    ]);
+            color: const Color(0xFF287FC4),
+            asset: 'assets/images/3d/robot_white.png',
+            icon: Icons.sports_esports_rounded,
+          ),
+          const SizedBox(height: 14),
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: FitTitle(
+              'ВЫБИРАЙ ПРИКЛЮЧЕНИЕ',
+              fontSize: 20,
+              color: AppTheme.navy,
+              textAlign: TextAlign.left,
+              maxLines: 1,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Expanded(
+            child: GameCarousel(
+              children: [
+                for (var i = 0; i < games.length; i++)
+                  CarouselLevelCard(
+                    title: games[i].$1,
+                    subtitle:
+                        '${games[i].$2} • Карта уровней • звёзды • награды',
+                    color: games[i].$3,
+                    asset: _gamePng[games[i].$1],
+                    icon: Icons.sports_esports_rounded,
+                    stars: (i % 3) + 1,
+                    badge: 'ИГРА ${i + 1}',
+                    onPlay: () => openGame(i),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          GameTile(
+            color: const Color(0xFFEAF3FF),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(children: [
+              const Expanded(
+                  child: FitTitle('Учись играя!',
+                      fontSize: 16,
+                      color: Color(0xFF17345F),
+                      textAlign: TextAlign.left,
+                      maxLines: 1)),
+              const Icon(Icons.sports_esports_rounded,
+                  color: Color(0xFF1689F5), size: 27),
+              const SizedBox(width: 8),
+              Text('⭐ ${SaveManager.instance.stars}',
+                  style: const TextStyle(fontWeight: FontWeight.w900))
+            ]),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'Листай приключения влево и вправо',
+            style: TextStyle(
+                color: AppTheme.muted,
+                fontSize: 11,
+                fontWeight: FontWeight.w700),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -313,8 +299,12 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
                   .toDouble();
               return Padding(
                   padding: const EdgeInsets.fromLTRB(18, 8, 18, 14),
-                  child: SingleChildScrollView(
-                      child: Column(children: [
+                  child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.topCenter,
+                      child: SizedBox(
+                          width: (c.maxWidth - 36).clamp(300.0, 680.0),
+                          child: Column(children: [
                     Row(children: [
                       Expanded(
                           child: Text(
@@ -467,7 +457,7 @@ class _FractionGameScreenState extends State<FractionGameScreen> {
                           'Подсказка: веди нож по пунктирной линии. Дольки будут равными.',
                           style: TextStyle(
                               fontSize: 11, color: Color(0xFF74849B))),
-                  ])));
+                  ]))));
             }))),
       );
 }

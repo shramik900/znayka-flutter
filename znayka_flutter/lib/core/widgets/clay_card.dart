@@ -29,18 +29,20 @@ class _ClayCardState extends State<ClayCard> {
     final hi = Color.lerp(widget.color, Colors.white, .34)!;
     final ledge = Color.lerp(widget.color, Colors.black, .20)!;
     return AnimatedScale(
-        scale: (_pressed && widget.onTap != null) ? .975 : 1,
-        duration: const Duration(milliseconds: 125),
+        scale: (_pressed && widget.onTap != null) ? .94 : 1,
+        duration: const Duration(milliseconds: 150),
         curve: Curves.easeOutBack,
         child: AnimatedContainer(
-            duration: const Duration(milliseconds: 160),
+            duration: const Duration(milliseconds: 170),
+            transform: Matrix4.translationValues(
+                0, (_pressed && widget.onTap != null) ? 4 : 0, 0),
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(26),
                 boxShadow: [
                   BoxShadow(
-                      color: ledge.withOpacity(_pressed ? .12 : .28),
-                      blurRadius: _pressed ? 7 : 18,
-                      offset: Offset(0, _pressed ? 3 : 9)),
+                      color: ledge.withOpacity(_pressed ? .15 : .34),
+                      blurRadius: _pressed ? 8 : 19,
+                      offset: Offset(0, _pressed ? 3 : 10)),
                   BoxShadow(
                       color: Colors.white.withOpacity(.92),
                       blurRadius: 5,

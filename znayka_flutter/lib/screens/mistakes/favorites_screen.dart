@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
-import '../../core/widgets/clay_card.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/game_sx.dart';
+import '../../core/widgets/graphic_assets.dart';
 
 /// «Избранное»: сохранённые уроки (ставится сердечком на экране викторины).
 class FavoritesScreen extends StatefulWidget {
@@ -14,63 +15,73 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   @override
   Widget build(BuildContext context) {
     final items = SaveManager.instance.favorites;
-    if (items.isEmpty) {
-      return ListView(padding: const EdgeInsets.all(20), children: [
-        const SizedBox(height: 36),
-        ClayCard(
-          color: const Color(0xFFFDECEC),
-          child: Column(children: [
-            ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Image.asset('assets/images/3d/medal_silver.png',
-                    width: 76,
-                    height: 76,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const Icon(
-                        Icons.favorite_rounded,
-                        size: 54,
-                        color: Color(0xFFE95B68)))),
-            const SizedBox(height: 12),
-            const Text('Пока пусто',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.w900,
-                    color: AppTheme.navy)),
-            const SizedBox(height: 6),
-            const Text('Нажми сердечко на задании, чтобы сохранить урок сюда.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppTheme.muted)),
-          ]),
-        ),
-      ]);
-    }
-    return ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
-        children: [
-          const Text('Твоё избранное',
-              style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w900,
-                  color: AppTheme.navy)),
-          const SizedBox(height: 12),
-          for (final item in items)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 9),
-              child: ClayCard(
-                  color: Colors.white,
-                  padding: const EdgeInsets.all(14),
-                  onTap: () => Navigator.of(context).pop(),
-                  child: Row(children: [
-                    const Icon(Icons.favorite_rounded,
-                        color: Color(0xFFE95B68), size: 26),
-                    const SizedBox(width: 12),
-                    Expanded(
-                        child: Text(item,
-                            style:
-                                const TextStyle(fontWeight: FontWeight.w800))),
-                  ])),
+    return Scaffold(
+      appBar: AppBar(title: const Text('Избранное')),
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+        child: Column(
+          children: [
+            GameHeader(
+              title: 'Твоё избранное',
+              subtitle: 'Уроки, сохранённые сердечком',
+              color: const Color(0xFFEC5FA8),
+              asset: 'assets/images/3d/medal_silver.png',
+              icon: Icons.favorite_rounded,
             ),
-        ]);
+            const SizedBox(height: 12),
+            if (items.isEmpty)
+              Expanded(
+                child: GameTile(
+                  color: const Color(0xFFFDECEC),
+                  padding: const EdgeInsets.all(24),
+                  child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ClipRRect(
+                            borderRadius: BorderRadius.circular(20),
+                            child: GraphicImage(
+                                'assets/images/3d/medal_silver.png',
+                                width: 76,
+                                height: 76,
+                                fit: BoxFit.cover)),
+                        const SizedBox(height: 12),
+                        const FitTitle('Пока пусто',
+                            fontSize: 22, color: AppTheme.navy),
+                        const SizedBox(height: 8),
+                        const Text(
+                            'Нажми сердечко на задании, чтобы сохранить урок сюда.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: AppTheme.muted, height: 1.4)),
+                      ],
+                    ),
+                  ),
+                ),
+              )
+            else
+              Expanded(
+                child: FixedCardGrid(columns: 1, children: [
+                  for (final item in items)
+                    GameTile(
+                      color: Colors.white,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 12),
+                      onTap: () => Navigator.of(context).pop(),
+                      child: Row(children: [
+                        const Icon(Icons.favorite_rounded,
+                            color: Color(0xFFE95B68), size: 26),
+                        const SizedBox(width: 12),
+                        Expanded(
+                            child: Text(item,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w800, height: 1.3))),
+                      ]),
+                    ),
+                ]),
+              ),
+          ],
+        ),
+      ),
+    );
   }
 }

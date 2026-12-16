@@ -2,143 +2,119 @@ import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
+import '../../core/widgets/game_sx.dart';
 
 class DiscoveryScreen extends StatelessWidget {
   const DiscoveryScreen({super.key});
 
   static const _games = <_DiscoveryGame>[
     _DiscoveryGame(
-        'Найди пару', '🧠', 'Тренируем память', Color(0xFFE9DFFF), 0),
-    _DiscoveryGame(
-        'Считай предметы', '🍎', 'Учимся считать играя', Color(0xFFFFE8C9), 1),
+        'Найди пару', '🧠', 'Тренируем память', Color(0xFF8B5CF6), 0, '★☆☆'),
+    _DiscoveryGame('Считай предметы', '🍎', 'Учимся считать играя',
+        Color(0xFFFF9F2E), 1, '★★☆'),
     _DiscoveryGame('Формы вокруг нас', '🔺', 'Замечаем форму предметов',
-        Color(0xFFDDF3E7), 2),
-    _DiscoveryGame(
-        'Путь робота', '🤖', 'Планируем и решаем задачи', Color(0xFFDDEEFF), 3),
+        Color(0xFF2FBF71), 2, '★★★'),
+    _DiscoveryGame('Путь робота', '🤖', 'Планируем и решаем задачи',
+        Color(0xFF29B6C8), 3, '★★☆'),
   ];
+
+  void _openGame(BuildContext context, _DiscoveryGame game) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => _DiscoveryGameSheet(game: game),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
-      children: [
-        ClayCard(
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      child: Column(
+        children: [
+          GameHeader(
+            title: 'Мир открытий',
+            subtitle: 'Играй, пробуй, исследуй — читать необязательно!',
             color: const Color(0xFF287FC4),
-            child: Row(children: [
-              const Expanded(
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                    Text('Мир открытий',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 24,
-                            fontWeight: FontWeight.w900)),
-                    SizedBox(height: 7),
-                    Text('Играй, пробуй, исследуй — читать необязательно!',
-                        style: TextStyle(color: Colors.white, height: 1.35)),
-                  ])),
-              ClipRRect(
-                  borderRadius: BorderRadius.circular(18),
-                  child: Image.asset('assets/images/3d/robot_white.png',
-                      width: 64,
-                      height: 64,
-                      fit: BoxFit.cover,
-                      alignment: Alignment.topCenter,
-                      errorBuilder: (_, __, ___) => const Icon(
-                          Icons.explore_rounded,
-                          color: Colors.white,
-                          size: 52))),
-            ])),
-        const SizedBox(height: 18),
-        const Text('Выбери приключение',
-            style: TextStyle(
-                fontSize: 21,
-                fontWeight: FontWeight.w900,
-                color: AppTheme.navy)),
-        const SizedBox(height: 10),
-        ..._games.map((game) => Padding(
-              padding: const EdgeInsets.only(bottom: 11),
-              child: Material(
-                color: game.color,
-                borderRadius: BorderRadius.circular(23),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(23),
-                  onTap: () => showModalBottomSheet<void>(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: Colors.transparent,
-                    builder: (_) => _DiscoveryGameSheet(game: game),
+            asset: 'assets/images/3d/robot_white.png',
+            icon: Icons.explore_rounded,
+          ),
+          const SizedBox(height: 14),
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: FitTitle(
+              'Выбери приключение',
+              fontSize: 22,
+              color: AppTheme.navy,
+              textAlign: TextAlign.left,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Expanded(
+            child: GameCarousel(
+              children: [
+                for (final game in _games)
+                  CarouselLevelCard(
+                    title: game.title,
+                    subtitle: game.subtitle,
+                    color: game.color,
+                    icon: Icons.sports_esports_rounded,
+                    stars: game.stars.length,
+                    badge: 'ПРИКЛЮЧЕНИЕ',
+                    onPlay: () => _openGame(context, game),
+                    // Эмодзи выбран осознанно: карточки открытий рассчитаны
+                    // на детей, которые ещё не читают.
+                    asset: null,
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 17, vertical: 17),
-                    child: Row(children: [
-                      Container(
-                          width: 60,
-                          height: 60,
-                          decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(19)),
-                          child: Center(
-                              child: Text(game.emoji,
-                                  style: const TextStyle(fontSize: 36)))),
-                      const SizedBox(width: 14),
-                      Expanded(
-                          child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                            Text(game.title,
-                                style: const TextStyle(
-                                    fontSize: 17,
-                                    fontWeight: FontWeight.w900,
-                                    color: Color(0xFF203B60))),
-                            const SizedBox(height: 3),
-                            Text(game.subtitle,
-                                style:
-                                    const TextStyle(color: Color(0xFF536B89))),
-                          ])),
-                      const Icon(Icons.play_circle_fill_rounded,
-                          size: 34, color: Color(0xFF287BD0)),
-                    ]),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          GameTile(
+            color: const Color(0xFFFFC52F),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
+              children: [
+                const Icon(Icons.lightbulb_rounded, color: Colors.white),
+                const SizedBox(width: 10),
+                const Expanded(
+                  child: FitTitle(
+                    'Интересный факт',
+                    fontSize: 16,
+                    textAlign: TextAlign.left,
                   ),
                 ),
-              ),
-            )),
-        ClayCard(
-            color: const Color(0xFFFFF7E6),
-            padding: const EdgeInsets.all(15),
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Row(children: [
-                Icon(Icons.lightbulb_rounded,
-                    color: Color(0xFFB97828), size: 24),
-                SizedBox(width: 8),
-                Text('Интересный факт',
-                    style: TextStyle(
-                        fontWeight: FontWeight.w900, color: Color(0xFF8B5715)))
-              ]),
-              const SizedBox(height: 8),
-              const Text(
-                  'Пчёлы узнают цветы по форме и запаху, а роботы — по датчикам! Выбери игру выше и узнай ещё.',
-                  style: TextStyle(height: 1.4, color: Color(0xFF5C4A2A))),
-              const SizedBox(height: 10),
-              ClayButton(
-                  color: AppTheme.successGreen,
-                  foregroundColor: Colors.white,
-                  borderRadius: 16,
-                  onPressed: () => VoiceManager.instance.speak(
-                      'Пчёлы узнают цветы по форме и запаху, а роботы — по датчикам!',
-                      character: VoiceCharacter.owl),
-                  child: const Text('Узнать ещё',
-                      style: TextStyle(fontWeight: FontWeight.w900))),
-            ])),
-        const SizedBox(height: 12),
-        Container(
-          padding: const EdgeInsets.all(15),
-          decoration: BoxDecoration(
+                const SizedBox(width: 10),
+                SizedBox(
+                  height: 42,
+                  child: GameTile(
+                    color: const Color(0xFF2FBF71),
+                    borderRadius: 16,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 6),
+                    onTap: () => VoiceManager.instance.speak(
+                        'Пчёлы узнают цветы по форме и запаху, а роботы — по датчикам!',
+                        character: VoiceCharacter.owl),
+                    child: const Center(
+                      child: Text(
+                        'Узнать ещё',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 13),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 11),
+            decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: AppTheme.border),
@@ -146,34 +122,41 @@ class DiscoveryScreen extends StatelessWidget {
                 BoxShadow(
                     color: Color(0x18315B91),
                     blurRadius: 12,
-                    offset: Offset(0, 4))
-              ]),
-          child: Row(children: [
-            const Text('⭐', style: TextStyle(fontSize: 28)),
-            const SizedBox(width: 10),
-            Expanded(
-                child: Text('Всего звёзд: ${SaveManager.instance.stars}',
+                    offset: Offset(0, 4)),
+              ],
+            ),
+            child: Row(
+              children: [
+                const Text('⭐', style: TextStyle(fontSize: 26)),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Всего звёзд: ${SaveManager.instance.stars}',
                     style: const TextStyle(
-                        fontWeight: FontWeight.w900,
-                        color: Color(0xFF23436D)))),
-            const Text('Молодец!',
-                style: TextStyle(
-                    color: Color(0xFF24875C), fontWeight: FontWeight.w800)),
-          ]),
-        ),
-      ],
+                        fontWeight: FontWeight.w900, color: Color(0xFF23436D)),
+                  ),
+                ),
+                const Text('Молодец!',
+                    style: TextStyle(
+                        color: Color(0xFF24875C), fontWeight: FontWeight.w800)),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
 
 class _DiscoveryGame {
   const _DiscoveryGame(
-      this.title, this.emoji, this.subtitle, this.color, this.kind);
+      this.title, this.emoji, this.subtitle, this.color, this.kind, this.stars);
   final String title;
   final String emoji;
   final String subtitle;
   final Color color;
   final int kind;
+  final String stars;
 }
 
 class _DiscoveryGameSheet extends StatefulWidget {
@@ -254,14 +237,13 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-        child: Container(
-      constraints:
-          BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .86),
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
-      decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-      child: SingleChildScrollView(
+      child: Container(
+        constraints:
+            BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .86),
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
+        decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -364,7 +346,7 @@ class _DiscoveryGameSheetState extends State<_DiscoveryGameSheet> {
             ],
           ],
         ),
-      ), // close SingleChildScrollView
-    )); // close Container + SafeArea
+      ),
+    );
   }
 }

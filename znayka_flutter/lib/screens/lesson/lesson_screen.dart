@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
+import '../../core/widgets/game_sx.dart';
+import '../../core/widgets/graphic_assets.dart';
 import '../../core/widgets/responsive_page_frame.dart';
 import '../../data/lesson_materials.dart';
 import '../quiz/quiz_screen.dart';
 import 'food_chain_practice.dart';
 
-/// Полноценный урок: 3 слайда теории (введение → правило → пример) с точками‑пагинацией.
-/// Сохраняет тестовые якоря: тексты «Правило»/«Пример», ключ `lesson-open-exercises`.
+/// Урок без вертикальной прокрутки: три крупные игровые страницы.
+/// Текст переносится внутри доступной высоты; на очень низких экранах
+/// шрифт аккуратно уменьшается через [LayoutBuilder].
 class LessonScreen extends StatefulWidget {
   const LessonScreen(
       {super.key,
@@ -26,7 +27,7 @@ class LessonScreen extends StatefulWidget {
 }
 
 class _LessonScreenState extends State<LessonScreen> {
-  int _page = 0; // 0 введение, 1 правило, 2 пример
+  int _page = 0;
   static const int _pagesCount = 3;
 
   @override
@@ -34,10 +35,15 @@ class _LessonScreenState extends State<LessonScreen> {
     final material =
         lessonMaterialFor(widget.subject, widget.topic, widget.schoolClass);
     return Scaffold(
-      appBar: AppBar(title: Text(widget.topic)),
+      appBar: AppBar(
+        title: FitTitle(
+          widget.topic, fontSize: 20, color: AppTheme.navy, textAlign: TextAlign.left,
+        ),
+      ),
       body: ResponsivePageFrame(
         maxWidth: 860,
-        child: material == null ? _materialPending() : _lessonBody(material),
+        child:
+            material == null ? _materialPending() : _lessonBody(material),
       ),
     );
   }
@@ -45,223 +51,285 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget _lessonBody(LessonMaterial material) {
     final isFoodChain = widget.subject == 'Биология' &&
         widget.topic.toLowerCase().contains('пищевые цепи');
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
-      children: [
-        ClayCard(
-          color: const Color(0xFFE7F2FF),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(children: [
-                      const Icon(Icons.menu_book_rounded,
-                          color: AppTheme.blue, size: 19),
-                      const SizedBox(width: 7),
-                      Text('${widget.subject} • ${widget.schoolClass} класс',
-                          style: const TextStyle(
-                              fontWeight: FontWeight.w900,
-                              color: AppTheme.blue)),
-                    ]),
-                    const SizedBox(height: 9),
-                    Text(widget.topic,
-                        style: const TextStyle(
-                            fontSize: 24,
-                            height: 1.15,
-                            fontWeight: FontWeight.w900,
-                            color: AppTheme.navy,
-                            fontFamily: 'Fredoka',
-                            fontFamilyFallback: AppTheme.displayFallback)),
-                    const SizedBox(height: 8),
-                    Text(material.introduction,
-                        style:
-                            const TextStyle(color: AppTheme.ink, height: 1.45)),
-                  ]),
-            ),
-            const SizedBox(width: 10),
-            GestureDetector(
-              onTap: () {
-                HapticFeedback.lightImpact().ignore();
-                VoiceManager.instance
-                    .speak(widget.topic, character: VoiceCharacter.owl);
-              },
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(18),
-                child: Image.asset('assets/images/3d/boy_avatar.png',
-                    width: 72,
-                    height: 72,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const Icon(Icons.face_rounded,
-                        size: 56, color: AppTheme.blue)),
+    final pages = <Widget>[
+      _introCard(material),
+      _textCard(
+        title: 'Правило',
+        icon: Icons.lightbulb_rounded,
+        text: material.rule,
+        color: const Color(0xFFFFB52E),
+        footer: material.practiceHint,
+      ),
+      _textCard(
+        title: 'Пример',
+        icon: Icons.auto_stories_rounded,
+        text: material.example,
+        color: const Color(0xFF8B5CF6),
+        footer: material.practiceHint,
+      ),
+      if (isFoodChain) const FoodChainPractice(),
+    ];
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxHeight < 620;
+        return Padding(
+          padding: EdgeInsets.fromLTRB(16, compact ? 8 : 12, 16, 14),
+          child: Column(
+            children: [
+              Expanded(
+                child: GameCarousel(
+                  key: ValueKey('lesson-carousel-$_page'),
+                  initialPage: _page,
+                  onPageChanged: (page) {
+                    if (_page != page) setState(() => _page = page);
+                  },
+                  children: pages,
+                ),
               ),
-            ),
-          ]),
-        ),
-        const SizedBox(height: 18),
-        _sectionTitle(Icons.lightbulb_rounded, 'Правило'),
-        const SizedBox(height: 7),
-        ClayCard(
-            color: const Color(0xFFFFF5D9),
-            child: Text(material.rule,
-                style: const TextStyle(
-                    fontSize: 15, height: 1.5, color: AppTheme.ink))),
-        const SizedBox(height: 16),
-        _sectionTitle(Icons.auto_stories_rounded, 'Пример'),
-        const SizedBox(height: 7),
-        ClayCard(
-            color: const Color(0xFFF0E9FF),
-            child: Text(material.example,
-                style: const TextStyle(
-                    fontSize: 15, height: 1.5, color: AppTheme.ink))),
-        const SizedBox(height: 16),
-        _sectionTitle(Icons.edit_rounded, 'Попробуй сам'),
-        const SizedBox(height: 7),
-        Text(material.practiceHint,
-            style: const TextStyle(color: AppTheme.muted, height: 1.4)),
-        if (isFoodChain) ...[
-          const SizedBox(height: 12),
-          const FoodChainPractice(),
-        ],
-        const SizedBox(height: 20),
-        Text(
-            _page == 0
-                ? 'Слайд 1 из 3 • Введение'
-                : _page == 1
-                    ? 'Слайд 2 из 3 • Правило'
-                    : 'Слайд 3 из 3 • Пример',
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-                color: AppTheme.muted,
-                fontWeight: FontWeight.w800,
-                fontSize: 12)),
-        const SizedBox(height: 8),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            ClayButton(
-              color: AppTheme.blue,
-              foregroundColor: Colors.white,
-              borderRadius: 20,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              minSize: const Size(48, 48),
-              onPressed: _page > 0 ? () => setState(() => _page--) : null,
-              child: const Icon(Icons.arrow_back_rounded, size: 22),
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (var i = 0; i < _pagesCount; i++)
-                  GestureDetector(
-                    onTap: () {
-                      HapticFeedback.lightImpact().ignore();
-                      setState(() => _page = i);
-                    },
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
-                      margin: const EdgeInsets.symmetric(horizontal: 4),
-                      width: _page == i ? 22 : 10,
-                      height: 10,
-                      decoration: BoxDecoration(
-                        color: _page == i
-                            ? AppTheme.blue
-                            : const Color(0xFFC7D8EE),
-                        borderRadius: BorderRadius.circular(6),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  ClayButton(
+                    color: AppTheme.sky,
+                    foregroundColor: AppTheme.navy,
+                    borderRadius: 18,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 12),
+                    minSize: const Size(48, 48),
+                    onPressed: () => VoiceManager.instance.speak(
+                        '${material.introduction} Правило. ${material.rule} Пример. ${material.example}',
+                        character: VoiceCharacter.owl),
+                    child: const Icon(Icons.volume_up_rounded, size: 22),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: SizedBox(
+                      height: compact ? 50 : 56,
+                      child: GameTile(
+                        key: const ValueKey('lesson-open-exercises'),
+                        color: const Color(0xFFFF9F2E),
+                        borderRadius: 20,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 8),
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => QuizScreen(
+                              subject: widget.subject,
+                              topic: widget.topic,
+                              schoolClass: widget.schoolClass,
+                            ),
+                          ),
+                        ),
+                        child: const Center(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.play_arrow_rounded,
+                                  color: Colors.white, size: 26),
+                              SizedBox(width: 8),
+                              Flexible(
+                                child: FitTitle(
+                                  'ИГРАТЬ',
+                                  fontSize: 19,
+                                  maxLines: 1,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),
-              ],
-            ),
-            ClayButton(
-              color: AppTheme.blue,
-              foregroundColor: Colors.white,
-              borderRadius: 20,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              minSize: const Size(48, 48),
-              onPressed: _page < _pagesCount - 1
-                  ? () => setState(() => _page++)
-                  : null,
-              child: const Icon(Icons.arrow_forward_rounded, size: 22),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        Wrap(spacing: 9, runSpacing: 9, children: [
-          ClayButton(
-            color: AppTheme.sky,
-            foregroundColor: AppTheme.navy,
-            borderRadius: 18,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            minSize: const Size(48, 48),
-            onPressed: () => VoiceManager.instance.speak(
-                '${material.introduction} Правило. ${material.rule} Пример. ${material.example}',
-                character: VoiceCharacter.owl),
-            child: const Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.volume_up_rounded, size: 20),
-              SizedBox(width: 8),
-              Text('Прослушать', style: TextStyle(fontWeight: FontWeight.w900)),
-            ]),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Перейти к упражнениям',
+                style: const TextStyle(
+                    color: AppTheme.muted,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700),
+              ),
+            ],
           ),
-          ClayButton(
-            key: const ValueKey('lesson-open-exercises'),
-            color: AppTheme.blue,
-            foregroundColor: Colors.white,
-            borderRadius: 18,
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-            minSize: const Size(48, 48),
-            onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (_) => QuizScreen(
-                        subject: widget.subject,
-                        topic: widget.topic,
-                        schoolClass: widget.schoolClass))),
-            child: const Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.play_arrow_rounded, size: 20),
-              SizedBox(width: 8),
-              Text('Перейти к упражнениям',
-                  style: TextStyle(fontWeight: FontWeight.w900)),
-            ]),
-          ),
-        ]),
-      ],
+        );
+      },
     );
   }
 
-  Widget _sectionTitle(IconData icon, String title) => Row(children: [
-        Icon(icon, color: AppTheme.blue, size: 21),
-        const SizedBox(width: 8),
-        Text(title,
-            style: const TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.w900,
-                color: AppTheme.navy,
-                fontFamily: 'Fredoka',
-                fontFamilyFallback: AppTheme.displayFallback)),
-      ]);
-
-  Widget _materialPending() => ListView(
-        padding: const EdgeInsets.all(20),
+  Widget _introCard(LessonMaterial material) {
+    return GameTile(
+      color: const Color(0xFF2E7CD6),
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SizedBox(height: 30),
-          ClayCard(
-              color: const Color(0xFFEAF4FF),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                const Icon(Icons.menu_book_rounded,
-                    size: 54, color: AppTheme.blue),
-                const SizedBox(height: 16),
-                Text(widget.topic,
-                    style: const TextStyle(
-                        fontSize: 22,
+          Row(
+            children: [
+              const Icon(Icons.menu_book_rounded,
+                  color: Colors.white, size: 22),
+              const SizedBox(width: 8),
+              Expanded(
+                child: FitTitle(
+                  '${widget.subject} • ${widget.schoolClass} класс',
+                  fontSize: 15,
+                  textAlign: TextAlign.left,
+                  maxLines: 1,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                width: 560,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.topic,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 30,
+                        height: 1.12,
                         fontWeight: FontWeight.w900,
-                        color: AppTheme.navy),
-                    textAlign: TextAlign.center),
+                        fontFamily: 'Fredoka',
+                        fontFamilyFallback:
+                            AppTheme.displayFallback,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      material.introduction,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        height: 1.42,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          const Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              GameStars(filled: 3, fontSize: 24),
+            ],
+          ),
+          const SizedBox(height: 8),
+          const Align(
+            alignment: Alignment.center,
+            child: GraphicImage(
+              'assets/images/3d/boy_avatar.png',
+              width: 76,
+              height: 76,
+              fit: BoxFit.cover,
+              borderRadius: BorderRadius.all(Radius.circular(22)),
+              fallbackIcon: Icons.face_rounded,
+              fallbackColor: Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _textCard({
+    required String title,
+    required IconData icon,
+    required String text,
+    required Color color,
+    required String footer,
+  }) {
+    return GameTile(
+      color: color,
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(icon, color: Colors.white, size: 27),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FitTitle(title,
+                    fontSize: 27, textAlign: TextAlign.left, maxLines: 1),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                width: 560,
+                child: Text(
+                  text,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 17,
+                    height: 1.42,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            footer,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: .9),
+              fontSize: 12,
+              height: 1.3,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _materialPending() => Padding(
+        padding: const EdgeInsets.all(20),
+        child: GameTile(
+          color: const Color(0xFFEAF4FF),
+          padding: const EdgeInsets.all(24),
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.menu_book_rounded,
+                    size: 58, color: AppTheme.blue),
+                const SizedBox(height: 16),
+                Text(
+                  widget.topic,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                      color: AppTheme.navy),
+                ),
                 const SizedBox(height: 12),
                 const Text(
-                    'Полный урок для этой темы ещё готовится. Здесь появятся объяснение, правило, разобранные примеры и упражнения. Пока не показываем общий текст вместо настоящего учебного материала.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: AppTheme.muted, height: 1.45)),
-              ])),
-        ],
+                  'Полный урок для этой темы ещё готовится. Здесь появятся объяснение, правило, разобранные примеры и упражнения.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: AppTheme.muted, height: 1.45),
+                ),
+              ],
+            ),
+          ),
+        ),
       );
 }

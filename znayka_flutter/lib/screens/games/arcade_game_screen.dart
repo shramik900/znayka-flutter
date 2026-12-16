@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
+import '../../core/widgets/game_sx.dart';
 import '../../core/services/voice_manager.dart';
 
 class ArcadeGameScreen extends StatefulWidget {
@@ -52,91 +53,126 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) {
+    return Scaffold(
       appBar: AppBar(
-          title: Text(titles[widget.gameIndex],
-              style: const TextStyle(fontWeight: FontWeight.w900)),
-          actions: [
-            Padding(
-                padding: const EdgeInsets.only(right: 14),
-                child: Center(
-                    child: Text('⭐ ' + score.toString(),
-                        style: const TextStyle(fontWeight: FontWeight.w900))))
-          ]),
+        title: Text(
+          titles[widget.gameIndex],
+          style: const TextStyle(fontWeight: FontWeight.w900),
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 14),
+            child: Center(
+              child: Text(
+                '⭐ ${score.toString()}',
+                style: const TextStyle(fontWeight: FontWeight.w900),
+              ),
+            ),
+          ),
+        ],
+      ),
       body: Container(
-          decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0xFFEAF5FF), Color(0xFFF9F1FF)])),
-          child: SafeArea(
-              child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: LayoutBuilder(builder: (context, c) {
-                    return SingleChildScrollView(
-                      child: Column(children: [
-                        Row(children: [
-                          Expanded(
-                              child: Text('УРОВЕНЬ ' + level.toString(),
-                                  style: const TextStyle(
-                                      fontWeight: FontWeight.w900))),
-                          Text('Комбо x' + (score > 0 ? '2' : '1'),
-                              style: TextStyle(
-                                  color: colors[widget.gameIndex],
-                                  fontWeight: FontWeight.w900))
-                        ]),
-                        const SizedBox(height: 8),
-                        ClipRRect(
-                            borderRadius: BorderRadius.circular(20),
-                            child: LinearProgressIndicator(
-                                value: success ? 1 : .45,
-                                minHeight: 9,
-                                color: colors[widget.gameIndex])),
-                        const SizedBox(height: 14),
-                        SizedBox(
-                            height: math.max(c.maxHeight - 320, 150.0),
-                            child: _playArea()),
-                        if (success)
-                          const ClayCard(
-                              color: Color(0xFFB8F2C2),
-                              child: Row(children: [
-                                Icon(Icons.stars_rounded,
-                                    color: Color(0xFF299B4B), size: 34),
-                                SizedBox(width: 10),
-                                Expanded(
-                                    child: Text(
-                                        'Правильно! Отличная работа! +10 ⭐',
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.w900,
-                                            color: Color(0xFF176B36))))
-                              ])),
-                        const SizedBox(height: 12),
-                        Row(children: [
-                          Expanded(
-                              child: ClayButton(
-                                  onPressed: _reset,
-                                  child: const Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(Icons.refresh, size: 18),
-                                        SizedBox(width: 6),
-                                        Text('Сначала')
-                                      ]))),
-                          const SizedBox(width: 10),
-                          Expanded(
-                              child: ClayButton(
-                                  onPressed: success ? _next : null,
-                                  child: const Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(Icons.arrow_forward, size: 18),
-                                        SizedBox(width: 6),
-                                        Text('Дальше')
-                                      ])))
-                        ])
-                      ]),
-                    );
-                  })))));
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFEAF5FF), Color(0xFFF9F1FF)],
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'УРОВЕНЬ ${level.toString()}',
+                        style: const TextStyle(fontWeight: FontWeight.w900),
+                      ),
+                    ),
+                    Text(
+                      'Комбо x${score > 0 ? '2' : '1'}',
+                      style: TextStyle(
+                        color: colors[widget.gameIndex],
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: LinearProgressIndicator(
+                    value: success ? 1 : .45,
+                    minHeight: 9,
+                    color: colors[widget.gameIndex],
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Expanded(child: _playArea()),
+                if (success)
+                  const ClayCard(
+                    color: Color(0xFFB8F2C2),
+                    child: Row(
+                      children: [
+                        Icon(Icons.stars_rounded,
+                            color: Color(0xFF299B4B), size: 34),
+                        SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            'Правильно! Отличная работа! +10 ⭐',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w900,
+                              color: Color(0xFF176B36),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ClayButton(
+                        onPressed: _reset,
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.refresh, size: 18),
+                            SizedBox(width: 6),
+                            Text('Сначала'),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: ClayButton(
+                        onPressed: success ? _next : null,
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.arrow_forward, size: 18),
+                            SizedBox(width: 6),
+                            Text('Дальше'),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _playArea() {
     switch (widget.gameIndex) {
       case 1:
@@ -181,8 +217,12 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
       },
     ];
     final t = targets[(level - 1).clamp(0, targets.length - 1)];
-    return SingleChildScrollView(
-        child: Column(children: [
+    return FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.topCenter,
+        child: SizedBox(
+            width: 640,
+            child: Column(children: [
       Text('Собери атом ${t['name']} (${t['symbol']})',
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
           textAlign: TextAlign.center),
@@ -199,7 +239,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
       ]),
       const SizedBox(height: 12),
       SizedBox(
-          height: 270,
+          height: 235,
           child: Container(
               width: double.infinity,
               padding: const EdgeInsets.all(12),
@@ -331,7 +371,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
               color: Colors.blueGrey,
               fontWeight: FontWeight.w700),
           textAlign: TextAlign.center),
-    ]));
+    ])));
   }
 
   Widget _particle(String symbol, String name, String kind, Color color) =>
@@ -422,8 +462,12 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
     final word = task['word'] as String;
     final hint = task['hint'] as String;
     final choices = task['choices'] as List<String>;
-    return SingleChildScrollView(
-        child: Column(children: [
+    return FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.topCenter,
+        child: SizedBox(
+            width: 620,
+            child: Column(children: [
       Text('Уровень $level из ${tasks.length}',
           style: const TextStyle(
               fontWeight: FontWeight.w900, color: Color(0xFFB66B2B))),
@@ -558,7 +602,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
             fontWeight: FontWeight.w800, color: Color(0xFF536681)),
         textAlign: TextAlign.center,
       ),
-    ]));
+    ])));
   }
 
   Widget _timeMachine() => Column(children: [
@@ -567,40 +611,57 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
             textAlign: TextAlign.center),
         const SizedBox(height: 14),
         Expanded(
-            child: ReorderableListView(
-                children: [
-              for (var i = 0; i < timeline.length; i++)
-                Container(
-                    key: ValueKey(timeline[i]),
-                    margin: const EdgeInsets.only(bottom: 9),
-                    decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(18),
-                        boxShadow: const [
-                          BoxShadow(
-                              color: Color(0x22345A82),
-                              blurRadius: 8,
-                              offset: Offset(0, 4))
-                        ]),
-                    child: ListTile(
-                        leading: CircleAvatar(
-                            backgroundColor: colors[3],
-                            child: Text((i + 1).toString(),
-                                style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w900))),
-                        title: Text(timeline[i],
-                            style:
-                                const TextStyle(fontWeight: FontWeight.w800)),
-                        trailing: const Icon(Icons.drag_handle)))
-            ],
-                onReorder: (a, b) {
-                  setState(() {
-                    if (b > a) b--;
-                    final item = timeline.removeAt(a);
-                    timeline.insert(b, item);
-                  });
-                })),
+            child: LayoutBuilder(builder: (context, c) {
+          return Column(children: [
+            for (var i = 0; i < timeline.length; i++)
+              Expanded(
+                  child: Padding(
+                      padding: const EdgeInsets.only(bottom: 9),
+                      child: Container(
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(18),
+                              boxShadow: const [
+                                BoxShadow(
+                                    color: Color(0x22345A82),
+                                    blurRadius: 8,
+                                    offset: Offset(0, 4))
+                              ]),
+                          child: Row(children: [
+                            const SizedBox(width: 10),
+                            CircleAvatar(
+                                backgroundColor: colors[3],
+                                child: Text((i + 1).toString(),
+                                    style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w900))),
+                            const SizedBox(width: 12),
+                            Expanded(
+                                child: Text(timeline[i],
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w800))),
+                            IconButton(
+                                tooltip: 'Вверх',
+                                onPressed: i == 0
+                                    ? null
+                                    : () => setState(() {
+                                          final item = timeline.removeAt(i);
+                                          timeline.insert(i - 1, item);
+                                        }),
+                                icon: const Icon(Icons.arrow_upward_rounded)),
+                            IconButton(
+                                tooltip: 'Вниз',
+                                onPressed: i == timeline.length - 1
+                                    ? null
+                                    : () => setState(() {
+                                          final item = timeline.removeAt(i);
+                                          timeline.insert(i + 1, item);
+                                        }),
+                                icon: const Icon(Icons.arrow_downward_rounded)),
+                          ])))),
+          ]);
+        })),
         const SizedBox(height: 12),
         ClayButton(
             onPressed: () {
@@ -622,28 +683,37 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
             textAlign: TextAlign.center),
         const SizedBox(height: 12),
         Expanded(
-            child: GridView.builder(
-                itemCount: 9,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3, crossAxisSpacing: 7, mainAxisSpacing: 7),
-                itemBuilder: (ctx, i) => Container(
-                    decoration: BoxDecoration(
-                        color: i == 8 ? const Color(0xFFFFE58B) : Colors.white,
-                        borderRadius: BorderRadius.circular(18),
-                        boxShadow: const [
-                          BoxShadow(
-                              color: Color(0x22345A82),
-                              blurRadius: 7,
-                              offset: Offset(0, 4))
-                        ]),
-                    child: Center(
-                        child: Text(
-                            i == robot
-                                ? '🤖'
-                                : i == 8
-                                    ? '⭐'
-                                    : '',
-                            style: const TextStyle(fontSize: 30)))))),
+            child: Column(children: [
+          for (var r = 0; r < 3; r++)
+            Expanded(
+              child: Row(children: [
+                for (var i = r * 3; i < r * 3 + 3; i++) ...[
+                  if (i > r * 3) const SizedBox(width: 7),
+                  Expanded(
+                      child: Container(
+                          margin: const EdgeInsets.only(bottom: 7),
+                          decoration: BoxDecoration(
+                              color:
+                                  i == 8 ? const Color(0xFFFFE58B) : Colors.white,
+                              borderRadius: BorderRadius.circular(18),
+                              boxShadow: const [
+                                BoxShadow(
+                                    color: Color(0x22345A82),
+                                    blurRadius: 7,
+                                    offset: Offset(0, 4))
+                              ]),
+                          child: Center(
+                              child: Text(
+                                  i == robot
+                                      ? '🤖'
+                                      : i == 8
+                                          ? '⭐'
+                                          : '',
+                                  style: const TextStyle(fontSize: 30))))),
+                ],
+              ]),
+            ),
+        ])),
         Wrap(spacing: 8, children: [
           for (final cmd in ['↑', '↓', '←', '→'])
             ClayButton(

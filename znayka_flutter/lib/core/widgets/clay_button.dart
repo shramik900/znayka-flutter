@@ -58,24 +58,25 @@ class _ClayButtonState extends State<ClayButton> {
       scale: !isEnabled
           ? 1.0
           : _pressed
-              ? 0.96
+              ? 0.93
               : 1.0,
-      duration: const Duration(milliseconds: 120),
+      duration: const Duration(milliseconds: 150),
       curve: Curves.easeOutBack,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
+        duration: const Duration(milliseconds: 170),
+        transform: Matrix4.translationValues(0, _pressed ? 4 : 0, 0),
         constraints: BoxConstraints(
             minWidth: widget.minSize.width, minHeight: widget.minSize.height),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(widget.borderRadius),
           boxShadow: [
             BoxShadow(
-              color: ledge.withOpacity(_pressed ? 0.10 : 0.30),
-              blurRadius: _pressed ? 6 : widget.elevation,
-              offset: Offset(0, _pressed ? 2 : 10),
+              color: ledge.withOpacity(_pressed ? 0.15 : 0.38),
+              blurRadius: _pressed ? 7 : widget.elevation,
+              offset: Offset(0, _pressed ? 3 : 11),
             ),
             BoxShadow(
-              color: Colors.white.withOpacity(0.92),
+              color: Colors.white.withOpacity(0.95),
               blurRadius: 5,
               offset: const Offset(0, -2),
             ),

@@ -7,6 +7,7 @@ import '../../core/widgets/clay_button.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/floating_glass_nav.dart';
 import '../../core/widgets/graphic_assets.dart';
+import '../../core/widgets/game_sx.dart';
 import '../../data/school_program.dart';
 import '../discovery/discovery_screen.dart';
 import '../exams/exams_screen.dart';
@@ -285,121 +286,99 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   Widget _schoolTab() => LayoutBuilder(builder: (context, c) {
         final subjects = SchoolProgram.subjectsForClass(_class);
-        final rows = (subjects.length + 2) ~/ 3;
-        // Герой компактнее, когда предметов много (7–11 классы: 16 шт.).
-        final heroH = rows >= 6
-            ? (c.maxHeight * 0.17).clamp(104.0, 140.0)
-            : (c.maxHeight * 0.24).clamp(128.0, 196.0);
+        // WOW-баннер: строго 22–25% высоты экрана.
+        final heroH = (c.maxHeight * 0.24).clamp(140.0, 205.0);
         return Padding(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
           child: Column(children: [
             _hero(c.maxWidth - 24, heroH),
             const SizedBox(height: 8),
             _statsRow(),
-            const SizedBox(height: 8),
+            const SizedBox(height: 7),
             _headingRow(),
-            const SizedBox(height: 8),
+            const SizedBox(height: 7),
             Expanded(child: _subjectsGrid(subjects, 3)),
             const SizedBox(height: 8),
-            _featureRow(),
+            SizedBox(height: 64, child: _featureRow()),
           ]),
         );
       });
 
-  Widget _statsRow() => Row(children: [
-        Expanded(
-          child: Container(
-            height: 30,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            decoration: BoxDecoration(
-                color: Colors.white.withOpacity(.75),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: Colors.white)),
-            child: Row(children: [
-              const Text('⭐', style: TextStyle(fontSize: 15)),
-              const SizedBox(width: 6),
-              const Expanded(
-                  child: Text('Накоплено звёзд',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                          color: Color(0xFF6D7F98)))),
-              Text('${SaveManager.instance.stars}',
-                  style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w900,
-                      color: Color(0xFF1D3F6C))),
+  Widget _statsRow() => Container(
+        height: 32,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+            color: Colors.white.withOpacity(.78),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: Colors.white),
+            boxShadow: const [
+              BoxShadow(color: Color(0x14335D91), blurRadius: 8, offset: Offset(0, 3))
             ]),
-          ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Container(
-            height: 30,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            decoration: BoxDecoration(
-                color: Colors.white.withOpacity(.75),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: Colors.white)),
-            child: Row(children: [
-              const Text('🎓', style: TextStyle(fontSize: 15)),
-              const SizedBox(width: 6),
-              const Expanded(
-                  child: Text('Твой класс',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                          color: Color(0xFF6D7F98)))),
-              Text('$_class класс',
-                  style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w900,
-                      color: Color(0xFF1D3F6C))),
-            ]),
-          ),
-        ),
-      ]);
+        child: Row(children: [
+          const Text('⭐', style: TextStyle(fontSize: 15)),
+          const SizedBox(width: 7),
+          const Expanded(
+              child: FitTitle('Накоплено звёзд',
+                  fontSize: 13,
+                  color: Color(0xFF6D7F98),
+                  textAlign: TextAlign.left,
+                  maxLines: 1)),
+          const GameStars(filled: 3, fontSize: 15),
+          const SizedBox(width: 8),
+          Text('${SaveManager.instance.stars}',
+              style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w900,
+                  color: Color(0xFF1D3F6C))),
+        ]),
+      );
 
   Widget _headingRow() => Row(children: [
         const Expanded(
-            child: Text('Открой свой предмет',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.w900,
-                    color: Color(0xFF17345F)))),
+            child: FitTitle('Открой свой предмет',
+                fontSize: 20,
+                color: Color(0xFF17345F),
+                textAlign: TextAlign.left,
+                maxLines: 1)),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
           decoration: BoxDecoration(
-              color: Colors.white,
+              gradient: const LinearGradient(
+                  colors: [Color(0xFFFFF3CF), Color(0xFFFFE3A0)]),
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: Colors.white, width: 1.8),
+              boxShadow: const [
+                BoxShadow(
+                    color: Color(0x33335D91),
+                    blurRadius: 8,
+                    offset: Offset(0, 3))
+              ]),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.school_rounded,
+                color: Color(0xFFB97828), size: 19),
+            const SizedBox(width: 4),
+            DropdownButton<int>(
+              value: _class,
+              underline: const SizedBox.shrink(),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFDCE7F5))),
-          child: DropdownButton<int>(
-            value: _class,
-            underline: const SizedBox.shrink(),
-            borderRadius: BorderRadius.circular(16),
-            icon: const Icon(Icons.keyboard_arrow_down_rounded,
-                color: Color(0xFF367EC7)),
-            style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF263746)),
-            items: [
-              for (int i = 1; i <= 11; i++)
-                DropdownMenuItem(value: i, child: Text('$i класс'))
-            ],
-            onChanged: (v) async {
-              if (v != null) {
-                await SaveManager.instance.setSchoolClass(v);
-                if (mounted) setState(() => _class = v);
-              }
-            },
-          ),
+              icon: const Icon(Icons.keyboard_arrow_down_rounded,
+                  color: Color(0xFFB97828)),
+              style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w900,
+                  color: Color(0xFF8B5715)),
+              items: [
+                for (int i = 1; i <= 11; i++)
+                  DropdownMenuItem(value: i, child: Text('$i класс'))
+              ],
+              onChanged: (v) async {
+                if (v != null) {
+                  await SaveManager.instance.setSchoolClass(v);
+                  if (mounted) setState(() => _class = v);
+                }
+              },
+            ),
+          ]),
         ),
       ]);
 
@@ -434,193 +413,111 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   Widget _subjectTile(dynamic subject) {
     final asset = subject.assetPath as String?;
-    return LayoutBuilder(builder: (context, c) {
-      // Контент тайла спроектирован под ~92px высоты; на низких экранах
-      // равномерно уменьшаем его, чтобы подпись не обрезалась и не
-      // ломала переносы, а тайл оставался в пределах ячейки сетки.
-      final designW = 92.0;
-      final designH = 104.0;
-      final scale = (c.maxWidth / designW)
-          .clamp(0.35, 1.0)
-          .clamp(0.0, (c.maxHeight / designH).clamp(0.35, 1.0));
-      final fontSize = (c.maxWidth / 8.5).clamp(9.0, 13.5) * scale;
-      return Material(
-        color: subject.color as Color,
-        borderRadius: BorderRadius.circular(20),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(20),
-          onTap: () =>
-              _open(SubjectScreen(subject: subject, schoolClass: _class)),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.white.withOpacity(.9), width: 2),
-              boxShadow: [
-                BoxShadow(
-                    color: (subject.color as Color).withOpacity(.35),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4))
-              ],
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color.lerp(subject.color as Color, Colors.white, .18)!,
-                  subject.color as Color,
-                ],
-              ),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(18),
-              child: FittedBox(
-                fit: BoxFit.contain,
-                child: SizedBox(
-                  width: designW,
-                  height: designH,
-                  child: Column(children: [
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(8, 8, 8, 2),
-                        child: Center(
-                          child: asset != null
-                              ? GraphicImage(asset,
-                                  fit: BoxFit.contain,
-                                  fallbackIcon: subject.icon as IconData,
-                                  fallbackColor: Colors.white)
-                              : Icon(subject.icon as IconData,
-                                  color: Colors.white, size: 40),
-                        ),
-                      ),
-                    ),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: Color.lerp(
-                            subject.color as Color, Colors.black, .22),
-                        border: Border(
-                            top: BorderSide(
-                                color: Colors.white.withOpacity(.5))),
-                      ),
-                      child: Text(
-                        subject.title as String,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w900,
-                            fontSize: fontSize,
-                            height: 1.05),
-                      ),
-                    ),
-                  ]),
+    final color = subject.color as Color;
+    final title = subject.title as String;
+    // Длинные названия («Изобразительное искусство») получают меньший
+    // кегль и аккуратно вписываются в 1–2 строки через FittedBox в плашке.
+    final titleSize = title.length > 22 ? 10.0 : (title.length > 16 ? 11.5 : 13.5);
+    return GameTile(
+      color: color,
+      borderRadius: 20,
+      padding: EdgeInsets.zero,
+      onTap: () => _open(SubjectScreen(subject: subject, schoolClass: _class)),
+      child: FittedBox(
+        fit: BoxFit.contain,
+        child: SizedBox(
+          width: 96,
+          height: 108,
+          child: Column(children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(10, 10, 10, 4),
+                child: Center(
+                  child: asset != null
+                      ? GraphicImage(asset,
+                          fit: BoxFit.contain,
+                          fallbackIcon: subject.icon as IconData,
+                          fallbackColor: Colors.white)
+                      : Icon(subject.icon as IconData,
+                          color: Colors.white, size: 40),
                 ),
               ),
             ),
-          ),
-        ),
-      );
-    });
-  }
-
-  Widget _featureRow() {
-    final hidden = SaveManager.instance.gamesHidden;
-    return Row(children: [
-      Expanded(
-        flex: 3,
-        child: _featureMini(
-          'Олимпиады и соревнования',
-          'Покажи свои знания!',
-          'assets/images/3d/trophy_cup.png',
-          Icons.emoji_events_rounded,
-          const [Color(0xFF9B4DE8), Color(0xFF5424B9)],
-          () => _selectTab(1),
-        ),
-      ),
-      if (!hidden) ...[
-        const SizedBox(width: 8),
-        Expanded(
-          flex: 3,
-          child: _featureMini(
-            'Игровые задания',
-            'Учись, играя!',
-            'assets/images/3d/subj_society.png',
-            Icons.sports_esports_rounded,
-            const [Color(0xFF24C77A), const Color(0xFF078A68)],
-            () => _selectTab(2),
-          ),
-        ),
-      ],
-      const SizedBox(width: 8),
-      Expanded(
-        flex: 2,
-        child: _featureMini(
-          'Мир открытий',
-          'Исследуй новое!',
-          'assets/images/3d/subj_geography.png',
-          Icons.explore_rounded,
-          const [Color(0xFF38BDF8), const Color(0xFF2563EB)],
-          () => _selectTab(5),
-        ),
-      ),
-    ]);
-  }
-
-  Widget _featureMini(String title, String subtitle, String asset,
-      IconData icon, List<Color> colors, VoidCallback onTap) {
-    return Material(
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: onTap,
-        child: Ink(
-          height: 48,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(colors: colors),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: Colors.white.withOpacity(.9), width: 1.6),
-          ),
-          child: Row(children: [
-            GraphicImage(asset,
-                width: 30,
-                height: 30,
-                fallbackIcon: icon,
-                fallbackColor: Colors.white),
-            const SizedBox(width: 6),
-            Expanded(
-                child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title,
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(6, 6, 6, 11),
+              decoration: BoxDecoration(
+                color: Color.lerp(color, Colors.black, .24),
+                border: Border(
+                    top: BorderSide(color: Colors.white.withOpacity(.5))),
+              ),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: SizedBox(
+                  width: 84,
+                  child: Text(
+                    title,
+                    textAlign: TextAlign.center,
                     maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w900,
-                        height: 1.05)),
-                Text(subtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    softWrap: true,
                     style: TextStyle(
-                        color: Colors.white.withOpacity(.9),
-                        fontSize: 9,
-                        fontWeight: FontWeight.w700)),
-              ],
-            )),
+                        color: Colors.white,
+                        fontWeight: FontWeight.w900,
+                        fontSize: titleSize,
+                        height: 1.08,
+                        fontFamily: 'Fredoka',
+                        fontFamilyFallback: AppTheme.displayFallback),
+                  ),
+                ),
+              ),
+            ),
           ]),
         ),
       ),
     );
   }
 
+  Widget _featureRow() {
+    final hidden = SaveManager.instance.gamesHidden;
+    Widget tile(String label, String asset, IconData icon, Color color,
+            VoidCallback onTap) =>
+        Expanded(
+          child: GameTile(
+            color: color,
+            borderRadius: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            onTap: onTap,
+            child: Row(children: [
+              GraphicImage(asset,
+                  width: 38,
+                  height: 38,
+                  fallbackIcon: icon,
+                  fallbackColor: Colors.white),
+              const SizedBox(width: 7),
+              Expanded(
+                  child: FitTitle(label,
+                      fontSize: 16, textAlign: TextAlign.left, maxLines: 1)),
+            ]),
+          ),
+        );
+    return Row(children: [
+      tile('Олимпиады', 'assets/images/3d/trophy_cup.png',
+          Icons.emoji_events_rounded, const Color(0xFF7C4AE0), () => _selectTab(1)),
+      if (!hidden) ...[
+        const SizedBox(width: 8),
+        tile('Игры', 'assets/images/3d/subj_society.png',
+            Icons.sports_esports_rounded, const Color(0xFF1FA866), () => _selectTab(2)),
+      ],
+      const SizedBox(width: 8),
+      tile('Открытия', 'assets/images/3d/subj_geography.png',
+          Icons.explore_rounded, const Color(0xFF2E8FE8), () => _selectTab(5)),
+    ]);
+  }
+
   Widget _hero(double width, double height) {
     final subjects = SchoolProgram.subjectsForClass(_class);
     final first = subjects.isEmpty ? null : subjects.first;
+    final compact = height < 150;
     return Container(
       height: height,
       decoration: BoxDecoration(
@@ -630,137 +527,116 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           BoxShadow(
               color: Color(0x44306AC2), blurRadius: 20, offset: Offset(0, 8))
         ],
+        // Чистый тёмно-синий фон: текст слева ничем не перекрыт.
         gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF1688F4), Color(0xFF376EEB), Color(0xFF7A5BE8)]),
+            colors: [Color(0xFF0A2E66), Color(0xFF144A9E)]),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(24),
-        child: Stack(children: [
-          Positioned.fill(
-              child: GraphicImage('assets/images/3d/castle_sky.png',
-                  fit: BoxFit.cover, fallbackIcon: Icons.landscape_rounded)),
-          Positioned.fill(
-              child: DecoratedBox(
-                  decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                Colors.white.withOpacity(.16),
-                Colors.transparent,
-                const Color(0xFF123A80).withOpacity(.16),
-              ])))),
-          AnimatedBuilder(
-            animation: _heroFloat,
-            builder: (context, child) => Positioned(
-              right: -6,
-              bottom: -8 + _heroFloat.value * 6,
-              width: height * 1.05,
-              height: height * 1.05,
-              child: child!,
-            ),
-            child: GestureDetector(
-              onTap: () {
-                HapticFeedback.lightImpact().ignore();
-                VoiceManager.instance.speak(
-                    'Привет! Сегодня отличный день для новых открытий!',
-                    character: VoiceCharacter.owl);
-              },
-              child: Stack(clipBehavior: Clip.none, children: [
-                GraphicImage('assets/images/3d/boy_z.png', fit: BoxFit.contain),
-                Positioned(
-                  right: -2,
-                  bottom: 0,
-                  width: height * 0.52,
-                  height: height * 0.58,
-                  child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
-                      child: GraphicImage('assets/images/3d/robot_white.png',
-                          fit: BoxFit.cover,
-                          fallbackIcon: Icons.smart_toy_rounded)),
-                ),
-              ]),
-            ),
-          ),
-          Positioned(
-            left: 12,
-            top: 12,
-            width: (width * 0.52).clamp(150.0, 260.0),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(.88),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.white, width: 1.6),
-              ),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('⭐ Привет, Знайка!',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            fontSize: height < 140 ? 15 : 19,
-                            fontWeight: FontWeight.w900,
-                            color: const Color(0xFF123A80))),
-                    const SizedBox(height: 4),
-                    Text('Сегодня отличный день для новых открытий! 🚀',
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          child: Row(children: [
+            Expanded(
+              flex: 11,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: SizedBox(
+                  width: 420,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      FitTitle('Привет, Знайка!',
+                          fontSize: compact ? 24 : 29,
+                          textAlign: TextAlign.left,
+                          maxLines: 1),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Сегодня отличный день для новых открытий!',
                         maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                            fontSize: height < 140 ? 10 : 12,
+                            fontSize: compact ? 12 : 14,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0xFF183D7A),
-                            height: 1.2)),
-                  ]),
-            ),
-          ),
-          if (first != null)
-            Positioned(
-              left: 12,
-              bottom: 10,
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(24),
-                  onTap: () =>
-                      _open(SubjectScreen(subject: first, schoolClass: _class)),
-                  child: Ink(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                          colors: [Color(0xFFFFC52F), Color(0xFFFF8517)]),
-                      borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: Colors.white, width: 2),
-                    ),
-                    child: const Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(Icons.play_circle_fill_rounded,
-                          color: Colors.white, size: 20),
-                      SizedBox(width: 6),
-                      Text('Начать обучение',
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w900,
-                              fontSize: 13)),
-                      SizedBox(width: 4),
-                      Icon(Icons.arrow_forward_rounded,
-                          color: Colors.white, size: 16),
-                    ]),
+                            color: Colors.white.withOpacity(.88),
+                            height: 1.25),
+                      ),
+                      const SizedBox(height: 12),
+                      GameTile(
+                        color: const Color(0xFFFF9F2E),
+                        borderRadius: 18,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 8),
+                        onTap: first == null
+                            ? null
+                            : () => _open(SubjectScreen(
+                                subject: first, schoolClass: _class)),
+                        child: SizedBox(
+                          width: 172,
+                          height: 38,
+                          child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: const [
+                                Icon(Icons.play_arrow_rounded,
+                                    color: Colors.white, size: 26),
+                                SizedBox(width: 7),
+                                Expanded(
+                                  child: FitTitle('Вперёд!',
+                                      fontSize: 19, maxLines: 1),
+                                ),
+                              ]),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
-        ]),
+            const SizedBox(width: 10),
+            // Мальчик с роботом — строго справа, без наложения на текст.
+            Expanded(
+              flex: 10,
+              child: AnimatedBuilder(
+                animation: _heroFloat,
+                builder: (context, child) => Transform.translate(
+                  offset: Offset(0, -_heroFloat.value * 6),
+                  child: child,
+                ),
+                child: GestureDetector(
+                  onTap: () {
+                    HapticFeedback.lightImpact().ignore();
+                    VoiceManager.instance.speak(
+                        'Привет! Сегодня отличный день для новых открытий!',
+                        character: VoiceCharacter.owl);
+                  },
+                  child: Stack(children: [
+                    Positioned.fill(
+                        child: GraphicImage('assets/images/3d/boy_z.png',
+                            fit: BoxFit.contain)),
+                    Positioned(
+                      right: 0,
+                      bottom: 0,
+                      width: height * 0.5,
+                      height: height * 0.54,
+                      child: GraphicImage('assets/images/3d/robot_white.png',
+                          fit: BoxFit.contain,
+                          fallbackIcon: Icons.smart_toy_rounded),
+                    ),
+                  ]),
+                ),
+              ),
+            ),
+          ]),
+        ),
       ),
     );
   }
 
   // ---------- Альбом: две зоны ----------
   Widget _landscapeBody(BoxConstraints viewport, List<Widget> pages) {
-    final leftW = (viewport.maxWidth * 0.34).clamp(258.0, 338.0);
+    final leftW = (viewport.maxWidth * 0.38).clamp(300.0, 400.0);
     return Row(children: [
       SizedBox(width: leftW, child: _landscapePanel()),
       Expanded(
@@ -778,7 +654,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                     }),
                   ),
                   const SizedBox(height: 8),
-                  _featureRow(),
+                  SizedBox(height: 60, child: _featureRow()),
                 ]),
               )
             : Padding(
@@ -791,6 +667,36 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   Widget _landscapePanel() {
     final hidden = SaveManager.instance.gamesHidden;
+    Widget miniTile({
+      required Key key,
+      required Widget icon,
+      required String label,
+      required VoidCallback onTap,
+      Gradient? gradient,
+    }) =>
+        Expanded(
+          child: _panelCard(
+            key: key,
+            onTap: onTap,
+            gradient: gradient,
+            child: SizedBox(
+              height: 54,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  icon,
+                  const SizedBox(height: 4),
+                  FitTitle(label,
+                      fontSize: 12.5,
+                      color: gradient == null
+                          ? const Color(0xFF173B70)
+                          : Colors.white,
+                      maxLines: 1),
+                ],
+              ),
+            ),
+          ),
+        );
     return Container(
       decoration: BoxDecoration(
         gradient: const LinearGradient(
@@ -800,10 +706,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         border: const Border(right: BorderSide(color: Color(0xFFDCE7F5))),
       ),
       child: SafeArea(
-        child: SingleChildScrollView(
+        child: Padding(
           padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            // Расширенная шапка: слово «Знайка» целиком, без «...».
             Row(children: [
               Material(
                 color: Colors.white.withOpacity(.94),
@@ -819,17 +725,13 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               const SizedBox(width: 8),
               GraphicImage('assets/images/3d/logo_znayka.png',
                   width: 38, height: 38, fallbackIcon: Icons.school_rounded),
-              const SizedBox(width: 6),
+              const SizedBox(width: 8),
               const Expanded(
-                  child: Text('Знайка',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w900,
-                          color: Color(0xFF123A80),
-                          fontFamily: 'Fredoka',
-                          fontFamilyFallback: AppTheme.displayFallback))),
+                  child: FitTitle('Знайка',
+                      fontSize: 26,
+                      color: Color(0xFF123A80),
+                      textAlign: TextAlign.left,
+                      maxLines: 1)),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
                 decoration: BoxDecoration(
@@ -844,123 +746,88 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               ),
             ]),
             const SizedBox(height: 8),
-            _panelCard(
-              key: const ValueKey('figma-home-profile'),
-              onTap: () => _selectTab(7),
-              child: Row(children: [
-                ClipOval(
+            Row(children: [
+              miniTile(
+                key: const ValueKey('figma-home-profile'),
+                onTap: () => _selectTab(7),
+                icon: ClipOval(
                     child: GraphicImage('assets/images/3d/boy_avatar.png',
-                        width: 40, height: 40, fit: BoxFit.cover)),
-                const SizedBox(width: 10),
-                Expanded(
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                      const Text('Иван',
-                          style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w900,
-                              color: Color(0xFF173B70))),
-                      Text('$_class класс • Знайка',
-                          style: const TextStyle(
-                              fontSize: 11,
-                              color: Color(0xFF71829B),
-                              fontWeight: FontWeight.w700)),
-                    ])),
-                const Icon(Icons.chevron_right_rounded,
-                    color: Color(0xFF8BA2BD)),
-              ]),
-            ),
-            const SizedBox(height: 7),
-            _panelCard(
-              key: const ValueKey('figma-home-achievements'),
-              onTap: () => _selectTab(7),
-              child: Row(children: [
-                GraphicImage('assets/images/3d/trophy_cup.png',
-                    width: 36, height: 36),
-                const SizedBox(width: 10),
-                const Expanded(
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                      Text('Достижения',
-                          style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w900,
-                              color: Color(0xFF173B70))),
-                      Text('Твой прогресс • 78%',
-                          style: TextStyle(
-                              fontSize: 11,
-                              color: Color(0xFF71829B),
-                              fontWeight: FontWeight.w700)),
-                    ])),
-                const Icon(Icons.chevron_right_rounded,
-                    color: Color(0xFF8BA2BD)),
-              ]),
-            ),
-            const SizedBox(height: 7),
-            _panelCard(
-              key: const ValueKey('figma-home-quick-access'),
-              onTap: () => _selectTab(6),
-              gradient: const LinearGradient(
-                  colors: [Color(0xFF4A8FFF), Color(0xFF7654E8)]),
-              child: const Row(children: [
-                Icon(Icons.bolt_rounded, color: Colors.white, size: 26),
-                SizedBox(width: 10),
-                Expanded(
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                      Text('Быстрый доступ',
-                          style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w900,
-                              color: Colors.white)),
-                      Text('Все разделы рядом',
-                          style: TextStyle(
-                              fontSize: 11,
-                              color: Colors.white70,
-                              fontWeight: FontWeight.w700)),
-                    ])),
-                Icon(Icons.chevron_right_rounded, color: Colors.white),
-              ]),
-            ),
-            const SizedBox(height: 8),
-            // Мини-баннер с персонажами
-            Container(
-              height: 92,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.white, width: 1.6),
-                gradient: const LinearGradient(
-                    colors: [Color(0xFF7EC8FF), Color(0xFFBFE9FF)]),
+                        width: 28, height: 28, fit: BoxFit.cover)),
+                label: 'Профиль',
               ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(18),
-                child: Stack(children: [
-                  Positioned.fill(
-                      child: GraphicImage('assets/images/3d/castle_sky.png',
-                          fit: BoxFit.cover,
-                          fallbackIcon: Icons.landscape_rounded)),
-                  Positioned(
-                      right: 6,
-                      bottom: 0,
-                      width: 120,
-                      height: 88,
-                      child: GraphicImage('assets/images/3d/boy_z.png',
-                          fit: BoxFit.contain)),
-                  const Positioned(
-                    left: 12,
-                    top: 12,
-                    width: 150,
-                    child: Text('Привет, Знайка!\nНачнём урок? 🚀',
-                        style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w900,
-                            color: Color(0xFF123A80),
-                            height: 1.25)),
-                  ),
-                ]),
+              const SizedBox(width: 8),
+              miniTile(
+                key: const ValueKey('figma-home-achievements'),
+                onTap: () => _selectTab(7),
+                icon: const GraphicImage('assets/images/3d/trophy_cup.png',
+                    width: 28, height: 28),
+                label: 'Награды',
+              ),
+              const SizedBox(width: 8),
+              miniTile(
+                key: const ValueKey('figma-home-quick-access'),
+                onTap: () => _selectTab(6),
+                gradient: const LinearGradient(
+                    colors: [Color(0xFF4A8FFF), Color(0xFF7654E8)]),
+                icon: const Icon(Icons.bolt_rounded,
+                    color: Colors.white, size: 28),
+                label: 'Быстро',
+              ),
+            ]),
+            const SizedBox(height: 8),
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Colors.white, width: 1.6),
+                  gradient: const LinearGradient(
+                      colors: [Color(0xFF7EC8FF), Color(0xFFBFE9FF)]),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: Stack(children: [
+                    Positioned.fill(
+                        child: GraphicImage('assets/images/3d/castle_sky.png',
+                            fit: BoxFit.cover,
+                            fallbackIcon: Icons.landscape_rounded)),
+                    Positioned(
+                        right: 70,
+                        bottom: 0,
+                        top: 0,
+                        width: 130,
+                        child: GraphicImage('assets/images/3d/boy_z.png',
+                            fit: BoxFit.contain)),
+                    Positioned(
+                        right: 4,
+                        bottom: 0,
+                        width: 76,
+                        height: 84,
+                        child: GraphicImage('assets/images/3d/robot_white.png',
+                            fit: BoxFit.contain,
+                            fallbackIcon: Icons.smart_toy_rounded)),
+                    Positioned(
+                      left: 12,
+                      top: 12,
+                      width: 160,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: const [
+                          FitTitle('Привет, Знайка!',
+                              fontSize: 19,
+                              color: Color(0xFF123A80),
+                              textAlign: TextAlign.left),
+                          SizedBox(height: 4),
+                          Text('Начнём урок? 🚀',
+                              style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w900,
+                                  color: Color(0xFF123A80),
+                                  height: 1.25)),
+                        ],
+                      ),
+                    ),
+                  ]),
+                ),
               ),
             ),
             const SizedBox(height: 8),
@@ -972,14 +839,14 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                       const Text('⭐', style: TextStyle(fontSize: 16)),
                       const SizedBox(width: 6),
                       const Expanded(
-                          child: Text('Накоплено звёзд',
-                              style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w800,
-                                  color: Color(0xFF6D7F98)))),
+                          child: FitTitle('Накоплено звёзд',
+                              fontSize: 13,
+                              color: Color(0xFF6D7F98),
+                              textAlign: TextAlign.left,
+                              maxLines: 1)),
                       Text('${SaveManager.instance.stars}',
                           style: const TextStyle(
-                              fontSize: 15,
+                              fontSize: 14,
                               fontWeight: FontWeight.w900,
                               color: Color(0xFF173B70))),
                     ]),
@@ -1002,12 +869,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   ]),
             ),
             const SizedBox(height: 8),
-            Wrap(spacing: 6, runSpacing: 6, children: [
-              _navChip('Школа', 0),
-              _navChip('Олимпиады', 1),
-              if (!hidden) _navChip('Игры', 2),
-              _navChip('Открытия', 5),
-              _navChip('$_class класс', -1, onTap: _chooseClass),
+            Row(children: [
+              Expanded(child: _navChip('Школа', 0)),
+              const SizedBox(width: 6),
+              Expanded(child: _navChip('Олимпиады', 1)),
+              if (!hidden) ...[
+                const SizedBox(width: 6),
+                Expanded(child: _navChip('Игры', 2)),
+              ],
+              const SizedBox(width: 6),
+              Expanded(child: _navChip('Открытия', 5)),
             ]),
           ]),
         ),
@@ -1055,187 +926,262 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         borderRadius: BorderRadius.circular(16),
         onTap: onTap ?? () => _selectTab(tab),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-          child: Text(label,
-              style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w900,
-                  color: active ? Colors.white : const Color(0xFF1C3D68))),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 9),
+          child: FitTitle(label,
+              fontSize: 12.5,
+              color: active ? Colors.white : const Color(0xFF1C3D68),
+              maxLines: 1),
         ),
       ),
     );
   }
 
-  // ---------- Боковое меню ----------
-  Widget _drawer() => Drawer(
-        width: 292,
-        child: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color(0xFFF9FCFF),
-                  Color(0xFFE1EDFF),
-                  Color(0xFFF0E8FF)
-                ]),
-          ),
-          child: SafeArea(
-            child: ListView(padding: const EdgeInsets.all(14), children: [
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 13),
-                decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(.86),
-                    borderRadius: BorderRadius.circular(24)),
-                child: Column(children: [
-                  GraphicImage('assets/images/3d/logo_znayka.png',
-                      width: 72,
-                      height: 72,
-                      fallbackIcon: Icons.school_rounded),
-                  const Text('Знайка',
-                      style: TextStyle(
-                          fontSize: 27,
-                          fontWeight: FontWeight.w900,
-                          color: Color(0xFF123A80),
-                          fontFamily: 'Fredoka',
-                          fontFamilyFallback: AppTheme.displayFallback)),
-                  const Text('Учиться интересно!',
-                      style: TextStyle(
-                          color: Color(0xFF60789E),
-                          fontWeight: FontWeight.w700)),
-                ]),
+  // ---------- Боковое меню: без прокрутки, сетка крупных плиток ----------
+  Widget _drawer() {
+    final hiddenGames = SaveManager.instance.gamesHidden;
+
+    Widget tile(String label, Color color, VoidCallback onTap,
+        {String? asset, IconData? icon, String? emoji}) {
+      return GameTile(
+        color: color,
+        borderRadius: 22,
+        padding: const EdgeInsets.all(8),
+        onTap: () {
+          HapticFeedback.lightImpact().ignore();
+          onTap();
+        },
+        child: FittedBox(
+          fit: BoxFit.contain,
+          child: SizedBox(
+            width: 86,
+            height: 90,
+            child: Column(children: [
+              Expanded(
+                child: Center(
+                  child: emoji != null
+                      ? Text(emoji, style: const TextStyle(fontSize: 38))
+                      : asset != null
+                          ? GraphicImage(asset,
+                              width: 52,
+                              height: 52,
+                              fallbackIcon: icon ?? Icons.star_rounded,
+                              fallbackColor: Colors.white)
+                          : Icon(icon ?? Icons.star_rounded,
+                              color: Colors.white, size: 46),
+                ),
               ),
-              const SizedBox(height: 14),
+              FitTitle(label, fontSize: 15.5, maxLines: 1),
+            ]),
+          ),
+        ),
+      );
+    }
+
+    Widget chip(String label, VoidCallback onTap) => Material(
+          color: Colors.white.withOpacity(.88),
+          borderRadius: BorderRadius.circular(999),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(999),
+            onTap: onTap,
+            child: SizedBox(
+              height: 34,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: Center(
+                  child: FitTitle(label,
+                      fontSize: 11.5,
+                      color: const Color(0xFF1C3D68),
+                      maxLines: 1),
+                ),
+              ),
+            ),
+          ),
+        );
+
+    final chipItems = <(String, VoidCallback)>[
+      ('Дошкольникам', () {
+        Navigator.pop(context);
+        _open(const PreschoolScreen());
+      }),
+      ('Экзамены', () => _open(ExamsScreen(schoolClass: _class))),
+      ('Ошибки', () => _selectTab(3)),
+      ('Избранное', () {
+        Navigator.pop(context);
+        _open(const FavoritesScreen());
+      }),
+      ('Быстрый доступ', () => _selectTab(6)),
+      ('Помощь', _openHelp),
+      if (hiddenGames) ('Открытия', () => _selectTab(5)),
+    ];
+
+    return Drawer(
+      width: 308,
+      child: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color(0xFFF9FCFF),
+                Color(0xFFE1EDFF),
+                Color(0xFFF0E8FF)
+              ]),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
+            child: Column(children: [
+              Row(children: [
+                GraphicImage('assets/images/3d/logo_znayka.png',
+                    width: 40,
+                    height: 40,
+                    fallbackIcon: Icons.school_rounded),
+                const SizedBox(width: 10),
+                const Expanded(
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                      FitTitle('Знайка',
+                          fontSize: 21,
+                          color: Color(0xFF123A80),
+                          textAlign: TextAlign.left,
+                          maxLines: 1),
+                      Text('Учиться интересно!',
+                          style: TextStyle(
+                              color: Color(0xFF60789E),
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700)),
+                    ])),
+              ]),
+              const SizedBox(height: 7),
+              // Селектор класса сверху.
               Material(
-                color: Colors.white.withOpacity(.9),
+                color: Colors.white.withOpacity(.95),
                 borderRadius: BorderRadius.circular(18),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(18),
                   onTap: _chooseClass,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 13, vertical: 11),
+                        horizontal: 13, vertical: 8),
                     child: Row(children: [
                       const Icon(Icons.school_rounded,
                           color: Color(0xFF347BC0), size: 23),
                       const SizedBox(width: 10),
                       Expanded(
-                          child: Text('Выбранный класс: $_class',
-                              style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w900,
-                                  color: Color(0xFF1C3D68)))),
+                          child: FitTitle('Выбранный класс: $_class',
+                              fontSize: 15,
+                              color: const Color(0xFF1C3D68),
+                              textAlign: TextAlign.left,
+                              maxLines: 1)),
                       const Icon(Icons.expand_more_rounded,
                           color: Color(0xFF347BC0)),
                     ]),
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
-              _drawerItem('Школа', '📚', 0),
-              _drawerItem('Классы', '🔢', -1, onTap: _chooseClass),
-              _drawerItem('Дошкольникам', '🧸', -1, onTap: () {
-                Navigator.pop(context);
-                _open(const PreschoolScreen());
-              }),
-              _drawerItem('Олимпиады', '🏆', 1),
-              _drawerItem('Экзамены', '📝', -1,
-                  onTap: () => _open(ExamsScreen(schoolClass: _class))),
-              if (!SaveManager.instance.gamesHidden)
-                _drawerItem('Игры', '🎮', 2),
-              _drawerItem('Мир открытий', '🌈', 5),
-              _drawerItem('Настройки', '⚙️', 4),
-              _drawerItem('Работа над ошибками', '🎯', 3),
-              const SizedBox(height: 10),
-              _drawerItem('Избранное', '💙', -1, onTap: () {
-                Navigator.pop(context);
-                _open(const FavoritesScreen());
-              }),
-              _drawerItem('Быстрый доступ', '⚡', 6),
-              _drawerItem('Профиль и достижения', '🏅', 7),
-              _drawerItem('Помощь', '❓', -1, onTap: _openHelp),
-              _drawerItem('Бонусы и награды', '🎁', -1, onTap: _openBonuses),
-              const SizedBox(height: 10),
-              Material(
-                color: Colors.transparent,
-                borderRadius: BorderRadius.circular(20),
-                child: InkWell(
-                  key: const ValueKey('drawer-profile-card'),
-                  borderRadius: BorderRadius.circular(20),
-                  onTap: () => _selectTab(7),
-                  child: Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(.86),
-                        borderRadius: BorderRadius.circular(20)),
-                    child: Row(children: [
-                      ClipOval(
-                          child: GraphicImage('assets/images/3d/boy_avatar.png',
-                              width: 42, height: 42, fit: BoxFit.cover)),
-                      const SizedBox(width: 10),
-                      Expanded(
-                          child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                            const Text('Мой профиль',
-                                style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w900,
-                                    color: Color(0xFF1C3D68))),
-                            Text('⭐ ${SaveManager.instance.stars} звёзд',
-                                style: const TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFF71829B))),
-                          ])),
-                    ]),
-                  ),
-                ),
-              ),
-            ]),
-          ),
-        ),
-      );
-
-  Widget _drawerItem(String title, String emoji, int tab,
-      {VoidCallback? onTap}) {
-    final active = _tab == tab && tab >= 0;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Material(
-        color: active ? const Color(0xFF1689F5) : Colors.white.withOpacity(.5),
-        borderRadius: BorderRadius.circular(21),
-        elevation: active ? 7 : 1,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(21),
-          onTap: onTap ??
-              () {
-                HapticFeedback.lightImpact().ignore();
-                _selectTab(tab);
-              },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Row(children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                        colors: [Colors.white, Color(0xFFE1EEFF)]),
-                    borderRadius: BorderRadius.circular(15)),
-                child: Center(
-                    child: Text(emoji, style: const TextStyle(fontSize: 26))),
-              ),
-              const SizedBox(width: 12),
+              const SizedBox(height: 8),
               Expanded(
-                  child: Text(title,
-                      style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w900,
-                          color: active
-                              ? Colors.white
-                              : const Color(0xFF18345F)))),
-              if (active) const Icon(Icons.chevron_right, color: Colors.white),
+                child: Column(children: [
+                  Expanded(
+                    child: FixedCardGrid(
+                      columns: 2,
+                      spacing: 8,
+                      children: [
+                        tile('Школа', const Color(0xFF2E7CD6),
+                            () => _selectTab(0),
+                            asset: 'assets/images/3d/subj_reading.png',
+                            icon: Icons.school_rounded),
+                        if (!hiddenGames)
+                          tile('Игры', const Color(0xFF2FBF71),
+                              () => _selectTab(2),
+                              asset: 'assets/images/3d/subj_society.png',
+                              icon: Icons.sports_esports_rounded)
+                        else
+                          tile('Открытия', const Color(0xFF29B6C8),
+                              () => _selectTab(5),
+                              asset: 'assets/images/3d/subj_geography.png',
+                              icon: Icons.explore_rounded),
+                        tile('Олимпиады', const Color(0xFF8B5CF6),
+                            () => _selectTab(1),
+                            asset: 'assets/images/3d/trophy_cup.png',
+                            icon: Icons.emoji_events_rounded),
+                        tile('Достижения', const Color(0xFFFF9F2E),
+                            () => _selectTab(7),
+                            asset: 'assets/images/3d/medal_gold.png',
+                            icon: Icons.workspace_premium_rounded),
+                        tile('Бонусы', const Color(0xFFEC5FA8), _openBonuses,
+                            asset: 'assets/images/3d/gift_box.png',
+                            icon: Icons.card_giftcard_rounded),
+                        tile('Настройки', const Color(0xFF5B7DA6),
+                            () => _selectTab(4),
+                            icon: Icons.settings_rounded),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 7),
+                  Column(children: [
+                    Row(children: [
+                      for (var i = 0; i < 3 && i < chipItems.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 6),
+                        Expanded(
+                            child: chip(chipItems[i].$1, chipItems[i].$2)),
+                      ],
+                    ]),
+                    const SizedBox(height: 6),
+                    Row(children: [
+                      for (var i = 3; i < chipItems.length; i++) ...[
+                        if (i > 3) const SizedBox(width: 6),
+                        Expanded(
+                            child: chip(chipItems[i].$1, chipItems[i].$2)),
+                      ],
+                    ]),
+                  ]),
+                  const SizedBox(height: 7),
+                  Material(
+                    color: Colors.transparent,
+                    borderRadius: BorderRadius.circular(20),
+                    child: InkWell(
+                      key: const ValueKey('drawer-profile-card'),
+                      borderRadius: BorderRadius.circular(20),
+                      onTap: () => _selectTab(7),
+                      child: Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(.9),
+                            borderRadius: BorderRadius.circular(20)),
+                        child: Row(children: [
+                          ClipOval(
+                              child: GraphicImage(
+                                  'assets/images/3d/boy_avatar.png',
+                                  width: 34,
+                                  height: 34,
+                                  fit: BoxFit.cover)),
+                          const SizedBox(width: 10),
+                          Expanded(
+                              child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                const FitTitle('Мой профиль',
+                                    fontSize: 14,
+                                    color: Color(0xFF1C3D68),
+                                    textAlign: TextAlign.left,
+                                    maxLines: 1),
+                                Text(
+                                    '⭐ ${SaveManager.instance.stars} звёзд',
+                                    style: const TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w700,
+                                        color: Color(0xFF71829B))),
+                              ])),
+                          const Icon(Icons.chevron_right_rounded,
+                              color: Color(0xFF8BA2BD)),
+                        ]),
+                      ),
+                    ),
+                  ),
+                ]),
+              ),
             ]),
           ),
         ),
@@ -1507,25 +1453,43 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           required String title,
           required String subtitle,
           required List<Widget> children}) =>
-      SingleChildScrollView(
+      Padding(
         key: ValueKey(keyName),
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
-        child:
-            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(title,
-              style: const TextStyle(
-                  fontSize: 25,
-                  fontWeight: FontWeight.w900,
-                  color: Color(0xFF173B70))),
-          const SizedBox(height: 5),
-          Text(subtitle,
-              style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF71829B))),
-          const SizedBox(height: 18),
-          ...children,
-        ]),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FitTitle(title,
+                fontSize: 25,
+                color: const Color(0xFF173B70),
+                textAlign: TextAlign.left,
+                maxLines: 1),
+            const SizedBox(height: 5),
+            Text(subtitle,
+                style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF71829B))),
+            const SizedBox(height: 12),
+            Expanded(
+              child: LayoutBuilder(builder: (context, c) {
+                // Длинные утилитарные страницы аккуратно уменьшаются
+                // под высоту экрана вместо вертикальной прокрутки.
+                return FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.topCenter,
+                  child: SizedBox(
+                    width: c.maxWidth,
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        mainAxisSize: MainAxisSize.min,
+                        children: children),
+                  ),
+                );
+              }),
+            ),
+          ],
+        ),
       );
 
   Widget _utilityAction(

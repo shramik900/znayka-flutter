@@ -5,6 +5,8 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
 import '../../core/widgets/glass_card.dart';
+import '../../core/widgets/game_sx.dart';
+import '../../core/widgets/graphic_assets.dart';
 
 class PreschoolScreen extends StatefulWidget {
   const PreschoolScreen({super.key});
@@ -94,187 +96,163 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
             colors: [Color(0xFFEAF5FF), Color(0xFFF7F3FF), Color(0xFFFFF5ED)],
           ),
         ),
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            GlassCard(
-              padding: const EdgeInsets.all(18),
-              borderRadius: 26,
-              opacity: 0.72,
-              blur: 12,
-              child: Row(
-                children: [
-                  ClipRRect(
-                      borderRadius: BorderRadius.circular(20),
-                      child: Image.asset('assets/images/3d/robot_white.png',
-                          width: 88,
-                          height: 88,
-                          fit: BoxFit.cover,
-                          alignment: Alignment.topCenter,
-                          errorBuilder: (_, __, ___) => Image.asset(
-                              'assets/images/figma/b927293c8fcb9b9220269ffafee11a2218dacebe.png',
-                              width: 92,
-                              height: 92,
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) => const Icon(
-                                  Icons.child_care_rounded,
-                                  size: 62,
-                                  color: AppTheme.blue)))),
-                  const SizedBox(width: 12),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+          child: Column(
+            children: [
+              GameHeader(
+                title: 'Привет, исследователь!',
+                subtitle: 'Давай играть и узнавать новое!',
+                color: const Color(0xFF2E7CD6),
+                asset: 'assets/images/3d/robot_white.png',
+                icon: Icons.child_care_rounded,
+                trailing: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: .25),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: Colors.white.withValues(alpha: .8)),
+                  ),
+                  child: Text('⭐ Звёзды: $_stars',
+                      key: const ValueKey('preschool-stars'),
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 13)),
+                ),
+              ),
+              const SizedBox(height: 10),
+              const Text('Нажми на карточку — робот Знайка подскажет!',
+                  style: TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.w700, color: AppTheme.muted)),
+              const SizedBox(height: 12),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: FitTitle('Выбери возраст',
+                    fontSize: 20, color: AppTheme.navy, textAlign: TextAlign.left, maxLines: 1),
+              ),
+              const SizedBox(height: 8),
+              Row(children: [
+                for (var i = 0; i < _ages.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 8),
                   Expanded(
-                    child: Column(
+                    child: GameTile(
+                      key: ValueKey('preschool-age-$i'),
+                      color: _age == i ? AppTheme.blue : const Color(0xFFDCEEFF),
+                      borderRadius: 16,
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+                      onTap: () => setState(() {
+                        _age = i;
+                        if (i == 0) _pictureMode = true;
+                      }),
+                      child: Center(
+                        child: FitTitle(_ages[i],
+                            fontSize: 14,
+                            color: _age == i ? Colors.white : AppTheme.navy,
+                            maxLines: 1),
+                      ),
+                    ),
+                  ),
+                ],
+              ]),
+              const SizedBox(height: 10),
+              GameTile(
+                color: Colors.white,
+                padding: const EdgeInsets.all(14),
+                onTap: () => setState(() => _pictureMode = !_pictureMode),
+                child: Row(
+                  children: [
+                    Expanded(
+                        child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Привет, исследователь!',
-                            style: TextStyle(
-                                fontSize: 19,
-                                fontWeight: FontWeight.w900,
-                                color: AppTheme.navy)),
-                        const SizedBox(height: 5),
-                        const Text('Давай играть и узнавать новое!',
-                            style: TextStyle(color: AppTheme.muted)),
-                        Text('⭐ Звёзды: $_stars',
-                            key: const ValueKey('preschool-stars'),
-                            style: const TextStyle(
-                                fontWeight: FontWeight.w800,
-                                color: Color(0xFFB17A00))),
-                        const SizedBox(height: 4),
-                        const Text(
-                            'Нажми на карточку — робот Знайка подскажет!',
-                            style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: AppTheme.muted)),
+                        const FitTitle('Я пока не читаю',
+                            fontSize: 16, color: AppTheme.navy, textAlign: TextAlign.left, maxLines: 1),
+                        const SizedBox(height: 2),
+                        const Text('Картинки и голосовые подсказки вместо текста',
+                            style: TextStyle(fontSize: 12, color: AppTheme.muted)),
                       ],
+                    )),
+                    Switch(
+                      value: _pictureMode,
+                      onChanged: (value) => setState(() => _pictureMode = value),
+                      activeThumbColor: AppTheme.blue,
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 18),
-            const Text('Выбери возраст',
-                style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w900,
-                    color: AppTheme.navy)),
-            const SizedBox(height: 9),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: List.generate(
-                  _ages.length,
-                  (index) => ClayButton(
-                        key: ValueKey('preschool-age-$index'),
-                        color:
-                            _age == index ? AppTheme.blue : AppTheme.clayPanel,
-                        foregroundColor:
-                            _age == index ? Colors.white : AppTheme.ink,
-                        borderRadius: 14,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 10),
-                        minSize: const Size(44, 40),
-                        onPressed: () => setState(() {
-                          _age = index;
-                          if (index == 0) _pictureMode = true;
-                        }),
-                        child: Text(_ages[index],
-                            style: const TextStyle(
-                                fontWeight: FontWeight.w800, fontSize: 14)),
-                      )),
-            ),
-            const SizedBox(height: 12),
-            ClayCard(
-              color: Colors.white,
-              padding: const EdgeInsets.all(16),
-              onTap: () => setState(() => _pictureMode = !_pictureMode),
-              child: Row(
-                children: [
-                  Expanded(
-                      child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+              const SizedBox(height: 12),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: FitTitle('Чему будем учиться?',
+                    fontSize: 20, color: AppTheme.navy, textAlign: TextAlign.left, maxLines: 1),
+              ),
+              const SizedBox(height: 8),
+              Expanded(
+                child: LayoutBuilder(builder: (context, constraints) {
+                  final columns = constraints.maxWidth > 560 ? 3 : 2;
+                  return FixedCardGrid(
+                    columns: columns,
+                    spacing: 10,
                     children: [
-                      const Text('Я пока не читаю',
-                          style: TextStyle(
-                              fontWeight: FontWeight.w900, fontSize: 15)),
-                      const SizedBox(height: 2),
-                      const Text('Картинки и голосовые подсказки вместо текста',
-                          style:
-                              TextStyle(fontSize: 12, color: AppTheme.muted)),
-                    ],
-                  )),
-                  Switch(
-                    value: _pictureMode,
-                    onChanged: (value) => setState(() => _pictureMode = value),
-                    activeColor: AppTheme.blue,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 8),
-            const Text('Чему будем учиться?',
-                style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w900,
-                    color: AppTheme.navy)),
-            const SizedBox(height: 10),
-            ..._activities.map((activity) => Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: ClayCard(
-                    key: ValueKey('preschool-${activity.title}'),
-                    color: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 14),
-                    onTap: () =>
-                        _openActivity(activity, pictureMode: _pictureMode),
-                    child: Row(
-                      children: [
-                        if (activity.imagePath != null)
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: Image.asset(
-                              activity.imagePath!,
-                              width: 62,
-                              height: 62,
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) => Container(
-                                width: 62,
-                                height: 62,
-                                decoration: BoxDecoration(
-                                    color: activity.color,
-                                    borderRadius: BorderRadius.circular(16)),
-                                child: Icon(_activityIcon(activity.title),
-                                    color: AppTheme.navy, size: 30),
+                      for (final activity in _activities)
+                        GameTile(
+                          key: ValueKey('preschool-${activity.title}'),
+                          color: activity.color,
+                          padding: const EdgeInsets.all(10),
+                          onTap: () => _openActivity(activity, pictureMode: _pictureMode),
+                          child: FittedBox(
+                            fit: BoxFit.contain,
+                            alignment: Alignment.topLeft,
+                            child: SizedBox(
+                              width: 150,
+                              height: 150,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(16),
+                                    child: activity.imagePath == null
+                                        ? Container(
+                                            width: 58,
+                                            height: 58,
+                                            decoration: BoxDecoration(
+                                                color: Colors.white.withValues(alpha: .8),
+                                                borderRadius: BorderRadius.circular(16)),
+                                            child: Icon(_activityIcon(activity.title),
+                                                color: AppTheme.navy, size: 32),
+                                          )
+                                        : GraphicImage(activity.imagePath!,
+                                            width: 58,
+                                            height: 58,
+                                            fit: BoxFit.contain,
+                                            fallbackIcon: _activityIcon(activity.title),
+                                            fallbackColor: AppTheme.navy),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  FitTitle(activity.title,
+                                      fontSize: 19, color: AppTheme.navy, textAlign: TextAlign.left),
+                                  const SizedBox(height: 8),
+                                  const Row(children: [
+                                    Text('ИГРАТЬ', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: AppTheme.blue)),
+                                    SizedBox(width: 4),
+                                    Icon(Icons.play_arrow_rounded, size: 17, color: AppTheme.blue),
+                                  ]),
+                                ],
                               ),
                             ),
-                          )
-                        else
-                          Container(
-                            width: 62,
-                            height: 62,
-                            decoration: BoxDecoration(
-                                color: activity.color,
-                                borderRadius: BorderRadius.circular(16)),
-                            child: Icon(_activityIcon(activity.title),
-                                color: AppTheme.navy, size: 30),
                           ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                            child: Text(activity.title,
-                                style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w900,
-                                    color: AppTheme.ink))),
-                        const Icon(Icons.arrow_forward_ios_rounded,
-                            size: 17, color: AppTheme.blue),
-                      ],
-                    ),
-                  ),
-                )),
-            const SizedBox(height: 8),
-            const Text(
-                'Короткие занятия с подсказками. Взрослый может заниматься вместе с ребёнком.',
-                style: TextStyle(fontSize: 12, color: AppTheme.muted)),
-          ],
+                        ),
+                    ],
+                  );
+                }),
+              ),
+              const SizedBox(height: 8),
+              const Text('Короткие занятия с подсказками. Взрослый может заниматься вместе с ребёнком.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 11, color: AppTheme.muted)),
+            ],
+          ),
         ),
       ),
     );
@@ -403,8 +381,12 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
         decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-        child: SingleChildScrollView(
-          child: Column(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.topCenter,
+          child: SizedBox(
+            width: 640,
+            child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -515,6 +497,7 @@ class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
                     style: const TextStyle(fontWeight: FontWeight.w900)),
               ),
             ],
+          ),
           ),
         ),
       ),

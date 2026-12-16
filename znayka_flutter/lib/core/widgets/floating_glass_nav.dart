@@ -53,7 +53,7 @@ class FloatingGlassNav extends StatelessWidget {
                   onDestinationSelected(index);
                 },
                 destinations: destinations,
-                height: 66,
+                height: 74,
                 backgroundColor: Colors.white.withOpacity(0.72),
                 elevation: 0,
                 indicatorColor: const Color(0xFFDCEEFF),

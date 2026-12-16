@@ -3,6 +3,8 @@ import '../../core/widgets/clay_card.dart';
 import '../../core/widgets/clay_button.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/school_program.dart';
+import '../../core/widgets/game_sx.dart';
+import '../../core/widgets/graphic_assets.dart';
 
 class _Olympiad {
   const _Olympiad({
@@ -224,227 +226,254 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
     }
   }
 
+  static const _olympiadColors = <Color>[
+    Color(0xFF8B5CF6),
+    Color(0xFF2E7CD6),
+    Color(0xFFFF9F2E),
+    Color(0xFF2FBF71),
+    Color(0xFFEC5FA8),
+    Color(0xFF29B6C8),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final available = _olympiads
         .where((olympiad) => olympiad.classes.contains(_schoolClass))
         .toList();
 
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        ClayCard(
-          color: const Color(0xFF287FC4),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ClipRRect(
-                  borderRadius: BorderRadius.circular(18),
-                  child: Image.asset('assets/images/3d/trophy.png',
-                      width: 42,
-                      height: 42,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => const Icon(
-                          Icons.emoji_events_rounded,
-                          size: 42,
-                          color: Colors.amber))),
-              const SizedBox(height: 8),
-              const Text(
-                'Олимпиады России и Татарстана',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w900,
-                  fontFamily: 'Fredoka',
-                  fontFamilyFallback: AppTheme.displayFallback,
-                ),
-              ),
-              const SizedBox(height: 5),
-              Text(
-                'Выбери класс — увидишь только доступные олимпиады и их предметы',
-                style: const TextStyle(color: Colors.white, height: 1.3),
-              ),
-              const SizedBox(height: 4),
-              const Text(
-                'Проверь свои знания и получи награды!',
-                style: TextStyle(
-                    color: Colors.white,
-                    height: 1.3,
-                    fontWeight: FontWeight.w700),
-              ),
-            ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      child: Column(
+        children: [
+          GameHeader(
+            title: 'Олимпиады России и Татарстана',
+            subtitle: 'Выбери класс — увидишь только доступные олимпиады и предметы',
+            color: const Color(0xFF287FC4),
+            asset: 'assets/images/3d/trophy_cup.png',
+            icon: Icons.emoji_events_rounded,
           ),
-        ),
-        const SizedBox(height: 16),
-        ClayCard(
-          color: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Row(
-            children: [
-              const Expanded(
-                child: Text(
-                  'Мой класс',
-                  style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 16,
-                      color: AppTheme.navy),
-                ),
-              ),
-              DropdownButton<int>(
-                value: _schoolClass,
-                items: [
-                  for (final grade in _allClasses)
-                    DropdownMenuItem(
-                      value: grade,
-                      child: Text('$grade класс'),
-                    ),
-                ],
-                onChanged: (value) {
-                  if (value != null) {
-                    setState(() => _schoolClass = value);
-                    widget.onClassChanged?.call(value);
-                  }
-                },
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          'Олимпиады для $_schoolClass класса',
-          style: const TextStyle(
-              fontSize: 19, fontWeight: FontWeight.w900, color: AppTheme.navy),
-        ),
-        const SizedBox(height: 12),
-        if (available.isEmpty)
-          ClayCard(
-            color: AppTheme.clayBg,
-            child: const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text('Для этого класса олимпиады пока не добавлены.',
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
-                        color: AppTheme.muted)),
-              ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppTheme.border),
+              boxShadow: const [
+                BoxShadow(color: Color(0x18315B91), blurRadius: 10, offset: Offset(0, 3)),
+              ],
             ),
-          )
-        else
-          for (final olympiad in available)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: ClayCard(
-                color: Colors.white,
-                onTap: null,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFFB52E).withOpacity(0.15),
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(
-                                color:
-                                    const Color(0xFFFFB52E).withOpacity(0.4)),
-                          ),
-                          child: const Icon(
-                            Icons.workspace_premium_rounded,
-                            color: Color(0xFFFFB52E),
-                            size: 22,
-                          ),
+            child: Row(
+              children: [
+                const Icon(Icons.school_rounded, color: AppTheme.blue, size: 22),
+                const SizedBox(width: 9),
+                const Expanded(
+                  child: FitTitle(
+                    'Мой класс',
+                    fontSize: 17,
+                    color: AppTheme.navy,
+                    textAlign: TextAlign.left,
+                    maxLines: 1,
+                  ),
+                ),
+                DropdownButton<int>(
+                  value: _schoolClass,
+                  underline: const SizedBox.shrink(),
+                  icon: const Icon(Icons.keyboard_arrow_down_rounded, color: Color(0xFF367EC7)),
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF263746)),
+                  items: [
+                    for (final grade in _allClasses)
+                      DropdownMenuItem(value: grade, child: Text('$grade класс')),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() => _schoolClass = value);
+                      widget.onClassChanged?.call(value);
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FitTitle(
+              'Олимпиады для $_schoolClass класса',
+              fontSize: 21,
+              color: AppTheme.navy,
+              textAlign: TextAlign.left,
+              maxLines: 1,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Expanded(
+            child: available.isEmpty
+                ? const GameTile(
+                    color: AppTheme.clayBg,
+                    padding: EdgeInsets.all(24),
+                    child: Center(
+                      child: Text(
+                        'Для этого класса олимпиады пока не добавлены.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppTheme.muted),
+                      ),
+                    ),
+                  )
+                : GameCarousel(
+                    children: [
+                      for (var oi = 0; oi < available.length; oi++)
+                        _OlympiadLevelCard(
+                          olympiad: available[oi],
+                          schoolClass: _schoolClass,
+                          color: _olympiadColors[oi % _olympiadColors.length],
+                          stars: (oi % 3) + 1,
                         ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                olympiad.name,
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.w900,
-                                    color: AppTheme.ink,
-                                    fontSize: 15),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              const SizedBox(height: 3),
-                              Text(
-                                olympiad.description,
-                                style: const TextStyle(
-                                    fontSize: 12,
-                                    color: AppTheme.muted,
-                                    fontWeight: FontWeight.w600),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ],
-                          ),
+                    ],
+                  ),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Проверь свои знания и получи награды!',
+            style: TextStyle(color: AppTheme.muted, fontWeight: FontWeight.w700, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OlympiadLevelCard extends StatelessWidget {
+  const _OlympiadLevelCard({
+    required this.olympiad,
+    required this.schoolClass,
+    required this.color,
+    required this.stars,
+  });
+
+  final _Olympiad olympiad;
+  final int schoolClass;
+  final Color color;
+  final int stars;
+
+  @override
+  Widget build(BuildContext context) {
+    final subjects = olympiad.subjectsFor(schoolClass);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxHeight < 430;
+        return GameTile(
+          color: color,
+          padding: EdgeInsets.all(compact ? 12 : 16),
+          child: FittedBox(
+            fit: BoxFit.contain,
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 560,
+              height: 470,
+              child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: compact ? 44 : 54,
+                    height: compact ? 44 : 54,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: .22),
+                      borderRadius: BorderRadius.circular(17),
+                      border: Border.all(color: Colors.white.withValues(alpha: .75), width: 1.6),
+                    ),
+                    child: const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 29),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        FitTitle(olympiad.name, fontSize: compact ? 19 : 23, textAlign: TextAlign.left),
+                        const SizedBox(height: 4),
+                        Text(
+                          olympiad.description,
+                          style: TextStyle(color: Colors.white.withValues(alpha: .92), fontSize: compact ? 12 : 13, fontWeight: FontWeight.w700),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        'Предметы для $_schoolClass класса',
-                        style: const TextStyle(
-                            fontWeight: FontWeight.w800,
-                            color: AppTheme.muted,
-                            fontSize: 12),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              const GameStars(filled: 3, fontSize: 22),
+              const SizedBox(height: 10),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: FitTitle(
+                  'Предметы для $schoolClass класса',
+                  fontSize: 15,
+                  textAlign: TextAlign.left,
+                  maxLines: 1,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.topLeft,
+                  child: SizedBox(
+                    width: 560,
+                    child: Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        for (final subject
-                            in olympiad.subjectsFor(_schoolClass))
+                        for (final subject in subjects)
                           ActionChip(
-                            avatar: const Icon(Icons.menu_book_rounded,
-                                size: 16, color: AppTheme.blue),
-                            label: Text(subject,
-                                style: const TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w800,
-                                    color: AppTheme.blue)),
-                            backgroundColor: AppTheme.blue.withOpacity(0.12),
+                            avatar: (subjectAssetPath(subject) == null)
+                                ? const Icon(Icons.menu_book_rounded, size: 16, color: AppTheme.blue)
+                                : ClipRRect(
+                                    borderRadius: BorderRadius.circular(8),
+                                    child: GraphicImage(
+                                      subjectAssetPath(subject)!,
+                                      width: 24,
+                                      height: 24,
+                                      fallbackIcon: Icons.menu_book_rounded,
+                                      fallbackColor: AppTheme.blue,
+                                    ),
+                                  ),
+                            label: Text(
+                              subject,
+                              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppTheme.blue),
+                            ),
+                            backgroundColor: Colors.white.withValues(alpha: .94),
                             side: BorderSide.none,
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14)),
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 8, vertical: 6),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                             onPressed: () => Navigator.of(context).push(
                               MaterialPageRoute(
                                 builder: (_) => _OlympiadPracticeScreen(
                                   olympiadName: olympiad.name,
                                   subject: subject,
-                                  schoolClass: _schoolClass,
+                                  schoolClass: schoolClass,
                                 ),
                               ),
                             ),
                           ),
                       ],
                     ),
-                    const SizedBox(height: 8),
-                    const Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        'Нажми на предмет, чтобы открыть тренировку. Это учебные задания для практики, не официальные варианты олимпиады.',
-                        style: TextStyle(
-                            fontSize: 11, color: AppTheme.muted, height: 1.3),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
+              const SizedBox(height: 8),
+              const Text(
+                'Нажми на предмет, чтобы открыть тренировку. Это учебные задания для практики, не официальные варианты олимпиады.',
+                style: TextStyle(fontSize: 11, color: Colors.white, height: 1.3, fontWeight: FontWeight.w600),
+              ),
+            ],
+          ),
             ),
-      ],
+          ),
+        );
+      },
     );
   }
 }
@@ -853,138 +882,160 @@ class _OlympiadPracticeScreenState extends State<_OlympiadPracticeScreen> {
                         ),
                       ),
                     )
-                  : ListView(
-                      padding: const EdgeInsets.all(16),
-                      children: [
-                        ClayCard(
-                          color: AppTheme.clayPanel,
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(widget.olympiadName,
-                                    style: const TextStyle(
-                                        fontSize: 13, color: Colors.black54)),
-                                const SizedBox(height: 5),
-                                Text(
-                                    '${widget.schoolClass} класс · учебная тренировка',
-                                    style: const TextStyle(
-                                        fontWeight: FontWeight.w800,
-                                        color: Color(0xFF1689F5))),
-                                const SizedBox(height: 12),
-                                LinearProgressIndicator(
-                                    value: (_index + 1) / questions.length),
-                                const SizedBox(height: 7),
-                                Text(
-                                    'Задание ${_index + 1} из ${questions.length} · верно: $_score',
-                                    style: const TextStyle(
-                                        fontWeight: FontWeight.w700)),
-                              ]),
-                        ),
-                        const SizedBox(height: 14),
-                        ClayCard(
-                          color: AppTheme.clayPanel,
-                          padding: const EdgeInsets.all(18),
-                          child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(questions[_index].text,
-                                    style: const TextStyle(
-                                        fontSize: 19,
-                                        fontWeight: FontWeight.w900)),
-                                const SizedBox(height: 14),
-                                for (var i = 0;
-                                    i < questions[_index].options.length;
-                                    i++)
-                                  Padding(
-                                    padding: const EdgeInsets.only(bottom: 8),
-                                    child: ClayButton(
-                                      color: _selected == i
-                                          ? const Color(0xFFDCEEFF)
-                                          : Colors.white,
-                                      foregroundColor: AppTheme.ink,
-                                      borderRadius: 14,
-                                      padding: const EdgeInsets.all(13),
-                                      minSize: const Size(48, 48),
-                                      onPressed: _checked
-                                          ? null
-                                          : () => setState(() => _selected = i),
-                                      child: Row(children: [
-                                        Icon(
-                                            _checked &&
-                                                    i ==
-                                                        questions[_index].answer
-                                                ? Icons.check_circle
-                                                : _selected == i
-                                                    ? Icons.radio_button_checked
-                                                    : Icons
-                                                        .radio_button_unchecked,
-                                            color: _checked &&
-                                                    i ==
-                                                        questions[_index].answer
-                                                ? Colors.green
-                                                : const Color(0xFF5B779B)),
-                                        const SizedBox(width: 10),
-                                        Expanded(
-                                            child: Text(
-                                                questions[_index].options[i],
-                                                style: const TextStyle(
-                                                    fontWeight:
-                                                        FontWeight.w700))),
-                                      ]),
-                                    ),
-                                  ),
-                                if (_checked) ...[
-                                  const SizedBox(height: 10),
-                                  ClayCard(
-                                    color: _selected == questions[_index].answer
-                                        ? const Color(0xFFE5F7EB)
-                                        : const Color(0xFFFFF1E5),
-                                    padding: const EdgeInsets.all(13),
-                                    child: Text(
-                                      '${_selected == questions[_index].answer ? 'Верно!' : 'Пока неверно.'} ${questions[_index].explanation}',
+                  : Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          ClayCard(
+                            color: AppTheme.clayPanel,
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(widget.olympiadName,
                                       style: const TextStyle(
-                                          fontWeight: FontWeight.w700),
-                                    ),
-                                  ),
-                                ],
-                                const SizedBox(height: 14),
-                                SizedBox(
-                                  width: double.infinity,
-                                  child: ClayButton(
-                                    color: AppTheme.blue,
-                                    foregroundColor: Colors.white,
-                                    borderRadius: 18,
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 14),
-                                    minSize: const Size(48, 48),
-                                    onPressed: _checked
-                                        ? _next
-                                        : _selected == null
-                                            ? null
-                                            : _check,
-                                    child: Text(
-                                        _checked
-                                            ? _index + 1 == questions.length
-                                                ? 'Завершить тренировку'
-                                                : 'Следующее задание'
-                                            : 'Проверить ответ',
-                                        style: const TextStyle(
-                                            fontWeight: FontWeight.w900)),
-                                  ),
+                                          fontSize: 13, color: Colors.black54)),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                      '${widget.schoolClass} класс · учебная тренировка',
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.w800,
+                                          color: Color(0xFF1689F5))),
+                                  const SizedBox(height: 9),
+                                  LinearProgressIndicator(
+                                      value: (_index + 1) / questions.length),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                      'Задание ${_index + 1} из ${questions.length} · верно: $_score',
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.w700)),
+                                ]),
+                          ),
+                          const SizedBox(height: 12),
+                          Expanded(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.topCenter,
+                              child: SizedBox(
+                                width: 620,
+                                child: ClayCard(
+                                  color: AppTheme.clayPanel,
+                                  padding: const EdgeInsets.all(18),
+                                  child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(questions[_index].text,
+                                            style: const TextStyle(
+                                                fontSize: 19,
+                                                height: 1.25,
+                                                fontWeight: FontWeight.w900)),
+                                        const SizedBox(height: 13),
+                                        for (var i = 0;
+                                            i < questions[_index].options.length;
+                                            i++)
+                                          Padding(
+                                            padding: const EdgeInsets.only(bottom: 8),
+                                            child: ClayButton(
+                                              color: _selected == i
+                                                  ? const Color(0xFFDCEEFF)
+                                                  : Colors.white,
+                                              foregroundColor: AppTheme.ink,
+                                              borderRadius: 14,
+                                              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+                                              minSize: const Size(48, 48),
+                                              onPressed: _checked
+                                                  ? null
+                                                  : () => setState(() =>
+                                                      _selected = i),
+                                              child: Row(children: [
+                                                Icon(
+                                                    _checked &&
+                                                            i ==
+                                                                questions[_index]
+                                                                    .answer
+                                                        ? Icons.check_circle
+                                                        : _selected == i
+                                                            ? Icons
+                                                                .radio_button_checked
+                                                            : Icons
+                                                                .radio_button_unchecked,
+                                                    color: _checked &&
+                                                            i ==
+                                                                questions[_index]
+                                                                    .answer
+                                                        ? Colors.green
+                                                        : const Color(
+                                                            0xFF5B779B)),
+                                                const SizedBox(width: 10),
+                                                Expanded(
+                                                    child: Text(
+                                                        questions[_index]
+                                                            .options[i],
+                                                        style: const TextStyle(
+                                                            fontWeight:
+                                                                FontWeight.w700))),
+                                              ]),
+                                            ),
+                                          ),
+                                        if (_checked) ...[
+                                          const SizedBox(height: 8),
+                                          ClayCard(
+                                            color: _selected ==
+                                                    questions[_index].answer
+                                                ? const Color(0xFFE5F7EB)
+                                                : const Color(0xFFFFF1E5),
+                                            padding: const EdgeInsets.all(13),
+                                            child: Text(
+                                              '${_selected == questions[_index].answer ? 'Верно!' : 'Пока неверно.'} ${questions[_index].explanation}',
+                                              style: const TextStyle(
+                                                  fontWeight: FontWeight.w700),
+                                            ),
+                                          ),
+                                        ],
+                                      ]),
                                 ),
-                              ]),
-                        ),
-                        const Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Text(
-                              'Задания составлены для тренировки и не являются официальными вариантами организаторов.',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                  fontSize: 12, color: Colors.black54)),
-                        ),
-                      ],
-                    ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          SizedBox(
+                            width: double.infinity,
+                            child: ClayButton(
+                              color: AppTheme.blue,
+                              foregroundColor: Colors.white,
+                              borderRadius: 18,
+                              padding: const EdgeInsets.symmetric(vertical: 13),
+                              minSize: const Size(48, 52),
+                              onPressed: _checked
+                                  ? _next
+                                  : _selected == null
+                                      ? null
+                                      : _check,
+                              child: Text(
+                                  _checked
+                                      ? _index + 1 == questions.length
+                                          ? 'Завершить тренировку'
+                                          : 'Следующее задание'
+                                      : 'Проверить ответ',
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w900)),
+                            ),
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.only(top: 7),
+                            child: Text(
+                                'Задания составлены для тренировки и не являются официальными вариантами организаторов.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    fontSize: 11, color: Colors.black54)),
+                          ),
+                        ],
+                      ),
+                    )
             ),
     );
   }

@@ -137,144 +137,162 @@ class _QuizScreenState extends State<QuizScreen> {
         ),
       );
 
-  Widget _buildQuestion(_Question question) => SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+  Widget _buildQuestion(_Question question) => Padding(
+        padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              widget.subject,
-              style: const TextStyle(
-                  color: Colors.blue, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 6),
-            ClayCard(
-              color: const Color(0xFFEAF3FF),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-              child: Row(children: [
-                const Icon(Icons.assignment_rounded,
-                    color: Color(0xFF1689F5), size: 20),
-                const SizedBox(width: 8),
-                const Expanded(
-                    child: Text('Задание 1 из 1',
-                        style: TextStyle(
-                            fontWeight: FontWeight.w900,
-                            color: Color(0xFF17345F)))),
-                const Icon(Icons.favorite_rounded,
-                    color: Color(0xFFE95B68), size: 20),
-              ]),
-            ),
-            const SizedBox(height: 8),
-            const LinearProgressIndicator(value: 1),
-            const SizedBox(height: 24),
-            ClayCard(
-              child: Column(
-                children: [
-                  Text(
-                    widget.topic,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w900, fontSize: 22),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    question.prompt,
-                    style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        fontFamily: 'Fredoka',
-                        fontFamilyFallback: AppTheme.displayFallback),
-                    textAlign: TextAlign.center,
-                  ),
-                  IconButton(
-                    tooltip: 'Прослушать вопрос',
-                    onPressed: () => VoiceManager.instance.speak(
-                      question.prompt,
-                      character: VoiceCharacter.owl,
-                    ),
-                    icon: const Icon(Icons.volume_up),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            for (var i = 0; i < question.options.length; i++)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: ClayButton(
-                  color: _checked && i == question.correctIndex
-                      ? const Color(0xFF20B86A)
-                      : _checked && i == _answer
-                          ? const Color(0xFFE95B68)
-                          : _answer == i
-                              ? AppTheme.blue
-                              : AppTheme.sky,
-                  foregroundColor:
-                      _answer == i || _checked ? Colors.white : AppTheme.ink,
-                  borderRadius: 16,
-                  padding: const EdgeInsets.all(16),
-                  minSize: const Size(48, 48),
-                  onPressed:
-                      _checked ? null : () => setState(() => _answer = i),
-                  child: Text(question.options[i],
-                      style: const TextStyle(
-                          fontSize: 18, fontWeight: FontWeight.w800)),
+            Row(children: [
+              Expanded(
+                child: Text(
+                  widget.subject,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      color: Colors.blue, fontWeight: FontWeight.w900),
                 ),
               ),
-            if (_checked) ...[
-              const SizedBox(height: 8),
-              ClayCard(
-                color: _answer == question.correctIndex
-                    ? const Color(0xFFE7F7EC)
-                    : const Color(0xFFFFF0E8),
-                padding: const EdgeInsets.all(14),
-                child: Row(children: [
-                  ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
-                      child: Image.asset('assets/images/3d/trophy.png',
-                          width: 56,
-                          height: 56,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => const Icon(
-                              Icons.emoji_events_rounded,
-                              size: 40,
-                              color: Color(0xFFB97828)))),
-                  const SizedBox(width: 12),
-                  Expanded(
-                      child: Text(
-                          _answer == question.correctIndex
-                              ? 'Ты получил +5 ⭐ за верный ответ!'
-                              : 'Не сдавайся — разбери объяснение ниже!',
-                          style: const TextStyle(fontWeight: FontWeight.w900))),
-                ]),
-              ),
-              const SizedBox(height: 8),
-              ClayCard(
-                color: _answer == question.correctIndex
-                    ? const Color(0xFFE7F7EC)
-                    : const Color(0xFFFFF0E8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _answer == question.correctIndex
-                          ? 'Верно! Отличная работа!'
-                          : 'Пока неверно. Разберём решение.',
-                      style: const TextStyle(fontWeight: FontWeight.w900),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(question.explanation),
-                  ],
+              const Icon(Icons.assignment_rounded,
+                  color: Color(0xFF1689F5), size: 19),
+              const SizedBox(width: 6),
+              const Text('Задание 1 из 1',
+                  style: TextStyle(
+                      fontWeight: FontWeight.w900, color: Color(0xFF17345F))),
+              const SizedBox(width: 8),
+              const Icon(Icons.favorite_rounded,
+                  color: Color(0xFFE95B68), size: 19),
+            ]),
+            const SizedBox(height: 7),
+            const LinearProgressIndicator(value: 1, minHeight: 6),
+            const SizedBox(height: 10),
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: SizedBox(
+                  width: 620,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ClayCard(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              widget.topic,
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.w900, fontSize: 21),
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: 9),
+                            Text(
+                              question.prompt,
+                              style: const TextStyle(
+                                  fontSize: 20,
+                                  height: 1.25,
+                                  fontWeight: FontWeight.w700,
+                                  fontFamily: 'Fredoka',
+                                  fontFamilyFallback:
+                                      AppTheme.displayFallback),
+                              textAlign: TextAlign.center,
+                            ),
+                            IconButton(
+                              tooltip: 'Прослушать вопрос',
+                              visualDensity: VisualDensity.compact,
+                              onPressed: () => VoiceManager.instance.speak(
+                                question.prompt,
+                                character: VoiceCharacter.owl,
+                              ),
+                              icon: const Icon(Icons.volume_up),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      for (var i = 0; i < question.options.length; i++)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: ClayButton(
+                            color: _checked && i == question.correctIndex
+                                ? const Color(0xFF20B86A)
+                                : _checked && i == _answer
+                                    ? const Color(0xFFE95B68)
+                                    : _answer == i
+                                        ? AppTheme.blue
+                                        : AppTheme.sky,
+                            foregroundColor: _answer == i || _checked
+                                ? Colors.white
+                                : AppTheme.ink,
+                            borderRadius: 16,
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 14, vertical: 11),
+                            minSize: const Size(48, 48),
+                            onPressed: _checked
+                                ? null
+                                : () => setState(() => _answer = i),
+                            child: Text(question.options[i],
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                    fontSize: 17, fontWeight: FontWeight.w800)),
+                          ),
+                        ),
+                      if (_checked) ...[
+                        ClayCard(
+                          color: _answer == question.correctIndex
+                              ? const Color(0xFFE7F7EC)
+                              : const Color(0xFFFFF0E8),
+                          padding: const EdgeInsets.all(13),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Row(children: [
+                                ClipRRect(
+                                    borderRadius: BorderRadius.circular(16),
+                                    child: Image.asset(
+                                        'assets/images/3d/trophy.png',
+                                        width: 48,
+                                        height: 48,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) => const Icon(
+                                            Icons.emoji_events_rounded,
+                                            size: 36,
+                                            color: Color(0xFFB97828)))),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                    child: Text(
+                                        _answer == question.correctIndex
+                                            ? 'Ты получил +5 ⭐ за верный ответ!'
+                                            : 'Не сдавайся — разбери объяснение ниже!',
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.w900))),
+                              ]),
+                              const SizedBox(height: 8),
+                              Text(
+                                _answer == question.correctIndex
+                                    ? 'Верно! Отличная работа!'
+                                    : 'Пока неверно. Разберём решение.',
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w900),
+                              ),
+                              const SizedBox(height: 5),
+                              Text(question.explanation),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
               ),
-            ],
-            const SizedBox(height: 12),
+            ),
+            const SizedBox(height: 10),
             ClayButton(
               color: _checked ? AppTheme.successGreen : AppTheme.blue,
               foregroundColor: Colors.white,
               borderRadius: 18,
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              minSize: const Size(48, 48),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+              minSize: const Size(48, 52),
               onPressed: _answer < 0
                   ? null
                   : () async {

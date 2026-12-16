@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/services/save_manager.dart';
-import '../../core/widgets/clay_card.dart';
-import '../../core/widgets/clay_button.dart';
+import '../../core/widgets/game_sx.dart';
 import '../../core/widgets/glass_card.dart';
 import '../../core/theme/app_theme.dart';
 import '../parent/parent_screen.dart';
@@ -52,272 +51,274 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      child: Column(
         children: [
-          const Text('Настройки обучения',
-              style: TextStyle(
-                  fontSize: 23,
-                  fontWeight: FontWeight.w900,
-                  color: AppTheme.navy)),
-          const SizedBox(height: 5),
-          const Text('Настрой Знайку под свой учебный план.',
-              style: TextStyle(color: AppTheme.muted)),
-          const SizedBox(height: 16),
-          ClayCard(
-            color: Colors.white,
-            padding: const EdgeInsets.all(16),
-            child: Row(children: [
-              const Icon(Icons.school_rounded, color: AppTheme.blue),
-              const SizedBox(width: 12),
-              const Expanded(
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                    Text('Мой класс',
-                        style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w900,
-                            color: AppTheme.navy)),
-                    SizedBox(height: 2),
-                    Text('Предметы, задания и олимпиады обновятся сразу',
-                        style: TextStyle(fontSize: 12, color: AppTheme.muted)),
-                  ])),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                    color: const Color(0xFFF3F8FF),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0xFFDCE7F5))),
-                child: DropdownButton<int>(
-                  value: _schoolClass,
-                  underline: const SizedBox.shrink(),
-                  icon: const Icon(Icons.keyboard_arrow_down_rounded,
-                      color: Color(0xFF367EC7)),
-                  style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF263746)),
-                  items: [
-                    for (var grade = SchoolProgram.minClass;
-                        grade <= SchoolProgram.maxClass;
-                        grade++)
-                      DropdownMenuItem(
-                          value: grade, child: Text('$grade класс')),
+          const GameHeader(
+            title: 'Настройки обучения',
+            subtitle: 'Настрой Знайку под свой учебный план.',
+            color: Color(0xFF287FC4),
+            icon: Icons.settings_rounded,
+          ),
+          const SizedBox(height: 12),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.topCenter,
+              child: SizedBox(
+                width: 640,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    GameTile(
+                      color: Colors.white,
+                      padding: const EdgeInsets.all(16),
+                      child: Row(children: [
+                        const Icon(Icons.school_rounded,
+                            color: AppTheme.blue),
+                        const SizedBox(width: 12),
+                        const Expanded(
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                              FitTitle('Мой класс',
+                                  fontSize: 17,
+                                  color: AppTheme.navy,
+                                  textAlign: TextAlign.left,
+                                  maxLines: 1),
+                              SizedBox(height: 2),
+                              Text(
+                                  'Предметы, задания и олимпиады обновятся сразу',
+                                  style: TextStyle(
+                                      fontSize: 12, color: AppTheme.muted)),
+                            ])),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 2),
+                          decoration: BoxDecoration(
+                              color: const Color(0xFFF3F8FF),
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                  color: const Color(0xFFDCE7F5))),
+                          child: DropdownButton<int>(
+                            value: _schoolClass,
+                            underline: const SizedBox.shrink(),
+                            icon: const Icon(
+                                Icons.keyboard_arrow_down_rounded,
+                                color: Color(0xFF367EC7)),
+                            style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF263746)),
+                            items: [
+                              for (var grade = SchoolProgram.minClass;
+                                  grade <= SchoolProgram.maxClass;
+                                  grade++)
+                                DropdownMenuItem(
+                                    value: grade,
+                                    child: Text('$grade класс')),
+                            ],
+                            onChanged: (value) {
+                              if (value != null) _setClass(value);
+                            },
+                          ),
+                        ),
+                      ]),
+                    ),
+                    const SizedBox(height: 12),
+                    const GameTile(
+                      color: Color(0xFFEAF4FF),
+                      padding: EdgeInsets.all(14),
+                      child: Row(children: [
+                        Icon(Icons.menu_book_rounded,
+                            color: AppTheme.blue, size: 30),
+                        SizedBox(width: 12),
+                        Expanded(
+                            child: FitTitle('Программа обучения',
+                                fontSize: 19,
+                                color: AppTheme.navy,
+                                textAlign: TextAlign.left,
+                                maxLines: 1)),
+                      ]),
+                    ),
+                    const SizedBox(height: 8),
+                    GameTile(
+                      color: Colors.white,
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _curriculumOption('Русская программа',
+                              'Учебные материалы на русском языке'),
+                          const Divider(height: 1, indent: 16, endIndent: 16),
+                          _curriculumOption('Татарская программа',
+                              'Татарский язык и литература'),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    GameTile(
+                      color: Colors.white,
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.volume_up_rounded,
+                              size: 27, color: AppTheme.blue),
+                          const SizedBox(width: 12),
+                          const Expanded(
+                              child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              FitTitle('Голосовой помощник',
+                                  fontSize: 16,
+                                  color: AppTheme.navy,
+                                  textAlign: TextAlign.left,
+                                  maxLines: 1),
+                              SizedBox(height: 2),
+                              Text('Озвучивание заданий и подсказок',
+                                  style: TextStyle(
+                                      fontSize: 12, color: AppTheme.muted)),
+                            ],
+                          )),
+                          Switch(
+                            value: _voice,
+                            onChanged: _setVoice,
+                            activeColor: AppTheme.blue,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    const FitTitle('Семья и приложение',
+                        fontSize: 19,
+                        color: AppTheme.navy,
+                        textAlign: TextAlign.left,
+                        maxLines: 1),
+                    const SizedBox(height: 8),
+                    GlassCard(
+                      key: const ValueKey('open-parent-controls'),
+                      padding: const EdgeInsets.all(16),
+                      borderRadius: 24,
+                      opacity: 0.7,
+                      blur: 12,
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const ParentScreen(),
+                        ),
+                      ),
+                      child: const Row(
+                        children: [
+                          Icon(Icons.shield_rounded, color: AppTheme.blue),
+                          SizedBox(width: 12),
+                          Expanded(
+                              child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              FitTitle('Родительский контроль',
+                                  fontSize: 16,
+                                  color: AppTheme.navy,
+                                  textAlign: TextAlign.left,
+                                  maxLines: 1),
+                              SizedBox(height: 2),
+                              Text('Лимит времени и доступность игр',
+                                  style: TextStyle(
+                                      fontSize: 12, color: AppTheme.muted)),
+                            ],
+                          )),
+                          Icon(Icons.chevron_right_rounded,
+                              color: AppTheme.muted),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    GameTile(
+                        color: const Color(0xFFEAF3FF),
+                        padding: const EdgeInsets.all(14),
+                        child: const Row(children: [
+                          Expanded(
+                              child: FitTitle(
+                                  'Нужна подсказка? Робот Знайка всегда рядом!',
+                                  fontSize: 15,
+                                  color: AppTheme.navy,
+                                  textAlign: TextAlign.left)),
+                        ])),
+                    const SizedBox(height: 12),
+                    const GameTile(
+                      color: Colors.white,
+                      padding: EdgeInsets.all(16),
+                      child: Row(
+                        children: [
+                          Icon(Icons.info_rounded, color: AppTheme.blue),
+                          SizedBox(width: 12),
+                          Expanded(
+                              child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              FitTitle('О приложении',
+                                  fontSize: 16,
+                                  color: AppTheme.navy,
+                                  textAlign: TextAlign.left,
+                                  maxLines: 1),
+                              SizedBox(height: 2),
+                              Text('Знайка • Flutter • версия 1.0.0',
+                                  style: TextStyle(
+                                      fontSize: 12, color: AppTheme.muted)),
+                            ],
+                          )),
+                        ],
+                      ),
+                    ),
                   ],
-                  onChanged: (value) {
-                    if (value != null) _setClass(value);
-                  },
                 ),
               ),
-            ]),
-          ),
-          const SizedBox(height: 12),
-          ClayCard(
-            color: const Color(0xFFEAF4FF),
-            child: const Row(children: [
-              Icon(Icons.menu_book_rounded, color: AppTheme.blue, size: 30),
-              SizedBox(width: 12),
-              Expanded(
-                  child: Text('Программа обучения',
-                      style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w900,
-                          color: AppTheme.navy))),
-            ]),
-          ),
-          const SizedBox(height: 8),
-          ClayCard(
-            color: Colors.white,
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                InkWell(
-                  onTap: () => _setCurriculum('Русская программа'),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: Row(
-                      children: [
-                        Radio<String>(
-                          value: 'Русская программа',
-                          groupValue: _curriculum,
-                          onChanged: (value) {
-                            if (value != null) _setCurriculum(value);
-                          },
-                          activeColor: AppTheme.blue,
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                            child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('Русская программа',
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w800, fontSize: 15)),
-                            const SizedBox(height: 2),
-                            const Text('Учебные материалы на русском языке',
-                                style: TextStyle(
-                                    fontSize: 12, color: AppTheme.muted)),
-                          ],
-                        )),
-                        if (_curriculum == 'Русская программа')
-                          const Icon(Icons.check_circle,
-                              color: AppTheme.blue, size: 20),
-                      ],
-                    ),
-                  ),
-                ),
-                const Divider(height: 1, indent: 16, endIndent: 16),
-                InkWell(
-                  onTap: () => _setCurriculum('Татарская программа'),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: Row(
-                      children: [
-                        Radio<String>(
-                          value: 'Татарская программа',
-                          groupValue: _curriculum,
-                          onChanged: (value) {
-                            if (value != null) _setCurriculum(value);
-                          },
-                          activeColor: AppTheme.blue,
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                            child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('Татарская программа',
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w800, fontSize: 15)),
-                            const SizedBox(height: 2),
-                            const Text('Татарский язык и литература',
-                                style: TextStyle(
-                                    fontSize: 12, color: AppTheme.muted)),
-                          ],
-                        )),
-                        if (_curriculum == 'Татарская программа')
-                          const Icon(Icons.check_circle,
-                              color: AppTheme.blue, size: 20),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          ClayCard(
-            color: Colors.white,
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                const Icon(Icons.volume_up_rounded,
-                    size: 27, color: AppTheme.blue),
-                const SizedBox(width: 12),
-                Expanded(
-                    child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('Голосовой помощник',
-                        style: TextStyle(
-                            fontWeight: FontWeight.w800, fontSize: 15)),
-                    const SizedBox(height: 2),
-                    const Text('Озвучивание заданий и подсказок',
-                        style: TextStyle(fontSize: 12, color: AppTheme.muted)),
-                  ],
-                )),
-                Switch(
-                  value: _voice,
-                  onChanged: _setVoice,
-                  activeColor: AppTheme.blue,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          const Text('Семья и приложение',
-              style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w900,
-                  color: AppTheme.navy)),
-          const SizedBox(height: 8),
-          GlassCard(
-            key: const ValueKey('open-parent-controls'),
-            padding: const EdgeInsets.all(16),
-            borderRadius: 24,
-            opacity: 0.7,
-            blur: 12,
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const ParentScreen(),
-              ),
-            ),
-            child: Row(
-              children: [
-                const Icon(Icons.shield_rounded, color: AppTheme.blue),
-                const SizedBox(width: 12),
-                Expanded(
-                    child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('Родительский контроль',
-                        style: TextStyle(
-                            fontWeight: FontWeight.w800, fontSize: 15)),
-                    const SizedBox(height: 2),
-                    const Text('Лимит времени и доступность игр',
-                        style: TextStyle(fontSize: 12, color: AppTheme.muted)),
-                  ],
-                )),
-                const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          ClayCard(
-              color: const Color(0xFFEAF3FF),
-              child: Row(children: [
-                const Expanded(
-                    child: Text('Нужна подсказка? Робот Знайка всегда рядом!',
-                        style: TextStyle(
-                            fontWeight: FontWeight.w800,
-                            color: AppTheme.navy))),
-                ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Image.asset('assets/images/3d/robot_white.png',
-                        width: 52,
-                        height: 52,
-                        fit: BoxFit.cover,
-                        alignment: Alignment.topCenter,
-                        errorBuilder: (_, __, ___) => const Icon(
-                            Icons.smart_toy_rounded,
-                            color: AppTheme.blue,
-                            size: 34)))
-              ])),
-          const SizedBox(height: 12),
-          ClayCard(
-            color: Colors.white,
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                const Icon(Icons.info_rounded, color: AppTheme.blue),
-                const SizedBox(width: 12),
-                Expanded(
-                    child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('О приложении',
-                        style: TextStyle(
-                            fontWeight: FontWeight.w800, fontSize: 15)),
-                    const SizedBox(height: 2),
-                    const Text('Знайка • Flutter • версия 1.0.0',
-                        style: TextStyle(fontSize: 12, color: AppTheme.muted)),
-                  ],
-                )),
-              ],
             ),
           ),
         ],
-      );
+      ),
+    );
+  }
+
+  Widget _curriculumOption(String value, String subtitle) {
+    final selected = _curriculum == value;
+    return InkWell(
+      onTap: () => _setCurriculum(value),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          children: [
+            Radio<String>(
+              value: value,
+              groupValue: _curriculum,
+              onChanged: (v) {
+                if (v != null) _setCurriculum(v);
+              },
+              activeColor: AppTheme.blue,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+                child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                FitTitle(value,
+                    fontSize: 16,
+                    color: AppTheme.navy,
+                    textAlign: TextAlign.left,
+                    maxLines: 1),
+                const SizedBox(height: 2),
+                Text(subtitle,
+                    style: const TextStyle(
+                        fontSize: 12, color: AppTheme.muted)),
+              ],
+            )),
+            if (selected)
+              const Icon(Icons.check_circle,
+                  color: AppTheme.blue, size: 20),
+          ],
+        ),
+      ),
+    );
+  }
 }
