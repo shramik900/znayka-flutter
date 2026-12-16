@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -54,7 +52,7 @@ class _Pressable3DWrapperState extends State<Pressable3DWrapper> {
   @override
   Widget build(BuildContext context) {
     return AnimatedScale(
-      scale: widget.onTap ? (_pressed ? widget.scale : 1.0) : 1.0,
+      scale: _pressed ? widget.scale : 1.0,
       duration: widget.pressDuration,
       curve: Curves.easeOutBack,
       child: AnimatedContainer(
