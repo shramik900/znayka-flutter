@@ -1,0 +1,149 @@
+# Flutter
+**/.dart_tool
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/build/
+
+# Project
+**/*.iml
+**/.idea
+**/.vscode
+**/.git
+**/.DS_Store
+**/Thumbs.db
+
+# Android
+**/android/build
+**/android/app/build
+**/android/.gradle
+**/android/captures
+**/android/.idea
+**/android/local.properties
+
+# iOS
+**/ios/Pods
+**/ios/.symlinks
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/.xcode.env.local
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.flxc
+**/ios/Flutter/Flutter-Debug.xcconfig
+**/ios/Flutter/Flutter-Release.xcconfig
+**/ios/Flutter/Flutter-Profile.xcconfig
+
+# Web
+**/web/build
+
+# Coverage
+**/coverage
+**/lcov.info
+
+# Environment variables
+**/.env*
+
+# IDE
+**/.idea/
+**/.vscode/
+**/*.swp
+**/*.swo
+**/*~
+
+# OS
+**/Thumbs.db
+**/desktop.ini
+
+# APK
+**/*.apk
+**/*.aab
+**/*.app
+**/*.appex
+***.ipa
+***.dSYM.zip
+***.dSYM
+
+# Logs
+**/*.log
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/lerna-debug.log*
+**/npm-debug.log*
+**/yarn-error.log*
+**/yarn-debug.log*
+**/pnpm-debug.log*
+**/pnpm-debug.log.*
+
+# Runtime data
+**/pids
+**/*.pid
+**/*.seed
+**/*.pid.lock
+
+# Optional npm cache directory
+**/npm_cache
+**/node_modules
+
+# Optional eslint cache
+**/.eslintcache
+
+# Microbundle cache
+**/.rpt2_cache/
+**/.rts2_cache_cjs/
+**/.rts2_cache_es/
+**/.rts2_cache_umd/
+
+# Optional REPL history
+**/.node_repl_history
+
+# Output of 'npm pack'
+**/*.tgz
+
+# Yarn Integrity file
+**/.yarn-integrity
+
+# parcel-bundler cache (https://parceljs.org/)
+**/.cache
+**/.parcel-cache
+
+# Next.js build output
+**/.next
+**/out
+
+# Nuxt.js build / generate output
+**/.nuxt
+**/dist
+
+# Gatsby files
+**/.cache/
+**/public
+
+# Storybook build outputs
+**/.out
+**/.storybook-out
+
+# Temporary folders
+**/tmp/
+**/temp/
+
+# Editor directories and files
+**/.idea/
+**/.vscode/
+**/*.swp
+**/*.swo
+***~
+
+# OS generated files
+**/.DS_Store
+**/Thumbs.db
+
+# Firebase
+**/firebase-debug.log
+**/google-services.json
+
+# Assets
+**/assets/images/
+**/assets/icons/
+**/assets/fonts/
