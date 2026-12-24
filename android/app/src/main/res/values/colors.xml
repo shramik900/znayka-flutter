@@ -19,4 +19,5 @@
     
     <color name="transparent">#00000000</color>
     <color name="overlay">#80000000</color>
+    <color name="ic_launcher_background">#0D5CE5</color>
 </resources>

@@ -1,610 +1,308 @@
 import 'package:flutter/material.dart';
+import 'package:znayka/games/atom_game.dart';
+import 'package:znayka/games/balance_game.dart';
+import 'package:znayka/games/blitz_game.dart';
+import 'package:znayka/games/chem_lab_game.dart';
+import 'package:znayka/games/game_ui.dart';
+import 'package:znayka/games/geo_search_game.dart';
+import 'package:znayka/games/history_order_game.dart';
+import 'package:znayka/games/puzzle_game.dart';
+import 'package:znayka/games/robot_route_game.dart';
+import 'package:znayka/games/word_game.dart';
 import 'package:znayka/theme/app_theme.dart';
 import 'package:znayka/widgets/3d_card.dart';
-import 'package:znayka/widgets/3d_button.dart';
-import 'package:znayka/widgets/progress_indicator.dart';
+import 'package:znayka/widgets/app_drawer.dart';
+import 'package:znayka/widgets/fitted_grid.dart';
+import 'package:znayka/widgets/glossy_app_bar.dart';
+import 'package:znayka/widgets/pixar_sky_background.dart';
 
-class GamesScreen extends StatefulWidget {
-  const GamesScreen({super.key});
+class Game {
+  final String id;
+  final String title;
+  final String description;
+  final String asset;
+  final Color color;
+  final Gradient gradient;
+  final String difficulty;
 
-  @override
-  State<GamesScreen> createState() => _GamesScreenState();
+  const Game({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.asset,
+    required this.color,
+    required this.gradient,
+    required this.difficulty,
+  });
 }
 
-class _GamesScreenState extends State<GamesScreen> {
-  final List<Game> games = [
+class GamesScreen extends StatelessWidget {
+  final bool educationalOnly;
+
+  const GamesScreen({super.key, this.educationalOnly = false});
+
+  static const List<Game> games = [
     Game(
       id: 'math_balance',
-      title: 'Математический баланс',
-      description: 'Решай примеры и держи баланс в равенстве',
-      icon: '⚖️',
-      color: AppTheme.primaryBlue,
+      title: 'Алгебра на весах',
+      description: 'Математический баланс',
+      asset: 'assets/images/game_scales.png',
+      color: Color(0xFF2B8CFF),
+      gradient: AppTheme.sapphireGradient,
       difficulty: 'Средний',
     ),
     Game(
-      id: 'word_constructor',
+      id: 'word_abc',
       title: 'Словесный конструктор',
-      description: 'Собирай слова из букв и тренируй грамматику',
-      icon: '📝',
-      color: AppTheme.accentPurple,
-      difficulty: 'Легкий',
+      description: 'Слова и буквы',
+      asset: 'assets/images/game_abc.png',
+      color: Color(0xFFA855F7),
+      gradient: AppTheme.purpleGradient,
+      difficulty: 'Лёгкий',
     ),
     Game(
-      id: 'quiz_blitz',
-      title: 'Блиц-викторина',
-      description: 'Быстрые вопросы на эрудицию и логику',
-      icon: '⚡',
-      color: AppTheme.accentGreen,
+      id: 'chem_lab',
+      title: 'Лаборатория',
+      description: 'Опыты и вещества',
+      asset: 'assets/images/game_lab.png',
+      color: Color(0xFF00A859),
+      gradient: AppTheme.greenGradient,
+      difficulty: 'Средний',
+    ),
+    Game(
+      id: 'geo_search',
+      title: 'Глобус-поиск',
+      description: 'География и страны',
+      asset: 'assets/images/game_globe.png',
+      color: Color(0xFF10AEEB),
+      gradient: AppTheme.skyButtonGradient,
+      difficulty: 'Средний',
+    ),
+    Game(
+      id: 'history_order',
+      title: 'История по порядку',
+      description: 'Хронология событий',
+      asset: 'assets/images/game_history.png',
+      color: Color(0xFFFF8A1F),
+      gradient: AppTheme.orangeGradient,
+      difficulty: 'Средний',
+    ),
+    Game(
+      id: 'robot_route',
+      title: 'Робот-маршрут',
+      description: 'Логика и алгоритмы',
+      asset: 'assets/images/game_robot.png',
+      color: Color(0xFF5A45C8),
+      gradient: AppTheme.purpleGradient,
+      difficulty: 'Сложный',
+    ),
+    Game(
+      id: 'atom_builder',
+      title: 'Химия частицы',
+      description: 'Строим атом по оболочкам',
+      asset: 'assets/images/subj_chem.png',
+      color: Color(0xFF00A859),
+      gradient: AppTheme.greenGradient,
+      difficulty: 'Средний',
+    ),
+    Game(
+      id: 'knowledge_puzzle',
+      title: 'Пазлы знаний',
+      description: 'Пятнашка 3×3',
+      asset: 'assets/images/icon_chest.png',
+      color: Color(0xFF0EA5A4),
+      gradient: AppTheme.skyButtonGradient,
+      difficulty: 'Средний',
+    ),
+    Game(
+      id: 'blitz_challenge',
+      title: 'И многое другое...',
+      description: 'Быстрый блиц на время',
+      asset: 'assets/images/icon_gamepad.png',
+      color: Color(0xFFFF7A59),
+      gradient: AppTheme.redOrangeGradient,
       difficulty: 'Сложный',
     ),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final list = games;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Игры'),
-        backgroundColor: AppTheme.accentGreen,
-        foregroundColor: Colors.white,
-      ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: AppTheme.skyGradient,
-        ),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'Образовательные игры',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                ),
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                'Учись играя! Развивай логику, эрудицию и креативность.',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.black54,
-                ),
-              ),
-              const SizedBox(height: 24),
-              ...games.map((game) => _buildGameCard(game)),
-              const SizedBox(height: 24),
-              _buildFeaturedGames(),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildGameCard(Game game) {
-    return Card3D(
-      margin: const EdgeInsets.only(bottom: 16),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 60,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    color: game.color.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Text(
-                    game.icon,
-                    style: TextStyle(
-                      fontSize: 32,
-                      color: game.color,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        game.title,
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black,
+      extendBodyBehindAppBar: true,
+      appBar: GlossyAppBar(title: educationalOnly ? 'Развивающие игры' : 'Игры'),
+      drawer: const AppDrawer(),
+      body: PixarSkyBackground(
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(8, GlossyAppBar.heightFor(context) + 8, 8, 8),
+            child: LayoutBuilder(
+              builder: (context, c) {
+                final isLandscape = c.maxWidth > c.maxHeight;
+                return Column(
+                  children: [
+                    SizedBox(
+                      height: 34,
+                      child: Center(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            educationalOnly
+                                ? 'Учись играя — развивай логику и кругозор!'
+                                : 'Образовательные игры • Учись играя!',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              color: AppTheme.textDark,
+                              shadows: [
+                                Shadow(
+                                  color: Colors.white,
+                                  offset: Offset(0, 1),
+                                  blurRadius: 2,
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        game.description,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          color: Colors.black54,
+                    ),
+                    const SizedBox(height: 6),
+                    Expanded(
+                      child: FittedGrid(
+                        itemCount: list.length,
+                        crossAxisCount: isLandscape ? 3 : 2,
+                        spacing: 8,
+                        itemBuilder: (context, index) {
+                          final game = list[index];
+                          return _GameCard(
+                            game: game,
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => GamePlayScreen(game: game),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    SizedBox(
+                      height: 26,
+                      child: Center(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            'Играй, учись и открывай новое каждый день!',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                              color: AppTheme.textDark.withValues(alpha: 0.75),
+                            ),
+                          ),
                         ),
                       ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: game.color.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Text(
-                    game.difficulty,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: game.color,
                     ),
-                  ),
-                ),
-                const Spacer(),
-                Button3D(
-                  text: 'Играть',
-                  onPressed: () => _startGame(game),
-                  color: game.color,
-                  width: 100,
-                ),
-              ],
+                  ],
+                );
+              },
             ),
-          ],
+          ),
         ),
       ),
     );
   }
+}
 
-  Widget _buildFeaturedGames() {
-    return Card3D(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Особые игры',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: _buildFeaturedGameCard(
-                  '🎯',
-                  'Точный выстрел',
-                  'Попадай в цель, отвечая на вопросы',
-                  AppTheme.accentOrange,
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: _buildFeaturedGameCard(
-                  '🧩',
-                  'Пазлы знаний',
-                  'Собирай пазлы и учись новому',
-                  AppTheme.accentPurple,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
+class _GameCard extends StatelessWidget {
+  final Game game;
+  final VoidCallback onTap;
 
-  Widget _buildFeaturedGameCard(String icon, String title, String description, Color color) {
+  const _GameCard({required this.game, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
     return Card3D(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(6, 5, 6, 5),
+      radius: 22,
+      gradient: game.gradient,
+      onTap: onTap,
       child: Column(
         children: [
-          Text(
-            icon,
-            style: const TextStyle(
-              fontSize: 32,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            description,
-            style: const TextStyle(
-              fontSize: 12,
-              color: Colors.black54,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _startGame(Game game) {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: Text('Игра: ${game.title}'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.gamepad,
-              color: game.color,
-              size: 48,
-            ),
-            const SizedBox(height: 16),
-            const Text(
-              'Готовы начать игру?',
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.black,
+          Expanded(
+            child: SizedBox(
+              width: double.infinity,
+              child: GameImage(
+                asset: game.asset,
+                radius: 14,
+                fit: BoxFit.cover,
+                tint: game.color,
               ),
             ),
-            const SizedBox(height: 8),
-            Text(
-              'Сложность: ${game.difficulty}',
-              style: TextStyle(
+          ),
+          const SizedBox(height: 3),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              game.title,
+              maxLines: 1,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
                 fontSize: 14,
-                color: game.color,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w900,
+                color: Colors.white,
+                shadows: [
+                  Shadow(
+                    color: Color(0x88000000),
+                    blurRadius: 3,
+                    offset: Offset(0, 1),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Отмена'),
           ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _showGameScreen(game);
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: game.color,
-              foregroundColor: Colors.white,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              game.description,
+              maxLines: 1,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 9.5,
+                fontWeight: FontWeight.w700,
+                color: Colors.white.withValues(alpha: 0.9),
+              ),
             ),
-            child: const Text('Начать'),
           ),
         ],
       ),
     );
   }
-
-  void _showGameScreen(Game game) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => GamePlayScreen(game: game),
-      ),
-    );
-  }
 }
 
-class Game {
-  final String id;
-  final String title;
-  final String description;
-  final String icon;
-  final Color color;
-  final String difficulty;
-
-  Game({
-    required this.id,
-    required this.title,
-    required this.description,
-    required this.icon,
-    required this.color,
-    required this.difficulty,
-  });
-}
-
-class GamePlayScreen extends StatefulWidget {
+/// Экран выбранной мини-игры. Каждая из девяти карточек открывает
+/// собственную играбельную механику без экранов-заглушек.
+class GamePlayScreen extends StatelessWidget {
   final Game game;
 
   const GamePlayScreen({super.key, required this.game});
 
   @override
-  State<GamePlayScreen> createState() => _GamePlayScreenState();
-}
-
-class _GamePlayScreenState extends State<GamePlayScreen> {
-  int score = 0;
-  int currentQuestion = 1;
-  int totalQuestions = 10;
-  bool gameComplete = false;
-
-  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.game.title),
-        backgroundColor: widget.game.color,
-        foregroundColor: Colors.white,
-      ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: AppTheme.skyGradient,
-        ),
-        child: Column(
-          children: [
-            _buildGameHeader(),
-            const SizedBox(height: 20),
-            if (!gameComplete) _buildGameContent() else _buildGameComplete(),
-          ],
-        ),
-      ),
+    return GameShell(
+      title: game.title,
+      child: switch (game.id) {
+        'word_abc' => WordBuilderGame(asset: game.asset),
+        'chem_lab' => ChemLabGame(asset: game.asset),
+        'geo_search' => GeoSearchGame(asset: game.asset),
+        'history_order' => HistoryOrderGame(asset: game.asset),
+        'robot_route' => RobotRouteGame(asset: game.asset),
+        'atom_builder' => AtomGame(asset: game.asset),
+        'knowledge_puzzle' => KnowledgePuzzleGame(asset: game.asset),
+        'blitz_challenge' => BlitzGame(asset: game.asset),
+        _ => BalanceGame(asset: game.asset),
+      },
     );
-  }
-
-  Widget _buildGameHeader() {
-    return Card3D(
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        children: [
-          Text(
-            widget.game.icon,
-            style: const TextStyle(
-              fontSize: 24,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Вопрос $currentQuestion из $totalQuestions',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
-                  ),
-                ),
-                LinearProgress3D(
-                  progress: currentQuestion / totalQuestions,
-                  height: 6,
-                  progressColor: widget.game.color,
-                ),
-              ],
-            ),
-          ),
-          Text(
-            'Очки: $score',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: widget.game.color,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildGameContent() {
-    return Expanded(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Card3D(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  const Text(
-                    'Вопрос',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    _generateQuestion(),
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 24),
-            ..._generateAnswers().map((answer) => _buildAnswerButton(answer)),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAnswerButton(String answer) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Card3D(
-        onTap: () => _checkAnswer(answer),
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          child: Text(
-            answer,
-            style: const TextStyle(
-              fontSize: 16,
-              color: Colors.black,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildGameComplete() {
-    return Expanded(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Card3D(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  const Text(
-                    'Игра завершена!',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    widget.game.icon,
-                    style: const TextStyle(
-                      fontSize: 48,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Ваш результат: $score очков',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: widget.game.color,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    _getResultMessage(),
-                    style: const TextStyle(
-                      fontSize: 16,
-                      color: Colors.black54,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Button3D(
-                          text: 'Играть снова',
-                          onPressed: () {
-                            setState(() {
-                              score = 0;
-                              currentQuestion = 1;
-                              gameComplete = false;
-                            });
-                          },
-                          color: widget.game.color,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Button3D(
-                          text: 'В меню',
-                          onPressed: () => Navigator.pop(context),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  String _generateQuestion() {
-    switch (widget.game.id) {
-      case 'math_balance':
-        return 'Какое число нужно поставить вместо ? чтобы 2 + ? = 8?';
-      case 'word_constructor':
-        return 'Из букв С, Л, О, В составьте слово';
-      case 'quiz_blitz':
-        return 'Столица Франции?';
-      default:
-        return 'Вопрос?';
-    }
-  }
-
-  List<String> _generateAnswers() {
-    switch (widget.game.id) {
-      case 'math_balance':
-        return ['3', '4', '6', '8'];
-      case 'word_constructor':
-        return ['СЛОВ', 'ЛОСВ', 'ВОСЛ', 'СЛОВО'];
-      case 'quiz_blitz':
-        return ['Лондон', 'Берлин', 'Париж', 'Мадрид'];
-      default:
-        return ['Ответ 1', 'Ответ 2', 'Ответ 3', 'Ответ 4'];
-    }
-  }
-
-  void _checkAnswer(String answer) {
-    // Simple game logic - in real app this would be more complex
-    bool isCorrect = answer == _getCorrectAnswer();
-    
-    setState(() {
-      if (isCorrect) {
-        score += 10;
-      }
-      currentQuestion++;
-      
-      if (currentQuestion > totalQuestions) {
-        gameComplete = true;
-      }
-    });
-  }
-
-  String _getCorrectAnswer() {
-    switch (widget.game.id) {
-      case 'math_balance':
-        return '6';
-      case 'word_constructor':
-        return 'СЛОВО';
-      case 'quiz_blitz':
-        return 'Париж';
-      default:
-        return 'Правильный ответ';
-    }
-  }
-
-  String _getResultMessage() {
-    if (score >= 80) {
-      return 'Отличный результат! Вы настоящий знаток!';
-    } else if (score >= 50) {
-      return 'Хороший результат! Продолжайте в том же духе!';
-    } else {
-      return 'Попробуйте еще раз! У вас все получится!';
-    }
   }
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:znayka/widgets/pixar_3d_card.dart';
 
-class Card3D extends StatefulWidget {
+/// Обратная совместимость: старые экраны используют имя Card3D.
+class Card3D extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry? padding;
   final EdgeInsetsGeometry? margin;
@@ -9,6 +11,10 @@ class Card3D extends StatefulWidget {
   final double? height;
   final VoidCallback? onTap;
   final bool isPressed;
+  final Color? color;
+  final Gradient? gradient;
+  final double radius;
+  final AlignmentGeometry? alignment;
 
   const Card3D({
     super.key,
@@ -20,66 +26,27 @@ class Card3D extends StatefulWidget {
     this.height,
     this.onTap,
     this.isPressed = false,
+    this.color,
+    this.gradient,
+    this.radius = 24,
+    this.alignment,
   });
 
   @override
-  State<Card3D> createState() => _Card3DState();
-}
-
-class _Card3DState extends State<Card3D> {
-  bool _isHovered = false;
-
-  @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: widget.onTap,
-      child: Container(
-        margin: widget.margin,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          width: widget.width,
-          height: widget.height,
-          padding: widget.padding ?? const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(24),
-          border: widget.border ?? Border.all(
-            color: Colors.white.withValues(alpha: 0.3),
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.1),
-              blurRadius: _isHovered ? 20 : 15,
-              offset: const Offset(0, 8),
-              spreadRadius: _isHovered ? 2 : 1,
-            ),
-            BoxShadow(
-              color: Colors.white.withValues(alpha: 0.5),
-              blurRadius: _isHovered ? 10 : 8,
-              offset: const Offset(0, -4),
-              spreadRadius: 1,
-            ),
-          ],
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.white.withValues(alpha: 0.85),
-            ],
-          ),
-        ),
-        transform: Matrix4.identity()
-          ..scaleByDouble(
-            widget.isPressed ? 0.95 : (_isHovered ? 1.02 : 1.0),
-            widget.isPressed ? 0.95 : (_isHovered ? 1.02 : 1.0),
-            1,
-            1,
-          ),
-        child: widget.child,
-        ),
-      ),
+    return Pixar3DCard(
+      padding: padding,
+      margin: margin,
+      border: border,
+      width: width,
+      height: height,
+      onTap: onTap,
+      isPressed: isPressed,
+      color: color,
+      gradient: gradient,
+      radius: radius,
+      alignment: alignment,
+      child: child,
     );
   }
 }

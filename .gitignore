@@ -142,8 +142,3 @@
 # Firebase
 **/firebase-debug.log
 **/google-services.json
-
-# Assets
-**/assets/images/
-**/assets/icons/
-**/assets/fonts/
