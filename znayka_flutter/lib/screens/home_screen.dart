@@ -32,6 +32,7 @@ import 'package:znayka/widgets/glossy_app_bar.dart';
 import 'package:znayka/widgets/pixar_sky_background.dart';
 import 'package:znayka/widgets/progress_indicator.dart';
 import 'package:znayka/widgets/subject_tile.dart';
+import 'package:znayka/widgets/znayka_3d_mascot.dart';
 
 /// Ширина выдвижного меню в альбомной ориентации.
 const double _sidebarWidth = 168;
@@ -151,8 +152,8 @@ class _PortraitHome extends StatelessWidget {
   }
 }
 
-/// Баннер портрета: `castle_sky_bg.png`, приветствие, оранжевая 3D-кнопка
-/// и прозрачный герой поверх замка.
+/// Баннер портрета: `hero_sky_bg.png`, приветствие, оранжевая 3D-кнопка
+/// и прозрачные 3D-маскоты поверх фона.
 class _PortraitBanner extends StatelessWidget {
   final VoidCallback onStart;
 
@@ -166,7 +167,7 @@ class _PortraitBanner extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           Image.asset(
-            'assets/images/castle_sky_bg.png',
+            'assets/images/hero_sky_bg.png',
             fit: BoxFit.cover,
           ),
           const DecoratedBox(
@@ -231,12 +232,30 @@ class _PortraitBanner extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   flex: 5,
-                  child: Align(
+                  child: Stack(
                     alignment: Alignment.bottomCenter,
-                    child: Image.asset(
-                      'assets/images/hero_boy_robot.png',
-                      fit: BoxFit.contain,
-                    ),
+                    children: [
+                      // Transparent robot mascot
+                      Positioned(
+                        bottom: 0,
+                        right: 0,
+                        child: Znayka3DMascot(
+                          mascotType: 'robot',
+                          size: 120,
+                          show3D: true,
+                        ),
+                      ),
+                      // Transparent boy mascot
+                      Positioned(
+                        bottom: 10,
+                        left: 10,
+                        child: Znayka3DMascot(
+                          mascotType: 'boy',
+                          size: 100,
+                          show3D: true,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -1519,7 +1538,7 @@ class _MedalButton extends StatelessWidget {
   }
 }
 
-/// Маскот-котёнок: подпрыгивает при нажатии.
+/// Маскот-котёнок: подпрыгивает при нажатии, прозрачный без белых рамок.
 class _MascotCat extends StatefulWidget {
   const _MascotCat();
 
@@ -1561,17 +1580,41 @@ class _MascotCatState extends State<_MascotCat>
             child: child,
           );
         },
-        child: Align(
+        child: Stack(
           alignment: Alignment.bottomRight,
-          child: Padding(
-            padding: const EdgeInsets.only(right: 2, bottom: 2),
-            child: Image.asset(
-              'assets/images/cat_mascot.png',
-              width: 80,
-              height: 70,
-              fit: BoxFit.contain,
+          children: [
+            // Transparent cat mascot without white borders
+            Padding(
+              padding: const EdgeInsets.only(right: 2, bottom: 2),
+              child: Image.asset(
+                'assets/images/cat_mascot_clean.png',
+                width: 80,
+                height: 70,
+                fit: BoxFit.contain,
+                color: Colors.transparent, // Make it transparent
+              ),
             ),
-          ),
+            // Scroll with text
+            Positioned(
+              bottom: 15,
+              right: 5,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Colors.black.withOpacity(0.6),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Text(
+                  'Ты можешь больше!',
+                  style: TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

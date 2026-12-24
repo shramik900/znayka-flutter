@@ -571,9 +571,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(width: 4),
           Image.asset(
-            'assets/images/cat_mascot.png',
+            'assets/images/cat_mascot_clean.png',
             width: 62,
             fit: BoxFit.contain,
+            color: Colors.transparent, // Make it transparent without white borders
           ),
         ],
       ),

@@ -194,10 +194,70 @@
       "languageVersion": "3.13"
     },
     {
+      "name": "flutter_3d_controller",
+      "rootUri": "file:///home/ubuntu/.pub-cache/hosted/pub.dev/flutter_3d_controller-3.0.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.6"
+    },
+    {
       "name": "flutter_animate",
       "rootUri": "file:///home/ubuntu/.pub-cache/hosted/pub.dev/flutter_animate-4.5.2",
       "packageUri": "lib/",
       "languageVersion": "2.17"
+    },
+    {
+      "name": "flutter_inappwebview",
+      "rootUri": "file:///home/ubuntu/.pub-cache/hosted/pub.dev/flutter_inappwebview-6.2.0-beta.3",
+      "packageUri": "lib/",
+      "languageVersion": "3.8"
+    },
+    {
+      "name": "flutter_inappwebview_android",
+      "rootUri": "file:///home/ubuntu/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.2.0-beta.3",
+      "packageUri": "lib/",
+      "languageVersion": "3.8"
+    },
+    {
+      "name": "flutter_inappwebview_internal_annotations",
+      "rootUri": "file:///home/ubuntu/.pub-cache/hosted/pub.dev/flutter_inappwebview_internal_annotations-1.3.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.7"
+    },
+    {
+      "name": "flutter_inappwebview_ios",
+      "rootUri": "file:///home/ubuntu/.pub-cache/hosted/pub.dev/flutter_inappwebview_ios-1.2.0-beta.3",
+      "packageUri": "lib/",
+      "languageVersion": "3.8"
+    },
+    {
+      "name": "flutter_inappwebview_linux",
+      "rootUri": "file:///home/ubuntu/.pub-cache/hosted/pub.dev/flutter_inappwebview_linux-0.1.0-beta.1",
+      "packageUri": "lib/",
+      "languageVersion": "3.8"
+    },
+    {
+      "name": "flutter_inappwebview_macos",
+      "rootUri": "file:///home/ubuntu/.pub-cache/hosted/pub.dev/flutter_inappwebview_macos-1.2.0-beta.3",
+      "packageUri": "lib/",
+      "languageVersion": "3.8"
+    },
+    {
+      "name": "flutter_inappwebview_platform_interface",
+      "rootUri": "file:///home/ubuntu/.pub-cache/hosted/pub.dev/flutter_inappwebview_platform_interface-1.4.0-beta.3",
+      "packageUri": "lib/",
+      "languageVersion": "3.8"
+    },
+    {
+      "name": "flutter_inappwebview_web",
+      "rootUri": "file:///home/ubuntu/.pub-cache/hosted/pub.dev/flutter_inappwebview_web-1.2.0-beta.3",
+      "packageUri": "lib/",
+      "languageVersion": "3.8"
+    },
+    {
+      "name": "flutter_inappwebview_windows",
+      "rootUri": "file:///home/ubuntu/.pub-cache/hosted/pub.dev/flutter_inappwebview_windows-0.7.0-beta.3",
+      "packageUri": "lib/",
+      "languageVersion": "3.8"
     },
     {
       "name": "flutter_lints",
