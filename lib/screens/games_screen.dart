@@ -10,10 +10,10 @@ import 'package:znayka/games/puzzle_game.dart';
 import 'package:znayka/games/robot_route_game.dart';
 import 'package:znayka/games/word_game.dart';
 import 'package:znayka/theme/app_theme.dart';
-import 'package:znayka/widgets/3d_card.dart';
+import 'package:znayka/widgets/game_app_bar.dart';
+import 'package:znayka/widgets/toy_3d_card.dart';
 import 'package:znayka/widgets/app_drawer.dart';
 import 'package:znayka/widgets/fitted_grid.dart';
-import 'package:znayka/widgets/glossy_app_bar.dart';
 import 'package:znayka/widgets/pixar_sky_background.dart';
 
 class Game {
@@ -130,13 +130,17 @@ class GamesScreen extends StatelessWidget {
     final list = games;
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: GlossyAppBar(title: educationalOnly ? 'Развивающие игры' : 'Игры'),
+      appBar: GameAppBar(
+        title: educationalOnly ? 'Развивающие игры' : 'Игры',
+        showBack: true,
+        onBack: () => Navigator.pop(context),
+      ),
       drawer: const AppDrawer(),
       body: PixarSkyBackground(
         child: SafeArea(
           top: false,
           child: Padding(
-            padding: EdgeInsets.fromLTRB(8, GlossyAppBar.heightFor(context) + 8, 8, 8),
+            padding: const EdgeInsets.all(8),
             child: LayoutBuilder(
               builder: (context, c) {
                 final isLandscape = c.maxWidth > c.maxHeight;
@@ -171,7 +175,7 @@ class GamesScreen extends StatelessWidget {
                     Expanded(
                       child: FittedGrid(
                         itemCount: list.length,
-                        crossAxisCount: isLandscape ? 3 : 2,
+                        crossAxisCount: isLandscape ? 2 : 2,
                         spacing: 8,
                         itemBuilder: (context, index) {
                           final game = list[index];
@@ -223,25 +227,32 @@ class _GameCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card3D(
-      padding: const EdgeInsets.fromLTRB(6, 5, 6, 5),
-      radius: 22,
-      gradient: game.gradient,
+    return Toy3DCard(
+      padding: const EdgeInsets.all(8),
+      radius: 20,
+      color: Colors.white,
       onTap: onTap,
       child: Column(
         children: [
           Expanded(
-            child: SizedBox(
+            child: Container(
               width: double.infinity,
-              child: GameImage(
-                asset: game.asset,
-                radius: 14,
-                fit: BoxFit.cover,
-                tint: game.color,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                color: game.color.withValues(alpha: 0.2),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: Image.asset(
+                  game.asset,
+                  width: double.infinity,
+                  height: double.infinity,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
           ),
-          const SizedBox(height: 3),
+          const SizedBox(height: 4),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
@@ -251,14 +262,7 @@ class _GameCard extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w900,
-                color: Colors.white,
-                shadows: [
-                  Shadow(
-                    color: Color(0x88000000),
-                    blurRadius: 3,
-                    offset: Offset(0, 1),
-                  ),
-                ],
+                color: AppTheme.textDark,
               ),
             ),
           ),
@@ -269,9 +273,9 @@ class _GameCard extends StatelessWidget {
               maxLines: 1,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 9.5,
+                fontSize: 10,
                 fontWeight: FontWeight.w700,
-                color: Colors.white.withValues(alpha: 0.9),
+                color: AppTheme.textMuted,
               ),
             ),
           ),
