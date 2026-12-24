@@ -2,9 +2,9 @@ name: Build APK
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ master ]
   pull_request:
-    branches: [ main ]
+    branches: [ master ]
 
 jobs:
   build:
@@ -13,7 +13,13 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     
-    - name: Set up Flutter
+    - name: Set up Java 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+    
+    - name: Install Flutter
       uses: subosito/flutter-action@v2
       with:
         channel: 'stable'
@@ -22,10 +28,10 @@ jobs:
       run: flutter pub get
     
     - name: Build APK
-      run: flutter build apk --debug
+      run: flutter build apk --release
     
-    - name: Upload APK
+    - name: Upload APK artifact
       uses: actions/upload-artifact@v3
       with:
-        name: apk-debug
-        path: build/app/outputs/flutter-apk/app-debug.apk
+        name: Znayka-release-apk
+        path: build/app/outputs/flutter-apk/app-release.apk
