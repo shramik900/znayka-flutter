@@ -8,6 +8,8 @@ class GameAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback? onBack;
   final bool showHome;
   final VoidCallback? onHome;
+  final bool showMenu;
+  final VoidCallback? onMenu;
 
   const GameAppBar({
     super.key,
@@ -16,6 +18,8 @@ class GameAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.onBack,
     this.showHome = false,
     this.onHome,
+    this.showMenu = false,
+    this.onMenu,
   });
 
   @override
@@ -40,8 +44,13 @@ class GameAppBar extends StatelessWidget implements PreferredSizeWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
-              // Кнопка "Назад"
-              if (showBack)
+              if (showMenu)
+                _GameIconButton(
+                  icon: Icons.menu_rounded,
+                  tooltip: 'Меню',
+                  onTap: onMenu ?? () => Scaffold.maybeOf(context)?.openDrawer(),
+                )
+              else if (showBack)
                 _GameIconButton(
                   icon: Icons.arrow_back_rounded,
                   onTap: onBack ?? () => Navigator.pop(context),
@@ -84,15 +93,17 @@ class GameAppBar extends StatelessWidget implements PreferredSizeWidget {
 class _GameIconButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
+  final String? tooltip;
 
   const _GameIconButton({
     required this.icon,
     required this.onTap,
+    this.tooltip,
   });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    final button = GestureDetector(
       onTap: onTap,
       child: Container(
         width: 40,
@@ -122,5 +133,9 @@ class _GameIconButton extends StatelessWidget {
         ),
       ),
     );
+    if (tooltip != null) {
+      return Tooltip(message: tooltip!, child: button);
+    }
+    return button;
   }
 }

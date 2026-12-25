@@ -100,10 +100,12 @@ class _PortraitHome extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // Единая игровая шапка
-        const GameAppBar(
+        GameAppBar(
           title: 'Знайка',
           showBack: false,
           showHome: false,
+          showMenu: true,
+          onMenu: () => Scaffold.maybeOf(context)?.openDrawer(),
         ),
         // Полноэкранный фон с облаками и замком
         Expanded(
@@ -118,10 +120,16 @@ class _PortraitHome extends StatelessWidget {
           flex: 6,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-            child: FittedGrid(
+            child: GridView.builder(
+              padding: EdgeInsets.zero,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                crossAxisSpacing: 8,
+                mainAxisSpacing: 8,
+                childAspectRatio: 1.0,
+              ),
               itemCount: subjects.length,
-              crossAxisCount: 3,
-              spacing: 8,
               itemBuilder: (context, index) => SubjectTile(
                 subject: subjects[index],
                 onTap: () =>
@@ -356,32 +364,32 @@ class _LandscapeHome extends StatelessWidget {
                       Expanded(
                         child: Toy3DCard(
                           color: AppTheme.accentPurple,
+                          onTap: () => _pushScreen(context, const OlympiadsScreen()),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                             child: Row(
                               children: [
-                                Image.asset('assets/images/icon_cup.png', width: 32, height: 32, fit: BoxFit.contain),
+                                Image.asset('assets/images/icon_cup.png', width: 28, height: 28, fit: BoxFit.contain),
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.max,
                                     children: [
-                                      const Text(
-                                        'Олимпиады',
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w900,
-                                          color: Colors.white,
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Text('Олимпиады', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: Colors.white)),
                                         ),
                                       ),
-                                      const SizedBox(height: 2),
-                                      const Text(
-                                        'Покажи знания!',
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w700,
-                                          color: Colors.white,
+                                      SizedBox(height: 1),
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Text('Покажи знания!', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
                                         ),
                                       ),
                                     ],
@@ -390,39 +398,38 @@ class _LandscapeHome extends StatelessWidget {
                               ],
                             ),
                           ),
-                          onTap: () => _pushScreen(context, const OlympiadsScreen()),
                         ),
                       ),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Toy3DCard(
                           color: AppTheme.accentGreen,
+                          onTap: () => _pushScreen(context, const GamesScreen()),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                             child: Row(
                               children: [
-                                Image.asset('assets/images/icon_gamepad.png', width: 32, height: 32, fit: BoxFit.contain),
+                                Image.asset('assets/images/icon_gamepad.png', width: 28, height: 28, fit: BoxFit.contain),
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.max,
                                     children: [
-                                      const Text(
-                                        'Игровые задания',
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w900,
-                                          color: Colors.white,
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Text('Игровые задания', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: Colors.white)),
                                         ),
                                       ),
-                                      const SizedBox(height: 2),
-                                      const Text(
-                                        'Учись играя!',
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w700,
-                                          color: Colors.white,
+                                      SizedBox(height: 1),
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Text('Учись играя!', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
                                         ),
                                       ),
                                     ],
@@ -431,39 +438,38 @@ class _LandscapeHome extends StatelessWidget {
                               ],
                             ),
                           ),
-                          onTap: () => _pushScreen(context, const GamesScreen()),
                         ),
                       ),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Toy3DCard(
                           color: AppTheme.accentOrange,
+                          onTap: () => _pushScreen(context, const GamesScreen(educationalOnly: true)),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                             child: Row(
                               children: [
-                                Image.asset('assets/images/icon_chest.png', width: 32, height: 32, fit: BoxFit.contain),
+                                Image.asset('assets/images/icon_chest.png', width: 28, height: 28, fit: BoxFit.contain),
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.max,
                                     children: [
-                                      const Text(
-                                        'Развивающие игры',
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w900,
-                                          color: Colors.white,
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Text('Развивающие игры', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: Colors.white)),
                                         ),
                                       ),
-                                      const SizedBox(height: 2),
-                                      const Text(
-                                        'Весело и полезно!',
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w700,
-                                          color: Colors.white,
+                                      SizedBox(height: 1),
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Text('Весело и полезно!', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
                                         ),
                                       ),
                                     ],
@@ -472,7 +478,6 @@ class _LandscapeHome extends StatelessWidget {
                               ],
                             ),
                           ),
-                          onTap: () => _pushScreen(context, const GamesScreen(educationalOnly: true)),
                         ),
                       ),
                     ],
@@ -566,7 +571,7 @@ class _LandscapeBanner extends StatelessWidget {
                   radius: 20,
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   child: const Text(
-                    'Привет, Знайка! Сегодня отличный день для открытий!',
+                    'Привет, Знайка!',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w900,
@@ -601,35 +606,46 @@ class _BurgerButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF9AD9FF), Color(0xFF2B8CFF), Color(0xFF0D5CE5)],
-            stops: [0.0, 0.55, 1.0],
-          ),
-          border: Border.all(
-            color: Colors.white.withValues(alpha: 0.85),
-            width: 1.8,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF0B4CB8).withValues(alpha: 0.5),
-              blurRadius: 6,
-              offset: const Offset(0, 3),
+    return Semantics(
+      button: true,
+      label: 'Меню',
+      child: Tooltip(
+        message: 'Меню',
+        child: Material(
+          color: Colors.transparent,
+          shape: const CircleBorder(),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onTap,
+            child: Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF9AD9FF), Color(0xFF2B8CFF), Color(0xFF0D5CE5)],
+                stops: [0.0, 0.55, 1.0],
+              ),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: 0.85),
+                width: 1.8,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF0B4CB8).withValues(alpha: 0.5),
+                  blurRadius: 6,
+                  offset: const Offset(0, 3),
+                ),
+              ],
             ),
-          ],
-        ),
-        child: LayoutBuilder(
-          builder: (context, c) {
-            final size = math.min(20.0, math.max(12.0, c.maxWidth * 0.58));
-            return Icon(Icons.menu_rounded, color: Colors.white, size: size);
-          },
+            child: LayoutBuilder(
+              builder: (context, c) {
+                final size = math.min(20.0, math.max(12.0, c.maxWidth * 0.58));
+                return Center(child: Icon(Icons.menu_rounded, color: Colors.white, size: size));
+              },
+              ),
+            ),
+          ),
         ),
       ),
     );

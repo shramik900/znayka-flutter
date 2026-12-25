@@ -190,7 +190,7 @@ class _LessonScreenState extends State<LessonScreen> {
                             Text(
                               num,
                               style: const TextStyle(
-                                fontSize: 48,
+                                fontSize: 40,
                                 fontWeight: FontWeight.w900,
                                 color: Colors.white,
                                 height: 1.0,
@@ -208,7 +208,7 @@ class _LessonScreenState extends State<LessonScreen> {
                             Text(
                               den,
                               style: const TextStyle(
-                                fontSize: 48,
+                                fontSize: 40,
                                 fontWeight: FontWeight.w900,
                                 color: Colors.white,
                                 height: 1.0,
@@ -289,7 +289,7 @@ class _LessonScreenState extends State<LessonScreen> {
           SizedBox(
             height: 48,
             child: Toy3DButton(
-              text: 'К заданию',
+              text: 'Перейти к заданию →',
               onPressed: _openQuiz,
             ),
           ),
@@ -449,21 +449,21 @@ class _TheoryVisualCard extends StatelessWidget {
           ),
         ],
       ),
-      padding: const EdgeInsets.all(8),
+      padding: const EdgeInsets.all(6),
       child: LayoutBuilder(
         builder: (context, c) {
           return Center(
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: SizedBox(
-                width: (c.maxWidth - 8).clamp(96.0, 300.0),
+                width: (c.maxWidth - 6).clamp(96.0, 300.0),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(topic.icon, size: 18, color: subject.color),
+                        Icon(topic.icon, size: 16, color: subject.color),
                         const SizedBox(width: 4),
                         Flexible(
                           child: Text(
@@ -471,7 +471,7 @@ class _TheoryVisualCard extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 13,
+                              fontSize: 12,
                               fontWeight: FontWeight.w900,
                               color: AppTheme.textDark,
                             ),
@@ -479,11 +479,11 @@ class _TheoryVisualCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 4),
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
-                        vertical: 6,
+                        vertical: 4,
                       ),
                       decoration: BoxDecoration(
                         gradient: AppTheme.gradientForColor(subject.color),
@@ -505,7 +505,7 @@ class _TheoryVisualCard extends StatelessWidget {
                         child: Text(
                           topic.highlight,
                           style: const TextStyle(
-                            fontSize: 20,
+                            fontSize: 14,
                             fontWeight: FontWeight.w900,
                             color: Colors.white,
                             shadows: [
@@ -519,17 +519,17 @@ class _TheoryVisualCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 7),
+                    const SizedBox(height: 2),
                     Text(
                       topic.body,
-                      maxLines: 4,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 9.5,
                         fontWeight: FontWeight.w600,
                         color: AppTheme.textMuted,
-                        height: 1.22,
+                        height: 1.05,
                       ),
                     ),
                   ],
