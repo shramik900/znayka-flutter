@@ -1077,6 +1077,14 @@ class SubjectsData {
     return list[gradeGroup.clamp(0, 2)];
   }
 
+  static final Set<String> _subjectsToHideSubtitle = {
+    'env', 'literature', 'literature_reading', 'art'
+  };
+
+  static bool shouldHideSubtitle(String subjectId) {
+    return _subjectsToHideSubtitle.contains(subjectId);
+  }
+
   static List<LessonTopicInfo> topicsFor(String subjectId) =>
       _lessonTopics[subjectId] ?? _lessonTopics['math']!;
 

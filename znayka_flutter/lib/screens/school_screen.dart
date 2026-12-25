@@ -31,12 +31,6 @@ class _SchoolScreenState extends State<SchoolScreen> {
   void initState() {
     super.initState();
     _selectedGroup = widget.initialGroup.clamp(0, 2);
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _selectedGroup = widget.initialGroup.clamp(0, 2);
     // Устанавливаем выбранную группу классов для фильтрации
     SubjectsData.setSelectedGradeGroup(_selectedGroup);
   }

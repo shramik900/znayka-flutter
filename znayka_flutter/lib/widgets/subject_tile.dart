@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:znayka/data/subjects_data.dart';
 import 'package:znayka/models/subject_model.dart';
 import 'package:znayka/theme/app_theme.dart';
 import 'package:znayka/widgets/keycap_artwork.dart';
@@ -40,12 +41,7 @@ class _SubjectTileState extends State<SubjectTile>
     'tatar_literature': 'tat_lit',
   };
 
-  static bool _shouldHideSubtitle(String subjectId) {
-    const Set<String> noSubtitleSubjects = {
-      'env', 'literature', 'literature_reading', 'art'
-    };
-    return noSubtitleSubjects.contains(subjectId);
-  }
+  
 
   late final AnimationController _press;
   late final Animation<double> _scale;
@@ -244,6 +240,7 @@ class _FallbackSubjectKeycap extends StatelessWidget {
                       text: subject.name,
                       subtitle: subtitle,
                       color: base,
+                      subjectId: subject.id,
                     ),
                   ),
                 ],
@@ -260,11 +257,13 @@ class _GlossyLabelPill extends StatelessWidget {
   final String text;
   final String? subtitle;
   final Color color;
+  final String subjectId;
 
   const _GlossyLabelPill({
     required this.text,
     this.subtitle,
     required this.color,
+    required this.subjectId,
   });
 
   @override
@@ -351,7 +350,7 @@ class _GlossyLabelPill extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (subtitle != null && !_shouldHideSubtitle(subject.id))
+                  if (subtitle != null && !_shouldHideSubtitle(subjectId))
                     Text(
                       subtitle!,
                       maxLines: 1,
@@ -370,5 +369,9 @@ class _GlossyLabelPill extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  bool _shouldHideSubtitle(String subjectId) {
+    return SubjectsData.shouldHideSubtitle(subjectId);
   }
 }
