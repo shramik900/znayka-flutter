@@ -143,14 +143,14 @@ class _LogicSequenceGameState extends State<LogicSequenceGame> {
       title: 'Логическая последовательность',
       child: Column(
         children: [
-          const Container(
-            padding: EdgeInsets.all(16),
+          Container(
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: Colors.blue.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(15),
               border: Border.all(color: Colors.blue),
             ),
-            child: Text(
+            child: const Text(
               'Продолжи последовательность: Красный → Жёлтый → Синий → ?',
               style: TextStyle(
                 fontSize: 18,
