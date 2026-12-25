@@ -10,7 +10,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen>{
  static const colors=[Colors.blue,Color(0xFF32A875),Color(0xFFFF9C42),Color(0xFF9278DE),Color(0xFF2CA9C0)];
  static const events=['Появление динозавров','Первые люди','Изобретение колеса','Запуск первого спутника'];
  static const shuffled=['Запуск первого спутника','Появление динозавров','Изобретение колеса','Первые люди'];
- static const letters=['К','О','Т','М','А','С'];
+ 
  final selectedLetters=<String>[],commandsQueue=<String>[],ingredients=<String>[];
  late List<String> timeline;
  int score=0,level=1,robot=0,protons=0,neutrons=0,electrons=0; bool success=false;
