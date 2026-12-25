@@ -205,26 +205,11 @@ class _PortraitBanner extends StatelessWidget {
                             Text('⭐', style: TextStyle(fontSize: 15)),
                             SizedBox(width: 3),
                             Text(
-                              'Добро пожаловать!',
+                              'Привет, Знайка!',
                               style: TextStyle(
                                 fontSize: 23,
                                 fontWeight: FontWeight.w900,
                                 color: Colors.white,
-                                shadows: [
-                                  Shadow(
-                                    color: Color(0xCC0A2C66),
-                                    offset: Offset(0, 2),
-                                    blurRadius: 4,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              'Знайка Малыш',
-                              style: const TextStyle(
-                                fontSize: 15,
-                                color: Color(0xFFFFFFFF),
                                 shadows: [
                                   Shadow(
                                     color: Color(0xCC0A2C66),

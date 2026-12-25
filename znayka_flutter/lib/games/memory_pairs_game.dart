@@ -28,14 +28,14 @@ class _MemoryPairsGameState extends State<MemoryPairsGame> {
   ];
 
   late List<String> _cards;
-  int _firstIndex;
-  int _secondIndex;
-  bool _firstFlipped;
-  bool _matching;
-  int _pairsFound;
-  int _moves;
-  bool _gameOver;
-  bool _disabled;
+  int _firstIndex = -1;
+  int _secondIndex = -1;
+  bool _firstFlipped = false;
+  bool _matching = false;
+  int _pairsFound = 0;
+  int _moves = 0;
+  bool _gameOver = false;
+  bool _disabled = false;
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
   Timer _flipBackTimer;

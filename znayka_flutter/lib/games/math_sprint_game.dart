@@ -346,7 +346,7 @@ class _MathSprintGameState extends State<MathSprintGame> {
     );
   }
 
-  Widget _nextQuestion() {
+  void _nextQuestion() {
     if (_currentQuestion < _questionCount - 1) {
       setState(() {
         _currentQuestion++;
