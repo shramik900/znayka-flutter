@@ -31,11 +31,12 @@ class SubjectsData {
     _subject(id:'music', name:'Музыка', asset:'subj_music.png', color:const Color(0xFFE91E63), lessonTitle:'Ноты', theory:'Музыкальные ноты: до, ре, ми, фа, соль, ля, си.', baseQuestions:_qMusic),
   ];
 
-  // 5-9 классы (15 предметов)
+  // 5-9 классы
   static final List<Subject> grades5_9 = [
     _subject(id:'math', name:'Математика', asset:'subj_math.png', color:const Color(0xFF2B8CFF), lessonTitle:'Дроби', theory:'Дробь показывает, какую часть целого мы берём.', baseQuestions:_qMath),
     _subject(id:'algebra', name:'Алгебра', asset:'subj_alg.png', color:const Color(0xFF1565C0), lessonTitle:'Уравнения', theory:'Алгебра изучает математические выражения и уравнения.', baseQuestions:_qAlgebra),
     _subject(id:'geometry', name:'Геометрия', asset:'subj_geo.png', color:const Color(0xFF2FB84F), lessonTitle:'Фигуры', theory:'Геометрия изучает фигуры и их свойства.', baseQuestions:_qGeometry),
+    _subject(id:'probability', name:'Вероятность и статистика', asset:'subj_prob.png', color:const Color(0xFF00897B), lessonTitle:'Вероятность', theory:'Вероятность показывает, насколько возможно событие.', baseQuestions:_qProbability),
     _subject(id:'russian', name:'Русский язык', asset:'subj_rus.png', color:const Color(0xFF7C4DFF), lessonTitle:'Причастия', theory:'Причастие — особая форма глагола, отвечает на вопрос «какой?».', baseQuestions:_qRussian),
     _subject(id:'literature', name:'Литература', asset:'subj_lit.png', color:const Color(0xFF8E5BD9), lessonTitle:'Русские сказки', theory:'Сказки учат добру, смелости и вере в чудеса.', baseQuestions:_qLiterature),
     _subject(id:'history', name:'История', asset:'subj_hist.png', color:const Color(0xFFD99A1E), lessonTitle:'Древняя Русь', theory:'История Древней Руси полна ярких событий и легенд.', baseQuestions:_qHistory),
@@ -48,9 +49,10 @@ class SubjectsData {
     _subject(id:'english', name:'Английский язык', asset:'subj_eng.png', color:const Color(0xFF4CAF50), lessonTitle:'Алфавит', theory:'Английский алфавит состоит из 26 букв.', baseQuestions:_qEnglish),
     _subject(id:'tatar', name:'Татарский язык', asset:'subj_tat.png', color:const Color(0xFFE63E8F), lessonTitle:'Алфавит', theory:'Татарский алфавит основан на кириллице и имеет свои особые буквы.', baseQuestions:_qTatar),
     _subject(id:'tatar_literature', name:'Татарская литература', asset:'subj_tat_lit.png', color:const Color(0xFF5A45C8), lessonTitle:'Татарские сказки', theory:'Татарские народные сказки хранят мудрость народа.', baseQuestions:_qTatarLiterature),
+    _subject(id:'obzr', name:'ОБЗР', asset:'subj_soc.png', color:const Color(0xFFEF6C00), lessonTitle:'Безопасность', theory:'ОБЗР учит действовать безопасно дома, в школе и на улице.', baseQuestions:_qObzr),
   ];
 
-  // 10-11 классы (14 предметов)
+  // 10-11 классы
   static final List<Subject> grades10_11 = [
     _subject(id:'algebra_begin', name:'Алгебра и начала анализа', asset:'subj_alg.png', color:const Color(0xFF1565C0), lessonTitle:'Производные', theory:'Алгебра и начала анализа изучают функции, пределы и производные.', baseQuestions:_qAlgebraBegin),
     _subject(id:'geometry', name:'Геометрия', asset:'subj_geo.png', color:const Color(0xFF2FB84F), lessonTitle:'Стереометрия', theory:'Геометрия изучает фигуры в пространстве и их свойства.', baseQuestions:_qGeometry),
@@ -66,6 +68,7 @@ class SubjectsData {
     _subject(id:'informatics', name:'Информатика', asset:'subj_cs.png', color:const Color(0xFF1E88E5), lessonTitle:'Алгоритмы', theory:'Алгоритм — точная последовательность действий для решения задачи.', baseQuestions:_qInformatics),
     _subject(id:'english', name:'Английский язык', asset:'subj_eng.png', color:const Color(0xFF4CAF50), lessonTitle:'Грамматика', theory:'Английский язык помогает общаться с миром.', baseQuestions:_qEnglish),
     _subject(id:'tatar', name:'Татарский язык', asset:'subj_tat.png', color:const Color(0xFFE63E8F), lessonTitle:'Татарский язык', theory:'Татарский язык — один из государственных языков Татарстана.', baseQuestions:_qTatar),
+    _subject(id:'obzr', name:'ОБЗР', asset:'subj_soc.png', color:const Color(0xFFEF6C00), lessonTitle:'Безопасность', theory:'ОБЗР учит действовать безопасно дома, в школе и на улице.', baseQuestions:_qObzr),
   ];
 
   static List<Subject> subjectsForGroup(int gradeGroup) {
@@ -306,5 +309,12 @@ class SubjectsData {
     Question(id:'q3', text:'Кто такой Кырлай из сказки-поэмы Тукая?', options:const ['Деревенский мальчик','Волшебник','Царь','Кот'], correctAnswer:'Деревенский мальчик', explanation:'Кырлай — герой поэмы «Шурале».'),
     Question(id:'q4', text:'Как переводится «Шурале»?', options:const ['Лесной дух','Водяной','Домовой','Дракон'], correctAnswer:'Лесной дух', explanation:'Шурале — лесной дух.'),
     Question(id:'q5', text:'Как называется татарская народная сказка о хитром звере?', options:const ['«Три дочери»','«Колобок»','«Репка»','«Теремок»'], correctAnswer:'«Три дочери»', explanation:'«Три дочери» — татарская народная сказка.'),
+  ];
+  static final List<Question> _qObzr = [
+    Question(id:'q1', text:'Какой номер телефона у пожарной службы в России?', options:const ['101','112','103','104'], correctAnswer:'101', explanation:'Пожарная служба — 101, единый номер — 112.'),
+    Question(id:'q2', text:'Что нужно сделать перед переходом дороги?', options:const ['Посмотреть по сторонам','Побежать быстрее','Закрыть глаза','Смотреть в телефон'], correctAnswer:'Посмотреть по сторонам', explanation:'Сначала посмотри налево, затем направо.'),
+    Question(id:'q3', text:'Можно ли трогать незнакомые предметы на улице?', options:const ['Нет','Да','Только красивые','Если друзья разрешили'], correctAnswer:'Нет', explanation:'Незнакомые предметы могут быть опасны.'),
+    Question(id:'q4', text:'Что делать при запахе газа дома?', options:const ['Проветрить и позвонить 104','Зажечь спичку','Включить свет','Ничего не делать'], correctAnswer:'Проветрить и позвонить 104', explanation:'Открыть окна, не включать огонь и электричество, вызвать газовую службу 104.'),
+    Question(id:'q5', text:'Что защищает голову при езде на велосипеде?', options:const ['Шлем','Кепка','Наушники','Капюшон'], correctAnswer:'Шлем', explanation:'Шлем снижает риск травмы.'),
   ];
 }

@@ -25,7 +25,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     expect(find.byType(HomeScreen), findsOneWidget);
-    expect(find.text('Привет, Знайка!'), findsOneWidget);
+    expect(find.text('Готов к приключениям?'), findsOneWidget);
     expect(find.text('Начать обучение'), findsOneWidget);
   });
 
@@ -43,7 +43,7 @@ void main() {
         MaterialApp(theme: AppTheme.lightTheme, home: const HomeScreen()),
       );
       await tester.pump(const Duration(milliseconds: 600));
-      expect(find.text('Привет, Знайка!'), findsOneWidget);
+      expect(find.text('Готов к приключениям?'), findsOneWidget);
       expect(find.text('Начать обучение'), findsOneWidget);
       expect(find.text('Олимпиады и соревнования'), findsOneWidget);
     });
@@ -58,7 +58,7 @@ void main() {
         MaterialApp(theme: AppTheme.lightTheme, home: const HomeScreen()),
       );
       await tester.pump(const Duration(milliseconds: 600));
-      expect(find.text('Привет, Знайка!'), findsOneWidget);
+      expect(find.text('Готов к приключениям?'), findsOneWidget);
       expect(find.text('Начать обучение'), findsOneWidget);
       expect(find.text('Твой прогресс'), findsOneWidget);
       expect(find.text('Иван'), findsOneWidget);

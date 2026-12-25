@@ -18,6 +18,12 @@ class SaveManager {
 
   int get stars => _prefs.getInt('stars') ?? 0;
 
+  int get coins => _prefs.getInt('coins') ?? 1280;
+
+  Future<void> setCoins(int value) async {
+    await _prefs.setInt('coins', value);
+  }
+
   Future<void> addStars(int value) async {
     await _prefs.setInt('stars', stars + value);
   }

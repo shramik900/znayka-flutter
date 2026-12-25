@@ -205,11 +205,26 @@ class _PortraitBanner extends StatelessWidget {
                             Text('⭐', style: TextStyle(fontSize: 15)),
                             SizedBox(width: 3),
                             Text(
-                              'Привет, Знайка!',
+                              'Добро пожаловать!',
                               style: TextStyle(
                                 fontSize: 23,
                                 fontWeight: FontWeight.w900,
                                 color: Colors.white,
+                                shadows: [
+                                  Shadow(
+                                    color: Color(0xCC0A2C66),
+                                    offset: Offset(0, 2),
+                                    blurRadius: 4,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              'Знайка Малыш',
+                              style: const TextStyle(
+                                fontSize: 15,
+                                color: Color(0xFFFFFFFF),
                                 shadows: [
                                   Shadow(
                                     color: Color(0xCC0A2C66),
@@ -594,7 +609,7 @@ class _GreetingPlaque extends StatelessWidget {
                           ),
                           SizedBox(width: 3),
                           Text(
-                            'Привет, Знайка!',
+                            'Вперёд к знаниям!',
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w900,
@@ -917,6 +932,7 @@ class _Sidebar extends StatelessWidget {
 
   static const List<List<String>> _items = <List<String>>[
     ['Главная', 'assets/images/nav_home.png'],
+    ['Дошкольники', 'assets/images/nav_preschool.png'],
     ['Школа', 'assets/images/nav_school.png'],
     ['Классы', 'assets/images/nav_classes.png'],
     ['Олимпиады', 'assets/images/nav_olympiads.png'],
@@ -1052,6 +1068,9 @@ class _Sidebar extends StatelessWidget {
     switch (title) {
       case 'Главная':
         onClose();
+        break;
+      case 'Дошкольники':
+        _pushScreen(context, const PreschoolScreen());
         break;
       case 'Школа':
         _pushScreen(context, const SchoolScreen(title: 'Школа'));

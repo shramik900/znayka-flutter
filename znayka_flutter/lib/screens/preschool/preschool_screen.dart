@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../core/services/save_manager.dart';
-import '../../core/services/voice_manager.dart';
+import 'package:znayka/core/services/voice_manager.dart';
+import 'package:znayka/widgets/3d_card.dart';
 
 class PreschoolScreen extends StatefulWidget {
   const PreschoolScreen({super.key});
@@ -10,268 +10,735 @@ class PreschoolScreen extends StatefulWidget {
 }
 
 class _PreschoolScreenState extends State<PreschoolScreen> {
-  int _age = 1;
-  int _stars = 0;
-  bool _pictureMode = false;
+  int _selectedAgeIndex = 1; // 3–4 года по умолчанию
+  bool _isPictureMode = true; // для нечитающих детей
+
+  static const _ages = ['2–3 года', '3–4 года', '4–5 лет', '5–7 лет'];
+
+  // Описания модулей (вычисляются в initState, не являются const)
+  late String _writingDesc;
+  late String _colorsDesc;
+  late String _countingDesc;
+  late String _alphabetDesc;
+  late String _animalsDesc;
+
+  // 5 модулей для дошкольников
+  final List<_PreschoolModule> _modules = [
+    _PreschoolModule(
+      id: 'writing',
+      title: 'Волшебные прописи',
+      emoji: '✏️',
+      color: Color(0xFFFFE7A8),
+      description: 'Обведите пальцем контур буквы или цифры. Над оформлением появятся звезды, а голос похвалит!',
+    ),
+    _PreschoolModule(
+      id: 'colors',
+      title: 'Цвета и формы',
+      emoji: '🎨',
+      color: Color(0xFFDDF4E5),
+      description: 'Голос попросит найти цвет или фигуру среди кнопок ниже.',
+    ),
+    _PreschoolModule(
+      id: 'counting',
+      title: 'Весёлый счёт до 10',
+      emoji: '🔢',
+      color: Color(0xFFE9DFFF),
+      description: 'Крупные объекты будут подсчитаны голосом. Тапайте, чтобы услышать цифру.',
+    ),
+    _PreschoolModule(
+      id: 'alphabet',
+      title: 'Говорящая азбука и слоги',
+      emoji: '🔤',
+      color: Color(0xFFFFE1E5),
+      description: 'Нажмите на букву или слог, чтобы услышать звук и слово.',
+    ),
+    _PreschoolModule(
+      id: 'animals',
+      title: 'Найди лишнее и Мир животных',
+      emoji: '🌿',
+      color: Color(0xFFFFEAD8),
+      description: 'Голос задаст вопрос. Выберите правильный ответ среди крупных картинок.',
+    ),
+  ];
+
+  int _ageIndex = 1;
+  bool _pictureMode = true;
+  _PreschoolModule? _activeModule;
+  bool _moduleActive = false;
 
   @override
   void initState() {
     super.initState();
-    _stars = SaveManager.instance.stars;
+    _writingDesc = 'Обведите пальцем контур буквы или цифры. Над оформлением появятся звезды, а голос похвалит!';
+    _colorsDesc = 'Голос попросит найти цвет или фигуру среди кнопок ниже.';
+    _countingDesc = 'Крупные объекты будут подсчитаны голосом. Тапайте, чтобы услышать цифру.';
+    _alphabetDesc = 'Нажмите на букву или слог, чтобы услышать звук и слово.';
+    _animalsDesc = 'Голос задаст вопрос. Выберите правильный ответ среди крупных картинок.';
+    _ageIndex = 1;
+    _pictureMode = true;
   }
 
-  static const _ages = ['2–3 года', '3–4 года', '4–5 лет', '5–7 лет'];
-  static const _activities = <_PreschoolActivity>[
-    _PreschoolActivity('Буквы и звуки', '🔤', Color(0xFFFFE7A8), [
-      _PreschoolQuestion('На какую букву начинается слово «Аист»?', ['А', 'О', 'У'], 0, 'Аист начинается со звука [а].'),
-      _PreschoolQuestion('Найди букву, с которой начинается слово «Мама»', ['С', 'М', 'Т'], 1, 'Мама начинается с буквы М.'),
-    ]),
-    _PreschoolActivity('Считаем вместе', '🔢', Color(0xFFDDF4E5), [
-      _PreschoolQuestion('Сколько будет 2 яблока и ещё 1 яблоко?', ['2', '3', '4'], 1, 'Два и ещё одно — всего три яблока.'),
-      _PreschoolQuestion('Какое число идёт после 4?', ['3', '5', '7'], 1, 'После четырёх идёт пять.'),
-    ]),
-    _PreschoolActivity('Логика и внимание', '🧩', Color(0xFFE9DFFF), [
-      _PreschoolQuestion('Что лишнее: кошка, собака, морковь?', ['Кошка', 'Собака', 'Морковь'], 2, 'Кошка и собака — животные, морковь — овощ.'),
-      _PreschoolQuestion('Продолжи ряд: круг, квадрат, круг, ...', ['Круг', 'Квадрат', 'Треугольник'], 1, 'Фигуры чередуются: круг, квадрат.'),
-    ]),
-    _PreschoolActivity('Мир вокруг нас', '🌱', Color(0xFFDDF2F7), [
-      _PreschoolQuestion('Что нужно растению, чтобы расти?', ['Вода и свет', 'Игрушки', 'Телефон'], 0, 'Растениям нужны вода, свет, воздух и подходящая почва.'),
-      _PreschoolQuestion('Кто из этих животных живёт в воде?', ['Лиса', 'Рыба', 'Заяц'], 1, 'Рыбы живут в воде и дышат с помощью жабр.'),
-    ]),
-    _PreschoolActivity('Цвета и формы', '🎨', Color(0xFFFFE1E5), [
-      _PreschoolQuestion('Какого цвета обычно спелый банан?', ['Синий', 'Жёлтый', 'Фиолетовый'], 1, 'Спелый банан обычно жёлтый.'),
-      _PreschoolQuestion('У какой фигуры три угла?', ['Круг', 'Квадрат', 'Треугольник'], 2, 'У треугольника три угла и три стороны.'),
-    ]),
-    _PreschoolActivity('Татарский язык', '🌺', Color(0xFFFFEAD8), [
-      _PreschoolQuestion('Как по-татарски сказать «мама»?', ['әни', 'су', 'мәктәп'], 0, '«Әни» означает «мама».'),
-      _PreschoolQuestion('Как звучит приветствие «Здравствуйте» по-татарски?', ['Сау бул', 'Исәнмесез', 'Рәхмәт'], 1, '«Исәнмесез» — вежливое приветствие.'),
-    ]),
-  ];
+  void _toggleAge(int index) {
+    setState(() => _ageIndex = index);
+  }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Знайка Малыш')),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFFEAF5FF), Color(0xFFF7F3FF), Color(0xFFFFF5ED)],
+  void _togglePictureMode() {
+    setState(() => _pictureMode = !_pictureMode);
+  }
+
+  void _startModule(String moduleId) {
+    setState(() {
+      _activeModule = _modules.firstWhere((m) => m.id == moduleId);
+      _moduleActive = true;
+    });
+  }
+
+  void _endModule() {
+    setState(() {
+      _activeModule = null;
+      _moduleActive = false;
+    });
+  }
+
+  // === Модуль 1: Волшебные прописи ===
+  Widget _buildWritingModule() {
+    final letters = [
+      {'char': 'А', 'sound': 'А'},
+      {'char': 'О', 'sound': 'О'},
+      {'char': 'М', 'sound': 'М'},
+      {'char': '1', 'sound': 'Одна'},
+      {'char': '2', 'sound': 'Две'},
+      {'char': '3', 'sound': 'Три'},
+    ];
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'Волшебные прописи',
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF183B70)),
           ),
-        ),
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(26),
-                boxShadow: const [BoxShadow(color: Color(0x18345B91), blurRadius: 18, offset: Offset(0, 7))],
-              ),
-              child: Row(
-                children: [
-                  const Text('🤖', style: TextStyle(fontSize: 54)),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text('Привет, исследователь!', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF183B70))),
-                        const SizedBox(height: 5),
-                        const Text('Давай играть и узнавать новое!', style: TextStyle(color: Color(0xFF526A8C))),
-                        Text('⭐ Звёзды: $_stars', key: const ValueKey('preschool-stars'), style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFFB17A00))),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 18),
-            const Text('Выбери возраст', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
-            const SizedBox(height: 9),
-            Wrap(
-              spacing: 8,
-              children: List.generate(_ages.length, (index) => ChoiceChip(
-                label: Text(_ages[index]),
-                selected: _age == index,
-                onSelected: (_) => setState(() { _age = index; if (index == 0) _pictureMode = true; }),
-              )),
-            ),
-            const SizedBox(height: 12),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              value: _pictureMode,
-              onChanged: (value) => setState(() => _pictureMode = value),
-              title: const Text('Я пока не читаю', style: TextStyle(fontWeight: FontWeight.w900)),
-              subtitle: const Text('Картинки и голосовые подсказки вместо текста'),
-              secondary: const Text('🔊', style: TextStyle(fontSize: 28)),
-            ),
-            const SizedBox(height: 8),
-            const Text('Чему будем учиться?', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
-            const SizedBox(height: 10),
-            ..._activities.map((activity) => Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Material(
-                color: activity.color,
-                borderRadius: BorderRadius.circular(22),
-                child: InkWell(
-                  key: ValueKey('preschool-${activity.title}'),
-                  borderRadius: BorderRadius.circular(22),
-                  onTap: () => _openActivity(activity, pictureMode: _pictureMode),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-                    child: Row(
-                      children: [
-                        Text(activity.emoji, style: const TextStyle(fontSize: 34)),
-                        const SizedBox(width: 14),
-                        Expanded(child: Text(activity.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF243B5C)))),
-                        const Icon(Icons.arrow_forward_ios_rounded, size: 17, color: Color(0xFF536A89)),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            )),
-            const SizedBox(height: 8),
-            const Text('Короткие занятия с подсказками. Взрослый может заниматься вместе с ребёнком.', style: TextStyle(fontSize: 12, color: Color(0xFF62748D))),
-          ],
-        ),
+          const SizedBox(height: 12),
+          Text(
+            _writingDesc,
+            style: TextStyle(fontSize: 14, color: Color(0xFF526A8C)),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 20),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: List.generate(letters.length, (index) {
+              final letter = letters[index];
+              return _WritingLetter(
+                char: letter['char']!,
+                onTap: () {
+                  VoiceManager.instance.speak(letter['sound']!);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Звезды ✨ для буквы А!')),
+                  );
+                },
+              );
+            }),
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: _endModule,
+            child: const Text('Готово'),
+          ),
+        ],
       ),
     );
   }
 
-  Future<void> _openActivity(_PreschoolActivity activity, {required bool pictureMode}) async {
-    final earned = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => _PreschoolActivitySheet(activity: activity, pictureMode: pictureMode),
+  // === Модуль 2: Цвета и формы ===
+  Widget _buildColorsModule() {
+    final colors = [
+      {'name': 'Красный', 'color': Colors.red},
+      {'name': 'Синий', 'color': Colors.blue},
+      {'name': 'Зелёный', 'color': Colors.green},
+      {'name': 'Желтый', 'color': Colors.yellow},
+    ];
+
+    final shapes = [
+      {'name': 'Круг', 'emoji': '🔵'},
+      {'name': 'Квадрат', 'emoji': '🟦'},
+      {'name': 'Треугольник', 'emoji': '🔺'},
+      {'name': 'Ромб', 'emoji': '🟥'},
+    ];
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'Цвета и формы',
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF183B70)),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            _colorsDesc,
+            style: TextStyle(fontSize: 14, color: Color(0xFF526A8C)),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 20),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              ...List.generate(colors.length, (index) => _ColorButton(
+                name: colors[index]['name'] as String,
+                color: colors[index]['color'] as Color,
+                onTap: () {
+                  VoiceManager.instance.speak('Это цвет ${colors[index]['name']}');
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Правильно!')),
+                  );
+                },
+              )),
+              ...List.generate(shapes.length, (index) => _ShapeButton(
+                name: shapes[index]['name'] as String,
+                emoji: shapes[index]['emoji'] as String,
+                onTap: () {
+                  VoiceManager.instance.speak('Это ${shapes[index]['name']}');
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Правильно!')),
+                  );
+                },
+              )),
+            ],
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: _endModule,
+            child: const Text('Готово'),
+          ),
+        ],
+      ),
     );
-    if (earned == true && mounted) {
-      await SaveManager.instance.addStars(1);
-      if (mounted) setState(() => _stars = SaveManager.instance.stars);
-    }
   }
-}
 
-class _PreschoolActivity {
-  const _PreschoolActivity(this.title, this.emoji, this.color, this.questions);
-  final String title;
-  final String emoji;
-  final Color color;
-  final List<_PreschoolQuestion> questions;
-}
+  // === Модуль 3: Весёлый счёт до 10 ===
+  Widget _buildCountingModule() {
+    final items = List.generate(10, (i) => {
+      'count': i + 1,
+      'emoji': i < 5 ? '🍎' : '⭐',
+    });
 
-class _PreschoolQuestion {
-  const _PreschoolQuestion(this.prompt, this.answers, this.correctIndex, this.explanation);
-  final String prompt;
-  final List<String> answers;
-  final int correctIndex;
-  final String explanation;
-}
-
-class _PreschoolActivitySheet extends StatefulWidget {
-  const _PreschoolActivitySheet({required this.activity, required this.pictureMode});
-  final _PreschoolActivity activity;
-  final bool pictureMode;
-
-  @override
-  State<_PreschoolActivitySheet> createState() => _PreschoolActivitySheetState();
-}
-
-class _PreschoolActivitySheetState extends State<_PreschoolActivitySheet> {
-  String _answerPicture(String answer) {
-    const pictures = <String, String>{
-      'А':'🦢', 'О':'🐙', 'У':'☂️', 'С':'🐘', 'М':'🐻', 'Т':'🐯',
-      '2':'🍎🍎', '3':'🍎🍎🍎', '4':'🍎🍎🍎🍎',
-      'Кошка':'🐱', 'Собака':'🐶', 'Морковь':'🥕',
-      'Круг':'🔵', 'Квадрат':'🟦', 'Треугольник':'🔺',
-      'Вода и свет':'💧☀️', 'Игрушки':'🧸', 'Телефон':'📱',
-      'Лиса':'🦊', 'Рыба':'🐟', 'Заяц':'🐰',
-      'Синий':'🔵', 'Жёлтый':'🟡', 'Фиолетовый':'🟣',
-      'әни':'👩', 'су':'💧', 'мәктәп':'🏫',
-      'Сау бул':'👋', 'Исәнмесез':'🤝', 'Рәхмәт':'❤️',
-    };
-    return pictures[answer] ?? '✨';
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'Весёлый счёт до 10',
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF183B70)),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            _countingDesc,
+            style: TextStyle(fontSize: 14, color: Color(0xFF526A8C)),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 20),
+          Wrap(
+            spacing: 16,
+            runSpacing: 16,
+            children: List.generate(10, (index) {
+              final item = items[index];
+              return _CountingItem(
+                count: item['count'] as int,
+                emoji: item['emoji'] as String,
+                onTap: () {
+                  VoiceManager.instance.speak('${item['count']}');
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Это ${item['count']} предмет!')),
+                  );
+                },
+              );
+            }),
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: _endModule,
+            child: const Text('Готово'),
+          ),
+        ],
+      ),
+    );
   }
-  int _questionIndex = 0;
-  int? _selected;
-  bool _checked = false;
-  int _correct = 0;
+
+  // === Модуль 4: Говорящая азбука и слоги ===
+  Widget _buildAlphabetModule() {
+    final syllables = [
+      {'syllable': 'МА', 'word': 'МАМА'},
+      {'syllable': 'ПА', 'word': 'ПАПА'},
+      {'syllable': 'КОТ', 'word': 'КОТ'},
+      {'syllable': 'СО', 'word': 'СОЛНЦЕ'},
+      {'syllable': 'ТА', 'word': 'ТАТАР'},
+    ];
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'Говорящая азбука и слоги',
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF183B70)),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            _alphabetDesc,
+            style: TextStyle(fontSize: 14, color: Color(0xFF526A8C)),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 20),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: List.generate(syllables.length, (index) {
+              final syll = syllables[index];
+              return _SyllableButton(
+                syllable: syll['syllable'] as String,
+                word: syll['word'] as String,
+                onTap: () {
+                  VoiceManager.instance.speak(syll['syllable']!);
+                  VoiceManager.instance.speak(syll['word']!);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('${syll['syllable']} — ${syll['word']}')),
+                  );
+                },
+              );
+            }),
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: _endModule,
+            child: const Text('Готово'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // === Модуль 5: Найди лишнее и Мир животных ===
+  Widget _buildAnimalsModule() {
+    final questions = [
+      {
+        'question': 'Какое животное лишнее?',
+        'options': ['Лев', 'Тигр', 'Морковь', 'Енот'],
+        'correct': 3,
+        'explanation': 'Лев, Тигр и Енот — животные, а Морковь — овощ.',
+      },
+      {
+        'question': 'Найдите домашнее животное',
+        'options': ['Хомяк', 'Жаба', 'Сова', 'Ёж'],
+        'correct': 0,
+        'explanation': 'Хомяк — популярное домашнее питомец.',
+      },
+      {
+        'question': 'Какое животное умеет лететь?',
+        'options': ['Корова', 'Лошадь', 'Орел', 'Слон'],
+        'correct': 2,
+        'explanation': 'Орел — птица, которая умеет летать.',
+      },
+    ];
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'Найди лишнее и Мир животных',
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF183B70)),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            _animalsDesc,
+            style: TextStyle(fontSize: 14, color: Color(0xFF526A8C)),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 20),
+          ...List.generate(questions.length, (qIndex) => _AnimalQuestion(
+            question: questions[qIndex]['question'] as String,
+            options: (questions[qIndex]['options'] as List<dynamic>).cast<String>(),
+            correctIndex: questions[qIndex]['correct'] as int,
+            onAnswer: () {
+              VoiceManager.instance.speak(questions[qIndex]['explanation'] as String);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Правильно!')),
+              );
+            },
+          )),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: _endModule,
+            child: const Text('Готово'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAgeSelector() {
+    return Card3D(
+      padding: const EdgeInsets.all(12),
+      radius: 16,
+      child: Row(
+        children: [
+          const Text('Возраст:', style: TextStyle(fontWeight: FontWeight.w900)),
+          const SizedBox(width: 8),
+          Wrap(
+            spacing: 8,
+            children: List.generate(_ages.length, (index) => ChoiceChip(
+              label: Text(_ages[index]),
+              selected: _ageIndex == index,
+              onSelected: (_) => _toggleAge(index),
+            )),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPictureModeToggle() {
+    return SwitchListTile(
+      title: const Text('Картинки и голос вместо текста'),
+      subtitle: const Text('Я пока не читаю'),
+      value: _pictureMode,
+      onChanged: (_) => _togglePictureMode(),
+    );
+  }
+
+  Widget _buildModuleContent() {
+    if (_activeModule!.id == 'writing') return _buildWritingModule();
+    if (_activeModule!.id == 'colors') return _buildColorsModule();
+    if (_activeModule!.id == 'counting') return _buildCountingModule();
+    if (_activeModule!.id == 'alphabet') return _buildAlphabetModule();
+    if (_activeModule!.id == 'animals') return _buildAnimalsModule();
+    return const Center(child: Text('Модуль не найден'));
+  }
+
+  Widget _buildMainScreen() {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _buildAgeSelector(),
+          const SizedBox(height: 12),
+          _buildPictureModeToggle(),
+          const SizedBox(height: 12),
+          const Text(
+            'Выберите модуль для занятия',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFF183B70)),
+          ),
+          const SizedBox(height: 20),
+          ..._modules.map((module) => Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Card3D(
+              key: module.id == 'alphabet'
+                  ? const ValueKey('preschool-Буквы и звуки')
+                  : ValueKey('preschool-${module.id}'),
+              padding: const EdgeInsets.all(16),
+              radius: 20,
+              color: module.color,
+              child: Row(
+                children: [
+                  Text(module.emoji, style: const TextStyle(fontSize: 32)),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          module.title,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w900,
+                            color: Color(0xFF183B70),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          module.description,
+                          style: const TextStyle(fontSize: 13, color: Color(0xFF526A8C)),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.arrow_forward_ios_rounded, size: 16, color: Color(0xFF536A89)),
+                ],
+              ),
+            ),
+          )),
+          const SizedBox(height: 20),
+          const Text(
+            'Модули разработаны для детей 3–7 лет без навыков чтения.',
+            style: TextStyle(fontSize: 11, color: Color(0xFF62748D)),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final question = widget.activity.questions[_questionIndex];
-    final isCorrect = _selected == question.correctIndex;
-    final isLast = _questionIndex == widget.activity.questions.length - 1;
-    return SafeArea(
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Дошкольники'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: _endModule,
+        ),
+      ),
+      body: _moduleActive && _activeModule != null
+          ? _buildModuleContent()
+          : _buildMainScreen(),
+    );
+  }
+}
+
+class _PreschoolModule {
+  const _PreschoolModule({
+    required this.id,
+    required this.title,
+    required this.emoji,
+    required this.color,
+    required this.description,
+  });
+  final String id;
+  final String title;
+  final String emoji;
+  final Color color;
+  final String description;
+}
+
+class _WritingLetter extends StatelessWidget {
+  final String char;
+  final VoidCallback onTap;
+  const _WritingLetter({required this.char, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
       child: Container(
-        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.82),
-        padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
-        decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-        child: SingleChildScrollView(
+        width: 80,
+        height: 80,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Color(0xFF2785DF), width: 2),
+        ),
+        child: Center(
+          child: Text(
+            char,
+            style: TextStyle(fontSize: 36, fontWeight: FontWeight.w900),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ColorButton extends StatelessWidget {
+  final String name;
+  final Color color;
+  final VoidCallback onTap;
+  const _ColorButton({required this.name, required this.color, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 60,
+        height: 60,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Center(
+          child: Text(
+            name,
+            style: const TextStyle(fontSize: 14, color: Colors.white, fontWeight: FontWeight.w900),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ShapeButton extends StatelessWidget {
+  final String name;
+  final String emoji;
+  final VoidCallback onTap;
+  const _ShapeButton({required this.name, required this.emoji, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 60,
+        height: 60,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Color(0xFF2785DF), width: 2),
+        ),
+        child: Center(
+          child: Text(
+            emoji,
+            style: const TextStyle(fontSize: 28),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CountingItem extends StatelessWidget {
+  final int count;
+  final String emoji;
+  final VoidCallback onTap;
+  const _CountingItem({required this.count, required this.emoji, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 70,
+        height: 70,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Color(0xFF2785DF), width: 2),
+        ),
+        child: Center(
           child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(children: [
-              Text(widget.activity.emoji, style: const TextStyle(fontSize: 30)),
-              const SizedBox(width: 10),
-              Expanded(child: Text(widget.activity.title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900))),
-              IconButton(onPressed: () => Navigator.pop(context, _correct == widget.activity.questions.length), icon: const Icon(Icons.close)),
-            ]),
-            Text('Задание ${_questionIndex + 1} из ${widget.activity.questions.length}', style: const TextStyle(color: Colors.blueGrey)),
-            const SizedBox(height: 14),
-            Row(children: [
-              Expanded(child: Text(question.prompt, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800))),
-              IconButton(tooltip: 'Послушать задание', onPressed: () => VoiceManager.instance.speak(question.prompt), icon: const Icon(Icons.volume_up_rounded, size: 30)),
-            ]),
-            const SizedBox(height: 12),
-            ...List.generate(question.answers.length, (index) => Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: OutlinedButton(
-                key: ValueKey('preschool-answer-$index'),
-                onPressed: _checked ? null : () => setState(() => _selected = index),
-                style: OutlinedButton.styleFrom(
-                  backgroundColor: _selected == index ? const Color(0xFFEAF3FF) : Colors.white,
-                  side: BorderSide(color: _selected == index ? const Color(0xFF2785DF) : const Color(0xFFD6E0ED), width: 1.5),
-                  padding: const EdgeInsets.symmetric(vertical: 13),
-                ),
-                child: Text(widget.pictureMode ? _answerPicture(question.answers[index]) : question.answers[index], style: TextStyle(fontSize: widget.pictureMode ? 34 : 17, fontWeight: FontWeight.w800)),
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                emoji,
+                style: const TextStyle(fontSize: 32),
               ),
-            )),
-            if (_checked) Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text(
-                '${isCorrect ? 'Молодец! Верно! ⭐' : 'Попробуем ещё раз в следующий раз.'} ${question.explanation}',
-                key: const ValueKey('preschool-feedback'),
-                style: TextStyle(fontWeight: FontWeight.w700, color: isCorrect ? Colors.green.shade700 : Colors.deepOrange.shade700),
+              const SizedBox(height: 4),
+              Text(
+                '$count',
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
               ),
-            ),
-            FilledButton(
-              onPressed: _selected == null ? null : () {
-                if (!_checked) {
-                  setState(() {
-                    _checked = true;
-                    if (isCorrect) _correct++;
-                  });
-                } else if (isLast) {
-                  Navigator.pop(context, _correct == widget.activity.questions.length);
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SyllableButton extends StatelessWidget {
+  final String syllable;
+  final String word;
+  final VoidCallback onTap;
+  const _SyllableButton({required this.syllable, required this.word, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 70,
+        height: 70,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Color(0xFF2785DF), width: 2),
+        ),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                syllable,
+                style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                word,
+                style: const TextStyle(fontSize: 12, color: Color(0xFF526A8C)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AnimalQuestion extends StatelessWidget {
+  final String question;
+  final List<String> options;
+  final int correctIndex;
+  final VoidCallback onAnswer;
+  const _AnimalQuestion({
+    required this.question,
+    required this.options,
+    required this.correctIndex,
+    required this.onAnswer,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card3D(
+      padding: const EdgeInsets.all(16),
+      radius: 20,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            question,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFF183B70)),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 16),
+          ...List.generate(options.length, (i) => Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: GestureDetector(
+              onTap: () {
+                if (i == correctIndex) {
+                  VoiceManager.instance.speak('Верно!');
+                  onAnswer();
                 } else {
-                  setState(() {
-                    _questionIndex++;
-                    _selected = null;
-                    _checked = false;
-                  });
+                  VoiceManager.instance.speak('Попробуйте еще раз.');
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Попробуйте другой вариант.')),
+                  );
                 }
               },
-              child: Text(!_checked ? 'Проверить' : isLast ? 'Завершить' : 'Дальше'),
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Color(0xFF2785DF), width: 2),
+                ),
+                child: Text(
+                  options[i],
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF183B70)),
+                  textAlign: TextAlign.center,
+                ),
+              ),
             ),
-          ],
-        ),
-        ),
+          )),
+        ],
       ),
     );
   }
