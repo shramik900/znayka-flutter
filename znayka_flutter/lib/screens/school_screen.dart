@@ -31,13 +31,16 @@ class _SchoolScreenState extends State<SchoolScreen> {
   void initState() {
     super.initState();
     _selectedGroup = widget.initialGroup.clamp(0, 2);
-    // Устанавливаем выбранную группу классов для фильтрации
-    SubjectsData.setSelectedGradeGroup(_selectedGroup);
   }
 
   @override
   Widget build(BuildContext context) {
-    final subjects = SubjectsData.subjectsByGrade;
+    final subjects = switch (_selectedGroup) {
+      0 => SubjectsData.grades1_4,
+      1 => SubjectsData.grades5_9,
+      2 => SubjectsData.grades10_11,
+      _ => SubjectsData.grades1_4,
+    };
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: GlossyAppBar(title: widget.title),
@@ -95,11 +98,16 @@ class _SchoolScreenState extends State<SchoolScreen> {
                     ),
                     const SizedBox(height: 6),
                     Expanded(
-                      child: FittedGrid(
+                      child: GridView.builder(
+                        padding: EdgeInsets.zero,
+                        physics: const BouncingScrollPhysics(),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: isLandscape ? 4 : 3,
+                          crossAxisSpacing: 8,
+                          mainAxisSpacing: 8,
+                          childAspectRatio: isLandscape ? 1.15 : 1.0,
+                        ),
                         itemCount: subjects.length,
-                        crossAxisCount: isLandscape ? 4 : 3,
-                        spacing: 8,
-                        childAspectRatio: isLandscape ? 1.35 : 0.88,
                         itemBuilder: (context, index) {
                           final subject = subjects[index];
                           return SubjectTile(

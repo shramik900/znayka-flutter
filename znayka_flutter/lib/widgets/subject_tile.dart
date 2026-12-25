@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:znayka/data/subjects_data.dart';
 import 'package:znayka/models/subject_model.dart';
 import 'package:znayka/theme/app_theme.dart';
 import 'package:znayka/widgets/keycap_artwork.dart';
@@ -8,8 +7,7 @@ import 'package:znayka/widgets/keycap_artwork.dart';
 /// готовая подпись) внутри скруглённого кейкапа с 6 px тёмным буртиком,
 /// мягкой тенью и пружинной физикой нажатия.
 ///
-/// Для предметов без готового полного арта (например, «Окружающий мир»)
-/// используется старая композиция: арт-кейкап + глянцевая подпись.
+/// Для предметов без готового полного арта используется резервная композиция.
 class SubjectTile extends StatefulWidget {
   final Subject subject;
   final VoidCallback onTap;
@@ -30,7 +28,15 @@ class _SubjectTileState extends State<SubjectTile>
     with SingleTickerProviderStateMixin {
   static const Map<String, String> _tileSuffix = <String, String>{
     'math': 'math',
+    'algebra': 'alg',
+    'algebra_begin': 'alg',
+    'geometry': 'geo',
+    'probability': 'prob',
     'russian': 'rus',
+    'reading': 'lit',
+    'literature': 'lit',
+    'env': 'env',
+    'english': 'eng',
     'physics': 'phys',
     'chemistry': 'chem',
     'biology': 'bio',
@@ -39,9 +45,10 @@ class _SubjectTileState extends State<SubjectTile>
     'informatics': 'cs',
     'tatar': 'tat',
     'tatar_literature': 'tat_lit',
+    'art': 'art',
+    'music': 'music',
+    'social': 'soc',
   };
-
-  
 
   late final AnimationController _press;
   late final Animation<double> _scale;
@@ -113,9 +120,7 @@ class _SubjectTileState extends State<SubjectTile>
               child: child,
             );
           },
-          child: Center(
-            child: content,
-          ),
+          child: content,
         ),
       ),
     );
@@ -215,35 +220,29 @@ class _FallbackSubjectKeycap extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           child: LayoutBuilder(
             builder: (context, c) {
-              final artW = c.maxWidth * 0.82;
-              final artH = c.maxHeight * 0.82;
-              return Stack(
-                fit: StackFit.expand,
-                children: [
-                  Positioned(
-                    left: (c.maxWidth - artW) / 2,
-                    top: (c.maxHeight - artH) / 2 - c.maxHeight * 0.045,
-                    width: artW,
-                    height: artH,
-                    child: KeycapArtwork(
-                      asset: subject.icon,
-                      radius: 16,
-                      fit: BoxFit.cover,
-                      shadowColor: AppTheme.darken(base, 0.55),
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: KeycapArtwork(
+                          asset: subject.icon,
+                          radius: 16,
+                          fit: BoxFit.contain,
+                          shadowColor: AppTheme.darken(base, 0.55),
+                        ),
+                      ),
                     ),
-                  ),
-                  Positioned(
-                    left: 6,
-                    right: 6,
-                    bottom: 4,
-                    child: _GlossyLabelPill(
+                    const SizedBox(height: 4),
+                    _GlossyLabelPill(
                       text: subject.name,
                       subtitle: subtitle,
                       color: base,
-                      subjectId: subject.id,
                     ),
-                  ),
-                ],
+                  ],
+                ),
               );
             },
           ),
@@ -257,13 +256,11 @@ class _GlossyLabelPill extends StatelessWidget {
   final String text;
   final String? subtitle;
   final Color color;
-  final String subjectId;
 
   const _GlossyLabelPill({
     required this.text,
     this.subtitle,
     required this.color,
-    required this.subjectId,
   });
 
   @override
@@ -333,8 +330,7 @@ class _GlossyLabelPill extends StatelessWidget {
                 children: [
                   Text(
                     text,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 12,
@@ -350,7 +346,7 @@ class _GlossyLabelPill extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (subtitle != null && !_shouldHideSubtitle(subjectId))
+                  if (subtitle != null)
                     Text(
                       subtitle!,
                       maxLines: 1,
@@ -369,9 +365,5 @@ class _GlossyLabelPill extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  bool _shouldHideSubtitle(String subjectId) {
-    return SubjectsData.shouldHideSubtitle(subjectId);
   }
 }

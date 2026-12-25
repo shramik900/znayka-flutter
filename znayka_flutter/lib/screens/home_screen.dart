@@ -122,10 +122,16 @@ class _PortraitHome extends StatelessWidget {
           flex: 6,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-            child: FittedGrid(
+            child: GridView.builder(
+              padding: EdgeInsets.zero,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                crossAxisSpacing: 8,
+                mainAxisSpacing: 8,
+                childAspectRatio: 1.0,
+              ),
               itemCount: subjects.length,
-              crossAxisCount: 3,
-              spacing: 8,
               itemBuilder: (context, index) => SubjectTile(
                 subject: subjects[index],
                 onTap: () =>
