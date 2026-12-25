@@ -48,7 +48,7 @@ class _MathSprintGameState extends State<MathSprintGame> {
 
   void _startTimer() {
     _timer?.cancel();
-    _timer = Timer(const Duration(seconds: 1), (_) {
+    _timer = Timer(const Duration(seconds: 1), (timer) {
       if (!mounted) return;
       
       setState(() {
