@@ -544,6 +544,7 @@ void main() {
     await tester.tap(find.text('Дошкольникам'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Знайка Малыш'), findsOneWidget);
     expect(find.byKey(const ValueKey('preschool-stars')), findsOneWidget);
     expect(find.text('3–4 года'), findsOneWidget);
     expect(find.text('4–5 лет'), findsOneWidget);
@@ -633,7 +634,7 @@ void main() {
     await tester.scrollUntilVisible(letters, 240, scrollable: find.byType(Scrollable).last);
     await tester.tap(letters);
     await tester.pumpAndSettle();
-
+    expect(find.text('🦢'), findsOneWidget);
     expect(find.text('🐙'), findsOneWidget);
     expect(find.text('☂️'), findsOneWidget);
   });

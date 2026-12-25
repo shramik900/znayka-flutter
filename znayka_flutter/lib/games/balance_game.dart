@@ -561,13 +561,12 @@ class _BalancePainter extends CustomPainter {
 
     // Гири на чаше.
     if (chips.isNotEmpty) {
-      final chipW = math.min(panHalf * 0.72, h * 0.17);
+      final chipW = math.min(panHalf * 0.86, h * 0.19);
       final chipH = chipW * 0.82;
-      final gap = chipW * 0.28;
-      final totalW = chips.length * chipW + (chips.length - 1) * gap;
+      final totalW = chips.length * chipW + (chips.length - 1) * 3;
       for (var i = 0; i < chips.length; i++) {
         final label = chips[i];
-        final left = panCenter.dx - totalW / 2 + i * (chipW + gap);
+        final left = panCenter.dx - totalW / 2 + i * (chipW + 3);
         final top = panCenter.dy - chipH - 2;
         final rect = RRect.fromRectAndRadius(
           Rect.fromLTWH(left, top, chipW, chipH),

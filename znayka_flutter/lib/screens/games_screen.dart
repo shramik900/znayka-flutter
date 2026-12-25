@@ -9,9 +9,6 @@ import 'package:znayka/games/history_order_game.dart';
 import 'package:znayka/games/puzzle_game.dart';
 import 'package:znayka/games/robot_route_game.dart';
 import 'package:znayka/games/word_game.dart';
-import 'package:znayka/games/logic_sequence_game.dart';
-import 'package:znayka/games/memory_pairs_game.dart';
-import 'package:znayka/games/math_sprint_game.dart';
 import 'package:znayka/theme/app_theme.dart';
 import 'package:znayka/widgets/3d_card.dart';
 import 'package:znayka/widgets/app_drawer.dart';
@@ -119,35 +116,8 @@ class GamesScreen extends StatelessWidget {
     ),
     Game(
       id: 'blitz_challenge',
-      title: 'Математический спринт',
-      description: 'Быстрое решение примеров на время',
-      asset: 'assets/images/icon_gamepad.png',
-      color: Color(0xFFFF7A59),
-      gradient: AppTheme.redOrangeGradient,
-      difficulty: 'Сложный',
-    ),
-    Game(
-      id: 'logic_sequence',
-      title: 'Логика: Продолжи ряд',
-      description: 'Визуальные последовательности фигур, цветов и чисел',
-      asset: 'assets/images/icon_gamepad.png',
-      color: Color(0xFF2B8CFF),
-      gradient: AppTheme.sapphireGradient,
-      difficulty: 'Средний',
-    ),
-    Game(
-      id: 'memory_pairs',
-      title: 'Найди пару (Мемори)',
-      description: 'Переворачивание карточек с поиском пар',
-      asset: 'assets/images/icon_chest.png',
-      color: Color(0xFFA855F7),
-      gradient: AppTheme.purpleGradient,
-      difficulty: 'Средний',
-    ),
-    Game(
-      id: 'math_sprint',
-      title: 'Математический спринт',
-      description: 'Быстрое решение примеров на время с комбо и ракетой',
+      title: 'И многое другое...',
+      description: 'Быстрый блиц на время',
       asset: 'assets/images/icon_gamepad.png',
       color: Color(0xFFFF7A59),
       gradient: AppTheme.redOrangeGradient,
@@ -331,9 +301,6 @@ class GamePlayScreen extends StatelessWidget {
         'atom_builder' => AtomGame(asset: game.asset),
         'knowledge_puzzle' => KnowledgePuzzleGame(asset: game.asset),
         'blitz_challenge' => BlitzGame(asset: game.asset),
-        'logic_sequence' => LogicSequenceGame(asset: game.asset),
-        'memory_pairs' => MemoryPairsGame(asset: game.asset),
-        'math_sprint' => MathSprintGame(asset: game.asset),
         _ => BalanceGame(asset: game.asset),
       },
     );

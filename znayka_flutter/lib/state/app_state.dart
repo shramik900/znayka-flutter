@@ -1,5 +1,4 @@
 import 'package:flutter/foundation.dart';
-import 'package:znayka/core/services/save_manager.dart';
 import 'package:znayka/data/subjects_data.dart';
 
 /// Живое состояние приложения «Знайка»: баланс звёзд, прогресс, достижения,
@@ -57,14 +56,6 @@ class AppState extends ChangeNotifier {
   };
 
   int get coins => _coins;
-
-  Future<void> spendCoins(int amount) async {
-    if (_coins >= amount) {
-      _coins = (_coins - amount).clamp(0, 999999);
-      await SaveManager.instance.setCoins(_coins);
-      notifyListeners();
-    }
-  }
   double get progress => _progress;
   int get progressPercent => (_progress * 100).round().clamp(0, 100);
   double get starProgress => _starProgress;

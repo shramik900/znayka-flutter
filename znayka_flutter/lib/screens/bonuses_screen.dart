@@ -25,13 +25,6 @@ class _BonusesScreenState extends State<BonusesScreen> {
     ['+200', 'За победу в игре', 'assets/images/icon_chest.png'],
   ];
 
-  static const List<List<String>> _accessories = [
-    ['hat_magistrate', 'Шапочка магистра', 'assets/images/hat_magistrate.png'],
-    ['glasses_super', 'Супер-очки', 'assets/images/glasses_super.png'],
-    ['crown', 'Корона', 'assets/images/crown_gold.png'],
-    ['jetpack', 'Реактивный ранец', 'assets/images/jetpack.png'],
-  ];
-
   void _claim() {
     if (_claimed) return;
     final bonus = [50, 100, 200][_selected];
@@ -43,19 +36,6 @@ class _BonusesScreenState extends State<BonusesScreen> {
       SnackBar(
         content: Text('Награда получена: +$bonus звёзд!'),
         duration: const Duration(seconds: 2),
-      ),
-    );
-  }
-
-  Future<void> _buyAccessory(String type) async {
-    final cost = 300;
-    final ok = await AppState.instance.spendCoins(cost);
-    if (!ok) return;
-    showCelebration(context, particles: 18);
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Экипировка приобретена!'),
-        duration: Duration(seconds: 1),
       ),
     );
   }
@@ -132,35 +112,7 @@ class _BonusesScreenState extends State<BonusesScreen> {
                             ),
                     ),
                     const SizedBox(height: 8),
-                    // Mascot accessories shop section
-                    if (!_claimed && AppState.instance.coins >= 300) ...[
-                      const Padding(
-                        padding: EdgeInsets.only(bottom: 4),
-                        child: Text(
-                          'Магазин экипировки для Зайчика',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w900,
-                            color: AppTheme.textDark,
-                          ),
-                        ),
-                      ),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: List.generate(_accessories.length, (i) {
-                          final acc = _accessories[i];
-                          return _AccessoryCard(
-                            asset: acc[2],
-                            label: acc[1],
-                            cost: 300,
-                            onTap: () => _buyAccessory(acc[0]),
-                          );
-                        }),
-                      ),
-                      const SizedBox(height: 8),
-                    ],
-                    const SizedBox(
+                    SizedBox(
                       height: 46,
                       child: Button3D(
                         text: _claimed ? 'Награда получена!' : 'Забрать награду',
@@ -183,62 +135,85 @@ class _BonusesScreenState extends State<BonusesScreen> {
       ),
     );
   }
-}
 
-class _AccessoryCard extends StatelessWidget {
-  final String asset;
-  final String label;
-  final int cost;
-  final VoidCallback onTap;
-
-  const _AccessoryCard({
-    required this.asset,
-    required this.label,
-    required this.cost,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _buildBanner() {
     return Card3D(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
-      radius: 22,
-      gradient: const LinearGradient(
-        colors: [Colors.white, Color(0xFFE6F4FF)],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      ),
-      onTap: onTap,
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Image.asset(asset, height: 34, fit: BoxFit.contain),
-            const SizedBox(height: 1),
-            Text(
-              cost.toString(),
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w900,
-                color: AppTheme.primaryBlue,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      radius: 24,
+      alignment: Alignment.center,
+      gradient: AppTheme.redOrangeGradient,
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final imageSize = (c.maxHeight - 8).clamp(40.0, 180.0).toDouble();
+          final imageWidth =
+              (c.maxWidth * 0.36).clamp(70.0, 200.0).toDouble();
+          return Row(
+            children: [
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Ты молодец!',
+                        style: TextStyle(
+                          fontSize: 25,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                          shadows: [
+                            Shadow(
+                              color: Color(0x88000000),
+                              blurRadius: 3,
+                              offset: Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      const Text(
+                        'Зарабатывай звёзды и получай награды!',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.22),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.6),
+                          ),
+                        ),
+                        child: Text(
+                          'Твои звёзды: ${AppState.instance.coins}',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: 1),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-                color: AppTheme.textMuted,
-                height: 1.15,
+              const SizedBox(width: 8),
+              Image.asset(
+                'assets/images/gift_big.png',
+                width: imageWidth,
+                height: imageSize,
+                fit: BoxFit.contain,
               ),
-            ),
-          ],
-        ),
+            ],
+          );
+        },
       ),
     );
   }

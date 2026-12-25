@@ -122,16 +122,10 @@ class _PortraitHome extends StatelessWidget {
           flex: 6,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-            child: GridView.builder(
-              padding: EdgeInsets.zero,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 8,
-                childAspectRatio: 1.0,
-              ),
+            child: FittedGrid(
               itemCount: subjects.length,
+              crossAxisCount: 3,
+              spacing: 8,
               itemBuilder: (context, index) => SubjectTile(
                 subject: subjects[index],
                 onTap: () =>
@@ -594,7 +588,7 @@ class _GreetingPlaque extends StatelessWidget {
                           ),
                           SizedBox(width: 3),
                           Text(
-                            'Вперёд к знаниям!',
+                            'Привет, Знайка!',
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w900,
@@ -917,7 +911,6 @@ class _Sidebar extends StatelessWidget {
 
   static const List<List<String>> _items = <List<String>>[
     ['Главная', 'assets/images/nav_home.png'],
-    ['Дошкольники', 'assets/images/nav_preschool.png'],
     ['Школа', 'assets/images/nav_school.png'],
     ['Классы', 'assets/images/nav_classes.png'],
     ['Олимпиады', 'assets/images/nav_olympiads.png'],
@@ -1053,9 +1046,6 @@ class _Sidebar extends StatelessWidget {
     switch (title) {
       case 'Главная':
         onClose();
-        break;
-      case 'Дошкольники':
-        _pushScreen(context, const PreschoolScreen());
         break;
       case 'Школа':
         _pushScreen(context, const SchoolScreen(title: 'Школа'));

@@ -13,14 +13,12 @@ import 'package:znayka/screens/achievements_screen.dart';
 import 'package:znayka/screens/settings_screen.dart';
 import 'package:znayka/screens/help_screen.dart';
 import 'package:znayka/screens/bonuses_screen.dart';
-import 'package:znayka/screens/preschool/preschool_screen.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
 
   static const List<List<String>> _menu = [
     ['Главная', 'home'],
-    ['Дошкольники', 'preschool'],
     ['Школа', 'school'],
     ['Классы', 'classes'],
     ['Олимпиады', 'olympiads'],
@@ -50,12 +48,6 @@ class AppDrawer extends StatelessWidget {
     switch (key) {
       case 'home':
         Navigator.of(context).popUntil((r) => r.isFirst);
-        return;
-      case 'preschool':
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const PreschoolScreen()),
-        );
         return;
       case 'school':
         Navigator.push(
