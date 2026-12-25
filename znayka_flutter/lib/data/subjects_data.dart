@@ -931,4 +931,40 @@ class SubjectsData {
       ],
     );
   }
+
+  /// Фильтрация предметов по группам классов
+  static List<Subject> get subjectsByGrade {
+    final Set<String> elementarySubjects = {
+      'math', 'russian', 'env', 'informatics', 'tatar'
+    };
+    
+    final Set<String> middleSubjects = {
+      'math', 'russian', 'literature', 'physics', 'chemistry', 
+      'biology', 'history', 'geography', 'informatics', 'tatar', 'tatar_literature'
+    };
+    
+    final Set<String> highSubjects = {
+      'math', 'russian', 'literature', 'physics', 'chemistry', 
+      'biology', 'history', 'geography', 'informatics', 'tatar'
+    };
+
+    switch (_selectedGradeGroup) {
+      case 0: // 1-4 классы
+        return all.where((s) => elementarySubjects.contains(s.id)).toList();
+      case 1: // 5-9 классы
+        return all.where((s) => middleSubjects.contains(s.id)).toList();
+      case 2: // 10-11 классы
+        return all.where((s) => highSubjects.contains(s.id)).toList();
+      default:
+        return all;
+    }
+  }
+
+  /// Текущая выбранная группа классов (для фильтрации)
+  static int _selectedGradeGroup = 0;
+  
+  /// Установка группы классов для фильтрации
+  static void setSelectedGradeGroup(int group) {
+    _selectedGradeGroup = group.clamp(0, 2);
+  }
 }

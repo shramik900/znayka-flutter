@@ -35,7 +35,9 @@ class _SchoolScreenState extends State<SchoolScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final subjects = SubjectsData.all;
+    // Устанавливаем выбранную группу классов для фильтрации
+    SubjectsData.setSelectedGradeGroup(_selectedGroup);
+    final subjects = SubjectsData.subjectsByGrade;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: GlossyAppBar(title: widget.title),
@@ -97,6 +99,7 @@ class _SchoolScreenState extends State<SchoolScreen> {
                         itemCount: subjects.length,
                         crossAxisCount: isLandscape ? 4 : 3,
                         spacing: 8,
+                        childAspectRatio: isLandscape ? 1.35 : 0.88,
                         itemBuilder: (context, index) {
                           final subject = subjects[index];
                           return SubjectTile(

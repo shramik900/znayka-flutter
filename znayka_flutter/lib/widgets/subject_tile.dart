@@ -110,7 +110,9 @@ class _SubjectTileState extends State<SubjectTile>
               child: child,
             );
           },
-          child: content,
+          child: Center(
+            child: content,
+          ),
         ),
       ),
     );
@@ -325,7 +327,8 @@ class _GlossyLabelPill extends StatelessWidget {
                 children: [
                   Text(
                     text,
-                    maxLines: 1,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 12,
