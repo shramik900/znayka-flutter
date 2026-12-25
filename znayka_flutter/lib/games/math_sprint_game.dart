@@ -194,6 +194,26 @@ class _MathSprintGameState extends State<MathSprintGame> {
           Expanded(
             child: Column(
               children: [
+                const SizedBox(height: 20),
+                Image.asset(
+                  widget.asset,
+                  height: 100,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      height: 100,
+                      decoration: BoxDecoration(
+                        color: Colors.blue.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: const Icon(
+                        Icons.calculate,
+                        size: 50,
+                        color: Colors.blue,
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(height: 20),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [

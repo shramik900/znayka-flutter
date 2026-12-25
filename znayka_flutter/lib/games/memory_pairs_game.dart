@@ -105,6 +105,24 @@ class _MemoryPairsGameState extends State<MemoryPairsGame> {
       title: 'Найди пары',
       child: Column(
         children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.green.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(15),
+              border: Border.all(color: Colors.green),
+            ),
+            child: const Text(
+              'Найди одинаковые карточки и собери все пары!',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.green,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          const SizedBox(height: 20),
           Expanded(
             child: Column(
               children: [

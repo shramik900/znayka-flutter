@@ -38,11 +38,9 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
       _PreschoolQuestion('Какая буква?', ['А', 'О', 'У'], 0, 'Это буква А.'),
       _PreschoolQuestion('Какое слово?', ['МАМА', 'ПАПА', 'ДЕД'], 0, 'Это слово МАМА.'),
     ]),
-    _PreschoolActivity('Найди лишнее', '🔍', Color(0xFFDDF2F7), [
+    _PreschoolActivity('Найди лишнее и Мир животных', '🔍', Color(0xFFDDF2F7), [
       _PreschoolQuestion('Что лишнее?', ['Кошка', 'Собака', 'Морковь'], 2, 'Морковь - овощ.'),
       _PreschoolQuestion('Кто где живёт?', ['Рыба', 'Лиса', 'Рыба'], 0, 'Рыба живёт в воде.'),
-    ]),
-    _PreschoolActivity('Мир животных', '🐾', Color(0xFFFFEAD8), [
       _PreschoolQuestion('Какое животное?', ['Кот', 'Собака', 'Лиса'], 0, 'Это кот.'),
       _PreschoolQuestion('Что делает?', ['Гавкает', 'Мяукает', 'Чирикает'], 1, 'Кошка мяукает.'),
     ]),
