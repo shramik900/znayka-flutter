@@ -40,6 +40,13 @@ class _SubjectTileState extends State<SubjectTile>
     'tatar_literature': 'tat_lit',
   };
 
+  static bool _shouldHideSubtitle(String subjectId) {
+    const Set<String> noSubtitleSubjects = {
+      'env', 'literature', 'literature_reading', 'art'
+    };
+    return noSubtitleSubjects.contains(subjectId);
+  }
+
   late final AnimationController _press;
   late final Animation<double> _scale;
 
@@ -344,7 +351,7 @@ class _GlossyLabelPill extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (subtitle != null)
+                  if (subtitle != null && !_shouldHideSubtitle(subject.id))
                     Text(
                       subtitle!,
                       maxLines: 1,

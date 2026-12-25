@@ -395,7 +395,7 @@ class _HomeScreenState extends State<HomeScreen>{
        ),
        const SizedBox(width:14),
        const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Text('Олимпиады и соревнования',style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w900)),
+        FittedBox(fit:BoxFit.scaleDown,child:Text('Олимпиады и соревнования',style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w900))),
         SizedBox(height:5),
         Text('Проверь свои знания и попробуй решить задачи повышенной сложности',style:TextStyle(color:Color(0xFFE4EDFF),fontSize:11.5,fontWeight:FontWeight.w600,height:1.25)),
        ])),

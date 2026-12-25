@@ -34,9 +34,15 @@ class _SchoolScreenState extends State<SchoolScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    super.initState();
+    _selectedGroup = widget.initialGroup.clamp(0, 2);
     // Устанавливаем выбранную группу классов для фильтрации
     SubjectsData.setSelectedGradeGroup(_selectedGroup);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final subjects = SubjectsData.subjectsByGrade;
     return Scaffold(
       extendBodyBehindAppBar: true,
