@@ -193,12 +193,9 @@ class _QuizScreenState extends State<QuizScreen> {
                       flex: 2,
                       child: Align(
                         alignment: Alignment.bottomCenter,
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(18),
-                          child: Image.asset(
-                            'assets/images/robot_quiz.png',
-                            fit: BoxFit.contain,
-                          ),
+                        child: Image.asset(
+                          'assets/images/robot_quiz.png',
+                          fit: BoxFit.contain,
                         ),
                       ),
                     ),
@@ -300,13 +297,10 @@ class _QuizScreenState extends State<QuizScreen> {
                   children: [
                     Expanded(child: question),
                     const SizedBox(width: 4),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(18),
-                      child: Image.asset(
-                        'assets/images/robot_quiz.png',
-                        width: 58,
-                        fit: BoxFit.contain,
-                      ),
+                    Image.asset(
+                      'assets/images/robot_quiz.png',
+                      width: 58,
+                      fit: BoxFit.contain,
                     ),
                   ],
                 );

@@ -191,13 +191,10 @@ class _PromptBar extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(18),
-            child: Image.asset(
-              'assets/images/robot_quiz.png',
-              height: height - 4,
-              fit: BoxFit.contain,
-            ),
+          Image.asset(
+            'assets/images/robot_quiz.png',
+            height: height - 4,
+            fit: BoxFit.contain,
           ),
         ],
       ),

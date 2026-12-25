@@ -59,12 +59,22 @@ class _LessonScreenState extends State<LessonScreen> {
                         flex: 4,
                         child: Align(
                           alignment: Alignment.bottomCenter,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(18),
-                            child: Image.asset(
-                              'assets/images/boy_graduate.png',
-                              fit: BoxFit.contain,
-                            ),
+                          child: Image.asset(
+                            'assets/images/boy_graduate.png',
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.blue.withValues(alpha: 0.2),
+                                  borderRadius: BorderRadius.circular(18),
+                                ),
+                                child: Icon(
+                                  Icons.school,
+                                  size: 100,
+                                  color: Colors.blue,
+                                ),
+                              );
+                            },
                           ),
                         ),
                       ),
@@ -206,6 +216,19 @@ class _LessonScreenState extends State<LessonScreen> {
                       child: Image.asset(
                         'assets/images/pizza_fraction.png',
                         fit: BoxFit.contain,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            decoration: BoxDecoration(
+                              color: Colors.orange.withValues(alpha: 0.2),
+                              borderRadius: BorderRadius.circular(18),
+                            ),
+                            child: Icon(
+                              Icons.fastfood,
+                              size: 80,
+                              color: Colors.orange,
+                            ),
+                          );
+                        },
                       ),
                     ),
                   ),
@@ -550,7 +573,23 @@ class _SubjectIllustration extends StatelessWidget {
       child: Center(
         child: ClipRRect(
           borderRadius: BorderRadius.circular(12),
-          child: Image.asset(subject.icon, fit: BoxFit.contain),
+          child: Image.asset(
+                subject.icon, 
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      color: subject.color.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(
+                      Icons.subject,
+                      size: 80,
+                      color: subject.color,
+                    ),
+                  );
+                },
+              ),
         ),
       ),
     );

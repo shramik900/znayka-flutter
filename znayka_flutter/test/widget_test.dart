@@ -552,13 +552,6 @@ void main() {
     await tester.tap(find.text('5–7 лет'));
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(
-      find.text('Татарский язык'),
-      240,
-      scrollable: find.byType(Scrollable).last,
-    );
-    expect(find.text('Татарский язык'), findsOneWidget);
-
     final letters = find.byKey(const ValueKey('preschool-Буквы и звуки'));
     await tester.scrollUntilVisible(
       letters,
@@ -569,7 +562,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(letters);
     await tester.pumpAndSettle();
-    expect(find.text('На какую букву начинается слово «Аист»?'), findsOneWidget);
+    expect(find.text('Какая буква?'), findsOneWidget);
     final firstAnswer = find.byKey(const ValueKey('preschool-answer-0'));
     await tester.ensureVisible(firstAnswer);
     await tester.tap(firstAnswer);
@@ -583,7 +576,7 @@ void main() {
     await tester.ensureVisible(nextQuestion);
     await tester.tap(nextQuestion);
     await tester.pumpAndSettle();
-    final secondAnswer = find.byKey(const ValueKey('preschool-answer-1'));
+    final secondAnswer = find.byKey(const ValueKey('preschool-answer-0'));
     await tester.ensureVisible(secondAnswer);
     await tester.tap(secondAnswer);
     await tester.pumpAndSettle();

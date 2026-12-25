@@ -6,6 +6,9 @@ import 'package:znayka/games/chem_lab_game.dart';
 import 'package:znayka/games/game_ui.dart';
 import 'package:znayka/games/geo_search_game.dart';
 import 'package:znayka/games/history_order_game.dart';
+import 'package:znayka/games/logic_sequence_game.dart';
+import 'package:znayka/games/math_sprint_game.dart';
+import 'package:znayka/games/memory_pairs_game.dart';
 import 'package:znayka/games/puzzle_game.dart';
 import 'package:znayka/games/robot_route_game.dart';
 import 'package:znayka/games/word_game.dart';
@@ -122,6 +125,33 @@ class GamesScreen extends StatelessWidget {
       color: Color(0xFFFF7A59),
       gradient: AppTheme.redOrangeGradient,
       difficulty: 'Сложный',
+    ),
+    Game(
+      id: 'logic_sequence',
+      title: 'Логическая последовательность',
+      description: 'Запомни и повтори последовательность',
+      asset: 'assets/images/icon_chest.png',
+      color: Color(0xFF9C27B0),
+      gradient: AppTheme.purpleGradient,
+      difficulty: 'Лёгкий',
+    ),
+    Game(
+      id: 'memory_pairs',
+      title: 'Найди пары',
+      description: 'Запоминай и находи одинаковые карточки',
+      asset: 'assets/images/icon_gamepad.png',
+      color: Color(0xFF4CAF50),
+      gradient: AppTheme.greenGradient,
+      difficulty: 'Лёгкий',
+    ),
+    Game(
+      id: 'math_sprint',
+      title: 'Математический спринт',
+      description: 'Быстрые вычисления на время',
+      asset: 'assets/images/game_time.svg',
+      color: Color(0xFFFF9800),
+      gradient: AppTheme.orangeGradient,
+      difficulty: 'Средний',
     ),
   ];
 
@@ -301,6 +331,9 @@ class GamePlayScreen extends StatelessWidget {
         'atom_builder' => AtomGame(asset: game.asset),
         'knowledge_puzzle' => KnowledgePuzzleGame(asset: game.asset),
         'blitz_challenge' => BlitzGame(asset: game.asset),
+        'logic_sequence' => LogicSequenceGame(asset: game.asset),
+        'memory_pairs' => MemoryPairsGame(asset: game.asset),
+        'math_sprint' => MathSprintGame(asset: game.asset),
         _ => BalanceGame(asset: game.asset),
       },
     );

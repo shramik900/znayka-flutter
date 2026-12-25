@@ -794,6 +794,141 @@ class SubjectsData {
         ),
       ],
     ),
+    _subject(
+      id: 'english',
+      name: 'Английский язык',
+      asset: 'subj_english.png',
+      color: const Color(0xFF2196F3),
+      lessonTitle: 'Буквы и слова',
+      theory: 'Английский язык помогает общаться с людьми со всего мира.',
+      baseQuestions: [
+        Question(
+          id: 'q1',
+          text: 'Как будет "Hello" по-русски?',
+          options: const ['Привет', 'Пока', 'Спасибо', 'До свидания'],
+          correctAnswer: 'Привет',
+          explanation: 'Hello - это приветствие на английском языке.',
+        ),
+        Question(
+          id: 'q2',
+          text: 'Сколько букв в английском алфавите?',
+          options: const ['26', '24', '28', '30'],
+          correctAnswer: '26',
+          explanation: 'В английском алфавите 26 букв.',
+        ),
+        Question(
+          id: 'q3',
+          text: 'Как цвет "red" по-русски?',
+          options: const ['Красный', 'Синий', 'Зелёный', 'Жёлтый'],
+          correctAnswer: 'Красный',
+          explanation: 'Red - красный цвет.',
+        ),
+        Question(
+          id: 'q4',
+          text: 'Как сказать "Thank you"?',
+          options: const ['Пожалуйста', 'Спасибо', 'Извините', 'Здравствуйте'],
+          correctAnswer: 'Спасибо',
+          explanation: 'Thank you - это спасибо на английском.',
+        ),
+        Question(
+          id: 'q5',
+          text: 'Какое животное говорит "Meow"?',
+          options: const ['Собака', 'Кошка', 'Птица', 'Рыба'],
+          correctAnswer: 'Кошка',
+          explanation: 'Meow - это мяуканье кошки.',
+        ),
+      ],
+    ),
+    _subject(
+      id: 'music',
+      name: 'Музыка',
+      asset: 'subj_music.png',
+      color: const Color(0xFFFFC107),
+      lessonTitle: 'Звуки и ритмы',
+      theory: 'Музыка - это искусство звучания.',
+      baseQuestions: [
+        Question(
+          id: 'q1',
+          text: 'Сколько основных нот в музыке?',
+          options: const ['7', '5', '12', '8'],
+          correctAnswer: '7',
+          explanation: 'Основные ноты: до, ре, ми, фа, соль, ля, си.',
+        ),
+        Question(
+          id: 'q2',
+          text: 'Какой инструмент имеет струны?',
+          options: ['Гитара', 'Барабан', 'Флейта', 'Труба'],
+          correctAnswer: 'Гитара',
+          explanation: 'Гитара - струнный музыкальный инструмент.',
+        ),
+        Question(
+          id: 'q3',
+          text: 'Что такое ритм?',
+          options: ['Чередование звуков', 'Высота тона', 'Громкость', 'Тембр'],
+          correctAnswer: 'Чередование звуков',
+          explanation: 'Ритм - это чередование длительности звуков.',
+        ),
+        Question(
+          id: 'q4',
+          text: 'Какой музыкальный инструмент имеет клавиши?',
+          options: ['Фортепиано', 'Скрипка', 'Гармонь', 'Барабан'],
+          correctAnswer: 'Фортепиано',
+          explanation: 'Фортепиано - клавишный музыкальный инструмент.',
+        ),
+        Question(
+          id: 'q5',
+          text: 'Как называется главный дирижёрский знак?',
+          options: ['Нота', 'Ключ', 'Знак альтерации', 'Динамика'],
+          correctAnswer: 'Ключ',
+          explanation: 'Ключ указывает, на какой ноте начинается запись.',
+        ),
+      ],
+    ),
+    _subject(
+      id: 'labor',
+      name: 'Труд (технология)',
+      asset: 'subj_labor.png',
+      color: const Color(0xFF4CAF50),
+      lessonTitle: 'Руки и творчество',
+      theory: 'Труд учит делать полезные вещи своими руками.',
+      baseQuestions: [
+        Question(
+          id: 'q1',
+          text: 'Что можно сделать из бумаги?',
+          options: ['Лепестки для цветов', 'Кирпич', 'Металл', 'Дерево'],
+          correctAnswer: 'Лепестки для цветов',
+          explanation: 'Из бумаги можно делать много поделок.',
+        ),
+        Question(
+          id: 'q2',
+          text: 'Какой инструмент нужен для резьбы по дереву?',
+          options: ['Нож', 'Молоток', 'Отвертка', 'Гвоздодёр'],
+          correctAnswer: 'Нож',
+          explanation: 'Нож - основной инструмент для резьбы по дереву.',
+        ),
+        Question(
+          id: 'q3',
+          text: 'Как называется процесс создания ткани?',
+          options: ['Ткачество', 'Гончарное дело', 'Столярное дело', 'Кулинария'],
+          correctAnswer: 'Ткачество',
+          explanation: 'Ткачество - процесс создания ткани из нитей.',
+        ),
+        Question(
+          id: 'q4',
+          text: 'Какой цвет получается при смешивании синего и жёлтого?',
+          options: ['Зелёный', 'Красный', 'Фиолетовый', 'Оранжевый'],
+          correctAnswer: 'Зелёный',
+          explanation: 'Синий + жёлтый = зелёный.',
+        ),
+        Question(
+          id: 'q5',
+          text: 'Как называется изделие из глины?',
+          options: const ['Гончарное изделие', 'Деревянное изделие', 'Бумажное изделие', 'Текстильное изделие'],
+          correctAnswer: 'Гончарное изделие',
+          explanation: 'Изделие из глины называется гончарным.',
+        ),
+      ],
+    ),
   ];
 
   /// Количество тем для выбранной ступени обучения (1-4, 5-9, 10-11).
@@ -818,6 +953,9 @@ class SubjectsData {
     'informatics': ['Компьютер и файлы • 8 тем', 'Алгоритмы и циклы • 12 тем', 'Программирование и данные • 15 тем'],
     'tatar': ['Татар теле: авазлар • 8 тем', 'Сүзләр һәм җөмләләр • 12 тем', 'Әдәби тел • 15 тем'],
     'tatar_literature': ['Татарские сказки • 8 тем', 'Тукай и классики • 12 тем', 'Татарская проза • 15 тем'],
+    'english': ['Азбука и слова • 8 тем', 'Простые фразы • 12 тем', 'Грамматика • 15 тем'],
+    'music': ['Ноты и ритмы • 8 тем', 'Инструменты • 12 тем', 'Композиция • 15 тем'],
+    'labor': ['Бумажное творчество • 8 тем', 'Работа с деревом • 12 тем', 'Технологии • 15 тем'],
   };
 
   static const Map<String, List<LessonTopicInfo>> _lessonTopics = {
@@ -1061,6 +1199,66 @@ class SubjectsData {
         icon: Icons.forest_rounded,
       ),
     ],
+    'english': [
+      LessonTopicInfo(
+        title: 'Английский алфавит',
+        highlight: 'A-Z',
+        body: 'Английский алфавит состоит из 26 букв.',
+        icon: Icons.abc_rounded,
+      ),
+      LessonTopicInfo(
+        title: 'Простые слова',
+        highlight: 'Hello, Thank you',
+        body: 'Hello - приветствие, Thank you - спасибо.',
+        icon: Icons.text_fields_rounded,
+      ),
+      LessonTopicInfo(
+        title: 'Цвета на английском',
+        highlight: 'Red, Blue, Green',
+        body: 'Красный - red, синий - blue, зелёный - green.',
+        icon: Icons.palette_rounded,
+      ),
+    ],
+    'music': [
+      LessonTopicInfo(
+        title: 'Ноты и гамма',
+        highlight: 'До-ре-ми-фа-соль-ля-си',
+        body: 'Основные ноты музыкальной гаммы.',
+        icon: Icons.music_note_rounded,
+      ),
+      LessonTopicInfo(
+        title: 'Музыкальные инструменты',
+        highlight: 'Фортепиано, гитара, скрипка',
+        body: 'Разные инструменты создают разные звуки.',
+        icon: Icons.piano_rounded,
+      ),
+      LessonTopicInfo(
+        title: 'Ритм и темп',
+        highlight: 'Быстро, медленно',
+        body: 'Ритм - чередование звуков, темп - скорость.',
+        icon: Icons.speed_rounded,
+      ),
+    ],
+    'labor': [
+      LessonTopicInfo(
+        title: 'Бумажное творчество',
+        highlight: 'Аппликация, оригами',
+        body: 'Из бумаги можно создавать красивые поделки.',
+        icon: Icons.content_cut_rounded,
+      ),
+      LessonTopicInfo(
+        title: 'Работа с материалами',
+        highlight: 'Дерево, глина, ткань',
+        body: 'Разные материалы требуют разных инструментов.',
+        icon: Icons.construction_rounded,
+      ),
+      LessonTopicInfo(
+        title: 'Технологические процессы',
+        highlight: 'План, работа, результат',
+        body: 'Любое творчество начинается с плана.',
+        icon: Icons.build_circle_rounded,
+      ),
+    ],
   };
 
   static int topicCountForGrade(int gradeGroup) =>
@@ -1097,8 +1295,9 @@ class SubjectsData {
         byId('history'),
         byId('geography'),
         byId('informatics'),
-        byId('tatar'),
-        byId('tatar_literature'),
+        byId('english'),
+        byId('music'),
+        byId('labor'),
       ];
   static List<Subject> get homePortrait => [
         byId('math'),
@@ -1107,9 +1306,10 @@ class SubjectsData {
         byId('history'),
         byId('geography'),
         byId('informatics'),
+        byId('english'),
+        byId('music'),
+        byId('labor'),
         byId('chemistry'),
-        byId('tatar'),
-        byId('tatar_literature'),
       ];
 
   static Subject byId(String id) =>
