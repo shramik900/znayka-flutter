@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:znayka/core/services/save_manager.dart';
 import 'package:znayka/screens/home_screen.dart';
 import 'package:znayka/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Инициализация менеджера сохранения
+  await SaveManager.instance.init();
   // Полноэкранный режим без системных панелей — каждый экран занимает 100%.
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   SystemChrome.setSystemUIOverlayStyle(

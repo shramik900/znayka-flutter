@@ -4,45 +4,72 @@ class SaveManager {
   SaveManager._();
 
   static final instance = SaveManager._();
-  late SharedPreferences _prefs;
+  SharedPreferences? _prefs;
 
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
   }
 
-  int get schoolClass => _prefs.getInt('school_class') ?? 7;
+  Future<void> _ensurePrefs() async {
+    if (_prefs == null) {
+      await init();
+    }
+  }
+
+  int get schoolClass {
+    _ensurePrefs();
+    return _prefs!.getInt('school_class') ?? 7;
+  }
 
   Future<void> setSchoolClass(int value) async {
-    await _prefs.setInt('school_class', value);
+    await _ensurePrefs();
+    await _prefs!.setInt('school_class', value);
   }
 
-  int get stars => _prefs.getInt('stars') ?? 0;
+  int get stars {
+    _ensurePrefs();
+    return _prefs!.getInt('stars') ?? 0;
+  }
 
   Future<void> addStars(int value) async {
-    await _prefs.setInt('stars', stars + value);
+    await _ensurePrefs();
+    await _prefs!.setInt('stars', stars + value);
   }
 
-  List<String> get mistakes => _prefs.getStringList('mistakes') ?? <String>[];
+  List<String> get mistakes {
+    _ensurePrefs();
+    return _prefs!.getStringList('mistakes') ?? <String>[];
+  }
 
   Future<void> addMistake(String value) async {
+    await _ensurePrefs();
     final items = mistakes..remove(value)..insert(0, value);
-    await _prefs.setStringList('mistakes', items.take(100).toList());
+    await _prefs!.setStringList('mistakes', items.take(100).toList());
   }
 
   Future<void> removeMistake(String value) async {
+    await _ensurePrefs();
     final items = mistakes..remove(value);
-    await _prefs.setStringList('mistakes', items);
+    await _prefs!.setStringList('mistakes', items);
   }
 
-  bool get voiceEnabled => _prefs.getBool('voice_enabled') ?? true;
+  bool get voiceEnabled {
+    _ensurePrefs();
+    return _prefs!.getBool('voice_enabled') ?? true;
+  }
 
   Future<void> setVoiceEnabled(bool value) async {
-    await _prefs.setBool('voice_enabled', value);
+    await _ensurePrefs();
+    await _prefs!.setBool('voice_enabled', value);
   }
 
-  String get curriculum => _prefs.getString('curriculum') ?? 'Русская программа';
+  String get curriculum {
+    _ensurePrefs();
+    return _prefs!.getString('curriculum') ?? 'Русская программа';
+  }
 
   Future<void> setCurriculum(String value) async {
-    await _prefs.setString('curriculum', value);
+    await _ensurePrefs();
+    await _prefs!.setString('curriculum', value);
   }
 }
