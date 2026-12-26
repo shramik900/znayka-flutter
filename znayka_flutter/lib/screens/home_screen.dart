@@ -286,9 +286,8 @@ class _LandscapeHome extends StatelessWidget {
     final subjects = SubjectsData.homeLandscape;
     return Scaffold(
       appBar: GameAppBar(
-        title: 'Знайка',
+        onMenu: onToggleSidebar,
         showMenu: true,
-        onMenuPressed: onToggleSidebar,
       ),
       body: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
