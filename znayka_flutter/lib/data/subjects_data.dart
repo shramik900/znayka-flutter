@@ -572,7 +572,7 @@ class SubjectsData {
     _subject(
       id: 'literature_reading',
       name: 'Литературное чтение',
-      asset: 'subj_lit_read.png',
+      asset: 'subj_reading.png',
       color: const Color(0xFF8B4513),
       lessonTitle: 'Сказки и рассказы',
       theory: 'Литературное чтение учит понимать прочитанное и выражать свои мысли.',

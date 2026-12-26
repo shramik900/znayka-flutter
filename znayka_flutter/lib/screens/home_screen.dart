@@ -303,23 +303,24 @@ class _LandscapeHome extends StatelessWidget {
             
             // Центральная колонка
             Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    // Баннер "Привет, Знайка!"
-                    Container(
-                      height: 120,
-                      child: _LandscapeBanner(
-                        onToggleSidebar: onToggleSidebar,
-                        onStart: () => _pushScreen(
-                          context,
-                          const SchoolScreen(title: 'Школа'),
-                        ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Баннер "Привет, Знайка!"
+                  Container(
+                    height: 120,
+                    child: _LandscapeBanner(
+                      onToggleSidebar: onToggleSidebar,
+                      onStart: () => _pushScreen(
+                        context,
+                        const SchoolScreen(title: 'Школа'),
                       ),
                     ),
-                    
-                    // Сетка предметов
-                    Padding(
+                  ),
+                  
+                  // Сетка предметов
+                  Expanded(
+                    child: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: GridView.builder(
                         shrinkWrap: true,
@@ -340,53 +341,53 @@ class _LandscapeHome extends StatelessWidget {
                         ),
                       ),
                     ),
-                    
-                    // Нижние кнопки
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: _ActionTile(
-                                title: 'Олимпиады и соревнования',
-                                subtitle: 'Покажи свои знания!',
-                                asset: 'assets/images/icon_cup.png',
-                                gradient: AppTheme.purpleGradient,
-                                onTap: () =>
-                                    _pushScreen(context, const OlympiadsScreen()),
+                  ),
+                  
+                  // Нижние кнопки
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: _ActionTile(
+                              title: 'Олимпиады и соревнования',
+                              subtitle: 'Покажи свои знания!',
+                              asset: 'assets/images/icon_cup.png',
+                              gradient: AppTheme.purpleGradient,
+                              onTap: () =>
+                                  _pushScreen(context, const OlympiadsScreen()),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: _ActionTile(
+                              title: 'Игровые задания',
+                              subtitle: 'Учись играя!',
+                              asset: 'assets/images/icon_gamepad.png',
+                              gradient: AppTheme.greenGradient,
+                              onTap: () => _pushScreen(context, const GamesScreen()),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: _ActionTile(
+                              title: 'Развивающие игры',
+                              subtitle: 'Весело и полезно!',
+                              asset: 'assets/images/icon_chest.png',
+                              gradient: AppTheme.orangeGradient,
+                              onTap: () => _pushScreen(
+                                context,
+                                const GamesScreen(educationalOnly: true),
                               ),
                             ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: _ActionTile(
-                                title: 'Игровые задания',
-                                subtitle: 'Учись играя!',
-                                asset: 'assets/images/icon_gamepad.png',
-                                gradient: AppTheme.greenGradient,
-                                onTap: () => _pushScreen(context, const GamesScreen()),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: _ActionTile(
-                                title: 'Развивающие игры',
-                                subtitle: 'Весело и полезно!',
-                                asset: 'assets/images/icon_chest.png',
-                                gradient: AppTheme.orangeGradient,
-                                onTap: () => _pushScreen(
-                                  context,
-                                  const GamesScreen(educationalOnly: true),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
             

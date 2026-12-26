@@ -148,7 +148,7 @@ class GamesScreen extends StatelessWidget {
       id: 'math_sprint',
       title: 'Математический спринт',
       description: 'Быстрые вычисления на время',
-      asset: 'assets/images/game_time.svg',
+      asset: 'assets/images/subj_math.png',
       color: Color(0xFFFF9800),
       gradient: AppTheme.orangeGradient,
       difficulty: 'Средний',

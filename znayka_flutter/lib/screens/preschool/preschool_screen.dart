@@ -270,7 +270,6 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                           children: [
                             // Кнопка "Мой Альбом Наклеек"
                             Container(
-                              width: 120,
                               height: 40,
                               child: ElevatedButton(
                                 onPressed: () => _showStickerAlbum(context),
@@ -473,7 +472,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                     crossAxisCount: 2,
                     crossAxisSpacing: 16,
                     mainAxisSpacing: 16,
-                    childAspectRatio: 1.2,
+                    childAspectRatio: 0.92,
                   ),
                   itemCount: _activities.length,
                   itemBuilder: (context, index) {
