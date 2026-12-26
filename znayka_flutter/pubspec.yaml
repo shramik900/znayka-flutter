@@ -37,7 +37,6 @@ flutter:
   assets:
     - assets/data/
     - assets/images/
-    - assets/3d/
     - assets/fonts/
 
   fonts:

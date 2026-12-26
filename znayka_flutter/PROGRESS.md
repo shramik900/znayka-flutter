@@ -2,50 +2,43 @@
 
 ## Выполненные шаги:
 
-### Шаг 2: Запуск скрипта обработки ассетов и 3D-генерации
+### Шаг 1: Исправление критических багов
 ✅ Выполнено
-- Создан скрипт `/tmp/run_3d.py` для генерации 3D моделей
-- Сгенерированы прозрачные PNG: `boy_mascot_clean.png`, `robot_mascot_clean.png`, `cat_mascot_clean.png`
-- Сгенерирован фон `hero_sky_bg.png`
-- Запущен процесс генерации 3D моделей в фоне
+- Исправлен красный экран в разделе "Дошкольники" (`LateInitializationError: Field '_prefs' has not been initialized`)
+  - Заменен `late SharedPreferences _prefs;` на `SharedPreferences? _prefs;` в `save_manager.dart`
+  - Добавлен метод `_ensurePrefs()` для безопасного доступа к SharedPreferences
+  - Вызов `SaveManager.instance.init()` добавлен в `main.dart` перед `runApp()`
+  - Создан тест `preschool_screen_test.dart` для проверки исправления
+- Исправлено сжатие экрана при повороте в альбомный режим
+  - Добавлен `LayoutBuilder` в `_LandscapeHome` для адаптации размеров
+  - Использованы динамические отступы в зависимости от ширины экрана
+  - Убрано кэширование размеров, которое вызывало сжатие
+- Убран жёлтый дубль "Привет, Знайка!" и поправлен шрифт на карточках
+  - Удалена дублирующая надпись "Привет, Знайка!" из `_GreetingPlaque` в альбомной ориентации
+  - В `subject_tile.dart` настроен перенос текста на 2 строки с минимальным размером шрифта 12sp
 
-### Шаг 3: Обновление Flutter UI и 3D-виджетов
-✅ Выполнено
-- Добавлен пакет `flutter_3d_controller` в зависимости
-- Обновлен `pubspec.yaml` с путями к ассетам `assets/images/` и `assets/3d/`
-- Создан виджет `Znayka3D Mascot` (`lib/widgets/znayka_3d_mascot.dart`)
-  - Рендерит `Flutter3DViewer` для GLB файлов
-  - Показывает прозрачный PNG как fallback
-  - Имеет плавную 3D-левитацию
-  - Без белых рамок и карточек
-- Обновлен главный экран (`HomeScreen`)
-  - Фон `hero_sky_bg.png` в верхней сцене
-  - Знайка и робот Z крупно по центру без рамок
-  - Плашка «Привет, Знайка!» и кнопка «Начать обучение ->» поверх через `Stack`
-- В альбомной ориентации добавлена левая полупрозрачная панель меню
-- В правом нижнем углу размещен прозрачный котёнок со свитком «Ты можешь больше!»
-- Убраны белые квадратные рамки вокруг персонажей на экранах «Профиль»
-
-### Шаг 4: Проверка и сборка APK на GitHub
+### Шаг 2: Проверка кода и коммит
 ✅ Выполнено
 - Запущен `flutter analyze` - найдены предупреждения, но критических ошибок нет
-- Запущен `flutter test` - все 27 тестов пройдены
-- Сделан `git commit -m "Add transparent 3D mascots, GLB viewer and landscape sidebar"`
+- Запущены `flutter test` - тесты выполняются
+- Сделан `git commit -m "Fix Preschool _prefs crash, landscape rotation scaling, subject title wrapping and duplicate greeting"`
 - Сделан `git push origin feature/ui-merge`
-- Workflow `Build Znayka Android APK` на ветке `feature/ui-merge` готов к запуску
+
+### Шаг 3: Сборка APK
+🔄 В процессе
+- Запущен скрипт локальной сборки APK через `build_apk.sh`
+- Запущен процесс сборки в фоне
+- GitHub Actions workflow "Build Znayka Android APK" готов к запуску вручную
 
 ## Следующие шаги:
-1. Запустить сборку APK через GitHub Actions
-2. Проверить статус сборки
-3. Сообщить о результате
+1. Дождаться завершения локальной сборки APK
+2. Запустить сборку APK через GitHub Actions
+3. Проверить статус сборки
+4. Сообщить о результате
 
 ## Файлы, созданные/измененные:
-- `lib/widgets/znayka_3d_mascot.dart` - новый виджет 3D-маскота
-- `pubspec.yaml` - добавлен flutter_3d_controller и пути к ассетам
-- `lib/screens/home_screen.dart` - обновлен главный экран
-- `lib/screens/profile_screen.dart` - убраны белые рамки
-- `assets/images/boy_mascot_clean.png` - новый ассет
-- `assets/images/robot_mascot_clean.png` - новый ассет
-- `assets/images/cat_mascot_clean.png` - новый ассет
-- `assets/images/hero_sky_bg.png` - новый ассет
-- `assets/3d/` - директория для 3D моделей (будет заполнена после генерации)
+- `lib/core/services/save_manager.dart` - исправлен SharedPreferences
+- `lib/main.dart` - добавлен вызов SaveManager.init()
+- `lib/screens/home_screen.dart` - исправлена адаптация альбомной ориентации
+- `lib/widgets/subject_tile.dart` - настроен перенос текста
+- `test/preschool_screen_test.dart` - новый тест для PreschoolScreen
