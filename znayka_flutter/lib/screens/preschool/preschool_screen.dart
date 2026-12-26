@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../widgets/game_app_bar.dart';
 import '../../widgets/pixar_sky_background.dart';
-import '../../widgets/3d_card.dart';
-import '../../widgets/3d_button.dart';
+import '../../widgets/pixar_3d_card.dart';
+import '../../widgets/pixar_3d_button.dart';
 import '../../core/services/voice_manager.dart';
 import '../../core/services/save_manager.dart';
 import 'writing_screen.dart';
