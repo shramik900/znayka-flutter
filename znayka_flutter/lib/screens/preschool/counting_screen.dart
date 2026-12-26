@@ -1,276 +1,354 @@
 import 'package:flutter/material.dart';
 import '../../core/services/voice_manager.dart';
+import '../../core/services/save_manager.dart';
+import '../../widgets/game_app_bar.dart';
+import '../../widgets/pixar_sky_background.dart';
 
 class CountingScreen extends StatefulWidget {
   const CountingScreen({super.key});
 
   @override
-  State<CountingScreen> createState() => _CountingScreenState;
+  State<CountingScreen> createState() => _CountingScreenState();
 }
 
 class _CountingScreenState extends State<CountingScreen> {
-  int _selectedAgeIndex = 0;
-  static const _ages = ['2–3', '3–4', '4–5', '5–7 лет'];
   int _stars = 0;
+  int _currentTaskIndex = 0;
+  bool _showSuccess = false;
 
   @override
   void initState() {
     super.initState();
     _stars = SaveManager.instance.stars;
+    VoiceManager.instance.speak('Сосчитай предметы и выбери правильную цифру');
+  }
+
+  static final _countingTasks = [
+    {'number': 3, 'items': '🍎 🍎 🍎', 'voice': 'Три яблока'},
+    {'number': 4, 'items': '⭐ ⭐ ⭐ ⭐', 'voice': 'Четыре звезды'},
+    {'number': 2, 'items': '🌈 🌈', 'voice': 'Две радуги'},
+    {'number': 5, 'items': '🌟 🌟 🌟 🌟 🌟', 'voice': 'Пять звёзд'},
+    {'number': 1, 'items': '🎈', 'voice': 'Одна воздушная шарик'},
+  ];
+
+  int get _currentNumber => _countingTasks[_currentTaskIndex]['number'] as int;
+  String get _currentItems => _countingTasks[_currentTaskIndex]['items'] as String;
+  String get _currentVoice => _countingTasks[_currentTaskIndex]['voice'] as String;
+
+  void _checkAnswer(int selectedNumber) {
+    if (selectedNumber == _currentNumber) {
+      setState(() {
+        _showSuccess = true;
+        _stars++;
+        SaveManager.instance.addStars(1);
+      });
+      VoiceManager.instance.speak('Молодец! Правильно! $_currentNumber');
+    } else {
+      VoiceManager.instance.speak('Попробуй ещё раз');
+    }
+  }
+
+  void _nextTask() {
+    setState(() {
+      _showSuccess = false;
+      _currentTaskIndex = (_currentTaskIndex + 1) % _countingTasks.length;
+    });
+    VoiceManager.instance.speak(_currentVoice);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Весёлый счёт до 10'),
-        backgroundColor: Color(0xFF2B8CFF),
-        foregroundColor: Colors.white,
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+      appBar: GameAppBar(),
+      body: PixarSkyBackground(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Возрастной селектор
-            Text(
-              'Выбери возраст',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w900,
-                color: Color(0xFF1E5A8E),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              children: List.generate(_ages.length, (index) {
-                final isSelected = _selectedAgeIndex == index;
-                return FilterChip(
-                  label: Text(
-                    _ages[index],
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: isSelected ? Colors.white : Color(0xFF1E5A8E),
-                    ),
+            // Верхняя 3D-шапка
+            Container(
+              height: 120,
+              margin: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Color(0xFFE6F3FF),
+                    Color(0xFFB3D9FF),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.8),
+                  width: 3,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Color(0xFF4A90E2).withValues(alpha: 0.3),
+                    blurRadius: 20,
+                    offset: const Offset(0, 8),
                   ),
-                  selected: isSelected,
-                  selectedColor: Color(0xFF9AD9FF),
-                  checkColor: Colors.white,
-                  onSelected: (selected) => setState(() => _selectedAgeIndex = index),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                );
-              }),
-            ),
-            const SizedBox(height: 24),
-
-            // Задачи на счет
-            _CountingCard(
-              title: 'Предметы до 5',
-              emoji: '🍎',
-              color: Color(0xFFDDF4E5),
-              description: 'Считай предметы и выбери правильный ответ',
-              items: [
-                {'question': 'Сколько яблок?', 'answers': ['2', '3', '4', '5'], 'correct': 1},
-                {'question': 'Сколько роз?', 'answers': ['1', '2', '3', '4'], 'correct': 0},
-                {'question': 'Сколько машинок?', 'answers': ['3', '4', '5', '6'], 'correct': 2},
-              ],
-              onVoice: () => VoiceManager.instance.speak(
-                'Счёт до десяти. Считаем предметы вокруг нас.',
-              ),
-            ),
-            const SizedBox(height: 12),
-            _CountingCard(
-              title: 'Цифры до 10',
-              emoji: '🔢',
-              color: Color(0xFFE9DFFF),
-              description: 'Соответствие цифр количеству',
-              items: [
-                {'question': 'Какая цифра показывает 4 предмета?', 'answers': ['2', '3', '4', '5'], 'correct': 2},
-                {'question': 'Какая цифра показывает 1 предмет?', 'answers': ['1', '2', '3', '4'], 'correct': 0},
-                {'question': 'Какая цифра показывает 7 предметов?', 'answers': ['5', '6', '7', '8'], 'correct': 1},
-              ],
-              onVoice: () => VoiceManager.instance.speak(
-                'Цифры от одного до десяти. Какой цифра нам нужна?',
-              ),
-            ),
-            const SizedBox(height: 12),
-            _CountingCard(
-              title: 'Сумма чисел',
-              emoji: '➕',
-              color: Color(0xFFFFF4E6),
-              description: 'Простое сложение в пределах 10',
-              items: [
-                {'question': '1 + 2 = ?', 'answers': ['2', '3', '4', '5'], 'correct': 1},
-                {'question': '2 + 3 = ?', 'answers': ['4', '5', '6', '7'], 'correct': 0},
-                {'question': '3 + 1 = ?', 'answers': ['3', '4', '5', '6'], 'correct': 0},
-              ],
-              onVoice: () => VoiceManager.instance.speak(
-                'Сложение: одно и двое будут три.',
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            // Статистика
-            Card3D(
-              padding: const EdgeInsets.all(16),
-              radius: 16,
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFFE6F3FF), Color(0xFFB3D9FF)],
+                ],
               ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Звёзды: $_stars',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF1E5A8E),
+                  // Маскот
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Container(
+                      width: 60,
+                      height: 60,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Color(0xFF9AD9FF),
+                            Color(0xFF2B8CFF),
+                            Color(0xFF0D5CE5),
+                          ],
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Color(0xFF0D5CE5).withValues(alpha: 0.4),
+                            blurRadius: 12,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: ClipOval(
+                        child: Image.asset(
+                          'assets/images/robot_z.png',
+                          fit: BoxFit.contain,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   ),
-                  IconButton(
-                    icon: Icon(Icons.volume_up_rounded, color: Color(0xFF0D5CE5)),
-                    onPressed: () => VoiceManager.instance.speak(
-                      'У вас $_stars звёзд. Отличная работа с числами!',
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Весёлый счёт до 10',
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w900,
+                            color: Color(0xFF1E5A8E),
+                            shadows: [
+                              Shadow(
+                                color: Colors.white,
+                                offset: Offset(0, 1),
+                                blurRadius: 3,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Сосчитай предметы и выбери правильную цифру',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF2E7BC6),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            Text(
+                              '⭐ Звёзды: $_stars',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFFB17A00),
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            GestureDetector(
+                              onTap: () {
+                                VoiceManager.instance.speak(_currentVoice);
+                              },
+                              child: Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                    colors: [
+                                      Color(0xFF9AD9FF),
+                                      Color(0xFF2B8CFF),
+                                      Color(0xFF0D5CE5),
+                                    ],
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Color(0xFF0D5CE5).withValues(alpha: 0.4),
+                                      blurRadius: 12,
+                                      offset: const Offset(0, 4),
+                                    ),
+                                  ],
+                                ),
+                                child: Icon(
+                                  Icons.volume_up_rounded,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _CountingCard extends StatelessWidget {
-  final String title;
-  final String emoji;
-  final Color color;
-  final String description;
-  final List<Map<String, dynamic>> items;
-  final VoidCallback onVoice;
-
-  const _CountingCard({
-    required this.title,
-    required this.emoji,
-    required this.color,
-    required this.description,
-    required this.items,
-    required this.onVoice,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Card3D(
-      padding: const EdgeInsets.all(20),
-      radius: 20,
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [color, color.withValues(alpha: 0.8)],
-      ),
-      onTap: onVoice,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(
-                emoji,
-                style: const TextStyle(fontSize: 28),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w900,
-                    color: Color(0xFF1E5A8E),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            description,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF2E7BC6).withValues(alpha: 0.8),
-            ),
-          ),
-          const SizedBox(height: 16),
-          ...List.generate(items.length, (index) {
-            final item = items[index];
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: ListTile(
-                title: Text(
-                  item['question'],
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF1E5A8E),
-                  ),
-                ),
-                trailing: DropdownButton<String>(
-                  value: item['answers'][item['correct']],
-                  onChanged: (_) {},
-                  items: item['answers'].map((String value) {
-                    return DropdownMenuItem<String>(
-                      value: value,
-                      child: Text(value),
-                    );
-                  }).toList(),
-                ),
-              ),
-            );
-          }),
-          const Spacer(),
-          Row(
-            children: [
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [Color(0xFF9AD9FF), Color(0xFF2B8CFF)],
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Color(0xFF0D5CE5).withValues(alpha: 0.4),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
+            const SizedBox(height: 12),
+            Expanded(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  children: [
+                    // Карточка с предметами
+                    Container(
+                      width: double.infinity,
+                      height: 150,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Color(0xFFFFE7A8),
+                            Color(0xFFFFD966),
+                          ],
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Color(0xFF0D5CE5).withValues(alpha: 0.3),
+                            blurRadius: 16,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
+                      ),
+                      child: Center(
+                        child: Text(
+                          _currentItems,
+                          style: TextStyle(
+                            fontSize: 32,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
                     ),
+                    const SizedBox(height: 24),
+                    // Вопрос
+                    Text(
+                      'Сколько здесь предметов?',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF1E5A8E),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    // Кнопки с цифрами
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: List.generate(3, (index) {
+                            final number = index + 1;
+                            return GestureDetector(
+                              onTap: () => _checkAnswer(number),
+                              child: Container(
+                                width: 80,
+                                height: 80,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(20),
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                    colors: [
+                                      Color(0xFFDDF4E5),
+                                      Color(0xFFB3E0CC),
+                                    ],
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Color(0xFF0D5CE5).withValues(alpha: 0.3),
+                                      blurRadius: 12,
+                                      offset: const Offset(0, 4),
+                                    ),
+                                  ],
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    '$number',
+                                    style: TextStyle(
+                                      fontSize: 28,
+                                      fontWeight: FontWeight.w900,
+                                      color: Color(0xFF1E5A8E),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    // Кнопка "Дальше"
+                    GestureDetector(
+                      onTap: _nextTask,
+                      child: Container(
+                        height: 50,
+                        width: double.infinity,
+                        margin: const EdgeInsets.symmetric(horizontal: 16),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              Color(0xFFE9DFFF),
+                              Color(0xFFD4BBFF),
+                            ],
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Color(0xFF0D5CE5).withValues(alpha: 0.3),
+                              blurRadius: 12,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: Center(
+                          child: Text(
+                            'Дальше',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF1E5A8E),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 20),
                   ],
                 ),
-                child: IconButton(
-                  icon: Icon(
-                    Icons.volume_up_rounded,
-                    color: Colors.white,
-                    size: 16,
-                  ),
-                  onPressed: onVoice,
-                ),
               ),
-              const Spacer(),
-              Icon(Icons.arrow_forward_rounded, color: Color(0xFF6E8BAB), size: 20),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
