@@ -162,7 +162,7 @@ class _PuzzlesScreenState extends State<PuzzlesScreen> {
                               Shadow(
                                 color: Colors.white,
                                 offset: Offset(0, 1),
-                                blurRadius: 3,
+                                blurRadius: 4.0,
                               ),
                             ],
                           ),
@@ -278,7 +278,7 @@ class _PuzzlesScreenState extends State<PuzzlesScreen> {
                             crossAxisCount: 2,
                             crossAxisSpacing: 12,
                             mainAxisSpacing: 12,
-                            childAspectRatio: 1,
+                            childAspectRatio: 0.92,
                           ),
                           itemCount: 4,
                           itemBuilder: (context, index) {

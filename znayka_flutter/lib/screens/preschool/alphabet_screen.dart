@@ -137,7 +137,7 @@ class _AlphabetScreenState extends State<AlphabetScreen> {
                               Shadow(
                                 color: Colors.white,
                                 offset: Offset(0, 1),
-                                blurRadius: 3,
+                                blurRadius: 4.0,
                               ),
                             ],
                           ),
@@ -259,7 +259,7 @@ class _AlphabetScreenState extends State<AlphabetScreen> {
                     crossAxisCount: 3,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
-                    childAspectRatio: 1.2,
+                    childAspectRatio: 0.92,
                   ),
                   itemCount: _currentItems.length,
                   itemBuilder: (context, index) {
@@ -297,14 +297,18 @@ class _AlphabetScreenState extends State<AlphabetScreen> {
                               ),
                             ),
                             const SizedBox(height: 8),
-                            Text(
-                              item['word'],
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF2E7BC6),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                item['word'],
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF2E7BC6),
+                                ),
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
                               ),
-                              textAlign: TextAlign.center,
                             ),
                           ],
                         ),

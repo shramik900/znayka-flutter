@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../widgets/game_app_bar.dart';
+import '../widgets/game_app_bar.dart';
 
 class LogicSequenceGame extends StatefulWidget {
   final String asset;
@@ -138,7 +140,9 @@ class _LogicSequenceGameState extends State<LogicSequenceGame> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Scaffold(
+      appBar: GameAppBar(),
+      body: Column(
       children: [
         Container(
           padding: const EdgeInsets.all(16),
@@ -229,5 +233,5 @@ class _LogicSequenceGameState extends State<LogicSequenceGame> {
         ),
       ],
     );
+    }
   }
-}

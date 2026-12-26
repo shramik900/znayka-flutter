@@ -269,7 +269,7 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
                     crossAxisCount: 2,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
-                    childAspectRatio: 1.3,
+                    childAspectRatio: 0.92,
                   ),
                   itemCount: _categories[_currentCategory]['animals'].length,
                   itemBuilder: (context, index) {

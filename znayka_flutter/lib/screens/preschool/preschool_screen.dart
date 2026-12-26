@@ -44,6 +44,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
       Color(0xFFDDF4E5),
       'Считай предметы и числа!',
       () => CountingScreen(),
+      'preschool-Весёлый счёт до 10',
     ),
     _Activity(
       'Буквы и звуки',
@@ -51,6 +52,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
       Color(0xFFE9DFFF),
       'Буквы, звуки и первые слова!',
       () => AlphabetScreen(),
+      'preschool-Буквы и звуки',
     ),
     _Activity(
       'Цвета и фигуры',
@@ -58,6 +60,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
       Color(0xFFFFE1E5),
       'Учим цвета и формы!',
       () => ColorsScreen(),
+      'preschool-Цвета и фигуры',
     ),
     _Activity(
       'Мама и малыш',
@@ -65,6 +68,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
       Color(0xFFE8F5E8),
       'Кто как говорит, чей домик!',
       () => AnimalsScreen(),
+      'preschool-Мама и малыш',
     ),
     _Activity(
       'Волшебное пианино',
@@ -478,7 +482,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                   itemBuilder: (context, index) {
                     final activity = _activities[index];
                     return GestureDetector(
-                      key: ValueKey('preschool-${activity.title.replaceAll(' ', '')}'),
+                      key: ValueKey('preschool-${activity.title}'),
                       onTap: () {
                         VoiceManager.instance.speak('Открываю ${activity.title}');
                         Navigator.push(
@@ -748,10 +752,11 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
 }
 
 class _Activity {
-  const _Activity(this.title, this.emoji, this.color, this.description, this.screenBuilder);
+  const _Activity(this.title, this.emoji, this.color, this.description, this.screenBuilder, [this.keyName]);
   final String title;
   final String emoji;
   final Color color;
   final String description;
   final Widget Function() screenBuilder;
+  final String? keyName;
 }

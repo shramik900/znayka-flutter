@@ -197,7 +197,7 @@ class _PreschoolMusicScreenState extends State<PreschoolMusicScreen> {
                     crossAxisCount: 3,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
-                    childAspectRatio: 1.2,
+                    childAspectRatio: 0.92,
                   ),
                   itemCount: _instruments.length,
                   itemBuilder: (context, index) {
