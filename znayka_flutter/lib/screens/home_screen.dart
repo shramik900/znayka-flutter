@@ -68,6 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: false,
       drawer: const AppDrawer(),
       body: PixarSkyBackground(
         child: SafeArea(
@@ -286,6 +287,7 @@ class _LandscapeHome extends StatelessWidget {
   Widget build(BuildContext context) {
     final subjects = SubjectsData.homeLandscape;
     return Scaffold(
+      extendBodyBehindAppBar: false,
       appBar: GameAppBar(
         onMenu: onToggleSidebar,
         showMenu: true,

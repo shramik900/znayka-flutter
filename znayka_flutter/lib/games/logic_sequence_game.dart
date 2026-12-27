@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../widgets/game_app_bar.dart';
-import '../widgets/game_app_bar.dart';
 
 class LogicSequenceGame extends StatefulWidget {
   final String asset;

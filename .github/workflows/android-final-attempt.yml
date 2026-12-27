@@ -1,0 +1,66 @@
+name: Build Znayka Android APK - Final Attempt
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Build type'
+        required: true
+        default: 'debug'
+        type: choice
+        options:
+        - debug
+        - release
+
+jobs:
+  build:
+    name: Build APK - ${{ inputs.build_type }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: znayka_flutter
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+          
+      - name: Get dependencies
+        run: flutter pub get
+        
+      - name: Analyze code
+        run: flutter analyze
+        
+      - name: Build APK
+        run: |
+          echo "=== Building APK (${{ inputs.build_type }}) ==="
+          flutter build apk --${{ inputs.build_type }} --verbose
+          
+      - name: Find APK
+        id: find-apk
+        run: |
+          APK_PATH=$(find . -name "*.apk" -type f | head -1)
+          if [ -z "$APK_PATH" ]; then
+            echo "❌ APK file not found!"
+            exit 1
+          fi
+          echo "✅ Found APK: $APK_PATH"
+          echo "apk_path=$APK_PATH" >> $GITHUB_OUTPUT
+          
+      - name: Copy APK
+        run: |
+          cp ${{ steps.find-apk.outputs.apk_path }} ../znayka-final-${{ inputs.build_type }}.apk
+          ls -la ../znayka-final-${{ inputs.build_type }}.apk
+          
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: znayka-final-${{ inputs.build_type }}-apk
+          path: ../znayka-final-${{ inputs.build_type }}.apk
+          if-no-files-found: error
+          retention-days: 30
