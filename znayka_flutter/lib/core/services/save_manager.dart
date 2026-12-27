@@ -1,13 +1,14 @@
-import 'package:shared_preferences/shared_preferences.dart';
+// import 'package:shared_preferences/shared_preferences.dart';
+import 'package:znayka/core/services/mock_services.dart';
 
 class SaveManager {
   SaveManager._();
 
   static final instance = SaveManager._();
-  SharedPreferences? _prefs;
+  MockSharedPreferences? _prefs;
 
   Future<void> init() async {
-    _prefs = await SharedPreferences.getInstance();
+    _prefs = await MockSharedPreferences.getInstance();
   }
 
   Future<void> _ensurePrefs() async {

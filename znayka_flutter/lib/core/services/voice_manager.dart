@@ -1,5 +1,6 @@
-import 'package:flutter_tts/flutter_tts.dart';
+// import 'package:flutter_tts/flutter_tts.dart';
 import 'save_manager.dart';
+import 'mock_services.dart';
 
 enum VoiceCharacter { helper, owl }
 
@@ -7,7 +8,7 @@ class VoiceManager {
   VoiceManager._();
 
   static final instance = VoiceManager._();
-  final FlutterTts _tts = FlutterTts();
+  final MockFlutterTts _tts = MockFlutterTts();
 
   Future<void> speak(
     String text, {
