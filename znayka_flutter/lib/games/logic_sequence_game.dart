@@ -143,95 +143,96 @@ class _LogicSequenceGameState extends State<LogicSequenceGame> {
     return Scaffold(
       appBar: GameAppBar(),
       body: Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Colors.blue.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(15),
-            border: Border.all(color: Colors.blue),
-          ),
-          child: const Text(
-            'Продолжи последовательность: Красный → Жёлтый → Синий → ?',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.blue,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.blue.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(15),
+              border: Border.all(color: Colors.blue),
             ),
-            textAlign: TextAlign.center,
+            child: const Text(
+              'Продолжи последовательность: Красный → Жёлтый → Синий → ?',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.blue,
+              ),
+              textAlign: TextAlign.center,
+            ),
           ),
-        ),
-        const SizedBox(height: 20),
-        Expanded(
-          child: Column(
-            children: [
-              Text(
-                'Уровень: $_level',
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Text(
-                'Очки: $_score',
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 20),
-              Expanded(
-                child: GridView.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 20,
-                    mainAxisSpacing: 20,
+          const SizedBox(height: 20),
+          Expanded(
+            child: Column(
+              children: [
+                Text(
+                  'Уровень: $_level',
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
                   ),
-                  itemCount: _items.length,
-                  itemBuilder: (context, index) {
-                    final item = _items[index];
-                    return GestureDetector(
-                      onTap: () => _onItemTapped(item),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        decoration: BoxDecoration(
-                          color: _showingSequence && _sequence.contains(item)
-                              ? Colors.blue.withValues(alpha: 0.3)
-                              : Colors.grey.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(15),
-                          border: Border.all(
-                            color: Colors.blue,
-                            width: 3,
+                ),
+                Text(
+                  'Очки: $_score',
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Expanded(
+                  child: GridView.builder(
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 20,
+                      mainAxisSpacing: 20,
+                    ),
+                    itemCount: _items.length,
+                    itemBuilder: (context, index) {
+                      final item = _items[index];
+                      return GestureDetector(
+                        onTap: () => _onItemTapped(item),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          decoration: BoxDecoration(
+                            color: _showingSequence && _sequence.contains(item)
+                                ? Colors.blue.withValues(alpha: 0.3)
+                                : Colors.grey.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(15),
+                            border: Border.all(
+                              color: Colors.blue,
+                              width: 3,
+                            ),
                           ),
-                        ),
-                        child: Center(
-                          child: Text(
-                            item,
-                            style: const TextStyle(
-                              fontSize: 48,
+                          child: Center(
+                            child: Text(
+                              item,
+                              style: const TextStyle(
+                                fontSize: 48,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.all(16),
-          child: ElevatedButton(
-            onPressed: _startNewGame,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
-              minimumSize: const Size(double.infinity, 50),
+              ],
             ),
-            child: const Text('Новая игра'),
           ),
-        ),
-      ],
+          Container(
+            padding: const EdgeInsets.all(16),
+            child: ElevatedButton(
+              onPressed: _startNewGame,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blue,
+                minimumSize: const Size(double.infinity, 50),
+              ),
+              child: const Text('Новая игра'),
+            ),
+          ),
+        ],
+      ),
     );
-    }
   }
+}
