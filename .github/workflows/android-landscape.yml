@@ -1,0 +1,57 @@
+name: Build Znayka Android APK - Landscape Fix
+
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+  pull_request:
+    branches: [main, develop, 'feature/**']
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build APK with landscape fix
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: znayka_flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Build APK with landscape fix
+        run: |
+          # Копируем минимальный pubspec
+          cp pubspec-minimal.yaml pubspec.yaml
+          
+          # Создаем конфигурацию для сборки
+          cd android
+          echo "org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8" > gradle.properties
+          echo "android.useAndroidX=true" >> gradle.properties
+          echo "android.enableJetifier=true" >> gradle.properties
+          echo "android.compileSdk=35" >> gradle.properties
+          echo "android.targetSdk=35" >> gradle.properties
+          echo "android.nonTransitiveRClass=false" >> gradle.properties
+          
+          # Собираем APK
+          ./gradlew assembleDebug
+      - name: Find and copy APK
+        run: |
+          APK_PATH=$(find . -name "*.apk" -type f | head -1)
+          if [ -z "$APK_PATH" ]; then
+            echo "APK file not found!"
+            exit 1
+          fi
+          echo "Found APK: $APK_PATH"
+          cp "$APK_PATH" ../znayka-landscape-fixed.apk
+      - name: Upload landscape fixed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: znayka-landscape-fixed-apk
+          path: znayka-landscape-fixed.apk
+          if-no-files-found: error
+          retention-days: 7
