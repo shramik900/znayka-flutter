@@ -6,13 +6,13 @@ class MockSharedPreferences {
   
   // Методы для работы с данными
   Future<bool> setString(String key, String value) async => true;
-  String? getString(String key) => null;
+  String? getString(String key) => 'default';
   Future<bool> setInt(String key, int value) async => true;
-  int? getInt(String key) => null;
+  int? getInt(String key) => 0;
   Future<bool> setBool(String key, bool value) async => true;
-  bool? getBool(String key) => null;
+  bool? getBool(String key) => true;
   Future<bool> setStringList(String key, List<String> value) async => true;
-  List<String>? getStringList(String key) => null;
+  List<String>? getStringList(String key) => <String>[];
   Future<bool> remove(String key) async => true;
   Future<bool> clear() async => true;
 }
