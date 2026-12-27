@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:znayka/app/znayka_app.dart';
 import 'package:znayka/core/services/save_manager.dart';
 import 'package:znayka/data/curriculum.dart';
@@ -10,7 +9,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() async {
-    SharedPreferences.setMockInitialValues({});
+    // Используем mock для SaveManager вместо SharedPreferences
     await SaveManager.instance.init();
   });
 
