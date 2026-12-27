@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.znaika.znayka"
-    compileSdk = 34
+    compileSdk = 35
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
