@@ -13,7 +13,7 @@ import 'package:znayka/games/puzzle_game.dart';
 import 'package:znayka/games/robot_route_game.dart';
 import 'package:znayka/games/word_game.dart';
 import 'package:znayka/theme/app_theme.dart';
-import 'package:znayka/widgets/3d_card.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/app_drawer.dart';
 import 'package:znayka/widgets/fitted_grid.dart';
 import 'package:znayka/widgets/glossy_app_bar.dart';
@@ -199,20 +199,29 @@ class GamesScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Expanded(
-                      child: FittedGrid(
-                        itemCount: list.length,
-                        crossAxisCount: isLandscape ? 3 : 2,
-                        spacing: 8,
-                        itemBuilder: (context, index) {
-                          final game = list[index];
-                          return _GameCard(
-                            game: game,
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => GamePlayScreen(game: game),
-                              ),
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          return GridView.builder(
+                            physics: const NeverScrollableScrollPhysics(),
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: isLandscape ? 5 : 3,
+                              childAspectRatio: isLandscape ? 1.02 : 0.86,
+                              crossAxisSpacing: isLandscape ? 10 : 8,
+                              mainAxisSpacing: isLandscape ? 10 : 8,
                             ),
+                            itemCount: list.length,
+                            itemBuilder: (context, index) {
+                              final game = list[index];
+                              return _GameCard(
+                                game: game,
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => GamePlayScreen(game: game),
+                                  ),
+                                ),
+                              );
+                            },
                           );
                         },
                       ),
@@ -253,55 +262,53 @@ class _GameCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card3D(
-      padding: const EdgeInsets.fromLTRB(6, 5, 6, 5),
-      radius: 22,
-      gradient: game.gradient,
+    return Glossy3DCard(
+      borderRadius: 16,
       onTap: onTap,
+      clickable: true,
       child: Column(
         children: [
+          // Large centered 3D icon (65% of height)
           Expanded(
-            child: SizedBox(
-              width: double.infinity,
-              child: GameImage(
-                asset: game.asset,
-                radius: 14,
-                fit: BoxFit.cover,
-                tint: game.color,
+            flex: 65,
+            child: Center(
+              child: Container(
+                width: double.infinity,
+                height: double.infinity,
+                padding: const EdgeInsets.all(8),
+                child: game.id == 'math_sprint' 
+                    ? SafeMascotImage('assets/images/subj_math.png', fit: BoxFit.contain)
+                    : Image.asset(
+                        game.asset,
+                        fit: BoxFit.contain,
+                      ),
               ),
             ),
           ),
-          const SizedBox(height: 3),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              game.title,
-              maxLines: 1,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w900,
-                color: Colors.white,
-                shadows: [
-                  Shadow(
-                    color: Color(0x88000000),
-                    blurRadius: 3,
-                    offset: Offset(0, 1),
+          // Bold title at bottom (35% of height)
+          Expanded(
+            flex: 35,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  game.title,
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                    shadows: [
+                      Shadow(
+                        color: Color(0x88000000),
+                        blurRadius: 2,
+                        offset: Offset(0, 1),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ),
-          ),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              game.description,
-              maxLines: 1,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 9.5,
-                fontWeight: FontWeight.w700,
-                color: Colors.white.withValues(alpha: 0.9),
+                ),
               ),
             ),
           ),

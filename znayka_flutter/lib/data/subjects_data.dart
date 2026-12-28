@@ -72,7 +72,7 @@ class SubjectsData {
     _subject(
       id: 'russian',
       name: 'Русский язык',
-      asset: 'subj_rus.png',
+      asset: 'subj_russian.png',
       color: const Color(0xFF7C4DFF),
       lessonTitle: 'Причастия',
       theory: 'Причастие — особая форма глагола, отвечает на вопрос «какой?».',
@@ -117,7 +117,7 @@ class SubjectsData {
     _subject(
       id: 'env',
       name: 'Окружающий мир',
-      asset: 'subj_env.png',
+      asset: 'subj_world.png',
       color: const Color(0xFF1F9BD1),
       lessonTitle: 'Планета Земля',
       theory: 'Земля — наш общий дом. Берегите природу!',
@@ -162,7 +162,7 @@ class SubjectsData {
     _subject(
       id: 'physics',
       name: 'Физика',
-      asset: 'subj_phys.png',
+      asset: 'subj_physics.png',
       color: const Color(0xFF1FC96B),
       lessonTitle: 'Электричество',
       theory: 'Электрический заряд — основа электричества вокруг нас.',
@@ -207,7 +207,7 @@ class SubjectsData {
     _subject(
       id: 'chemistry',
       name: 'Химия',
-      asset: 'subj_chem.png',
+      asset: 'subj_chemistry.png',
       color: const Color(0xFFFF8A1F),
       lessonTitle: 'Периодическая таблица',
       theory: 'Химические элементы выстроены в периодическую систему.',
@@ -252,7 +252,7 @@ class SubjectsData {
     _subject(
       id: 'biology',
       name: 'Биология',
-      asset: 'subj_bio.png',
+      asset: 'subj_biology.png',
       color: const Color(0xFF10B8C7),
       lessonTitle: 'Клетка',
       theory: 'Клетка — маленькая кирпичная частичка всего живого.',
@@ -297,7 +297,7 @@ class SubjectsData {
     _subject(
       id: 'history',
       name: 'История',
-      asset: 'subj_hist.png',
+      asset: 'subj_history.png',
       color: const Color(0xFFD99A1E),
       lessonTitle: 'Древняя Русь',
       theory: 'История Древней Руси полна ярких событий и легенд.',
@@ -342,7 +342,7 @@ class SubjectsData {
     _subject(
       id: 'geography',
       name: 'География',
-      asset: 'subj_geo.png',
+      asset: 'subj_geography.png',
       color: const Color(0xFF2FB84F),
       lessonTitle: 'Материки',
       theory: 'Наша планета удивительна: океаны, горы и шесть материков.',
@@ -432,7 +432,7 @@ class SubjectsData {
     _subject(
       id: 'informatics',
       name: 'Информатика',
-      asset: 'subj_cs.png',
+      asset: 'subj_informatics.png',
       color: const Color(0xFF1E88E5),
       lessonTitle: 'Алгоритмы',
       theory: 'Алгоритм — точная последовательность действий для решения задачи.',
@@ -482,7 +482,7 @@ class SubjectsData {
     _subject(
       id: 'tatar',
       name: 'Татарский язык',
-      asset: 'subj_tat.png',
+      asset: 'subj_tatar.png',
       color: const Color(0xFFE63E8F),
       lessonTitle: 'Алфавит',
       theory: 'Татарский алфавит основан на кириллице и имеет свои особые буквы.',
@@ -527,7 +527,7 @@ class SubjectsData {
     _subject(
       id: 'tatar_literature',
       name: 'Татарская литература',
-      asset: 'subj_tat_lit.png',
+      asset: 'subj_tatar_lit.png',
       color: const Color(0xFF5A45C8),
       lessonTitle: 'Татарские сказки',
       theory: 'Татарские народные сказки хранят мудрость народа.',
