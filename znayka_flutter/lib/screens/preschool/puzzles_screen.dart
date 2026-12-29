@@ -80,7 +80,7 @@ class _PuzzlesScreenState extends State<PuzzlesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: GameAppBar(),
+      appBar: const GameAppBar(title: 'Пазлы'),
       body: PixarSkyBackground(
         child: Column(
           children: [

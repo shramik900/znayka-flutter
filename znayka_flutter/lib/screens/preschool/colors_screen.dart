@@ -74,7 +74,7 @@ class _ColorsScreenState extends State<ColorsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: GameAppBar(),
+      appBar: const GameAppBar(title: 'Цвета'),
       body: PixarSkyBackground(
         child: Column(
           children: [

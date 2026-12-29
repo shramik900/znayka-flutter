@@ -168,8 +168,8 @@ class CloudPainter extends CustomPainter {
       
       paint.color = Colors.white.withOpacity(0.1);
       canvas.drawRRect(
-        Rect.fromLTWH(x, y, width, height),
-        Radius.circular(20),
+        RRect.fromLTRBR(x, y, x + width, y + height, Radius.circular(20)),
+        paint,
       );
     }
   }
@@ -614,7 +614,7 @@ class HologramPainter extends CustomPainter {
       path.moveTo(0, y);
       
       for (double x = 0; x <= size.width; x += 10) {
-        final yOffset = math.sin(x * 0.1 + DateTime.now().millisecondsSinceDouble * 0.001) * 5;
+        final yOffset = math.sin(x * 0.1 + DateTime.now().millisecondsSinceEpoch * 0.001) * 5;
         path.lineTo(x, y + yOffset);
       }
       
@@ -723,7 +723,7 @@ class EnergyBarPainter extends CustomPainter {
         color.withOpacity(0.1),
       ],
     );
-    paint.shader = backgroundGradient.createRect(Rect.fromLTWH(0, 0, size.width, size.height));
+    paint.shader = backgroundGradient.createShader(Rect.fromLTWH(0, 0, size.width, size.height));
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), paint);
     
     // Энергетическая волна
@@ -746,7 +746,7 @@ class EnergyBarPainter extends CustomPainter {
         color.withOpacity(0.4),
       ],
     );
-    paint.shader = waveGradient.createRect(Rect.fromLTWH(0, 0, size.width * value, size.height));
+    paint.shader = waveGradient.createShader(Rect.fromLTWH(0, 0, size.width * value, size.height));
     canvas.drawPath(wavePath, paint);
   }
 
@@ -833,10 +833,10 @@ class StarburstPainter extends CustomPainter {
       final distance = animation.value * math.min(size.width, size.height) / 2;
       final x = size.width / 2 + math.cos(angle) * distance;
       final y = size.height / 2 + math.sin(angle) * distance;
-      final size = math.Random().nextDouble() * 10 + 5;
+      final dotSize = math.Random().nextDouble() * 10 + 5;
       
       paint.color = Colors.white.withOpacity(1 - animation.value);
-      canvas.drawCircle(Offset(x, y), size, paint);
+      canvas.drawCircle(Offset(x, y), dotSize, paint);
     }
   }
 
@@ -879,7 +879,7 @@ class PlasmaNeonPainter extends CustomPainter {
         ],
       );
       
-      paint.shader = gradient.createRect(Rect.fromPoints(start, end));
+      paint.shader = gradient.createShader(Rect.fromPoints(start, end));
       canvas.drawRect(
         Rect.fromPoints(start, end),
         paint,
@@ -1365,7 +1365,7 @@ class PlasmaEnergyFieldPainter extends CustomPainter {
         ],
       );
       
-      paint.shader = gradient.createRect(Rect.fromLTWH(0, 0, size.width, size.height));
+      paint.shader = gradient.createShader(Rect.fromLTWH(0, 0, size.width, size.height));
       canvas.drawPath(path, paint);
     }
   }
@@ -1463,6 +1463,56 @@ class _QuantumHolographicButtonState extends State<QuantumHolographicButton>
   }
 }
 
+// 3D кнопка с градиентом
+class Button3D extends StatelessWidget {
+  final String text;
+  final Gradient gradient;
+  final double fontSize;
+  final VoidCallback onPressed;
+
+  const Button3D({
+    super.key,
+    required this.text,
+    required this.gradient,
+    required this.fontSize,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: gradient,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.3),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(12),
+          child: Center(
+            child: Text(
+              text,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: fontSize,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 // Голографическая кнопка
 class HolographicButtonPainter extends CustomPainter {
   final Animation<double> animation;
@@ -1486,7 +1536,7 @@ class HolographicButtonPainter extends CustomPainter {
         color.withOpacity(0.1),
       ],
     );
-    paint.shader = backgroundGradient.createRect(Rect.fromLTWH(0, 0, size.width, size.height));
+    paint.shader = backgroundGradient.createShader(Rect.fromLTWH(0, 0, size.width, size.height));
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), paint);
     
     // Голографические линии
@@ -1726,6 +1776,9 @@ class Card3D extends StatelessWidget {
   final Color? color;
   final double? elevation;
   final VoidCallback? onTap;
+  final EdgeInsetsGeometry? padding;
+  final double? radius;
+  final Gradient? gradient;
 
   const Card3D({
     super.key,
@@ -1733,6 +1786,9 @@ class Card3D extends StatelessWidget {
     this.color,
     this.elevation,
     this.onTap,
+    this.padding,
+    this.radius,
+    this.gradient,
   });
 
   @override
@@ -1763,13 +1819,34 @@ class Card3D extends StatelessWidget {
 
 /// Глянцевая панель приложения
 class GlossyAppBar extends StatelessWidget implements PreferredSizeWidget {
+  static const double barHeight = 48;
+  static const double landscapeHeight = 42;
+  static const double portraitHeight = 48;
+
+  static double heightFor(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    return size.width > size.height ? landscapeHeight : portraitHeight;
+  }
+
   final String title;
   final Color? color;
+  final bool showBack;
+  final bool showHome;
+  final bool showMenu;
+  final VoidCallback? onBack;
+  final VoidCallback? onHome;
+  final VoidCallback? onMenu;
 
   const GlossyAppBar({
     super.key,
     required this.title,
     this.color,
+    this.showBack = true,
+    this.showHome = true,
+    this.showMenu = false,
+    this.onBack,
+    this.onHome,
+    this.onMenu,
   });
 
   @override

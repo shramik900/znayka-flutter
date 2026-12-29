@@ -97,7 +97,7 @@ class _LogicScreenState extends State<LogicScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: GameAppBar(),
+      appBar: const GameAppBar(title: 'Логика'),
       body: PixarSkyBackground(
         child: Column(
           children: [

@@ -6,12 +6,9 @@ import 'package:znayka/models/subject_model.dart';
 import 'package:znayka/state/app_state.dart';
 import 'package:znayka/theme/app_theme.dart';
 import 'package:znayka/widgets/znayka_3d_ui.dart';
-import 'package:znayka/widgets/3d_button.dart';
-import 'package:znayka/widgets/3d_card.dart';
 import 'package:znayka/widgets/app_drawer.dart';
 import 'package:znayka/widgets/feedback_effects.dart';
 import 'package:znayka/widgets/fitted_grid.dart';
-import 'package:znayka/widgets/glossy_app_bar.dart';
 import 'package:znayka/widgets/progress_indicator.dart';
 
 class QuizScreen extends StatefulWidget {
@@ -193,7 +190,13 @@ class _QuizScreenState extends State<QuizScreen> {
                       flex: 2,
                       child: Align(
                         alignment: Alignment.bottomCenter,
-                        child: SafeMascotImage('assets/images/robot_mascot_clean.png', width: 80),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(18),
+                          child: Image.asset(
+                            'assets/images/robot_quiz.png',
+                            fit: BoxFit.contain,
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -294,7 +297,14 @@ class _QuizScreenState extends State<QuizScreen> {
                   children: [
                     Expanded(child: question),
                     const SizedBox(width: 4),
-                    SafeMascotImage('assets/images/robot_mascot_clean.png', width: 58),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(18),
+                      child: Image.asset(
+                        'assets/images/robot_quiz.png',
+                        width: 58,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
                   ],
                 );
               },

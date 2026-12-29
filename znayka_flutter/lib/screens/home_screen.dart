@@ -1,9 +1,9 @@
 // ============================================================
-// ГЛАВНЫЙ 3D-ТЕРМИНАЛ «ЗНАЙКА HYPER-CORE 2050»
+// ГЛАВНЫЙ ЭКРАН «ЗНАЙКА»
 //
 // Железобетонная вёрстка без вертикальной прокрутки (ZERO SCROLL)
 // и без ошибок размеров RenderBox (RenderFlex overflowed / hasSize):
-//   Scaffold → HyperParallaxSky → SafeArea → OrientationBuilder.
+//   Scaffold(drawer) → PixarSkyBackground → SafeArea → OrientationBuilder.
 // Портрет и альбом собираются только из Column / Row / Expanded /
 // FittedGrid, а каждый текст защищён FittedBox или ellipsis,
 // поэтому экран всегда целиком помещается в видимую область.
@@ -19,24 +19,26 @@ import 'package:znayka/screens/exams_screen.dart';
 import 'package:znayka/screens/games_screen.dart';
 import 'package:znayka/screens/help_screen.dart';
 import 'package:znayka/screens/olympiads_screen.dart';
-import 'package:znayka/screens/preschool/preschool_screen.dart';
 import 'package:znayka/screens/profile_screen.dart';
 import 'package:znayka/screens/school_screen.dart';
 import 'package:znayka/screens/settings_screen.dart';
 import 'package:znayka/screens/subject_screen.dart';
 import 'package:znayka/state/app_state.dart';
 import 'package:znayka/theme/app_theme.dart';
-import 'package:znayka/widgets/fitted_grid.dart';
 import 'package:znayka/widgets/game_app_bar.dart';
-import 'package:znayka/widgets/znayka_3d_ui.dart';
+import 'package:znayka/widgets/toy_3d_card.dart';
+import 'package:znayka/widgets/toy_3d_button.dart';
+import 'package:znayka/widgets/app_drawer.dart';
+import 'package:znayka/widgets/fitted_grid.dart';
+import 'package:znayka/widgets/pixar_sky_background.dart';
+import 'package:znayka/widgets/progress_indicator.dart';
 import 'package:znayka/widgets/subject_tile.dart';
-import 'package:znayka/core/services/voice_manager.dart';
 
 /// Ширина выдвижного меню в альбомной ориентации.
-const double _sidebarWidth = 215;
+const double _sidebarWidth = 168;
 
 /// Ширина правой карточки ученика в альбомной ориентации.
-const double _rightPanelWidth = 210;
+const double _rightPanelWidth = 172;
 
 /// Переход на другой экран.
 void _pushScreen(BuildContext context, Widget screen) {
@@ -55,28 +57,30 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  bool _isLandscapeMenuOpen = false;
+  bool _sidebarOpen = false;
 
-  void _toggleLandscapeMenu() {
-    setState(() => _isLandscapeMenuOpen = !_isLandscapeMenuOpen);
+  void _toggleSidebar() {
+    setState(() => _sidebarOpen = !_sidebarOpen);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: false,
-      appBar: null, // Без верхней полосы AppBar
-      drawer: null, // Без drawer (чтобы слева не оставалась пустая полоса)
-      body: OrientationBuilder(
-        builder: (context, orientation) {
-          if (orientation == Orientation.landscape) {
-            return _LandscapeHome(
-              menuOpen: _isLandscapeMenuOpen,
-              onToggleMenu: _toggleLandscapeMenu,
-            );
-          }
-          return const _PortraitHome();
-        },
+      drawer: const AppDrawer(),
+      body: PixarSkyBackground(
+        child: SafeArea(
+          child: OrientationBuilder(
+            builder: (context, orientation) {
+              if (orientation == Orientation.landscape) {
+                return _LandscapeHome(
+                  sidebarOpen: _sidebarOpen,
+                  onToggleSidebar: _toggleSidebar,
+                );
+              }
+              return const _PortraitHome();
+            },
+          ),
+        ),
       ),
     );
   }
@@ -95,15 +99,20 @@ class _PortraitHome extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Верхний баннер (flex 2).
+        // Единая игровая шапка
+        GameAppBar(
+          title: 'Знайка',
+          showBack: false,
+          showHome: false,
+          showMenu: true,
+          onMenu: () => Scaffold.maybeOf(context)?.openDrawer(),
+        ),
+        // Полноэкранный фон с облаками и замком
         Expanded(
           flex: 2,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-            child: _PortraitBanner(
-              onStart: () =>
-                  _pushScreen(context, const SchoolScreen(title: 'Школа')),
-            ),
+          child: _PortraitBanner(
+            onStart: () =>
+                _pushScreen(context, const SchoolScreen(title: 'Школа')),
           ),
         ),
         // Сетка 3×3 из 9 предметных плиток (flex 6), без прокрутки.
@@ -111,10 +120,16 @@ class _PortraitHome extends StatelessWidget {
           flex: 6,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-            child: FittedGrid(
+            child: GridView.builder(
+              padding: EdgeInsets.zero,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                crossAxisSpacing: 8,
+                mainAxisSpacing: 8,
+                childAspectRatio: 1.0,
+              ),
               itemCount: subjects.length,
-              crossAxisCount: 3,
-              spacing: 8,
               itemBuilder: (context, index) => SubjectTile(
                 subject: subjects[index],
                 onTap: () =>
@@ -123,55 +138,146 @@ class _PortraitHome extends StatelessWidget {
             ),
           ),
         ),
-        // Низ (flex 1): три объёмные кнопки.
+        // Низ (flex 1): широкая фиолетовая 3D-кнопка олимпиад.
         Expanded(
           flex: 1,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: MatrixTiltInteractive(
-                    onTap: () {
-                      VoiceManager.instance.speak('Открываю олимпиады! Соревнуйся и побеждай!');
-                      _pushScreen(context, const OlympiadsScreen());
-                    },
-                    child: LiquidGoldShimmerButton(
-                      text: 'Олимпиады',
-                      onPressed: () => _pushScreen(context, const OlympiadsScreen()),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: MatrixTiltInteractive(
-                    onTap: () {
-                      VoiceManager.instance.speak('Запускаю игровые задания! Учимся играя!');
-                      _pushScreen(context, const GamesScreen());
-                    },
-                    child: LiquidGoldShimmerButton(
-                      text: 'Игровые задания',
-                      onPressed: () => _pushScreen(context, const GamesScreen()),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: MatrixTiltInteractive(
-                    onTap: () {
-                      VoiceManager.instance.speak('Открываю развивающие игры! Учимся и развиваемся!');
-                      _pushScreen(
-                        context,
-                        const GamesScreen(educationalOnly: true),
-                      );
-                    },
-                    child: LiquidGoldShimmerButton(
-                      text: 'Развивающие игры',
-                      onPressed: () => _pushScreen(
-                        context,
-                        const GamesScreen(educationalOnly: true),
+            child: Toy3DCard(
+              margin: EdgeInsets.zero,
+              color: AppTheme.accentPurple,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Row(
+                  children: [
+                    Image.asset('assets/images/icon_cup.png', width: 34, height: 34, fit: BoxFit.contain),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'Олимпиады и соревнования',
+                          maxLines: 1,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                          ),
+                        ),
                       ),
                     ),
+                    const SizedBox(width: 6),
+                    const Icon(
+                      Icons.arrow_forward_rounded,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                  ],
+                ),
+              ),
+              onTap: () => _pushScreen(context, const OlympiadsScreen()),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Баннер портрета: единое небо с облаками и замком, персонажи свободно
+/// в верхней зоне, плашка приветствия и 3D-кнопка поверх сцены.
+class _PortraitBanner extends StatelessWidget {
+  final VoidCallback onStart;
+
+  const _PortraitBanner({required this.onStart});
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        // Единый сказочный фон на всю ширину и высоту
+        Image.asset(
+          'assets/images/castle_sky_bg.png',
+          fit: BoxFit.cover,
+        ),
+        // Мягкое свечение сверху
+        const Positioned.fill(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.center,
+                colors: [Color(0x40FFFFFF), Color(0x00FFFFFF)],
+                stops: [0.0, 1.0],
+              ),
+            ),
+          ),
+        ),
+        // Персонажи в верхней зоне
+        Positioned(
+          top: 20,
+          right: 20,
+          child: Image.asset(
+            'assets/images/hero_boy_robot.png',
+            width: 120,
+            height: 120,
+            fit: BoxFit.contain,
+          ),
+        ),
+        // Нижняя часть с плашкой и кнопкой поверх сцены
+        Positioned(
+          bottom: 0,
+          left: 0,
+          right: 0,
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0x80FFFFFF), Color(0x00FFFFFF)],
+                stops: [0.0, 1.0],
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Плашка с приветствием
+                Toy3DCard(
+                  color: Colors.white,
+                  radius: 20,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text('⭐', style: TextStyle(fontSize: 18)),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: const Text(
+                            'Привет, Знайка!',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w900,
+                              color: AppTheme.textDark,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                // 3D-кнопка
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: Toy3DButton(
+                    text: 'Начать обучение',
+                    onPressed: onStart,
                   ),
                 ),
               ],
@@ -183,244 +289,193 @@ class _PortraitHome extends StatelessWidget {
   }
 }
 
-/// Баннер портрета: HyperParallaxSky, приветствие, 3D-кнопка
-/// и живые 3D-маскоты поверх фона.
-class _PortraitBanner extends StatelessWidget {
-  final VoidCallback onStart;
-
-  const _PortraitBanner({required this.onStart});
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(18),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          // Фон снаружи SafeArea - HyperParallaxSky
-          const HyperParallaxSky(),
-          // Полупрозрачный градиент для текста
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.centerLeft,
-                end: Alignment.centerRight,
-                colors: [Color(0x88205FA8), Color(0x00205FA8)],
-                stops: [0.0, 0.78],
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 6, 4, 2),
-            child: Row(
-              children: [
-                Expanded(
-                  flex: 6,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: const [
-                            Text('⭐', style: TextStyle(fontSize: 15)),
-                            SizedBox(width: 3),
-                            QuantumHolographicText(
-                              text: 'Привет, Знайка! Hyper-Core 2050 активен ✨',
-                              fontSize: 23,
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 7),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 36,
-                        child: MatrixTiltInteractive(
-                          onTap: () {
-                            VoiceManager.instance.speak('Запускаю обучение! Приготовься к новым знаниям!');
-                            onStart();
-                          },
-                          child: LiquidGoldShimmerButton(
-                            text: 'Запустить обучение ->',
-                            onPressed: onStart,
-                            height: 36,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  flex: 5,
-                  child: Stack(
-                    alignment: Alignment.bottomCenter,
-                    children: [
-                      // Живые 3D-маскоты с голосовыми взаимодействиями
-                      Positioned(
-                        bottom: 0,
-                        right: 0,
-                        child: HoloProjectorMascot(
-                          mascotType: 'znayka',
-                          message: 'Готов к приключениям!',
-                          onTap: () {
-                            VoiceManager.instance.speak('Привет! Я Знайка, твой космический помощник. Готов к новым приключениям в Hyper-Core 2050!', character: VoiceCharacter.znayka);
-                          },
-                        ),
-                      ),
-                      Positioned(
-                        bottom: 10,
-                        left: 10,
-                        child: HoloProjectorMascot(
-                          mascotType: 'robot',
-                          message: 'Всё системы в норме!',
-                          onTap: () {
-                            VoiceManager.instance.speak('Системы в полном порядке! Все модули работают исправно. Готов к обучению!', character: VoiceCharacter.robot);
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 // ============================================================
 // АЛЬБОМНАЯ ОРИЕНТАЦИЯ
 // ============================================================
 
 class _LandscapeHome extends StatelessWidget {
-  final bool menuOpen;
-  final VoidCallback onToggleMenu;
+  final bool sidebarOpen;
+  final VoidCallback onToggleSidebar;
 
   const _LandscapeHome({
-    required this.menuOpen,
-    required this.onToggleMenu,
+    required this.sidebarOpen,
+    required this.onToggleSidebar,
   });
 
   @override
   Widget build(BuildContext context) {
     final subjects = SubjectsData.homeLandscape;
-    return Scaffold(
-      extendBodyBehindAppBar: false,
-      appBar: null, // Без верхней полосы AppBar
-      body: Row(
+    return Padding(
+      padding: const EdgeInsets.all(5),
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Левая панель меню
-          if (menuOpen)
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              width: _sidebarWidth,
-              child: _Sidebar(onClose: onToggleMenu),
+          // Слева — выдвижное меню (168 px или 0 px).
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 260),
+            curve: Curves.easeInOutCubic,
+            width: sidebarOpen ? _sidebarWidth : 0.0,
+            child: ClipRect(
+              child: OverflowBox(
+                alignment: Alignment.centerLeft,
+                minWidth: _sidebarWidth,
+                maxWidth: _sidebarWidth,
+                child: _Sidebar(onClose: onToggleSidebar),
+              ),
             ),
-          
-          // Центральная колонка
+          ),
+          const SizedBox(width: 8),
+          // Центр — баннер (3) + сетка 5×2 (5) + 3 кнопки (2).
           Expanded(
+            flex: 6,
             child: Column(
               children: [
-                // Верхний баннер
-                Container(
-                  height: 120,
+                Expanded(
+                  flex: 3,
                   child: _LandscapeBanner(
-                    onToggleMenu: onToggleMenu,
+                    onToggleSidebar: onToggleSidebar,
                     onStart: () => _pushScreen(
                       context,
                       const SchoolScreen(title: 'Школа'),
                     ),
                   ),
                 ),
-                
-                // Сетка предметов 5×2
+                const SizedBox(height: 6),
                 Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: GridView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 5,
-                        childAspectRatio: 1.22,
-                        crossAxisSpacing: 6,
-                        mainAxisSpacing: 6,
-                      ),
-                      itemCount: subjects.length,
-                      itemBuilder: (context, index) => MatrixTiltInteractive(
-                        child: CrystalBevel3DCard(
-                          child: SubjectTile(
-                            subject: subjects[index],
-                            onTap: () => _pushScreen(
-                              context,
-                              SubjectScreen(subject: subjects[index]),
-                            ),
-                          ),
-                        ),
-                        onTap: () => _pushScreen(
-                          context,
-                          SubjectScreen(subject: subjects[index]),
-                        ),
+                  flex: 5,
+                  child: FittedGrid(
+                    itemCount: subjects.length,
+                    crossAxisCount: 5,
+                    spacing: 6,
+                    itemBuilder: (context, index) => SubjectTile(
+                      subject: subjects[index],
+                      onTap: () => _pushScreen(
+                        context,
+                        SubjectScreen(subject: subjects[index]),
                       ),
                     ),
                   ),
                 ),
-                
-                // Нижний ряд из 3 объёмных кнопок
-                Container(
-                  height: 80,
-                  padding: const EdgeInsets.all(8),
+                const SizedBox(height: 6),
+                Expanded(
+                  flex: 2,
                   child: Row(
                     children: [
                       Expanded(
-                        child: MatrixTiltInteractive(
-                          onTap: () {
-                            VoiceManager.instance.speak('Открываю олимпиады и соревнования! Соревнуйся и побеждай!');
-                            _pushScreen(context, const OlympiadsScreen());
-                          },
-                          child: LiquidGoldShimmerButton(
-                            text: 'Олимпиады и соревнования',
-                            onPressed: () =>
-                                _pushScreen(context, const OlympiadsScreen()),
+                        child: Toy3DCard(
+                          color: AppTheme.accentPurple,
+                          onTap: () => _pushScreen(context, const OlympiadsScreen()),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            child: Row(
+                              children: [
+                                Image.asset('assets/images/icon_cup.png', width: 28, height: 28, fit: BoxFit.contain),
+                                const SizedBox(width: 6),
+                                Expanded(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.max,
+                                    children: [
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Text('Олимпиады', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: Colors.white)),
+                                        ),
+                                      ),
+                                      SizedBox(height: 1),
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Text('Покажи знания!', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 6),
                       Expanded(
-                        child: MatrixTiltInteractive(
-                          onTap: () {
-                            VoiceManager.instance.speak('Запускаю игровые задания! Учимся играя!');
-                            _pushScreen(context, const GamesScreen());
-                          },
-                          child: LiquidGoldShimmerButton(
-                            text: 'Игровые задания',
-                            onPressed: () => _pushScreen(context, const GamesScreen()),
+                        child: Toy3DCard(
+                          color: AppTheme.accentGreen,
+                          onTap: () => _pushScreen(context, const GamesScreen()),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            child: Row(
+                              children: [
+                                Image.asset('assets/images/icon_gamepad.png', width: 28, height: 28, fit: BoxFit.contain),
+                                const SizedBox(width: 6),
+                                Expanded(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.max,
+                                    children: [
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Text('Игровые задания', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: Colors.white)),
+                                        ),
+                                      ),
+                                      SizedBox(height: 1),
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Text('Учись играя!', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 6),
                       Expanded(
-                        child: MatrixTiltInteractive(
-                          onTap: () {
-                            VoiceManager.instance.speak('Открываю развивающие игры! Учимся и развиваемся!');
-                            _pushScreen(
-                              context,
-                              const GamesScreen(educationalOnly: true),
-                            );
-                          },
-                          child: LiquidGoldShimmerButton(
-                            text: 'Развивающие игры',
-                            onPressed: () => _pushScreen(
-                              context,
-                              const GamesScreen(educationalOnly: true),
+                        child: Toy3DCard(
+                          color: AppTheme.accentOrange,
+                          onTap: () => _pushScreen(context, const GamesScreen(educationalOnly: true)),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            child: Row(
+                              children: [
+                                Image.asset('assets/images/icon_chest.png', width: 28, height: 28, fit: BoxFit.contain),
+                                const SizedBox(width: 6),
+                                Expanded(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.max,
+                                    children: [
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Text('Развивающие игры', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: Colors.white)),
+                                        ),
+                                      ),
+                                      SizedBox(height: 1),
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Text('Весело и полезно!', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
@@ -431,125 +486,183 @@ class _LandscapeHome extends StatelessWidget {
               ],
             ),
           ),
-          
-          // Правая колонка (панель профиля)
-          Container(
-            width: _rightPanelWidth,
-            child: const _RightPanel(),
-          ),
+          const SizedBox(width: 8),
+          // Справа — карточка ученика, прогресс, медали и котёнок.
+          const SizedBox(width: _rightPanelWidth, child: _RightPanel()),
         ],
       ),
     );
   }
 }
 
-/// Верхний баннер альбомной ориентации: HyperParallaxSky,
-/// объёмная кнопка-бургер, приветствие, 3D-кнопка и живые маскоты.
+/// Верхний баннер альбомной ориентации: единое небо с облаками и замком,
+/// круглая 3D-кнопка ☰, плашка с приветствием, оранжевая 3D-кнопка
+/// «Начать обучение →» и крупный герой справа.
 class _LandscapeBanner extends StatelessWidget {
-  final VoidCallback onToggleMenu;
+  final VoidCallback onToggleSidebar;
   final VoidCallback onStart;
 
   const _LandscapeBanner({
-    required this.onToggleMenu,
+    required this.onToggleSidebar,
     required this.onStart,
   });
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(18),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          // Фон снаружи SafeArea - HyperParallaxSky
-          const HyperParallaxSky(),
-          // Полупрозрачный градиент для текста
-          const DecoratedBox(
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        // Единый сказочный фон на всю ширину и высоту
+        Image.asset(
+          'assets/images/castle_sky_bg.png',
+          fit: BoxFit.cover,
+        ),
+        // Мягкое свечение сверху
+        const Positioned.fill(
+          child: DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                begin: Alignment.centerLeft,
-                end: Alignment.centerRight,
-                colors: [Color(0x77205FA8), Color(0x00205FA8)],
-                stops: [0.0, 0.82],
+                begin: Alignment.topCenter,
+                end: Alignment.center,
+                colors: [Color(0x40FFFFFF), Color(0x00FFFFFF)],
+                stops: [0.0, 1.0],
               ),
             ),
           ),
-          // Объемная кнопка-бургер
-          Positioned(
-            top: 6,
-            left: 6,
-            child: CrystalBevel3DCard(
-              width: 48,
-              height: 48,
-              onTap: onToggleMenu,
-              child: Icon(
-                Icons.menu_rounded,
-                color: Colors.white,
-                size: 24,
+        ),
+        // Круглая 3D-кнопка меню
+        Positioned(
+          left: 8,
+          top: 8,
+          child: _BurgerButton(onTap: onToggleSidebar),
+        ),
+        // Персонаж справа в верхней зоне
+        Positioned(
+          right: 8,
+          top: 8,
+          child: Image.asset(
+            'assets/images/hero_boy_robot.png',
+            width: 100,
+            height: 100,
+            fit: BoxFit.contain,
+          ),
+        ),
+        // Нижняя часть с плашкой и кнопкой поверх сцены
+        Positioned(
+          bottom: 0,
+          left: 0,
+          right: 0,
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0x80FFFFFF), Color(0x00FFFFFF)],
+                stops: [0.0, 1.0],
               ),
             ),
-          ),
-          // Центральное содержимое
-          Positioned(
-            left: 70,
-            top: 0,
-            bottom: 0,
-            right: 220, // Оставляем место для правой панели
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                QuantumHolographicText(
-                  text: 'Привет, Знайка! Hyper-Core 2050 активен ✨',
-                  fontSize: 18,
+                // Плашка с приветствием
+                Toy3DCard(
+                  color: Colors.white,
+                  radius: 20,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  child: const Text(
+                    'Привет, Знайка!',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w900,
+                      color: AppTheme.textDark,
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 16),
+                // 3D-кнопка
                 SizedBox(
                   width: 200,
-                  height: 40,
-                  child: MatrixTiltInteractive(
-                    onTap: () {
-                      VoiceManager.instance.speak('Запускаю обучение! Приготовься к новым знаниям!');
-                      onStart();
-                    },
-                    child: LiquidGoldShimmerButton(
-                      text: 'Запустить обучение ->',
-                      onPressed: onStart,
-                    ),
+                  height: 48,
+                  child: Toy3DButton(
+                    text: 'Начать обучение',
+                    onPressed: onStart,
                   ),
                 ),
               ],
             ),
           ),
-          // Живые 3D-маскоты справа
-          Positioned(
-            right: 10,
-            bottom: 10,
-            child: Row(
-              children: [
-                HoloProjectorMascot(
-                  mascotType: 'znayka',
-                  message: 'Готов к приключениям!',
-                  onTap: () {
-                    VoiceManager.instance.speak('Привет! Я Знайка, твой космический помощник. Готов к новым приключениям в Hyper-Core 2050!', character: VoiceCharacter.znayka);
-                  },
-                ),
-                const SizedBox(width: 10),
-                HoloProjectorMascot(
-                  mascotType: 'robot',
-                  message: 'Всё системы в норме!',
-                  onTap: () {
-                    VoiceManager.instance.speak('Системы в полном порядке! Все модули работают исправно. Готов к обучению!', character: VoiceCharacter.robot);
-                  },
+        ),
+      ],
+    );
+  }
+}
+
+/// Круглая 3D-кнопка ☰: сворачивает и разворачивает левое меню.
+class _BurgerButton extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _BurgerButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: 'Меню',
+      child: Tooltip(
+        message: 'Меню',
+        child: Material(
+          color: Colors.transparent,
+          shape: const CircleBorder(),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onTap,
+            child: Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF9AD9FF), Color(0xFF2B8CFF), Color(0xFF0D5CE5)],
+                stops: [0.0, 0.55, 1.0],
+              ),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: 0.85),
+                width: 1.8,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF0B4CB8).withValues(alpha: 0.5),
+                  blurRadius: 6,
+                  offset: const Offset(0, 3),
                 ),
               ],
             ),
+            child: LayoutBuilder(
+              builder: (context, c) {
+                final size = math.min(20.0, math.max(12.0, c.maxWidth * 0.58));
+                return Center(child: Icon(Icons.menu_rounded, color: Colors.white, size: size));
+              },
+              ),
+            ),
           ),
-        ],
+        ),
       ),
     );
   }
 }
+
+
+
+// ============================================================
+// ОБЩИЕ КНОПКИ
+// ============================================================
+
+
+
+
+
+
 
 // ============================================================
 // ЛЕВОЕ МЕНЮ (АЛЬБОМ)
@@ -561,7 +674,6 @@ class _Sidebar extends StatelessWidget {
   const _Sidebar({required this.onClose});
 
   static const List<List<String>> _items = <List<String>>[
-    ['Дошкольники', 'assets/images/nav_preschool.png'],
     ['Главная', 'assets/images/nav_home.png'],
     ['Школа', 'assets/images/nav_school.png'],
     ['Классы', 'assets/images/nav_classes.png'],
@@ -577,35 +689,19 @@ class _Sidebar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Znayka3DUI.crystalPearl,
-            Znayka3DUI.crystalWhite,
-            Colors.blue.withOpacity(0.1),
-          ],
-        ),
+        gradient: AppTheme.glassGradient,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: Znayka3DUI.neonCyan.withOpacity(0.3),
-          width: 1,
-        ),
+        border: Border.all(color: Colors.white, width: 2),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 18,
-            offset: const Offset(0, 9),
+            color: AppTheme.glassExtrusion,
+            offset: const Offset(0, 5),
+            blurRadius: 0,
           ),
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
-            blurRadius: 3,
-            offset: const Offset(0, 2),
-          ),
-          BoxShadow(
-            color: Colors.white.withOpacity(0.6),
-            blurRadius: 1.8,
-            offset: const Offset(-1.8, -1.8),
+            color: AppTheme.glassAmbient.withValues(alpha: 0.28),
+            blurRadius: 12,
+            offset: const Offset(0, 8),
           ),
         ],
       ),
@@ -632,7 +728,7 @@ class _Sidebar extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w900,
-                      color: Znayka3DUI.sapphireDeep,
+                      color: Color(0xFF1565D8),
                       shadows: [
                         Shadow(
                           color: Colors.white,
@@ -647,57 +743,62 @@ class _Sidebar extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 5),
-          // Список разделов с 3D-иконками
+          // Список разделов с цветными 3D-иконками (масштабируется,
+          // если высоты экрана не хватает — но никогда не переполняется).
           Expanded(
-            child: SizedBox(
-              width: _sidebarWidth - 10,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final item in _items)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 3),
-                      child: _SidebarButton(
-                        title: item[0],
-                        asset: item[1],
-                        active: item[0] == 'Главная',
-                        onTap: () => _onItemTap(context, item[0], onClose),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.topCenter,
+              child: SizedBox(
+                width: _sidebarWidth - 10,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final item in _items)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 3),
+                        child: _SidebarButton(
+                          title: item[0],
+                          asset: item[1],
+                          active: item[0] == 'Главная',
+                          onTap: () => _onItemTap(context, item[0]),
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
           const SizedBox(height: 4),
-          // Яркая кнопка «Бонусы и награды!» внизу меню.
-          CrystalBevel3DCard(
+          // Красная кнопка «Бонусы и награды!» внизу меню.
+          Toy3DCard(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+            radius: 14,
+            color: AppTheme.accentRed,
             onTap: () => _pushScreen(context, const BonusesScreen()),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-              child: Row(
-                children: [
-                  Image.asset(
-                    'assets/images/icon_gift.png',
-                    width: 24,
-                    height: 24,
-                    fit: BoxFit.contain,
-                  ),
-                  const SizedBox(width: 5),
-                  const Expanded(
-                    child: Text(
-                      'Бонусы и награды!',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w900,
-                        color: Znayka3DUI.sapphireDeep,
-                      ),
+            child: Row(
+              children: [
+                Image.asset(
+                  'assets/images/icon_gift.png',
+                  width: 24,
+                  height: 24,
+                  fit: BoxFit.contain,
+                ),
+                const SizedBox(width: 5),
+                const Expanded(
+                  child: Text(
+                    'Бонусы и награды! >',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],
@@ -705,11 +806,8 @@ class _Sidebar extends StatelessWidget {
     );
   }
 
-  void _onItemTap(BuildContext context, String title, VoidCallback onClose) {
+  void _onItemTap(BuildContext context, String title) {
     switch (title) {
-      case 'Дошкольники':
-        _pushScreen(context, const PreschoolScreen());
-        break;
       case 'Главная':
         onClose();
         break;
@@ -744,7 +842,7 @@ class _Sidebar extends StatelessWidget {
   }
 }
 
-/// Пункт левого меню с 3D-иконкой.
+/// Пункт левого меню с цветной 3D-иконкой.
 class _SidebarButton extends StatelessWidget {
   final String title;
   final String asset;
@@ -760,7 +858,14 @@ class _SidebarButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CrystalBevel3DCard(
+    return Toy3DCard(
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+      radius: 12,
+      gradient: active
+          ? AppTheme.navActiveGradient
+          : const LinearGradient(
+              colors: [Color(0xCCFFFFFF), Color(0x99E6F5FF)],
+            ),
       onTap: onTap,
       child: Row(
         children: [
@@ -770,7 +875,7 @@ class _SidebarButton extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(7),
               color: active
-                  ? Znayka3DUI.neonCyan.withOpacity(0.18)
+                  ? Colors.white.withValues(alpha: 0.18)
                   : Colors.transparent,
             ),
             child: ClipRRect(
@@ -787,7 +892,7 @@ class _SidebarButton extends StatelessWidget {
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w800,
-                color: active ? Colors.white : Znayka3DUI.sapphireDeep,
+                color: active ? Colors.white : AppTheme.textDark,
               ),
             ),
           ),
@@ -803,7 +908,7 @@ class _SidebarButton extends StatelessWidget {
 }
 
 // ============================================================
-// ПРАВАЯ КАРТОЧКА (АЛЬБОМ) - ПРОФИЛЬ
+// ПРАВАЯ КАРТОЧКА (АЛЬБОМ)
 // ============================================================
 
 class _RightPanel extends StatelessWidget {
@@ -812,258 +917,445 @@ class _RightPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = AppState.instance;
-    return Container(
-      padding: const EdgeInsets.all(6),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Znayka3DUI.crystalPearl,
-            Znayka3DUI.crystalWhite,
-            Colors.blue.withOpacity(0.1),
-          ],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: Znayka3DUI.neonCyan.withOpacity(0.3),
-          width: 1,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 18,
-            offset: const Offset(0, 9),
+    return ListenableBuilder(
+      listenable: state,
+      builder: (context, _) {
+        return Container(
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xF7FFFFFF), Color(0xE3E3F3FF)],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+            ),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: Colors.white, width: 2),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF2B8CFF),
+                offset: const Offset(0, 5),
+                blurRadius: 0,
+              ),
+              BoxShadow(
+                color: AppTheme.primaryBlue.withValues(alpha: 0.24),
+                blurRadius: 12,
+                offset: const Offset(0, 8),
+              ),
+            ],
           ),
-          BoxShadow(
-            color: Colors.black.withOpacity(0.2),
-            blurRadius: 3,
-            offset: const Offset(0, 2),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Весь блок данных масштабируется целиком, если высоты
+              // не хватает: переполнения не бывает никогда.
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.topCenter,
+                  child: SizedBox(
+                    width: _rightPanelWidth - 16,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _ProfileCard(
+                          name: state.userName,
+                          grade: state.userGrade,
+                          onTap: () =>
+                              _pushScreen(context, const ProfileScreen()),
+                        ),
+                        const SizedBox(height: 5),
+                        _CoinsRow(coins: state.coins),
+                        const SizedBox(height: 4),
+                        _StarBar(
+                          progress: state.starProgress,
+                          percent: state.starPercent,
+                        ),
+                        const SizedBox(height: 5),
+                        _ProgressCard(
+                          progress: state.progress,
+                          percent: state.progressPercent,
+                          onTap: () =>
+                              _pushScreen(context, const ProfileScreen()),
+                        ),
+                        const SizedBox(height: 5),
+                        _MedalsRow(
+                          onTap: () => _pushScreen(
+                            context,
+                            const AchievementsScreen(),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+              // Котёнок в правом нижнем углу: подпрыгивает при нажатии.
+              const SizedBox(height: 76, child: _MascotCat()),
+            ],
           ),
-          BoxShadow(
-            color: Colors.white.withOpacity(0.6),
-            blurRadius: 1.8,
-            offset: const Offset(-1.8, -1.8),
+        );
+      },
+    );
+  }
+}
+
+/// Карточка профиля «Иван, 5 класс» → экран профиля.
+class _ProfileCard extends StatelessWidget {
+  final String name;
+  final String grade;
+  final VoidCallback onTap;
+
+  const _ProfileCard({
+    required this.name,
+    required this.grade,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Toy3DCard(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
+      radius: 16,
+      onTap: onTap,
+      child: Row(
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: const Color(0xFFBFE6FF),
+              border: Border.all(color: Colors.white, width: 2),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x33205AA8),
+                  blurRadius: 5,
+                  offset: Offset(0, 2),
+                ),
+              ],
+            ),
+            child: ClipOval(
+              child: Image.asset(
+                'assets/images/avatar_ivan.png',
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          const SizedBox(width: 6),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    name,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w900,
+                      color: AppTheme.textDark,
+                    ),
+                  ),
+                  Text(
+                    ', $grade',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.textMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Карточка профиля
-          CrystalBevel3DCard(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        width: 34,
-                        height: 34,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Znayka3DUI.azureLight,
-                          border: Border.all(
-                            color: Colors.white,
-                            width: 2,
-                          ),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Color(0x33205AA8),
-                              blurRadius: 5,
-                              offset: Offset(0, 2),
-                            ),
-                          ],
-                        ),
-                        child: ClipOval(
-                          child: Image.asset(
-                            'assets/images/avatar_ivan.png',
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                state.userName,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w900,
-                                  color: Znayka3DUI.sapphireDeep,
-                                ),
-                              ),
-                              Text(
-                                ', ${state.userGrade}',
-                                style: const TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  color: Znayka3DUI.sapphireDeep,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  // IQ-Уровень
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.psychology,
-                        size: 16,
-                        color: Znayka3DUI.goldWarm,
-                      ),
-                      const SizedBox(width: 4),
-                      const Text(
-                        'IQ-Уровень 12',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          color: Znayka3DUI.sapphireDeep,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  // Ударный режим
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.local_fire_department,
-                        size: 16,
-                        color: Colors.orange,
-                      ),
-                      const SizedBox(width: 4),
-                      const Text(
-                        '🔥 5 дней подряд',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          color: Znayka3DUI.sapphireDeep,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  // Энергия
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.bolt,
-                        size: 16,
-                        color: Znayka3DUI.neonCyan,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        '${state.coins} XP (+50)',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          color: Znayka3DUI.sapphireDeep,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  // Quantum Energy Bar
-                  QuantumEnergyBar(
-                    progress: state.starProgress,
-                    width: double.infinity,
-                    height: 12,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '85%',
-                    style: const TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      color: Znayka3DUI.sapphireDeep,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  // 3D-прогресс
-                  Row(
-                    children: [
-                      const Text(
-                        'Прогресс: ',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                          color: Znayka3DUI.sapphireDeep,
-                        ),
-                      ),
-                      Text(
-                        '${state.progressPercent}%',
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w900,
-                          color: Znayka3DUI.goldWarm,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  // Достижения
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.star,
-                        size: 14,
-                        color: Znayka3DUI.goldWarm,
-                      ),
-                      const SizedBox(width: 4),
-                      const Text(
-                        'Достижения',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                          color: Znayka3DUI.sapphireDeep,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+    );
+  }
+}
+
+/// Баланс монет из AppState.
+class _CoinsRow extends StatelessWidget {
+  final int coins;
+
+  const _CoinsRow({required this.coins});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Icon(
+          Icons.workspace_premium_rounded,
+          size: 18,
+          color: Color(0xFFFFB300),
+        ),
+        const SizedBox(width: 4),
+        AnimatedXpCounter(
+          value: coins,
+          style: const TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w900,
+            color: AppTheme.textDark,
+          ),
+        ),
+        const Spacer(),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+          decoration: BoxDecoration(
+            color: const Color(0xFFD6F5DF),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: const Text(
+            '+50',
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w900,
+              color: Color(0xFF16A34A),
             ),
           ),
-          const SizedBox(height: 8),
-          // Левитирующий маскот
-          Expanded(
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  HoloProjectorMascot(
-                    mascotType: 'cat',
-                    message: 'Ты можешь больше!',
-                    onTap: () {
-                      // TODO: Добавить голосовое сообщение
-                    },
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'HYPER-CORE 2050',
-                    style: TextStyle(
-                      fontSize: 8,
-                      fontWeight: FontWeight.w900,
-                      color: Znayka3DUI.neonCyan,
-                      letterSpacing: 1,
-                    ),
-                  ),
-                ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Полоска прогресса звёзд (85%).
+class _StarBar extends StatelessWidget {
+  final double progress;
+  final int percent;
+
+  const _StarBar({required this.progress, required this.percent});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Icon(Icons.star_rounded, size: 18, color: Color(0xFFFFC535)),
+        const SizedBox(width: 4),
+        Expanded(
+          child: LinearProgress3D(
+            progress: progress,
+            height: 8,
+            progressColor: const Color(0xFFFFB300),
+          ),
+        ),
+        const SizedBox(width: 5),
+        Text(
+          '$percent%',
+          style: const TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w900,
+            color: AppTheme.textDark,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Кликабельное кольцо «Твой прогресс 78%» → профиль.
+class _ProgressCard extends StatelessWidget {
+  final double progress;
+  final int percent;
+  final VoidCallback onTap;
+
+  const _ProgressCard({
+    required this.progress,
+    required this.percent,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Toy3DCard(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+      radius: 18,
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text(
+            'Твой прогресс',
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w900,
+              color: AppTheme.textDark,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Center(
+            child: CircularProgress3D(
+              progress: progress,
+              size: 52,
+              strokeWidth: 7,
+              progressColor: const Color(0xFF23C16B),
+              text: '$percent%',
+              textStyle: const TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w900,
+                color: AppTheme.textDark,
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Ряд из трёх кликабельных медалей → экран достижений.
+class _MedalsRow extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _MedalsRow({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    // FittedBox даёт Row неограниченные размеры, поэтому ряд никогда
+    // не переполняется, а просто уменьшается под узкую панель.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          _MedalButton(
+            asset: 'assets/images/icon_cup.png',
+            label: 'Кубок',
+            onTap: onTap,
+          ),
+          const SizedBox(width: 8),
+          _MedalButton(
+            asset: 'assets/images/icon_chest.png',
+            label: 'Сундук',
+            onTap: onTap,
+          ),
+          const SizedBox(width: 8),
+          _MedalButton(
+            asset: 'assets/images/icon_gift.png',
+            label: 'Подарок',
+            onTap: onTap,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MedalButton extends StatelessWidget {
+  final String asset;
+  final String label;
+  final VoidCallback onTap;
+
+  const _MedalButton({
+    required this.asset,
+    required this.label,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              gradient: AppTheme.goldGradient,
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white, width: 1.5),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x66B07A00),
+                  blurRadius: 5,
+                  offset: Offset(0, 3),
+                ),
+              ],
+            ),
+            child: ClipOval(
+              child: Image.asset(asset, fit: BoxFit.contain),
+            ),
+          ),
+          const SizedBox(height: 2),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              style: const TextStyle(
+                fontSize: 9,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.textDark,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Маскот-котёнок: подпрыгивает при нажатии.
+class _MascotCat extends StatefulWidget {
+  const _MascotCat();
+
+  @override
+  State<_MascotCat> createState() => _MascotCatState();
+}
+
+class _MascotCatState extends State<_MascotCat>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 520),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _controller.forward(from: 0),
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          // Дуга прыжка: 0 → 12 px → 0.
+          final lift = math.sin(math.pi * _controller.value) * 12;
+          return Transform.translate(
+            offset: Offset(0, -lift),
+            child: child,
+          );
+        },
+        child: Align(
+          alignment: Alignment.bottomRight,
+          child: Padding(
+            padding: const EdgeInsets.only(right: 2, bottom: 2),
+            child: Image.asset(
+              'assets/images/cat_mascot.png',
+              width: 80,
+              height: 70,
+              fit: BoxFit.contain,
+            ),
+          ),
+        ),
       ),
     );
   }

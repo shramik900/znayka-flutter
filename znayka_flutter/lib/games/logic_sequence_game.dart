@@ -140,7 +140,7 @@ class _LogicSequenceGameState extends State<LogicSequenceGame> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: GameAppBar(),
+      appBar: const GameAppBar(title: 'Логическая последовательность'),
       body: Column(
         children: [
           Container(

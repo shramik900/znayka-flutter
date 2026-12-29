@@ -55,7 +55,7 @@ class _AlphabetScreenState extends State<AlphabetScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: GameAppBar(),
+      appBar: const GameAppBar(title: 'Алфавит'),
       body: PixarSkyBackground(
         child: Column(
           children: [

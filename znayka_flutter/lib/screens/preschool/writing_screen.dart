@@ -73,7 +73,7 @@ class _WritingScreenState extends State<WritingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: GameAppBar(),
+      appBar: const GameAppBar(title: 'Прописи'),
       body: PixarSkyBackground(
         child: Column(
           children: [

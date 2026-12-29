@@ -4,10 +4,7 @@ import 'package:znayka/models/subject_model.dart';
 import 'package:znayka/screens/quiz_screen.dart';
 import 'package:znayka/theme/app_theme.dart';
 import 'package:znayka/widgets/znayka_3d_ui.dart';
-import 'package:znayka/widgets/3d_button.dart';
-import 'package:znayka/widgets/3d_card.dart';
 import 'package:znayka/widgets/app_drawer.dart';
-import 'package:znayka/widgets/glossy_app_bar.dart';
 
 class LessonScreen extends StatefulWidget {
   final Subject subject;
@@ -59,7 +56,13 @@ class _LessonScreenState extends State<LessonScreen> {
                         flex: 4,
                         child: Align(
                           alignment: Alignment.bottomCenter,
-                          child: SafeMascotImage('assets/images/boy_mascot_clean.png', width: 120),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(18),
+                            child: Image.asset(
+                              'assets/images/boy_graduate.png',
+                              fit: BoxFit.contain,
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -200,19 +203,6 @@ class _LessonScreenState extends State<LessonScreen> {
                       child: Image.asset(
                         'assets/images/pizza_fraction.png',
                         fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Container(
-                            decoration: BoxDecoration(
-                              color: Colors.orange.withValues(alpha: 0.2),
-                              borderRadius: BorderRadius.circular(18),
-                            ),
-                            child: Icon(
-                              Icons.fastfood,
-                              size: 80,
-                              color: Colors.orange,
-                            ),
-                          );
-                        },
                       ),
                     ),
                   ),
@@ -557,23 +547,7 @@ class _SubjectIllustration extends StatelessWidget {
       child: Center(
         child: ClipRRect(
           borderRadius: BorderRadius.circular(12),
-          child: Image.asset(
-                subject.icon, 
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    decoration: BoxDecoration(
-                      color: subject.color.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Icon(
-                      Icons.subject,
-                      size: 80,
-                      color: subject.color,
-                    ),
-                  );
-                },
-              ),
+          child: Image.asset(subject.icon, fit: BoxFit.contain),
         ),
       ),
     );

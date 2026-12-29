@@ -117,23 +117,7 @@ class _SubjectHero extends StatelessWidget {
         children: [
           Expanded(
             child: Center(
-              child: Image.asset(
-                subject.icon, 
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    decoration: BoxDecoration(
-                      color: subject.color.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Icon(
-                      Icons.subject,
-                      size: 80,
-                      color: subject.color,
-                    ),
-                  );
-                },
-              ),
+              child: Image.asset(subject.icon, fit: BoxFit.contain),
             ),
           ),
           const SizedBox(height: 4),

@@ -59,7 +59,7 @@ class _CountingScreenState extends State<CountingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: GameAppBar(),
+      appBar: const GameAppBar(title: 'Счёт'),
       body: PixarSkyBackground(
         child: Column(
           children: [

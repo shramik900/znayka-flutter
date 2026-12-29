@@ -1830,11 +1830,23 @@ class GlossyAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   final String title;
   final Color? color;
+  final bool showBack;
+  final bool showHome;
+  final bool showMenu;
+  final VoidCallback? onBack;
+  final VoidCallback? onHome;
+  final VoidCallback? onMenu;
 
   const GlossyAppBar({
     super.key,
     required this.title,
     this.color,
+    this.showBack = true,
+    this.showHome = true,
+    this.showMenu = false,
+    this.onBack,
+    this.onHome,
+    this.onMenu,
   });
 
   @override
