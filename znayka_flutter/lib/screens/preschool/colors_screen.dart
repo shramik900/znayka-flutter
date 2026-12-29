@@ -74,7 +74,7 @@ class _ColorsScreenState extends State<ColorsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const GameAppBar(title: 'Цвета'),
+      appBar: GameAppBar(),
       body: PixarSkyBackground(
         child: Column(
           children: [
@@ -156,7 +156,7 @@ class _ColorsScreenState extends State<ColorsScreen> {
                               Shadow(
                                 color: Colors.white,
                                 offset: Offset(0, 1),
-                                blurRadius: 3,
+                                blurRadius: 4.0,
                               ),
                             ],
                           ),
@@ -278,7 +278,7 @@ class _ColorsScreenState extends State<ColorsScreen> {
                             crossAxisCount: 2,
                             crossAxisSpacing: 16,
                             mainAxisSpacing: 16,
-                            childAspectRatio: 1.2,
+                            childAspectRatio: 0.92,
                           ),
                           itemCount: 4,
                           itemBuilder: (context, index) {

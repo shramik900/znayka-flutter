@@ -11,42 +11,31 @@ class SaveManager {
     _prefs = await SharedPreferences.getInstance();
   }
 
-  int get stars {
-    return _prefs?.getInt('stars') ?? 0;
-  }
+  int get stars => _prefs?.getInt('stars') ?? 0;
 
   Future<void> addStars(int value) async {
     await _prefs?.setInt('stars', (_prefs?.getInt('stars') ?? 0) + value);
   }
 
-  bool get voiceEnabled {
-    return _prefs?.getBool('voiceEnabled') ?? true;
-  }
+  bool get voiceEnabled => _prefs?.getBool('voice_enabled') ?? true;
 
   Future<void> setVoiceEnabled(bool value) async {
-    await _prefs?.setBool('voiceEnabled', value);
+    await _prefs?.setBool('voice_enabled', value);
   }
 
-  String get curriculum {
-    return _prefs?.getString('curriculum') ?? 'Русская программа';
-  }
+  String get curriculum => _prefs?.getString('curriculum') ?? 'Русская программа';
 
   Future<void> setCurriculum(String value) async {
     await _prefs?.setString('curriculum', value);
   }
 
-  int get schoolClass {
-    return _prefs?.getInt('schoolClass') ?? 7;
-  }
+  int get schoolClass => _prefs?.getInt('schoolClass') ?? 7;
 
   Future<void> setSchoolClass(int value) async {
     await _prefs?.setInt('schoolClass', value);
   }
 
-  List<String> get mistakes {
-    return _prefs?.getStringList('mistakes') ?? <String>[];
-  }
-
+  List<String> get mistakes => _prefs?.getStringList('mistakes') ?? <String>[];
   Future<void> addMistake(String value) async {
     final current = _prefs?.getStringList('mistakes') ?? <String>[];
     current.add(value);

@@ -59,7 +59,7 @@ class _CountingScreenState extends State<CountingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const GameAppBar(title: 'Счёт'),
+      appBar: GameAppBar(),
       body: PixarSkyBackground(
         child: Column(
           children: [
@@ -141,7 +141,7 @@ class _CountingScreenState extends State<CountingScreen> {
                               Shadow(
                                 color: Colors.white,
                                 offset: Offset(0, 1),
-                                blurRadius: 3,
+                                blurRadius: 4.0,
                               ),
                             ],
                           ),

@@ -46,6 +46,12 @@ class AppTheme {
     end: Alignment.bottomRight,
   );
 
+  static const LinearGradient blueGradient = LinearGradient(
+    colors: [Color(0xFF2B8CFF), Color(0xFF1976D2)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
   static const LinearGradient navActiveGradient = LinearGradient(
     colors: [Color(0xFF47A6FF), Color(0xFF0F63E8)],
     begin: Alignment.topLeft,

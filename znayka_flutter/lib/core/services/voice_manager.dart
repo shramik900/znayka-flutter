@@ -1,3 +1,6 @@
+// Временно используем заглушку
+// import 'package:flutter_tts/flutter_tts.dart';
+// import 'package:flutter_tts/flutter_tts.dart';
 import 'package:flutter/foundation.dart';
 import 'save_manager.dart';
 
@@ -7,13 +10,16 @@ class VoiceManager {
   VoiceManager._();
 
   static final instance = VoiceManager._();
+  // final FlutterTts _tts = FlutterTts(); - временно закомментировано
 
   Future<void> speak(
     String text, {
     VoiceCharacter character = VoiceCharacter.helper,
   }) async {
+    // Временная заглушка
     if (!SaveManager.instance.voiceEnabled) return;
-
+    
+    // Добавляем префикс в зависимости от персонажа
     String prefix = '';
     switch (character) {
       case VoiceCharacter.robot:
@@ -32,15 +38,17 @@ class VoiceManager {
         prefix = '';
         break;
     }
-
+    
     final fullText = '$prefix$text';
-
+    
+    // TTS функционал временно отключен
     if (kDebugMode) {
       print('Голосовой вывод: $fullText');
     }
   }
 
   Future<void> stop() async {
+    // Временная заглушка
     // TTS функционал временно отключен
   }
 }

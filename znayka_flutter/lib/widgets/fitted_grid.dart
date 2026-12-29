@@ -9,6 +9,7 @@ class FittedGrid extends StatelessWidget {
   final Widget Function(BuildContext context, int index) itemBuilder;
   final double spacing;
   final EdgeInsetsGeometry? padding;
+  final double? childAspectRatio;
 
   const FittedGrid({
     super.key,
@@ -17,6 +18,7 @@ class FittedGrid extends StatelessWidget {
     required this.itemBuilder,
     this.spacing = 8,
     this.padding,
+    this.childAspectRatio,
   });
 
   @override
@@ -41,7 +43,12 @@ class FittedGrid extends StatelessWidget {
                       padding: EdgeInsets.only(
                         right: col == columns - 1 ? 0 : spacing,
                       ),
-                      child: cell,
+                      child: childAspectRatio != null
+                          ? AspectRatio(
+                              aspectRatio: childAspectRatio!,
+                              child: cell,
+                            )
+                          : cell,
                     ),
                   );
                 }),

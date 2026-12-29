@@ -97,7 +97,7 @@ class _LogicScreenState extends State<LogicScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const GameAppBar(title: 'Логика'),
+      appBar: GameAppBar(),
       body: PixarSkyBackground(
         child: Column(
           children: [
@@ -179,7 +179,7 @@ class _LogicScreenState extends State<LogicScreen> {
                               Shadow(
                                 color: Colors.white,
                                 offset: Offset(0, 1),
-                                blurRadius: 3,
+                                blurRadius: 4.0,
                               ),
                             ],
                           ),
@@ -369,7 +369,7 @@ class _LogicScreenState extends State<LogicScreen> {
                                       crossAxisCount: 2,
                                       crossAxisSpacing: 16,
                                       mainAxisSpacing: 16,
-                                      childAspectRatio: 1.2,
+                                      childAspectRatio: 0.92,
                                     ),
                                     itemCount: _currentTask['options'].length,
                                     itemBuilder: (context, index) {

@@ -564,9 +564,9 @@ void main() {
   testWidgets('preschool section is accessible and contains age-based learning games', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
     await tester.tap(find.byTooltip('Open navigation menu'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     await tester.tap(find.text('Дошкольникам'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text('Знайка Малыш'), findsOneWidget);
     expect(find.byKey(const ValueKey('preschool-stars')), findsOneWidget);
@@ -574,7 +574,7 @@ void main() {
     expect(find.text('4–5 лет'), findsOneWidget);
     expect(find.text('5–7 лет'), findsOneWidget);
     await tester.tap(find.text('5–7 лет'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
 
     await tester.scrollUntilVisible(
       find.text('Татарский язык'),
@@ -590,35 +590,35 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     await tester.ensureVisible(letters);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     await tester.tap(letters);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('На какую букву начинается слово «Аист»?'), findsOneWidget);
     final firstAnswer = find.byKey(const ValueKey('preschool-answer-0'));
     await tester.ensureVisible(firstAnswer);
     await tester.tap(firstAnswer);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     final checkAnswer = find.text('Проверить ответ');
     await tester.ensureVisible(checkAnswer);
     await tester.tap(checkAnswer);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.textContaining('Ура! Правильно!'), findsOneWidget);
     final nextQuestion = find.text('Следующее задание');
     await tester.ensureVisible(nextQuestion);
     await tester.tap(nextQuestion);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     final secondAnswer = find.byKey(const ValueKey('preschool-answer-1'));
     await tester.ensureVisible(secondAnswer);
     await tester.tap(secondAnswer);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     final secondCheck = find.text('Проверить ответ');
     await tester.ensureVisible(secondCheck);
     await tester.tap(secondCheck);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     final finish = find.text('Завершить приключение');
     await tester.ensureVisible(finish);
     await tester.tap(finish);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     // The activity sheet may close its parent route in nested test navigation;
     // verify the reward is persisted independently of the screen's current route.
     expect(SaveManager.instance.stars, 1);
@@ -628,17 +628,17 @@ void main() {
     await tester.pumpWidget(const ZnaykaApp());
 
     await tester.tap(find.text('Открытия'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Мир открытий'), findsOneWidget);
     expect(find.textContaining('читать необязательно!'), findsOneWidget);
 
     await tester.tap(find.text('Считай предметы'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Сколько здесь яблок?'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('discovery-choice-1')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     await tester.tap(find.text('Проверить'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Ты молодец!'), findsOneWidget);
     expect(SaveManager.instance.stars, 1);
   });
@@ -646,18 +646,18 @@ void main() {
   testWidgets('preschool offers a no-reading picture mode', (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
     await tester.tap(find.byTooltip('Open navigation menu'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     await tester.tap(find.text('Дошкольникам'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text('2–3 года'), findsOneWidget);
     expect(find.text('Я пока не читаю'), findsOneWidget);
     await tester.tap(find.text('Я пока не читаю'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     final letters = find.byKey(const ValueKey('preschool-Буквы и звуки'));
     await tester.scrollUntilVisible(letters, 240, scrollable: find.byType(Scrollable).last);
     await tester.tap(letters);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('🦢'), findsOneWidget);
     expect(find.text('🐙'), findsOneWidget);
     expect(find.text('☂️'), findsOneWidget);

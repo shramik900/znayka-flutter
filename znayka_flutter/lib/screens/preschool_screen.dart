@@ -143,7 +143,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                                     Row(
                                       children: [
                                         HoloProjectorMascot(
-                                          mascotType: MascotType.robot,
+                                          mascotType: 'robot',
                                           message: 'Привет, юный космонавт!',
                                           onTap: () {
                                             VoiceManager.instance.speak('Привет, юный космонавт!', character: VoiceCharacter.robot);
@@ -151,7 +151,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                                         ),
                                         const SizedBox(width: 20),
                                         HoloProjectorMascot(
-                                          mascotType: MascotType.cat,
+                                          mascotType: 'cat',
                                           message: 'Давай учиться!',
                                           onTap: () {
                                             VoiceManager.instance.speak('Давай учиться!', character: VoiceCharacter.cat);
@@ -199,7 +199,7 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                                         const SizedBox(width: 12),
                                         // Quantum Energy Bar
                                         QuantumEnergyBar(
-                                          value: 0.85,
+                                          progress: 0.85,
                                           width: 100,
                                           height: 12,
                                         ),

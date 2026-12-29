@@ -6,6 +6,9 @@ import 'package:znayka/screens/quiz_screen.dart';
 import 'package:znayka/theme/app_theme.dart';
 import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/app_drawer.dart';
+import 'package:znayka/widgets/glossy_app_bar.dart';
+import 'package:znayka/widgets/pixar_sky_background.dart';
+import 'package:znayka/widgets/3d_card.dart';
 
 class OlympiadItem {
   final String title;
@@ -384,7 +387,6 @@ class _OlympiadCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
       radius: 18,
       gradient: item.gradient,
-      onTap: onTap,
       child: LayoutBuilder(
         builder: (context, c) {
           final badge = (c.maxHeight - 10).clamp(30.0, 52.0).toDouble();

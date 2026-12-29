@@ -266,12 +266,9 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
           const Center(child: Text('Для этого класса олимпиады пока не добавлены.'))
         else
           for (final olympiad in available)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: ClayCard(
-                padding: EdgeInsets.zero,
-                color: const Color(0xFFF4F8FF),
-                child: ExpansionTile(
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: ExpansionTile(
                 leading: const Icon(
                   Icons.workspace_premium_rounded,
                   color: Colors.amber,
@@ -320,7 +317,6 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
                     ),
                   ),
                 ],
-                ),
               ),
             ),
       ],

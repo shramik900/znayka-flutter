@@ -6,14 +6,17 @@ import 'package:znayka/games/chem_lab_game.dart';
 import 'package:znayka/games/game_ui.dart';
 import 'package:znayka/games/geo_search_game.dart';
 import 'package:znayka/games/history_order_game.dart';
+import 'package:znayka/games/logic_sequence_game.dart';
+import 'package:znayka/games/math_sprint_game.dart';
+import 'package:znayka/games/memory_pairs_game.dart';
 import 'package:znayka/games/puzzle_game.dart';
 import 'package:znayka/games/robot_route_game.dart';
 import 'package:znayka/games/word_game.dart';
 import 'package:znayka/theme/app_theme.dart';
-import 'package:znayka/widgets/game_app_bar.dart';
-import 'package:znayka/widgets/toy_3d_card.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/app_drawer.dart';
 import 'package:znayka/widgets/fitted_grid.dart';
+import 'package:znayka/widgets/glossy_app_bar.dart';
 import 'package:znayka/widgets/pixar_sky_background.dart';
 
 class Game {
@@ -123,6 +126,33 @@ class GamesScreen extends StatelessWidget {
       gradient: AppTheme.redOrangeGradient,
       difficulty: 'Сложный',
     ),
+    Game(
+      id: 'logic_sequence',
+      title: 'Логическая последовательность',
+      description: 'Запомни и повтори последовательность',
+      asset: 'assets/images/icon_chest.png',
+      color: Color(0xFF9C27B0),
+      gradient: AppTheme.purpleGradient,
+      difficulty: 'Лёгкий',
+    ),
+    Game(
+      id: 'memory_pairs',
+      title: 'Найди пары',
+      description: 'Запоминай и находи одинаковые карточки',
+      asset: 'assets/images/icon_gamepad.png',
+      color: Color(0xFF4CAF50),
+      gradient: AppTheme.greenGradient,
+      difficulty: 'Лёгкий',
+    ),
+    Game(
+      id: 'math_sprint',
+      title: 'Математический спринт',
+      description: 'Быстрые вычисления на время',
+      asset: 'assets/images/subj_math.png',
+      color: Color(0xFFFF9800),
+      gradient: AppTheme.orangeGradient,
+      difficulty: 'Средний',
+    ),
   ];
 
   @override
@@ -130,17 +160,13 @@ class GamesScreen extends StatelessWidget {
     final list = games;
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: GameAppBar(
-        title: educationalOnly ? 'Развивающие игры' : 'Игры',
-        showBack: true,
-        onBack: () => Navigator.pop(context),
-      ),
+      appBar: GlossyAppBar(title: educationalOnly ? 'Развивающие игры' : 'Игры'),
       drawer: const AppDrawer(),
       body: PixarSkyBackground(
         child: SafeArea(
           top: false,
           child: Padding(
-            padding: const EdgeInsets.all(8),
+            padding: EdgeInsets.fromLTRB(8, GlossyAppBar.heightFor(context) + 8, 8, 8),
             child: LayoutBuilder(
               builder: (context, c) {
                 final isLandscape = c.maxWidth > c.maxHeight;
@@ -173,20 +199,29 @@ class GamesScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Expanded(
-                      child: FittedGrid(
-                        itemCount: list.length,
-                        crossAxisCount: isLandscape ? 2 : 2,
-                        spacing: 8,
-                        itemBuilder: (context, index) {
-                          final game = list[index];
-                          return _GameCard(
-                            game: game,
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => GamePlayScreen(game: game),
-                              ),
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          return GridView.builder(
+                            physics: const NeverScrollableScrollPhysics(),
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: isLandscape ? 5 : 3,
+                              childAspectRatio: isLandscape ? 1.02 : 0.86,
+                              crossAxisSpacing: isLandscape ? 10 : 8,
+                              mainAxisSpacing: isLandscape ? 10 : 8,
                             ),
+                            itemCount: list.length,
+                            itemBuilder: (context, index) {
+                              final game = list[index];
+                              return _GameCard(
+                                game: game,
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => GamePlayScreen(game: game),
+                                  ),
+                                ),
+                              );
+                            },
                           );
                         },
                       ),
@@ -227,71 +262,51 @@ class _GameCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Toy3DCard(
-      padding: const EdgeInsets.all(8),
-      radius: 20,
-      color: Colors.white,
+    return CrystalBevel3DCard(
       onTap: onTap,
       child: Column(
         children: [
+          // Large centered 3D icon (65% of height)
           Expanded(
-            child: Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                color: game.color.withValues(alpha: 0.2),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+            flex: 65,
+            child: Center(
+              child: Container(
+                width: double.infinity,
+                height: double.infinity,
+                padding: const EdgeInsets.all(8),
                 child: Image.asset(
-                  game.asset,
-                  width: double.infinity,
-                  height: double.infinity,
-                  fit: BoxFit.cover,
+                  game.id == 'math_sprint' 
+                      ? 'assets/images/subj_math.png'
+                      : game.asset,
+                  fit: BoxFit.contain,
                 ),
               ),
             ),
           ),
-          const SizedBox(height: 2),
+          // Bold title at bottom (35% of height)
           Expanded(
-            flex: 0,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 30),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Flexible(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        game.title,
-                        maxLines: 1,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w900,
-                          color: AppTheme.textDark,
-                        ),
+            flex: 35,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  game.title,
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                    shadows: [
+                      Shadow(
+                        color: Color(0x88000000),
+                        blurRadius: 2,
+                        offset: Offset(0, 1),
                       ),
-                    ),
+                    ],
                   ),
-                  Flexible(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        game.description,
-                        maxLines: 1,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 9,
-                          fontWeight: FontWeight.w700,
-                          color: AppTheme.textMuted,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ),
@@ -321,6 +336,9 @@ class GamePlayScreen extends StatelessWidget {
         'atom_builder' => AtomGame(asset: game.asset),
         'knowledge_puzzle' => KnowledgePuzzleGame(asset: game.asset),
         'blitz_challenge' => BlitzGame(asset: game.asset),
+        'logic_sequence' => LogicSequenceGame(asset: game.asset),
+        'memory_pairs' => MemoryPairsGame(asset: game.asset),
+        'math_sprint' => MathSprintGame(asset: game.asset),
         _ => BalanceGame(asset: game.asset),
       },
     );
