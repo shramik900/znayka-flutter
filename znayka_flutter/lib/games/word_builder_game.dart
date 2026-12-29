@@ -121,6 +121,47 @@ class _WordLevel {
 
 class _WordBuilderGameState extends State<WordBuilderGame> {
   static const List<_WordLevel> _levels = [
+    _WordLevel(
+      word: 'КОТ',
+      letters: ['К', 'О', 'Т', 'А', 'Р', 'М'],
+      hint: 'assets/images/cat_mascot.png',
+      wordHint: 'Мягкое домашнее животное',
+      language: 'Русский',
+      level: 1,
+    ),
+    _WordLevel(
+      word: 'ПИЦЦА',
+      letters: ['П', 'И', 'Ц', 'Ц', 'А', 'С', 'М', 'Р'],
+      hint: 'assets/images/pizza_fraction.png',
+      wordHint: 'Итальянское блюдо с сыром',
+      language: 'Русский',
+      level: 2,
+    ),
+    _WordLevel(
+      word: 'ТРОФЕЙ',
+      letters: ['Т', 'Р', 'О', 'Ф', 'Е', 'Й', 'А', 'В', 'Ы'],
+      hint: 'assets/images/trophy_big.png',
+      wordHint: 'Награда за победу',
+      language: 'Русский',
+      level: 3,
+    ),
+    _WordLevel(
+      word: 'МАШИНА',
+      letters: ['М', 'А', 'Ш', 'И', 'Н', 'А', 'Р', 'Т', 'О'],
+      hint: 'assets/images/car.png',
+      wordHint: 'Транспортное средство',
+      language: 'Русский',
+      level: 4,
+    ),
+    _WordLevel(
+      word: 'КОМПЬЮТЕР',
+      letters: ['К', 'О', 'М', 'П', 'Ь', 'Ю', 'Т', 'Е', 'Р', 'А'],
+      hint: 'assets/images/computer.png',
+      wordHint: 'Электронное устройство для обработки данных',
+      language: 'Русский',
+      level: 5,
+    ),
+  ];
 
   int _levelIndex = 0;
   int _score = 0;

@@ -199,14 +199,38 @@ class _PortraitBanner extends StatelessWidget {
         children: [
           // Фон на 100% экрана - небесный 3D-фон строго СНАРУЖИ SafeArea
           const HyperParallaxSky(),
-          // Полупрозрачный градиент для текста
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.centerLeft,
-                end: Alignment.centerRight,
-                colors: [Color(0x88205FA8), Color(0x00205FA8)],
-                stops: [0.0, 0.78],
+          // Контрастная стеклянная карточка для заголовка
+          Positioned(
+            left: 10,
+            top: 6,
+            right: 4,
+            bottom: 2,
+            child: Container(
+              decoration: BoxDecoration(
+                color: const Color(0xE6FFFFFF),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: Znayka3DUI.sapphireDeep.withOpacity(0.3),
+                  width: 1,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                child: Text(
+                  'Привет, Знайка!',
+                  style: const TextStyle(
+                    fontSize: 23,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF0D1B2A),
+                  ),
+                ),
               ),
             ),
           ),
@@ -220,6 +244,7 @@ class _PortraitBanner extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      const SizedBox(height: 30), //留给标题卡片的空间
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         alignment: Alignment.centerLeft,
@@ -229,8 +254,8 @@ class _PortraitBanner extends StatelessWidget {
                             Text('⭐', style: TextStyle(fontSize: 15)),
                             SizedBox(width: 3),
                             QuantumHolographicText(
-                              text: 'Привет, Знайка! Hyper-Core 2050 активен ✨',
-                              fontSize: 23,
+                              text: 'Hyper-Core 2050 активен ✨',
+                              fontSize: 18,
                             ),
                           ],
                         ),
@@ -813,7 +838,7 @@ class _RightPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = AppState.instance;
     return Container(
-      padding: const EdgeInsets.all(6),
+      padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
@@ -847,13 +872,14 @@ class _RightPanel extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Карточка профиля
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Карточка профиля
           CrystalBevel3DCard(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
               child: Column(
                 children: [
                   Row(
@@ -973,14 +999,14 @@ class _RightPanel extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4),
                   // Quantum Energy Bar
                   QuantumEnergyBar(
                     progress: state.starProgress,
                     width: double.infinity,
                     height: 12,
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 2),
                   Text(
                     '85%',
                     style: const TextStyle(
@@ -989,7 +1015,7 @@ class _RightPanel extends StatelessWidget {
                       color: Znayka3DUI.sapphireDeep,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 2),
                   // 3D-прогресс
                   Row(
                     children: [
@@ -1011,7 +1037,7 @@ class _RightPanel extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 2),
                   // Достижения
                   Row(
                     children: [
@@ -1035,7 +1061,7 @@ class _RightPanel extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           // Левитирующий маскот
           Expanded(
             child: Center(

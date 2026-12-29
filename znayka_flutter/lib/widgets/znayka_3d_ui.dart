@@ -622,7 +622,7 @@ class _LiquidGoldShimmerButtonState extends State<LiquidGoldShimmerButton>
                     left: _shimmerAnimation.value * (widget.width ?? 200),
                     child: Container(
                       width: 100,
-                      height: widget.height!,
+                      height: widget.height ?? 60,
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.centerLeft,
@@ -778,7 +778,7 @@ class _HoloProjectorMascotState extends State<HoloProjectorMascot>
                     ),
                   ),
                   child: Text(
-                    widget.message!,
+                    widget.message ?? '',
                     style: const TextStyle(
                       color: Znayka3DUI.sapphireDeep,
                       fontSize: 12,
