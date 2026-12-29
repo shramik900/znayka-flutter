@@ -48,16 +48,61 @@ class HyperParallaxSky extends StatelessWidget {
       child: SizedBox.expand(
         child: Stack(
           children: [
-            // Слой 1: Атмосфера 2050
-            _AtmosphereLayer(),
-            // Слой 2: Объёмные световые лучи - God Rays
-            _GodRaysLayer(),
-            // Слой 3: Depth-of-Field Боке-сферы
-            _DepthOfFieldLayer(),
-            // Слой 4: Объёмные 3D-облака
-            _CloudLayer3D(),
-            // Слой 5: Голографическая перспектива горизонта
-            _HolographicHorizonLayer(),
+            // Фоновый слой с градиентом
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Znayka3DUI.sapphireDeep,
+                    Znayka3DUI.sapphireBlue,
+                    Znayka3DUI.azureLight,
+                  ],
+                ),
+              ),
+            ),
+            // Слой звёздного неба
+            Positioned.fill(
+              child: CustomPaint(
+                painter: StarFieldPainter(),
+              ),
+            ),
+            // Слой облаков
+            Positioned.fill(
+              child: CustomPaint(
+                painter: CloudPainter(),
+              ),
+            ),
+            // Слой параллакса гор
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: 200,
+              child: CustomPaint(
+                painter: MountainPainter(),
+              ),
+            ),
+            // Слой переднего плана
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: 100,
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.transparent,
+                      Znayka3DUI.sapphireDeep.withOpacity(0.3),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -65,209 +110,42 @@ class HyperParallaxSky extends StatelessWidget {
   }
 }
 
-class _AtmosphereLayer extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Znayka3DUI.sapphireDeep,
-            Znayka3DUI.sapphireBlue,
-            Znayka3DUI.azureLight,
-            Znayka3DUI.skyLight,
-          ],
-          stops: [0.0, 0.3, 0.7, 1.0],
-        ),
-      ),
-    );
-  }
-}
-
-class _GodRaysLayer extends StatefulWidget {
-  @override
-  State<_GodRaysLayer> createState() => _GodRaysLayerState();
-}
-
-class _GodRaysLayerState extends State<_GodRaysLayer>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _animation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      duration: const Duration(seconds: 8),
-      vsync: this,
-    );
-    _animation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-    _controller.repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _animation,
-      builder: (context, child) {
-        return CustomPaint(
-          painter: _GodRaysPainter(_animation.value),
-          child: const SizedBox.expand(),
-        );
-      },
-    );
-  }
-}
-
-class _GodRaysPainter extends CustomPainter {
-  final double opacity;
-
-  _GodRaysPainter(this.opacity);
-
+// Звёздное поле
+class StarFieldPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          Colors.white.withOpacity(opacity * 0.3),
-          Colors.white.withOpacity(opacity * 0.1),
-          Colors.transparent,
-        ],
-      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
-      ..blendMode = BlendMode.screen;
-
-    // Диагональные лучи света
-    for (int i = 0; i < 5; i++) {
-      final offset = i * 80.0;
-      canvas.drawRect(
-        Rect.fromLTWH(-50 + offset, -100 + offset * 0.5, size.width + 100, size.height + 200),
-        paint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
-}
-
-class _DepthOfFieldLayer extends StatefulWidget {
-  @override
-  State<_DepthOfFieldLayer> createState() => _DepthOfFieldLayerState();
-}
-
-class _DepthOfFieldLayerState extends State<_DepthOfFieldLayer>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _animation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      duration: const Duration(seconds: 12),
-      vsync: this,
-    );
-    _animation = Tween<double>(begin: 0.0, end: 2 * 3.14159).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-    _controller.repeat();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _animation,
-      builder: (context, child) {
-        return CustomPaint(
-          painter: _DepthOfFieldPainter(_animation.value),
-          child: const SizedBox.expand(),
-        );
-      },
-    );
-  }
-}
-
-class _DepthOfFieldPainter extends CustomPainter {
-  final double time;
-
-  _DepthOfFieldPainter(this.time);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // 18 светящихся энергетических сфер
-    for (int i = 0; i < 18; i++) {
-      final angle = (i / 18) * 2 * 3.14159 + time;
-      final distance = 50 + i * 15;
-      final x = size.width / 2 + distance * 1.5 * (i % 3 == 0 ? -1 : 1);
-      final y = size.height / 2 + distance * 0.8 * (i % 2 == 0 ? -1 : 1);
+    final paint = Paint()..style = PaintingStyle.fill;
+    
+    // Рисуем звёзды
+    for (int i = 0; i < 200; i++) {
+      final x = math.Random().nextDouble() * size.width;
+      final y = math.Random().nextDouble() * size.height;
+      final radius = math.Random().nextDouble() * 2;
+      final opacity = math.Random().nextDouble() * 0.8 + 0.2;
       
-      final radius = (8 + (i % 3) * 4).toDouble();
-      final blurRadius = i < 9 ? 2.0 : 8.0; // Дальние мелкие и чёткие, ближние крупные и мягко размытые
-      
-      final paint = Paint()
-        ..color = Znayka3DUI.neonCyan.withOpacity(0.6)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, blurRadius)
-        ..style = PaintingStyle.fill;
-      
+      paint.color = Colors.white.withOpacity(opacity);
       canvas.drawCircle(Offset(x, y), radius, paint);
     }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
-}
-
-class _CloudLayer3D extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return CustomPaint(
-      painter: _Cloud3DPainter(),
-      child: const SizedBox.expand(),
-    );
-  }
-}
-
-class _Cloud3DPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Многослойные облака с тёплым верхним бликом и холодной голубой тенью снизу
-    for (int i = 0; i < 6; i++) {
-      final x = ((i * 150) % size.width).toDouble();
-      final y = (50 + (i * 80) % (size.height - 100)).toDouble();
-      final width = (120 + i * 10).toDouble();
-      final height = (40 + i * 5).toDouble();
+    
+    // Рисуем туманности
+    for (int i = 0; i < 5; i++) {
+      final x = math.Random().nextDouble() * size.width;
+      final y = math.Random().nextDouble() * size.height;
+      final radius = math.Random().nextDouble() * 100 + 50;
       
-      // Тёплый верхний блик
-      final highlightPaint = Paint()
-        ..color = Colors.white.withOpacity(0.3)
-        ..style = PaintingStyle.fill;
+      final gradient = RadialGradient(
+        colors: [
+          Colors.white.withOpacity(0.1),
+          Colors.white.withOpacity(0.05),
+          Colors.transparent,
+        ],
+      );
       
-      // Холодная голубая тень снизу
-      final shadowPaint = Paint()
-        ..color = Znayka3DUI.azureLight.withOpacity(0.2)
-        ..style = PaintingStyle.fill;
-      
-      // Облако как эллипс
-      canvas.drawOval(Rect.fromLTWH(x, y, width, height), highlightPaint);
-      canvas.drawOval(Rect.fromLTWH(x + 10, y + height * 0.6, width - 20, height * 0.4), shadowPaint);
+      paint.shader = gradient.createShader(Rect.fromCircle(
+        center: Offset(x, y),
+        radius: radius,
+      ));
+      canvas.drawCircle(Offset(x, y), radius, paint);
     }
   }
 
@@ -275,166 +153,120 @@ class _Cloud3DPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-class _HolographicHorizonLayer extends StatefulWidget {
-  @override
-  State<_HolographicHorizonLayer> createState() => _HolographicHorizonLayerState();
-}
-
-class _HolographicHorizonLayerState extends State<_HolographicHorizonLayer>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _animation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      duration: const Duration(seconds: 3),
-      vsync: this,
-    );
-    _animation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-    _controller.repeat();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _animation,
-      builder: (context, child) {
-        return CustomPaint(
-          painter: _HolographicHorizonPainter(_animation.value),
-          child: const SizedBox.expand(),
-        );
-      },
-    );
-  }
-}
-
-class _HolographicHorizonPainter extends CustomPainter {
-  final double pulse;
-
-  _HolographicHorizonPainter(this.pulse);
-
+// Облака
+class CloudPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.centerLeft,
-        end: Alignment.centerRight,
-        colors: [
-          Znayka3DUI.neonCyan.withOpacity(0.8),
-          Znayka3DUI.neonPurple.withOpacity(0.6),
-          Znayka3DUI.neonCyan.withOpacity(0.8),
-        ],
-      ).createShader(Rect.fromLTWH(0, size.height - 60, size.width, 60))
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.0;
-
-    // Уходящая вдаль светящаяся сетка
-    for (int i = 0; i < 20; i++) {
-      final x = i * (size.width / 20);
-      final y = size.height - 60 + (i * 2 * pulse);
+    final paint = Paint()..style = PaintingStyle.fill;
+    
+    // Рисуем облака
+    for (int i = 0; i < 10; i++) {
+      final x = math.Random().nextDouble() * size.width;
+      final y = math.Random().nextDouble() * size.height * 0.6;
+      final width = math.Random().nextDouble() * 100 + 50;
+      final height = math.Random().nextDouble() * 40 + 20;
       
-      canvas.drawLine(Offset(x, y), Offset(size.width - x, y + 20), paint);
+      paint.color = Colors.white.withOpacity(0.1);
+      canvas.drawRRect(
+        Rect.fromLTWH(x, y, width, height),
+        Radius.circular(20),
+      );
     }
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+// Горы
+class MountainPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..style = PaintingStyle.fill;
+    
+    // Рисуем горы
+    final path = Path();
+    path.moveTo(0, size.height);
+    
+    for (double x = 0; x <= size.width; x += 50) {
+      final y = size.height - math.Random().nextDouble() * 100 - 50;
+      path.lineTo(x, y);
+    }
+    
+    path.lineTo(size.width, size.height);
+    path.close();
+    
+    paint.color = Znayka3DUI.sapphireBlue.withOpacity(0.3);
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 /// 2. CrystalBevel3DCard - Стеклянно-кристаллический 3D-корпус с асимметричной фаской
-class CrystalBevel3DCard extends StatefulWidget {
+class CrystalBevel3DCard extends StatelessWidget {
   final Widget child;
-  final double? width;
-  final double? height;
-  final EdgeInsetsGeometry? margin;
+  final Color? color;
+  final double? elevation;
+  final BorderRadius? borderRadius;
   final VoidCallback? onTap;
+  final EdgeInsetsGeometry? padding;
+  final bool glossy;
 
   const CrystalBevel3DCard({
     super.key,
     required this.child,
-    this.width,
-    this.height,
-    this.margin,
+    this.color,
+    this.elevation,
+    this.borderRadius,
     this.onTap,
+    this.padding,
+    this.glossy = true,
   });
 
   @override
-  State<CrystalBevel3DCard> createState() => _CrystalBevel3DCardState();
-}
-
-class _CrystalBevel3DCardState extends State<CrystalBevel3DCard> {
-  bool _isPressed = false;
-
-  @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: widget.margin ?? const EdgeInsets.all(8),
-      width: widget.width,
-      height: widget.height,
-      child: GestureDetector(
-        onTapDown: (_) {
-          setState(() => _isPressed = true);
-          HapticFeedback.selectionClick();
-        },
-        onTapUp: (_) {
-          setState(() => _isPressed = false);
-          widget.onTap?.call();
-        },
-        onTapCancel: () => setState(() => _isPressed = false),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          transform: Matrix4.identity()..scale(_isPressed ? 0.98 : 1.0),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Znayka3DUI.crystalWhite,
-                Znayka3DUI.crystalPearl,
-                Colors.blue.withOpacity(0.1),
-              ],
-            ),
-            border: Border.all(
-              color: Znayka3DUI.neonCyan.withOpacity(0.3),
-              width: 1,
-            ),
-            boxShadow: [
-              // Рассеянная атмосферная тень
-              BoxShadow(
-                color: Colors.black.withOpacity(0.1),
-                blurRadius: 18,
-                offset: const Offset(0, 9),
-              ),
-              // Плотная контактная тень
-              BoxShadow(
-                color: Colors.black.withOpacity(0.2),
-                blurRadius: 3.0,
-                offset: const Offset(0, 2),
-              ),
-              // Ярко-белый световой блик сверху и слева
-              BoxShadow(
-                color: Colors.white.withOpacity(0.6),
-                blurRadius: 1.8,
-                offset: const Offset(-1.8, -1.8),
-              ),
-            ],
+    final effectiveColor = color ?? Znayka3DUI.crystalPearl;
+    final effectiveBorderRadius = borderRadius ?? BorderRadius.circular(16);
+    
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: padding ?? const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          borderRadius: effectiveBorderRadius,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: glossy
+                ? [
+                    effectiveColor.withOpacity(0.9),
+                    effectiveColor.withOpacity(0.7),
+                    effectiveColor.withOpacity(0.5),
+                  ]
+                : [effectiveColor],
           ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: widget.child,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.2),
+              blurRadius: elevation ?? 8,
+              offset: const Offset(0, 4),
+              spreadRadius: 2,
+            ),
+            BoxShadow(
+              color: Colors.white.withOpacity(0.1),
+              blurRadius: elevation ?? 8,
+              offset: const Offset(-2, -2),
+              spreadRadius: 1,
+            ),
+          ],
+          border: Border.all(
+            color: Colors.white.withOpacity(0.3),
+            width: 1,
           ),
         ),
+        child: child,
       ),
     );
   }
@@ -443,11 +275,17 @@ class _CrystalBevel3DCardState extends State<CrystalBevel3DCard> {
 /// 3. MatrixTiltInteractive - Живой 3D-наклон карточки к точке касания пальца
 class MatrixTiltInteractive extends StatefulWidget {
   final Widget child;
+  final double maxTilt;
+  final Duration duration;
+  final Curve curve;
   final VoidCallback? onTap;
 
   const MatrixTiltInteractive({
     super.key,
     required this.child,
+    this.maxTilt = 0.1,
+    this.duration = const Duration(milliseconds: 100),
+    this.curve = Curves.easeOut,
     this.onTap,
   });
 
@@ -463,59 +301,30 @@ class _MatrixTiltInteractiveState extends State<MatrixTiltInteractive> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTapDown: (details) {
+      onTapDown: (_) {
         setState(() {
           _isPressed = true;
-          _calculateTilt(details.localPosition);
         });
-        HapticFeedback.lightImpact();
       },
       onTapUp: (_) {
         setState(() {
           _isPressed = false;
-          _tiltX = 0.0;
-          _tiltY = 0.0;
         });
         widget.onTap?.call();
       },
-      onTapCancel: () => setState(() {
-        _isPressed = false;
-        _tiltX = 0.0;
-        _tiltY = 0.0;
-      }),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 300),
+      onTapCancel: () {
+        setState(() {
+          _isPressed = false;
+        });
+      },
+      child: Transform(
+        alignment: Alignment.center,
         transform: Matrix4.identity()
-          ..setEntry(3, 2, 0.0015)
-          ..rotateX(_tiltX)
-          ..rotateY(_tiltY),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            if (_isPressed)
-              BoxShadow(
-                color: Znayka3DUI.neonCyan.withOpacity(0.4),
-                blurRadius: 20,
-                offset: const Offset(0, 0),
-              ),
-          ],
-        ),
+          ..setEntry(3, 0, _tiltX)
+          ..setEntry(3, 1, _tiltY),
         child: widget.child,
       ),
     );
-  }
-
-  void _calculateTilt(Offset localPosition) {
-    final centerX = MediaQuery.of(context).size.width / 2;
-    final centerY = MediaQuery.of(context).size.height / 2;
-    
-    final deltaX = (localPosition.dx - centerX) / centerX;
-    final deltaY = (localPosition.dy - centerY) / centerY;
-    
-    setState(() {
-      _tiltX = deltaY * 0.1;
-      _tiltY = -deltaX * 0.1;
-    });
   }
 }
 
@@ -523,6 +332,7 @@ class _MatrixTiltInteractiveState extends State<MatrixTiltInteractive> {
 class LiquidGoldShimmerButton extends StatefulWidget {
   final String text;
   final VoidCallback? onPressed;
+  final Color? color;
   final double? width;
   final double? height;
 
@@ -530,6 +340,7 @@ class LiquidGoldShimmerButton extends StatefulWidget {
     super.key,
     required this.text,
     this.onPressed,
+    this.color,
     this.width,
     this.height,
   });
@@ -540,19 +351,23 @@ class LiquidGoldShimmerButton extends StatefulWidget {
 
 class _LiquidGoldShimmerButtonState extends State<LiquidGoldShimmerButton>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _shimmerAnimation;
+  late AnimationController _controller;
+  late Animation<double> _shimmerAnimation;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(seconds: 2),
+      duration: const Duration(milliseconds: 1500),
       vsync: this,
     );
-    _shimmerAnimation = Tween<double>(begin: -1.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _shimmerAnimation = Tween<double>(
+      begin: -1.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOut,
+    ));
     _controller.repeat();
   }
 
@@ -564,111 +379,96 @@ class _LiquidGoldShimmerButtonState extends State<LiquidGoldShimmerButton>
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTapDown: (_) {
-        HapticFeedback.selectionClick();
-      },
-      onTapUp: (_) => widget.onPressed?.call(),
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return Container(
-            width: widget.width ?? 200,
-            height: widget.height ?? 60,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(30),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Znayka3DUI.goldWarm,
-                  Znayka3DUI.goldLight,
-                  Znayka3DUI.goldWarm,
-                ],
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.3),
-                  blurRadius: 10,
-                  offset: const Offset(0, 5),
-                ),
-                BoxShadow(
-                  color: Znayka3DUI.neonCyan.withOpacity(0.5),
-                  blurRadius: 15,
-                  offset: const Offset(0, 0),
-                ),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(30),
-              child: Stack(
-                children: [
-                  // Физический пьедестал
-                  Container(
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Color.fromRGBO(255, 255, 255, 0.3),
-                          Colors.transparent,
-                        ],
-                      ),
-                    ),
+    return Container(
+      width: widget.width,
+      height: widget.height ?? 50,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(25),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            widget.color ?? Znayka3DUI.goldWarm,
+            widget.color ?? Znayka3DUI.goldLight,
+          ],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.3),
+            blurRadius: 10,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: widget.onPressed,
+          borderRadius: BorderRadius.circular(25),
+          child: Stack(
+            children: [
+              Center(
+                child: Text(
+                  widget.text,
+                  style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
                   ),
-                  // Зеркальный блик
-                  Positioned(
-                    top: 0,
-                    left: _shimmerAnimation.value * (widget.width ?? 200),
-                    child: Container(
-                      width: 100,
-                      height: widget.height!,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          colors: [
-                            Colors.white.withOpacity(0.8),
-                            Colors.white.withOpacity(0.2),
-                            Colors.transparent,
-                          ],
+                ),
+              ),
+              Positioned.fill(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(25),
+                  child: AnimatedBuilder(
+                    animation: _shimmerAnimation,
+                    builder: (context, child) {
+                      return Transform.translate(
+                        offset: Offset(_shimmerAnimation.value * 200, 0),
+                        child: Container(
+                          width: 100,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.centerLeft,
+                              end: Alignment.centerRight,
+                              colors: [
+                                Colors.white.withOpacity(0.3),
+                                Colors.white.withOpacity(0.1),
+                                Colors.white.withOpacity(0.3),
+                              ],
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
+                      );
+                    },
                   ),
-                  // Текст
-                  Center(
-                    child: Text(
-                      widget.text,
-                      style: const TextStyle(
-                        color: Colors.black87,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1,
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          );
-        },
+            ],
+          ),
+        ),
       ),
     );
   }
 }
 
 /// 5. HoloProjectorMascot - Живые 3D-маскоты с голографическим проектором и эмоциями
+enum MascotType { robot, cat, owl, helper, znayka }
+
+enum VoiceCharacter { robot, cat, owl, helper, znayka }
+
 class HoloProjectorMascot extends StatefulWidget {
-  final String mascotType; // 'znayka', 'robot', 'cat'
-  final String? message;
+  final MascotType mascotType;
+  final String message;
   final VoidCallback? onTap;
+  final VoiceCharacter? character;
 
   const HoloProjectorMascot({
     super.key,
     required this.mascotType,
-    this.message,
+    required this.message,
     this.onTap,
+    this.character,
   });
 
   @override
@@ -677,20 +477,23 @@ class HoloProjectorMascot extends StatefulWidget {
 
 class _HoloProjectorMascotState extends State<HoloProjectorMascot>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _levitationAnimation;
-  bool _isTapped = false;
+  late AnimationController _controller;
+  late Animation<double> _floatAnimation;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(seconds: 3),
+      duration: const Duration(seconds: 2),
       vsync: this,
     );
-    _levitationAnimation = Tween<double>(begin: 0.0, end: 10.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _floatAnimation = Tween<double>(
+      begin: 0.0,
+      end: 20.0,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOut,
+    ));
     _controller.repeat(reverse: true);
   }
 
@@ -703,90 +506,79 @@ class _HoloProjectorMascotState extends State<HoloProjectorMascot>
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        setState(() => _isTapped = true);
-        HapticFeedback.lightImpact();
-        widget.onTap?.call();
-        
-        // Анимация прыжка
-        _controller.forward().then((_) {
-          setState(() => _isTapped = false);
-          _controller.reverse();
-        });
-      },
+      onTap: widget.onTap,
       child: AnimatedBuilder(
-        animation: _controller,
+        animation: _floatAnimation,
         builder: (context, child) {
-          return Column(
-            children: [
-              // Вращающееся кольцо-проектор
-              Transform.scale(
-                scaleY: 0.35,
-                child: Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: SweepGradient(
-                      colors: [
-                        Znayka3DUI.neonCyan,
-                        Znayka3DUI.neonPurple,
-                        Znayka3DUI.neonCyan,
-                      ],
-                      stops: [0.0, 0.5, 1.0],
+          return Transform.translate(
+            offset: Offset(0, -_floatAnimation.value),
+            child: Container(
+              width: 80,
+              height: 80,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    Colors.white.withOpacity(0.8),
+                    Colors.white.withOpacity(0.4),
+                    Colors.white.withOpacity(0.1),
+                  ],
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.blue.withOpacity(0.5),
+                    blurRadius: 20,
+                    spreadRadius: 10,
+                  ),
+                ],
+              ),
+              child: Stack(
+                children: [
+                  // Голографический проектор
+                  Positioned.fill(
+                    child: CustomPaint(
+                      painter: HologramPainter(),
                     ),
                   ),
-                  child: CustomPaint(
-                    painter: _RotatingSparkPainter(_controller.value),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              // Маскот с парением
-              Transform.translate(
-                offset: Offset(0, -_levitationAnimation.value),
-                child: Container(
-                  width: 60,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        Colors.white,
-                        Znayka3DUI.azureLight,
-                      ],
-                    ),
-                  ),
-                  child: Icon(
-                    _getMascotIcon(),
-                    size: 40,
-                    color: Znayka3DUI.sapphireDeep,
-                  ),
-                ),
-              ),
-              // Речевое облачко
-              if (_isTapped && widget.message != null)
-                Container(
-                  margin: const EdgeInsets.only(top: 10),
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.9),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
+                  // Маскота
+                  Center(
+                    child: Icon(
+                      _getMascotIcon(),
                       color: Znayka3DUI.neonCyan,
-                      width: 2,
+                      size: 40,
                     ),
                   ),
-                  child: Text(
-                    widget.message!,
-                    style: const TextStyle(
-                      color: Znayka3DUI.sapphireDeep,
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
+                  // Сообщение
+                  Positioned(
+                    bottom: -30,
+                    left: 0,
+                    right: 0,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Znayka3DUI.sapphireDeep,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: Znayka3DUI.neonCyan,
+                          width: 1,
+                        ),
+                      ),
+                      child: Text(
+                        widget.message,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
-                ),
-            ],
+                ],
+              ),
+            ),
           );
         },
       ),
@@ -795,36 +587,40 @@ class _HoloProjectorMascotState extends State<HoloProjectorMascot>
 
   IconData _getMascotIcon() {
     switch (widget.mascotType) {
-      case 'znayka':
-        return Icons.science;
-      case 'robot':
+      case MascotType.robot:
         return Icons.smart_toy;
-      case 'cat':
+      case MascotType.cat:
         return Icons.pets;
-      default:
-        return Icons.emoji_emotions;
+      case MascotType.owl:
+        return Icons.nightlight_round;
+      case MascotType.helper:
+        return Icons.support_agent;
+      case MascotType.znayka:
+        return Icons.school;
     }
   }
 }
 
-class _RotatingSparkPainter extends CustomPainter {
-  final double rotation;
-
-  _RotatingSparkPainter(this.rotation);
-
+// Голографический проектор
+class HologramPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Znayka3DUI.neonCyan
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-
-    // Бегущая искра
-    final angle = rotation * 2 * math.pi;
-    final sparkX = size.width / 2 + (size.width / 2 - 5) * math.cos(angle);
-    final sparkY = size.height / 2 + (size.height / 2 - 5) * math.sin(angle);
-
-    canvas.drawCircle(Offset(sparkX, sparkY), 3, paint);
+    final paint = Paint()..style = PaintingStyle.fill;
+    
+    // Рисуем голографические линии
+    for (int i = 0; i < 5; i++) {
+      final y = size.height * (i + 1) / 6;
+      final path = Path();
+      path.moveTo(0, y);
+      
+      for (double x = 0; x <= size.width; x += 10) {
+        final yOffset = math.sin(x * 0.1 + DateTime.now().millisecondsSinceDouble * 0.001) * 5;
+        path.lineTo(x, y + yOffset);
+      }
+      
+      paint.color = Colors.cyan.withOpacity(0.3);
+      canvas.drawPath(path, paint);
+    }
   }
 
   @override
@@ -833,15 +629,17 @@ class _RotatingSparkPainter extends CustomPainter {
 
 /// 6. QuantumEnergyBar - Живая энергетическая шкала прогресса с волной плазмы
 class QuantumEnergyBar extends StatefulWidget {
-  final double progress; // 0.0 to 1.0
+  final double value;
   final double? width;
   final double? height;
+  final Color? color;
 
   const QuantumEnergyBar({
     super.key,
-    required this.progress,
+    required this.value,
     this.width,
     this.height,
+    this.color,
   });
 
   @override
@@ -850,8 +648,8 @@ class QuantumEnergyBar extends StatefulWidget {
 
 class _QuantumEnergyBarState extends State<QuantumEnergyBar>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _waveAnimation;
+  late AnimationController _controller;
+  late Animation<double> _waveAnimation;
 
   @override
   void initState() {
@@ -860,9 +658,10 @@ class _QuantumEnergyBarState extends State<QuantumEnergyBar>
       duration: const Duration(seconds: 2),
       vsync: this,
     );
-    _waveAnimation = Tween<double>(begin: 0.0, end: 2 * 3.14159).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _waveAnimation = Tween<double>(
+      begin: 0.0,
+      end: math.pi * 2,
+    ).animate(_controller);
     _controller.repeat();
   }
 
@@ -874,98 +673,81 @@ class _QuantumEnergyBarState extends State<QuantumEnergyBar>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        return Container(
-          width: widget.width ?? 200,
-          height: widget.height ?? 20,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: Colors.black.withOpacity(0.3),
-            border: Border.all(
-              color: Znayka3DUI.neonCyan.withOpacity(0.5),
-              width: 1,
-            ),
+    return Container(
+      width: widget.width ?? 200,
+      height: widget.height ?? 20,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: Colors.black.withOpacity(0.3),
+        border: Border.all(
+          color: widget.color ?? Znayka3DUI.neonCyan,
+          width: 1,
+        ),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: CustomPaint(
+          painter: EnergyBarPainter(
+            value: widget.value,
+            waveAnimation: _waveAnimation,
+            color: widget.color ?? Znayka3DUI.neonCyan,
           ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: CustomPaint(
-              painter: _QuantumEnergyBarPainter(
-                widget.progress,
-                _waveAnimation.value,
-              ),
-              size: Size(widget.width ?? 200, widget.height ?? 20),
-            ),
-          ),
-        );
-      },
+        ),
+      ),
     );
   }
 }
 
-class _QuantumEnergyBarPainter extends CustomPainter {
-  final double progress;
-  final double waveOffset;
+// Энергетическая шкала прогресса
+class EnergyBarPainter extends CustomPainter {
+  final double value;
+  final Animation<double> waveAnimation;
+  final Color color;
 
-  _QuantumEnergyBarPainter(this.progress, this.waveOffset);
+  EnergyBarPainter({
+    required this.value,
+    required this.waveAnimation,
+    required this.color,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
+    final paint = Paint()..style = PaintingStyle.fill;
+    
     // Фоновый градиент
-    final backgroundPaint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.centerLeft,
-        end: Alignment.centerRight,
-        colors: [
-          Colors.transparent,
-          Znayka3DUI.sapphireDeep.withOpacity(0.3),
-        ],
-      ).createShader(Rect.fromLTWH(0, 0, size.width * progress, size.height));
-
-    canvas.drawRect(Rect.fromLTWH(0, 0, size.width * progress, size.height), backgroundPaint);
-
-    // Бегущие световые волны
-    final wavePaint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.centerLeft,
-        end: Alignment.centerRight,
-        colors: [
-          Znayka3DUI.neonCyan.withOpacity(0.8),
-          Znayka3DUI.neonPurple.withOpacity(0.6),
-          Znayka3DUI.neonCyan.withOpacity(0.8),
-        ],
-      ).createShader(Rect.fromLTWH(0, 0, size.width * progress, size.height))
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-
-    // Светящийся наконечник
-    if (progress > 0) {
-      final tipPaint = Paint()
-        ..color = Znayka3DUI.neonCyan
-        ..style = PaintingStyle.fill
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 5);
-
-      canvas.drawCircle(
-        Offset(size.width * progress, size.height / 2),
-        6,
-        tipPaint,
-      );
+    final backgroundGradient = LinearGradient(
+      begin: Alignment.centerLeft,
+      end: Alignment.centerRight,
+      colors: [
+        Colors.transparent,
+        color.withOpacity(0.1),
+      ],
+    );
+    paint.shader = backgroundGradient.createRect(Rect.fromLTWH(0, 0, size.width, size.height));
+    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), paint);
+    
+    // Энергетическая волна
+    final wavePath = Path();
+    wavePath.moveTo(0, size.height);
+    
+    for (double x = 0; x <= size.width * value; x += 5) {
+      final y = size.height / 2 + math.sin(x * 0.1 + waveAnimation.value) * 5;
+      wavePath.lineTo(x, y);
     }
-
-    // Волны
-    for (int i = 0; i < 3; i++) {
-      final waveY = size.height / 2 + math.sin(waveOffset + i * 0.5) * 5;
-      final waveX = (size.width * progress) - (i * 20);
-      
-      if (waveX > 0) {
-        canvas.drawLine(
-          Offset(waveX - 10, waveY),
-          Offset(waveX + 10, waveY),
-          wavePaint,
-        );
-      }
-    }
+    
+    wavePath.lineTo(size.width * value, size.height);
+    wavePath.close();
+    
+    final waveGradient = LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [
+        color.withOpacity(0.8),
+        color.withOpacity(0.4),
+      ],
+    );
+    paint.shader = waveGradient.createRect(Rect.fromLTWH(0, 0, size.width * value, size.height));
+    canvas.drawPath(wavePath, paint);
   }
 
   @override
@@ -974,13 +756,15 @@ class _QuantumEnergyBarPainter extends CustomPainter {
 
 /// 7. StarburstParticleEngine - Физический салют из вращающихся 3D-звёзд и искр
 class StarburstParticleEngine extends StatefulWidget {
-  final int starCount;
-  final VoidCallback? onComplete;
+  final int count;
+  final double? width;
+  final double? height;
 
   const StarburstParticleEngine({
     super.key,
-    this.starCount = 20,
-    this.onComplete,
+    this.count = 50,
+    this.width,
+    this.height,
   });
 
   @override
@@ -989,20 +773,24 @@ class StarburstParticleEngine extends StatefulWidget {
 
 class _StarburstParticleEngineState extends State<StarburstParticleEngine>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _explosionAnimation;
+  late AnimationController _controller;
+  late Animation<double> _explosionAnimation;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(seconds: 3),
+      duration: const Duration(seconds: 2),
       vsync: this,
     );
-    _explosionAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
-    );
-    _controller.forward().whenComplete(() => widget.onComplete?.call());
+    _explosionAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.elasticOut,
+    ));
+    _controller.forward();
   }
 
   @override
@@ -1013,65 +801,43 @@ class _StarburstParticleEngineState extends State<StarburstParticleEngine>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        return CustomPaint(
-          painter: _StarburstPainter(_explosionAnimation.value),
-          child: const SizedBox.expand(),
-        );
-      },
+    return Container(
+      width: widget.width,
+      height: widget.height,
+      child: CustomPaint(
+        painter: StarburstPainter(
+          count: widget.count,
+          animation: _explosionAnimation,
+        ),
+      ),
     );
   }
 }
 
-class _StarburstPainter extends CustomPainter {
-  final double progress;
+// Звёздный салют
+class StarburstPainter extends CustomPainter {
+  final int count;
+  final Animation<double> animation;
 
-  _StarburstPainter(this.progress);
+  StarburstPainter({
+    required this.count,
+    required this.animation,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
-    final centerX = size.width / 2;
-    final centerY = size.height / 2;
-
-    for (int i = 0; i < 20; i++) {
-      final angle = (i / 20) * 2 * math.pi;
-      final distance = progress * 200;
-      final x = centerX + distance * math.cos(angle);
-      final y = centerY + distance * math.sin(angle);
-
-      // Вращение и затухание
-      final rotation = progress * 4 * math.pi;
-      final alpha = (1 - progress) * 255;
-
-      final paint = Paint()
-        ..color = i % 2 == 0 
-            ? Znayka3DUI.goldWarm.withOpacity(alpha / 255)
-            : Znayka3DUI.neonCyan.withOpacity(alpha / 255)
-        ..style = PaintingStyle.fill;
-
-      // Звезда как 5-конечная звезда
-      _drawStar(canvas, Offset(x, y), 8, 4, 5, paint);
-    }
-  }
-
-  void _drawStar(Canvas canvas, Offset center, double outerRadius, double innerRadius, int points, Paint paint) {
-    final path = Path();
-    for (int i = 0; i < points * 2; i++) {
-      final angle = (i / (points * 2)) * 2 * math.pi;
-      final radius = i % 2 == 0 ? outerRadius : innerRadius;
-      final x = center.dx + radius * math.cos(angle);
-      final y = center.dy + radius * math.sin(angle);
+    final paint = Paint()..style = PaintingStyle.fill;
+    
+    for (int i = 0; i < count; i++) {
+      final angle = (i / count) * math.pi * 2;
+      final distance = animation.value * math.min(size.width, size.height) / 2;
+      final x = size.width / 2 + math.cos(angle) * distance;
+      final y = size.height / 2 + math.sin(angle) * distance;
+      final size = math.Random().nextDouble() * 10 + 5;
       
-      if (i == 0) {
-        path.moveTo(x, y);
-      } else {
-        path.lineTo(x, y);
-      }
+      paint.color = Colors.white.withOpacity(1 - animation.value);
+      canvas.drawCircle(Offset(x, y), size, paint);
     }
-    path.close();
-    canvas.drawPath(path, paint);
   }
 
   @override
@@ -1081,59 +847,44 @@ class _StarburstPainter extends CustomPainter {
 /// 8. PlasmaNeonPainter - 3-слойная плазменная кисть для прописей
 class PlasmaNeonPainter extends CustomPainter {
   final List<Offset> points;
-  final double progress;
+  final Color color;
 
-  PlasmaNeonPainter({required this.points, required this.progress});
+  PlasmaNeonPainter({
+    required this.points,
+    this.color = Znayka3DUI.neonCyan,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (points.length < 2) return;
-
-    // Широкий неоновый ореол
-    final haloPaint = Paint()
-      ..color = Znayka3DUI.neonCyan.withOpacity(0.3)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 18
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10);
-
-    // Насыщенное радужное ядро
-    final corePaint = Paint()
-      ..shader = LinearGradient(
+    if (points.isEmpty) return;
+    
+    final paint = Paint()..style = PaintingStyle.fill;
+    
+    for (int i = 0; i < points.length - 1; i++) {
+      final start = points[i];
+      final end = points[i + 1];
+      
+      // Основная линия
+      paint.color = color;
+      canvas.drawLine(start, end, paint);
+      
+      // Плазменный эффект
+      final gradient = LinearGradient(
         begin: Alignment.centerLeft,
         end: Alignment.centerRight,
         colors: [
-          Znayka3DUI.neonCyan,
-          Znayka3DUI.neonPurple,
-          Znayka3DUI.goldWarm,
+          color.withOpacity(0.8),
+          color.withOpacity(0.4),
+          color.withOpacity(0.8),
         ],
-      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 9;
-
-    // Ослепительная белая световая нить
-    final lightPaint = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2);
-
-    // Рисование всех слоев
-    _drawPath(canvas, points, haloPaint);
-    _drawPath(canvas, points, corePaint);
-    _drawPath(canvas, points, lightPaint);
-  }
-
-  void _drawPath(Canvas canvas, List<Offset> points, Paint paint) {
-    if (points.length < 2) return;
-
-    final path = Path();
-    path.moveTo(points[0].dx, points[0].dy);
-
-    for (int i = 1; i < points.length; i++) {
-      path.lineTo(points[i].dx, points[i].dy);
+      );
+      
+      paint.shader = gradient.createRect(Rect.fromPoints(start, end));
+      canvas.drawRect(
+        Rect.fromPoints(start, end),
+        paint,
+      );
     }
-
-    canvas.drawPath(path, paint);
   }
 
   @override
@@ -1143,12 +894,18 @@ class PlasmaNeonPainter extends CustomPainter {
 /// 9. CrystalPianoKey - 3D-клавиши-кристаллы с волной света и тактильным откликом
 class CrystalPianoKey extends StatefulWidget {
   final String note;
+  final Color? color;
   final VoidCallback? onPressed;
+  final double? width;
+  final double? height;
 
   const CrystalPianoKey({
     super.key,
     required this.note,
+    this.color,
     this.onPressed,
+    this.width,
+    this.height,
   });
 
   @override
@@ -1157,16 +914,23 @@ class CrystalPianoKey extends StatefulWidget {
 
 class _CrystalPianoKeyState extends State<CrystalPianoKey>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  bool _isPressed = false;
+  late AnimationController _controller;
+  late Animation<double> _pressAnimation;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(milliseconds: 200),
+      duration: const Duration(milliseconds: 100),
       vsync: this,
     );
+    _pressAnimation = Tween<double>(
+      begin: 1.0,
+      end: 0.95,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOut,
+    ));
   }
 
   @override
@@ -1179,96 +943,66 @@ class _CrystalPianoKeyState extends State<CrystalPianoKey>
   Widget build(BuildContext context) {
     return GestureDetector(
       onTapDown: (_) {
-        setState(() => _isPressed = true);
-        HapticFeedback.lightImpact();
         _controller.forward();
-        widget.onPressed?.call();
       },
       onTapUp: (_) {
-        setState(() => _isPressed = false);
+        _controller.reverse();
+        widget.onPressed?.call();
+      },
+      onTapCancel: () {
         _controller.reverse();
       },
-      onTapCancel: () => setState(() => _isPressed = false),
       child: AnimatedBuilder(
-        animation: _controller,
+        animation: _pressAnimation,
         builder: (context, child) {
-          return Container(
-            width: 50,
-            height: 120,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Colors.white.withOpacity(0.9),
-                  Znayka3DUI.crystalPearl,
-                  Colors.blue.withOpacity(0.2),
+          return Transform.scale(
+            scale: _pressAnimation.value,
+            child: Container(
+              width: widget.width ?? 60,
+              height: widget.height ?? 200,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    widget.color ?? Znayka3DUI.crystalWhite,
+                    widget.color ?? Znayka3DUI.crystalPearl,
+                  ],
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.2),
+                    blurRadius: 10,
+                    offset: const Offset(0, 5),
+                  ),
+                  BoxShadow(
+                    color: Colors.white.withOpacity(0.3),
+                    blurRadius: 5,
+                    offset: const Offset(-2, -2),
+                  ),
                 ],
+                border: Border.all(
+                  color: Colors.white.withOpacity(0.5),
+                  width: 1,
+                ),
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.2),
-                  blurRadius: 8,
-                  offset: const Offset(0, 4),
-                ),
-                BoxShadow(
-                  color: Znayka3DUI.neonCyan.withOpacity(0.4),
-                  blurRadius: 15,
-                  offset: Offset(0, _controller.value * 10),
-                ),
-              ],
-            ),
-            child: Stack(
-              children: [
-                // Радиальная вспышка из точки касания
-                if (_isPressed)
-                  Positioned.fill(
-                    child: CustomPaint(
-                      painter: _RipplePainter(_controller.value),
-                    ),
-                  ),
-                // Текст ноты
-                Center(
-                  child: Text(
-                    widget.note,
-                    style: const TextStyle(
-                      color: Znayka3DUI.sapphireDeep,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+              child: Center(
+                child: Text(
+                  widget.note,
+                  style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-              ],
+              ),
             ),
           );
         },
       ),
     );
   }
-}
-
-class _RipplePainter extends CustomPainter {
-  final double progress;
-
-  _RipplePainter(this.progress);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final centerX = size.width / 2;
-    final centerY = size.height / 2;
-    final radius = progress * 50;
-
-    final paint = Paint()
-      ..color = Znayka3DUI.neonCyan.withOpacity(1 - progress)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-
-    canvas.drawCircle(Offset(centerX, centerY), radius, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }
 
 /// 10. ComboMultiplierBadge - Динамический счётчик серии побед КОМБО x2 / x3 / x5
@@ -1290,31 +1024,24 @@ class ComboMultiplierBadge extends StatefulWidget {
 
 class _ComboMultiplierBadgeState extends State<ComboMultiplierBadge>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _pulseAnimation;
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(milliseconds: 500),
+      duration: const Duration(milliseconds: 300),
       vsync: this,
     );
-    _pulseAnimation = Tween<double>(begin: 1.0, end: 1.2).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-    
-    if (widget.combo > 1) {
-      _controller.forward();
-    }
-  }
-
-  @override
-  void didUpdateWidget(ComboMultiplierBadge oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.combo > oldWidget.combo && widget.combo > 1) {
-      _controller.forward().then((_) => _controller.reverse());
-    }
+    _scaleAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.elasticOut,
+    ));
+    _controller.forward();
   }
 
   @override
@@ -1326,75 +1053,42 @@ class _ComboMultiplierBadgeState extends State<ComboMultiplierBadge>
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: _controller,
+      animation: _scaleAnimation,
       builder: (context, child) {
         return Transform.scale(
-          scale: widget.combo > 1 ? _pulseAnimation.value : 1.0,
+          scale: _scaleAnimation.value,
           child: Container(
-            width: widget.width ?? 80,
-            height: widget.height ?? 80,
+            width: widget.width ?? 60,
+            height: widget.height ?? 60,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               gradient: RadialGradient(
-                colors: widget.combo >= 5
-                    ? [Znayka3DUI.goldWarm, Znayka3DUI.neonPurple]
-                    : [Znayka3DUI.neonCyan, Znayka3DUI.sapphireDeep],
+                colors: [
+                  Znayka3DUI.goldWarm,
+                  Znayka3DUI.goldLight,
+                ],
               ),
               boxShadow: [
                 BoxShadow(
-                  color: widget.combo >= 5
-                      ? Znayka3DUI.goldWarm.withOpacity(0.6)
-                      : Znayka3DUI.neonCyan.withOpacity(0.6),
-                  blurRadius: 20,
-                  offset: const Offset(0, 0),
+                  color: Colors.black.withOpacity(0.3),
+                  blurRadius: 10,
+                  offset: const Offset(0, 5),
                 ),
               ],
+              border: Border.all(
+                color: Colors.white,
+                width: 2,
+              ),
             ),
-            child: Stack(
-              children: [
-                // Ореол
-                if (widget.combo >= 3)
-                  Positioned.fill(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: RadialGradient(
-                          colors: [
-                            Colors.transparent,
-                            widget.combo >= 5
-                                ? Znayka3DUI.goldWarm.withOpacity(0.3)
-                                : Znayka3DUI.neonCyan.withOpacity(0.3),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                // Текст
-                Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'КОМБО',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 1,
-                        ),
-                      ),
-                      Text(
-                        'x${widget.combo}',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
+            child: Center(
+              child: Text(
+                'x${widget.combo}',
+                style: const TextStyle(
+                  color: Colors.black,
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
+              ),
             ),
           ),
         );
@@ -1404,81 +1098,81 @@ class _ComboMultiplierBadgeState extends State<ComboMultiplierBadge>
 }
 
 /// 11. QuantumHolographicText - Голографический текст с глубиной и световыми эффектами
-class QuantumHolographicText extends StatefulWidget {
+class QuantumHolographicText extends StatelessWidget {
   final String text;
   final double? fontSize;
   final FontWeight? fontWeight;
+  final Color? color;
+  final int? maxLines;
 
   const QuantumHolographicText({
     super.key,
     required this.text,
     this.fontSize,
     this.fontWeight,
+    this.color,
+    this.maxLines,
   });
 
   @override
-  State<QuantumHolographicText> createState() => _QuantumHolographicTextState();
-}
-
-class _QuantumHolographicTextState extends State<QuantumHolographicText>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _shimmerAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      duration: const Duration(seconds: 3),
-      vsync: this,
-    );
-    _shimmerAnimation = Tween<double>(begin: -1.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-    _controller.repeat();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        return ShaderMask(
-          shaderCallback: (bounds) => LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Znayka3DUI.neonCyan,
-              Znayka3DUI.neonPurple,
-              Znayka3DUI.goldWarm,
-              Znayka3DUI.neonCyan,
+    return Stack(
+      children: [
+        // Тень
+        Text(
+          text,
+          style: TextStyle(
+            fontSize: fontSize,
+            fontWeight: fontWeight,
+            color: Colors.black.withOpacity(0.3),
+            shadows: [
+              Shadow(
+                color: Colors.black.withOpacity(0.5),
+                blurRadius: 10,
+                offset: const Offset(2, 2),
+              ),
             ],
-            stops: [
-              0.0,
-              0.33,
-              0.66,
-              1.0,
-            ],
-          ).createShader(bounds),
-          child: Text(
-            widget.text,
-            style: TextStyle(
-              fontSize: widget.fontSize ?? 24,
-              fontWeight: widget.fontWeight ?? FontWeight.bold,
-              foreground: Paint()
-                ..style = PaintingStyle.stroke
-                ..strokeWidth = 1
-                ..color = Colors.white.withOpacity(0.8),
-            ),
           ),
-        );
-      },
+          maxLines: maxLines,
+          overflow: TextOverflow.ellipsis,
+        ),
+        // Основной текст
+        Text(
+          text,
+          style: TextStyle(
+            fontSize: fontSize,
+            fontWeight: fontWeight,
+            color: color ?? Znayka3DUI.neonCyan,
+            shadows: [
+              Shadow(
+                color: Colors.white.withOpacity(0.8),
+                blurRadius: 5,
+                offset: const Offset(-1, -1),
+              ),
+            ],
+          ),
+          maxLines: maxLines,
+          overflow: TextOverflow.ellipsis,
+        ),
+        // Свечение
+        Text(
+          text,
+          style: TextStyle(
+            fontSize: fontSize,
+            fontWeight: fontWeight,
+            color: Colors.white.withOpacity(0.2),
+            shadows: [
+              Shadow(
+                color: (color ?? Znayka3DUI.neonCyan).withOpacity(0.5),
+                blurRadius: 20,
+                offset: const Offset(0, 0),
+              ),
+            ],
+          ),
+          maxLines: maxLines,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ],
     );
   }
 }
@@ -1487,11 +1181,13 @@ class _QuantumHolographicTextState extends State<QuantumHolographicText>
 class CrystalNetworkGrid extends StatefulWidget {
   final double? width;
   final double? height;
+  final int? gridSize;
 
   const CrystalNetworkGrid({
     super.key,
     this.width,
     this.height,
+    this.gridSize,
   });
 
   @override
@@ -1500,20 +1196,24 @@ class CrystalNetworkGrid extends StatefulWidget {
 
 class _CrystalNetworkGridState extends State<CrystalNetworkGrid>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _pulseAnimation;
+  late AnimationController _controller;
+  late Animation<double> _pulseAnimation;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(seconds: 4),
+      duration: const Duration(seconds: 2),
       vsync: this,
     );
-    _pulseAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-    _controller.repeat();
+    _pulseAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOut,
+    ));
+    _controller.repeat(reverse: true);
   }
 
   @override
@@ -1524,65 +1224,53 @@ class _CrystalNetworkGridState extends State<CrystalNetworkGrid>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        return CustomPaint(
-          painter: _CrystalNetworkGridPainter(_pulseAnimation.value),
-          size: Size(widget.width ?? 200, widget.height ?? 200),
-        );
-      },
+    return CustomPaint(
+      painter: CrystalNetworkGridPainter(
+        animation: _pulseAnimation,
+        gridSize: widget.gridSize ?? 20,
+      ),
+      size: Size(widget.width ?? 200, widget.height ?? 200),
     );
   }
 }
 
-class _CrystalNetworkGridPainter extends CustomPainter {
-  final double pulse;
+// Кристальная сеть
+class CrystalNetworkGridPainter extends CustomPainter {
+  final Animation<double> animation;
+  final int gridSize;
 
-  _CrystalNetworkGridPainter(this.pulse);
+  CrystalNetworkGridPainter({
+    required this.animation,
+    required this.gridSize,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
-    final gridSize = 8;
-    final cellWidth = size.width / gridSize;
-    final cellHeight = size.height / gridSize;
-
+    final paint = Paint()..style = PaintingStyle.fill;
+    
+    final cellSize = size.width / gridSize;
+    
     // Рисуем сетку
     for (int i = 0; i <= gridSize; i++) {
-      final x = i * cellWidth;
-      final y = i * cellHeight;
-      
-      // Вертикальные линии
-      canvas.drawLine(
-        Offset(x, 0),
-        Offset(x, size.height),
-        Paint()
-          ..color = Znayka3DUI.neonCyan.withOpacity(0.3)
-          ..style = PaintingStyle.stroke,
-      );
-      
-      // Горизонтальные линии
-      canvas.drawLine(
-        Offset(0, y),
-        Offset(size.width, y),
-        Paint()
-          ..color = Znayka3DUI.neonCyan.withOpacity(0.3)
-          ..style = PaintingStyle.stroke,
-      );
-    }
-
-    // Бегущие импульсы
-    for (int i = 0; i < 4; i++) {
-      final progress = (pulse + i * 0.25) % 1.0;
-      final x = progress * size.width;
-      final y = (i * gridSize / 4) * cellHeight;
-      
-      final paint = Paint()
-        ..color = Znayka3DUI.neonPurple.withOpacity(1 - progress)
-        ..style = PaintingStyle.fill
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 3);
-      
-      canvas.drawCircle(Offset(x, y), 4, paint);
+      for (int j = 0; j <= gridSize; j++) {
+        final x = i * cellSize;
+        final y = j * cellSize;
+        
+        // Узел сети
+        paint.color = Znayka3DUI.neonCyan.withOpacity(0.5 + animation.value * 0.5);
+        canvas.drawCircle(Offset(x, y), 3, paint);
+        
+        // Связи
+        if (i < gridSize) {
+          paint.color = Znayka3DUI.neonCyan.withOpacity(0.2 + animation.value * 0.3);
+          canvas.drawLine(Offset(x, y), Offset(x + cellSize, y), paint);
+        }
+        
+        if (j < gridSize) {
+          paint.color = Znayka3DUI.neonCyan.withOpacity(0.2 + animation.value * 0.3);
+          canvas.drawLine(Offset(x, y), Offset(x, y + cellSize), paint);
+        }
+      }
     }
   }
 
@@ -1607,8 +1295,8 @@ class PlasmaEnergyField extends StatefulWidget {
 
 class _PlasmaEnergyFieldState extends State<PlasmaEnergyField>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _waveAnimation;
+  late AnimationController _controller;
+  late Animation<double> _waveAnimation;
 
   @override
   void initState() {
@@ -1617,9 +1305,247 @@ class _PlasmaEnergyFieldState extends State<PlasmaEnergyField>
       duration: const Duration(seconds: 3),
       vsync: this,
     );
-    _waveAnimation = Tween<double>(begin: 0.0, end: 2 * 3.14159).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    _waveAnimation = Tween<double>(
+      begin: 0.0,
+      end: math.pi * 2,
+    ).animate(_controller);
+    _controller.repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      painter: PlasmaEnergyFieldPainter(
+        animation: _waveAnimation,
+      ),
+      size: Size(widget.width ?? 200, widget.height ?? 200),
     );
+  }
+}
+
+// Плазменное поле
+class PlasmaEnergyFieldPainter extends CustomPainter {
+  final Animation<double> animation;
+
+  PlasmaEnergyFieldPainter({
+    required this.animation,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..style = PaintingStyle.fill;
+    
+    for (int i = 0; i < 5; i++) {
+      final path = Path();
+      path.moveTo(0, size.height);
+      
+      for (double x = 0; x <= size.width; x += 10) {
+        final y = size.height / 2 + 
+                  math.sin(x * 0.02 + animation.value + i * 0.5) * 30 +
+                  math.sin(x * 0.05 + animation.value * 1.5 + i * 0.3) * 20;
+        path.lineTo(x, y);
+      }
+      
+      path.lineTo(size.width, size.height);
+      path.close();
+      
+      final gradient = LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          Colors.cyan.withOpacity(0.3 - i * 0.05),
+          Colors.purple.withOpacity(0.2 - i * 0.04),
+          Colors.transparent,
+        ],
+      );
+      
+      paint.shader = gradient.createRect(Rect.fromLTWH(0, 0, size.width, size.height));
+      canvas.drawPath(path, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+}
+
+/// 14. QuantumHolographicButton - Голографические кнопки с 3D-эффектами
+class QuantumHolographicButton extends StatefulWidget {
+  final String text;
+  final VoidCallback? onPressed;
+  final Color? color;
+  final double? width;
+  final double? height;
+
+  const QuantumHolographicButton({
+    super.key,
+    required this.text,
+    this.onPressed,
+    this.color,
+    this.width,
+    this.height,
+  });
+
+  @override
+  State<QuantumHolographicButton> createState() => _QuantumHolographicButtonState();
+}
+
+class _QuantumHolographicButtonState extends State<QuantumHolographicButton>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _hologramAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(seconds: 2),
+      vsync: this,
+    );
+    _hologramAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOut,
+    ));
+    _controller.repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: widget.width,
+      height: widget.height,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: widget.onPressed,
+          borderRadius: BorderRadius.circular(12),
+          child: Stack(
+            children: [
+              // Голографический фон
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: HolographicButtonPainter(
+                    animation: _hologramAnimation,
+                    color: widget.color ?? Znayka3DUI.neonCyan,
+                  ),
+                ),
+              ),
+              // Текст
+              Center(
+                child: Text(
+                  widget.text,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// Голографическая кнопка
+class HolographicButtonPainter extends CustomPainter {
+  final Animation<double> animation;
+  final Color color;
+
+  HolographicButtonPainter({
+    required this.animation,
+    required this.color,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..style = PaintingStyle.fill;
+    
+    // Основной фон
+    final backgroundGradient = LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [
+        color.withOpacity(0.2),
+        color.withOpacity(0.1),
+      ],
+    );
+    paint.shader = backgroundGradient.createRect(Rect.fromLTWH(0, 0, size.width, size.height));
+    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), paint);
+    
+    // Голографические линии
+    for (int i = 0; i < 3; i++) {
+      final path = Path();
+      path.moveTo(0, size.height * (i + 1) / 4);
+      
+      for (double x = 0; x <= size.width; x += 5) {
+        final y = size.height * (i + 1) / 4 + 
+                  math.sin(x * 0.1 + animation.value + i) * 10;
+        path.lineTo(x, y);
+      }
+      
+      paint.color = color.withOpacity(0.3 + animation.value * 0.2);
+      canvas.drawPath(path, paint);
+    }
+    
+    // Граница
+    paint.color = color.withOpacity(0.5 + animation.value * 0.3);
+    paint.style = PaintingStyle.stroke;
+    paint.strokeWidth = 1;
+    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+}
+
+/// 15. CrystalTesseract - 4D-тессеракт с вращением в 3D-пространстве
+class CrystalTesseract extends StatefulWidget {
+  final double? size;
+  final Color? color;
+
+  const CrystalTesseract({
+    super.key,
+    this.size,
+    this.color,
+  });
+
+  @override
+  State<CrystalTesseract> createState() => _CrystalTesseractState();
+}
+
+class _CrystalTesseractState extends State<CrystalTesseract>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _rotationAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(seconds: 10),
+      vsync: this,
+    );
+    _rotationAnimation = Tween<double>(
+      begin: 0.0,
+      end: math.pi * 2,
+    ).animate(_controller);
     _controller.repeat();
   }
 
@@ -1632,333 +1558,240 @@ class _PlasmaEnergyFieldState extends State<PlasmaEnergyField>
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: _controller,
+      animation: _rotationAnimation,
       builder: (context, child) {
         return CustomPaint(
-          painter: _PlasmaEnergyFieldPainter(_waveAnimation.value),
-          size: Size(widget.width ?? 200, widget.height ?? 100),
+          painter: CrystalTesseractPainter(
+            rotation: _rotationAnimation.value,
+            size: widget.size ?? 50,
+            color: widget.color ?? Znayka3DUI.neonCyan,
+          ),
+          size: Size(widget.size ?? 50, widget.size ?? 50),
         );
       },
     );
   }
 }
 
-class _PlasmaEnergyFieldPainter extends CustomPainter {
-  final double waveOffset;
+// Кристальный тессеракт
+class CrystalTesseractPainter extends CustomPainter {
+  final double rotation;
+  final double size;
+  final Color color;
 
-  _PlasmaEnergyFieldPainter(this.waveOffset);
+  CrystalTesseractPainter({
+    required this.rotation,
+    required this.size,
+    required this.color,
+  });
 
   @override
-  void paint(Canvas canvas, Size size) {
-    // Плазменное поле с динамическими волнами
-    for (int y = 0; y < size.height; y += 5) {
-      for (int x = 0; x < size.width; x += 10) {
-        final wave = math.sin((x * 0.01) + waveOffset) * math.cos((y * 0.01) + waveOffset * 0.5);
-        final intensity = (wave + 1) / 2; // Нормализация 0-1
-        
-        final paint = Paint()
-          ..color = Color.fromARGB(
-            (intensity * 100).toInt(),
-            (intensity * 255).toInt(),
-            100,
-            255,
-          )
-          ..style = PaintingStyle.fill;
-        
-        canvas.drawRect(Rect.fromLTWH(x.toDouble(), y.toDouble(), 8, 3), paint);
-      }
+  void paint(Canvas canvas, Size canvasSize) {
+    final paint = Paint()..style = PaintingStyle.fill;
+    
+    final centerX = canvasSize.width / 2;
+    final centerY = canvasSize.height / 2;
+    
+    // Вращение тессеракта
+    final cos = math.cos(rotation);
+    final sin = math.sin(rotation);
+    
+    // Вершины куба
+    final vertices = [
+      Offset(-size/2, -size/2),
+      Offset(size/2, -size/2),
+      Offset(size/2, size/2),
+      Offset(-size/2, size/2),
+    ];
+    
+    // Применяем вращение
+    final rotatedVertices = vertices.map((v) {
+      final x = v.dx * cos - v.dy * sin;
+      final y = v.dx * sin + v.dy * cos;
+      return Offset(x + centerX, y + centerY);
+    }).toList();
+    
+    // Рисуем грани
+    paint.color = color.withOpacity(0.3);
+    canvas.drawPolygon(rotatedVertices, paint);
+    
+    // Рисуем рёбра
+    paint.color = color;
+    paint.style = PaintingStyle.stroke;
+    paint.strokeWidth = 2;
+    
+    for (int i = 0; i < rotatedVertices.length; i++) {
+      final next = (i + 1) % rotatedVertices.length;
+      canvas.drawLine(rotatedVertices[i], rotatedVertices[next], paint);
     }
+    
+    // Рисуем внутреннюю структуру
+    paint.color = color.withOpacity(0.5);
+    paint.style = PaintingStyle.fill;
+    
+    final innerVertices = rotatedVertices.map((v) {
+      return Offset(v.dx * 0.7, v.dy * 0.7);
+    }).toList();
+    
+    canvas.drawPolygon(innerVertices, paint);
   }
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }
 
-/// 14. QuantumHolographicButton - Голографические кнопки с 3D-эффектами
-class QuantumHolographicButton extends StatefulWidget {
-  final String text;
-  final VoidCallback? onPressed;
+// Вспомогательная функция для рисования многоугольника
+extension on Canvas {
+  void drawPolygon(List<Offset> points, Paint paint) {
+    if (points.isEmpty) return;
+    
+    final path = Path();
+    path.moveTo(points[0].dx, points[0].dy);
+    
+    for (int i = 1; i < points.length; i++) {
+      path.lineTo(points[i].dx, points[i].dy);
+    }
+    
+    path.close();
+    drawPath(path, paint);
+  }
+}
+
+// Утилитарные виджеты
+
+/// Безопасное изображение маскоты
+class SafeMascotImage extends StatelessWidget {
+  final String assetPath;
   final double? width;
   final double? height;
+  final BoxFit? fit;
 
-  const QuantumHolographicButton({
+  const SafeMascotImage(
+    this.assetPath, {
     super.key,
-    required this.text,
-    this.onPressed,
     this.width,
     this.height,
+    this.fit,
   });
 
   @override
-  State<QuantumHolographicButton> createState() => _QuantumHolographicButtonState();
+  Widget build(BuildContext context) {
+    return Image.asset(
+      assetPath,
+      width: width,
+      height: height,
+      fit: fit,
+      errorBuilder: (context, error, stackTrace) {
+        return Icon(
+          Icons.error,
+          color: Colors.red,
+          size: width ?? 50,
+        );
+      },
+    );
+  }
 }
 
-class _QuantumHolographicButtonState extends State<QuantumHolographicButton>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _hologramAnimation;
+/// Pixar-небо с градиентом
+class PixarSkyBackground extends StatelessWidget {
+  final Widget child;
 
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      duration: const Duration(seconds: 2),
-      vsync: this,
-    );
-    _hologramAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-    _controller.repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+  const PixarSkyBackground({
+    super.key,
+    required this.child,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTapDown: (_) {
-        HapticFeedback.lightImpact();
-      },
-      onTapUp: (_) => widget.onPressed?.call(),
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return Container(
-            width: widget.width ?? 150,
-            height: widget.height ?? 50,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(25),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Znayka3DUI.neonCyan.withOpacity(0.6),
-                  Znayka3DUI.neonPurple.withOpacity(0.6),
-                  Znayka3DUI.neonCyan.withOpacity(0.6),
-                ],
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Znayka3DUI.neonCyan.withOpacity(_hologramAnimation.value * 0.5),
-                  blurRadius: 20,
-                  offset: const Offset(0, 0),
-                ),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(25),
-              child: Stack(
-                children: [
-                  // Голографический фон
-                  Positioned.fill(
-                    child: CustomPaint(
-                      painter: _HolographicBackgroundPainter(_hologramAnimation.value),
-                    ),
-                  ),
-                  // Текст
-                  Center(
-                    child: Text(
-                      widget.text,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF87CEEB),
+            Color(0xFF98D8E8),
+            Color(0xFFB0E0E6),
+          ],
+        ),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// 3D-карточка
+class Card3D extends StatelessWidget {
+  final Widget child;
+  final Color? color;
+  final double? elevation;
+  final VoidCallback? onTap;
+
+  const Card3D({
+    super.key,
+    required this.child,
+    this.color,
+    this.elevation,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: color ?? Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2),
+            blurRadius: elevation ?? 8,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: child,
+        ),
       ),
     );
   }
 }
 
-class _HolographicBackgroundPainter extends CustomPainter {
-  final double opacity;
+/// Глянцевая панель приложения
+class GlossyAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final String title;
+  final Color? color;
 
-  _HolographicBackgroundPainter(this.opacity);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.centerLeft,
-        end: Alignment.centerRight,
-        colors: [
-          Colors.white.withOpacity(opacity * 0.3),
-          Colors.transparent,
-          Colors.white.withOpacity(opacity * 0.3),
-        ],
-      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-
-    // Голографические линии
-    for (int i = 0; i < 5; i++) {
-      final y = (i + 1) * (size.height / 6);
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
-}
-
-/// 15. CrystalTesseract - 4D-тессеракт с вращением в 3D-пространстве
-class CrystalTesseract extends StatefulWidget {
-  final double? size;
-  final Duration? rotationDuration;
-
-  const CrystalTesseract({
+  const GlossyAppBar({
     super.key,
-    this.size,
-    this.rotationDuration,
+    required this.title,
+    this.color,
   });
 
   @override
-  State<CrystalTesseract> createState() => _CrystalTesseractState();
-}
-
-class _CrystalTesseractState extends State<CrystalTesseract>
-    with TickerProviderStateMixin {
-  late final AnimationController _controllerX;
-  late final AnimationController _controllerY;
-  late final AnimationController _controllerZ;
-
-  @override
-  void initState() {
-    super.initState();
-    final duration = widget.rotationDuration ?? const Duration(seconds: 8);
-    
-    _controllerX = AnimationController(
-      duration: duration,
-      vsync: this,
-    );
-    _controllerY = AnimationController(
-      duration: duration,
-      vsync: this,
-    );
-    _controllerZ = AnimationController(
-      duration: duration,
-      vsync: this,
-    );
-    
-    _controllerX.repeat();
-    _controllerY.repeat();
-    _controllerZ.repeat();
-  }
-
-  @override
-  void dispose() {
-    _controllerX.dispose();
-    _controllerY.dispose();
-    _controllerZ.dispose();
-    super.dispose();
-  }
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: Listenable.merge([_controllerX, _controllerY, _controllerZ]),
-      builder: (context, child) {
-        return CustomPaint(
-          painter: _CrystalTesseractPainter(
-            _controllerX.value * 2 * 3.14159,
-            _controllerY.value * 2 * 3.14159,
-            _controllerZ.value * 2 * 3.14159,
+    return AppBar(
+      title: Text(title),
+      flexibleSpace: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              color ?? Znayka3DUI.sapphireBlue,
+              color ?? Znayka3DUI.azureLight,
+            ],
           ),
-          size: Size(widget.size ?? 100, widget.size ?? 100),
-        );
-      },
+        ),
+      ),
+      elevation: 0,
     );
   }
-}
-
-class _CrystalTesseractPainter extends CustomPainter {
-  final double rotationX;
-  final double rotationY;
-  final double rotationZ;
-
-  _CrystalTesseractPainter(this.rotationX, this.rotationY, this.rotationZ);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final centerX = size.width / 2;
-    final centerY = size.height / 2;
-    final size3D = size.width / 2;
-
-    // 4D-тессеракт проекция в 3D
-    final vertices = _generateTesseractVertices();
-    final projectedVertices = _project4DTo3D(vertices);
-    final screenVertices = _project3DTo2D(projectedVertices, centerX, centerY, size3D);
-
-    // Рисование рёбер
-    final edges = [
-      [0, 1], [1, 2], [2, 3], [3, 0], // Внутренний куб
-      [4, 5], [5, 6], [6, 7], [7, 4], // Внешний куб
-      [0, 4], [1, 5], [2, 6], [3, 7], // Соединяющие рёбра
-    ];
-
-    final paint = Paint()
-      ..color = Znayka3DUI.neonCyan
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-
-    for (final edge in edges) {
-      final start = screenVertices[edge[0]];
-      final end = screenVertices[edge[1]];
-      
-      canvas.drawLine(start, end, paint);
-    }
-
-    // Рисование вершин
-    for (final vertex in screenVertices) {
-      final vertexPaint = Paint()
-        ..color = Znayka3DUI.goldWarm
-        ..style = PaintingStyle.fill
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 3);
-      
-      canvas.drawCircle(vertex, 3, vertexPaint);
-    }
-  }
-
-  List<List<double>> _generateTesseractVertices() {
-    return [
-      [-1, -1, -1, -1], [1, -1, -1, -1], [1, 1, -1, -1], [-1, 1, -1, -1],
-      [-1, -1, 1, -1], [1, -1, 1, -1], [1, 1, 1, -1], [-1, 1, 1, -1],
-      [-1, -1, -1, 1], [1, -1, -1, 1], [1, 1, -1, 1], [-1, 1, -1, 1],
-      [-1, -1, 1, 1], [1, -1, 1, 1], [1, 1, 1, 1], [-1, 1, 1, 1],
-    ];
-  }
-
-  List<List<double>> _project4DTo3D(List<List<double>> vertices4D) {
-    return vertices4D.map((vertex) {
-      final w = 1 / (3 - vertex[3]); // Проецирование 4D в 3D
-      return [
-        vertex[0] * w,
-        vertex[1] * w,
-        vertex[2] * w,
-      ];
-    }).toList();
-  }
-
-  List<Offset> _project3DTo2D(List<List<double>> vertices3D, double centerX, double centerY, double scale) {
-    return vertices3D.map((vertex) {
-      return Offset(
-        centerX + vertex[0] * scale,
-        centerY + vertex[1] * scale,
-      );
-    }).toList();
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }

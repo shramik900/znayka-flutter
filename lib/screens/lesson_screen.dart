@@ -3,11 +3,8 @@ import 'package:znayka/data/subjects_data.dart';
 import 'package:znayka/models/subject_model.dart';
 import 'package:znayka/screens/quiz_screen.dart';
 import 'package:znayka/theme/app_theme.dart';
-import 'package:znayka/widgets/game_app_bar.dart';
-import 'package:znayka/widgets/toy_3d_button.dart';
-import 'package:znayka/widgets/toy_3d_card.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/app_drawer.dart';
-import 'package:znayka/widgets/pixar_sky_background.dart';
 
 class LessonScreen extends StatefulWidget {
   final Subject subject;
@@ -40,57 +37,40 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: GameAppBar(
-        title: 'Урок: ${widget.subject.name}',
-        showBack: true,
-        onBack: () => Navigator.pop(context),
-      ),
+      appBar: GlossyAppBar(title: 'Урок: ${widget.subject.name}'),
       drawer: const AppDrawer(),
       body: PixarSkyBackground(
         child: SafeArea(
           top: false,
-          child: LayoutBuilder(
-            builder: (context, c) {
-              final isLandscape = c.maxWidth > c.maxHeight;
-              if (isLandscape) {
-                return Row(
-                  children: [
-                    Expanded(flex: 6, child: _buildLessonCard(context)),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      flex: 4,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                            'assets/images/boy_graduate.png',
-                            width: 150,
-                            height: 150,
-                            fit: BoxFit.contain,
-                          ),
-                          const SizedBox(height: 20),
-                          Toy3DCard(
-                            color: Colors.white.withValues(alpha: 0.9),
-                            child: const Padding(
-                              padding: EdgeInsets.all(12),
-                              child: Text(
-                                'Я помогу тебе!',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w900,
-                                  color: AppTheme.textDark,
-                                ),
-                              ),
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(10, GlossyAppBar.heightFor(context) + 8, 10, 10),
+            child: LayoutBuilder(
+              builder: (context, c) {
+                final isLandscape = c.maxWidth > c.maxHeight;
+                if (isLandscape) {
+                  return Row(
+                    children: [
+                      Expanded(flex: 6, child: _buildLessonCard(context)),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        flex: 4,
+                        child: Align(
+                          alignment: Alignment.bottomCenter,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(18),
+                            child: Image.asset(
+                              'assets/images/boy_graduate.png',
+                              fit: BoxFit.contain,
                             ),
                           ),
-                        ],
+                        ),
                       ),
-                    ),
-                  ],
-                );
-              }
-              return _buildLessonCard(context);
-            },
+                    ],
+                  );
+                }
+                return _buildLessonCard(context);
+              },
+            ),
           ),
         ),
       ),
@@ -151,71 +131,66 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget _buildMathCard(BuildContext context) {
     final num = _examples[_selectedExample][0];
     final den = _examples[_selectedExample][1];
-    return Toy3DCard(
-      padding: const EdgeInsets.all(16),
+    return Card3D(
+      padding: const EdgeInsets.all(12),
       radius: 24,
-      color: Colors.white.withValues(alpha: 0.95),
       child: Column(
         children: [
           _titleRow(),
-          const SizedBox(height: 4),
+          const SizedBox(height: 2),
           Text(
             widget.lesson.description,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontSize: 14,
+              fontSize: 12,
               fontWeight: FontWeight.w600,
               color: AppTheme.textMuted,
               height: 1.2,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           Expanded(
             child: Row(
               children: [
                 Expanded(
                   flex: 2,
                   child: Center(
-                    child: Toy3DCard(
-                      color: AppTheme.accentBlue,
-                      radius: 20,
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 220),
-                        child: Column(
-                          key: ValueKey('$num/$den'),
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              num,
-                              style: const TextStyle(
-                                fontSize: 40,
-                                fontWeight: FontWeight.w900,
-                                color: Colors.white,
-                                height: 1.0,
-                              ),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 220),
+                      child: Column(
+                        key: ValueKey('$num/$den'),
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            num,
+                            style: const TextStyle(
+                              fontSize: 42,
+                              fontWeight: FontWeight.w900,
+                              color: AppTheme.textDark,
+                              height: 1.0,
                             ),
-                            Container(
-                              width: 56,
-                              height: 4,
-                              margin: const EdgeInsets.symmetric(vertical: 4),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(2),
-                              ),
+                          ),
+                          Container(
+                            width: 46,
+                            height: 3,
+                            margin: const EdgeInsets.symmetric(vertical: 2),
+                            decoration: BoxDecoration(
+                              color: AppTheme.textDark,
+                              borderRadius: BorderRadius.circular(2),
                             ),
-                            Text(
-                              den,
-                              style: const TextStyle(
-                                fontSize: 40,
-                                fontWeight: FontWeight.w900,
-                                color: Colors.white,
-                                height: 1.0,
-                              ),
+                          ),
+                          Text(
+                            den,
+                            style: const TextStyle(
+                              fontSize: 42,
+                              fontWeight: FontWeight.w900,
+                              color: AppTheme.textDark,
+                              height: 1.0,
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -223,17 +198,11 @@ class _LessonScreenState extends State<LessonScreen> {
                 Expanded(
                   flex: 3,
                   child: Center(
-                    child: Toy3DCard(
-                      color: Colors.white,
-                      radius: 20,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: Image.asset(
-                          'assets/images/pizza_fraction.png',
-                          width: 120,
-                          height: 120,
-                          fit: BoxFit.contain,
-                        ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(18),
+                      child: Image.asset(
+                        'assets/images/pizza_fraction.png',
+                        fit: BoxFit.contain,
                       ),
                     ),
                   ),
@@ -241,13 +210,13 @@ class _LessonScreenState extends State<LessonScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 2),
           Row(
             children: [
               const Text(
                 'Примеры:',
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 13,
                   fontWeight: FontWeight.w900,
                   color: AppTheme.textDark,
                 ),
@@ -262,16 +231,21 @@ class _LessonScreenState extends State<LessonScreen> {
                         padding: EdgeInsets.only(
                           right: i == _examples.length - 1 ? 0 : 6,
                         ),
-                        child: Toy3DCard(
-                          color: active ? AppTheme.accentOrange : Colors.white,
-                          radius: 16,
+                        child: Card3D(
+                          padding: const EdgeInsets.symmetric(vertical: 3),
+                          radius: 14,
+                          gradient: active
+                              ? AppTheme.orangeGradient
+                              : const LinearGradient(
+                                  colors: [Colors.white, Color(0xFFE6F4FF)],
+                                ),
                           onTap: () => setState(() => _selectedExample = i),
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
                               '${_examples[i][0]}/${_examples[i][1]}',
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 15,
                                 fontWeight: FontWeight.w900,
                                 color: active ? Colors.white : AppTheme.textDark,
                               ),
@@ -285,11 +259,13 @@ class _LessonScreenState extends State<LessonScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 6),
           SizedBox(
-            height: 48,
-            child: Toy3DButton(
+            height: 42,
+            child: Button3D(
               text: 'Перейти к заданию →',
+              gradient: AppTheme.sapphireGradient,
+              fontSize: 15,
               onPressed: _openQuiz,
             ),
           ),
@@ -306,14 +282,13 @@ class _LessonScreenState extends State<LessonScreen> {
     final topics = SubjectsData.topicsFor(widget.subject.id);
     final topic = topics[_selectedTopic % topics.length];
     final compact = MediaQuery.sizeOf(context).height < 450;
-    return Toy3DCard(
-      padding: EdgeInsets.all(compact ? 12 : 16),
+    return Card3D(
+      padding: EdgeInsets.all(compact ? 8 : 12),
       radius: 24,
-      color: Colors.white.withValues(alpha: 0.95),
       child: Column(
         children: [
           _titleRow(),
-          const SizedBox(height: 4),
+          const SizedBox(height: 2),
           Text(
             widget.lesson.description,
             maxLines: 2,
@@ -366,7 +341,7 @@ class _LessonScreenState extends State<LessonScreen> {
                         padding: EdgeInsets.only(
                           right: i == topics.length - 1 ? 0 : 5,
                         ),
-                        child: Toy3DCard(
+                        child: Card3D(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 3,
                             vertical: 4,
@@ -401,8 +376,10 @@ class _LessonScreenState extends State<LessonScreen> {
           SizedBox(height: compact ? 4 : 6),
           SizedBox(
             height: compact ? 36 : 42,
-            child: Toy3DButton(
-              text: 'К заданию',
+            child: Button3D(
+              text: 'Перейти к заданию →',
+              gradient: AppTheme.sapphireGradient,
+              fontSize: compact ? 13 : 15,
               onPressed: _openQuiz,
             ),
           ),
@@ -449,21 +426,21 @@ class _TheoryVisualCard extends StatelessWidget {
           ),
         ],
       ),
-      padding: const EdgeInsets.all(6),
+      padding: const EdgeInsets.all(8),
       child: LayoutBuilder(
         builder: (context, c) {
           return Center(
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: SizedBox(
-                width: (c.maxWidth - 6).clamp(96.0, 300.0),
+                width: (c.maxWidth - 8).clamp(96.0, 300.0),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(topic.icon, size: 16, color: subject.color),
+                        Icon(topic.icon, size: 18, color: subject.color),
                         const SizedBox(width: 4),
                         Flexible(
                           child: Text(
@@ -471,7 +448,7 @@ class _TheoryVisualCard extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 12,
+                              fontSize: 13,
                               fontWeight: FontWeight.w900,
                               color: AppTheme.textDark,
                             ),
@@ -479,11 +456,11 @@ class _TheoryVisualCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
-                        vertical: 4,
+                        vertical: 6,
                       ),
                       decoration: BoxDecoration(
                         gradient: AppTheme.gradientForColor(subject.color),
@@ -505,7 +482,7 @@ class _TheoryVisualCard extends StatelessWidget {
                         child: Text(
                           topic.highlight,
                           style: const TextStyle(
-                            fontSize: 14,
+                            fontSize: 20,
                             fontWeight: FontWeight.w900,
                             color: Colors.white,
                             shadows: [
@@ -519,17 +496,17 @@ class _TheoryVisualCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 7),
                     Text(
                       topic.body,
-                      maxLines: 2,
+                      maxLines: 4,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                        fontSize: 9.5,
+                        fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: AppTheme.textMuted,
-                        height: 1.05,
+                        height: 1.22,
                       ),
                     ),
                   ],
