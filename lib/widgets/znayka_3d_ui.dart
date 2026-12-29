@@ -168,10 +168,7 @@ class CloudPainter extends CustomPainter {
       
       paint.color = Colors.white.withOpacity(0.1);
       canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(x, y, width, height),
-          Radius.circular(20),
-        ),
+        RRect.fromLTRBR(x, y, x + width, y + height, Radius.circular(20)),
         paint,
       );
     }
@@ -836,10 +833,10 @@ class StarburstPainter extends CustomPainter {
       final distance = animation.value * math.min(size.width, size.height) / 2;
       final x = size.width / 2 + math.cos(angle) * distance;
       final y = size.height / 2 + math.sin(angle) * distance;
-      final circleSize = math.Random().nextDouble() * 10 + 5;
+      final dotSize = math.Random().nextDouble() * 10 + 5;
       
       paint.color = Colors.white.withOpacity(1 - animation.value);
-      canvas.drawCircle(Offset(x, y), circleSize, paint);
+      canvas.drawCircle(Offset(x, y), dotSize, paint);
     }
   }
 
@@ -1466,6 +1463,56 @@ class _QuantumHolographicButtonState extends State<QuantumHolographicButton>
   }
 }
 
+// 3D кнопка с градиентом
+class Button3D extends StatelessWidget {
+  final String text;
+  final Gradient gradient;
+  final double fontSize;
+  final VoidCallback onPressed;
+
+  const Button3D({
+    super.key,
+    required this.text,
+    required this.gradient,
+    required this.fontSize,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: gradient,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.3),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(12),
+          child: Center(
+            child: Text(
+              text,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: fontSize,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 // Голографическая кнопка
 class HolographicButtonPainter extends CustomPainter {
   final Animation<double> animation;
@@ -1729,8 +1776,9 @@ class Card3D extends StatelessWidget {
   final Color? color;
   final double? elevation;
   final VoidCallback? onTap;
-  final EdgeInsets? padding;
+  final EdgeInsetsGeometry? padding;
   final double? radius;
+  final Gradient? gradient;
 
   const Card3D({
     super.key,
@@ -1740,14 +1788,14 @@ class Card3D extends StatelessWidget {
     this.onTap,
     this.padding,
     this.radius,
+    this.gradient,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: padding,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(radius ?? 12),
+        borderRadius: BorderRadius.circular(12),
         color: color ?? Colors.white,
         boxShadow: [
           BoxShadow(
@@ -1761,7 +1809,7 @@ class Card3D extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(radius ?? 12),
+          borderRadius: BorderRadius.circular(12),
           child: child,
         ),
       ),
@@ -1769,3 +1817,46 @@ class Card3D extends StatelessWidget {
   }
 }
 
+/// Глянцевая панель приложения
+class GlossyAppBar extends StatelessWidget implements PreferredSizeWidget {
+  static const double barHeight = 48;
+  static const double landscapeHeight = 42;
+  static const double portraitHeight = 48;
+
+  static double heightFor(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    return size.width > size.height ? landscapeHeight : portraitHeight;
+  }
+
+  final String title;
+  final Color? color;
+
+  const GlossyAppBar({
+    super.key,
+    required this.title,
+    this.color,
+  });
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      title: Text(title),
+      flexibleSpace: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              color ?? Znayka3DUI.sapphireBlue,
+              color ?? Znayka3DUI.azureLight,
+            ],
+          ),
+        ),
+      ),
+      elevation: 0,
+    );
+  }
+}
