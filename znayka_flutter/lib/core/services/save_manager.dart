@@ -1,50 +1,71 @@
+// Временно используем заглушку
+// import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SaveManager {
   SaveManager._();
 
   static final instance = SaveManager._();
-
-  static SharedPreferences? _prefs;
+  // SharedPreferences? _prefs; - временно закомментировано
 
   Future<void> init() async {
-    _prefs = await SharedPreferences.getInstance();
+    // Временно закомментировано
+    // _prefs = await SharedPreferences.getInstance();
   }
 
-  int get stars => _prefs?.getInt('stars') ?? 0;
-
-  Future<void> addStars(int value) async {
-    await _prefs?.setInt('stars', (_prefs?.getInt('stars') ?? 0) + value);
+  Future<void> _ensurePrefs() async {
+    // Временно закомментировано
+    // if (_prefs == null) {
+    //   await init();
+    // }
   }
 
-  bool get voiceEnabled => _prefs?.getBool('voice_enabled') ?? true;
-
-  Future<void> setVoiceEnabled(bool value) async {
-    await _prefs?.setBool('voice_enabled', value);
+  int get schoolClass {
+    // Временная заглушка
+    return 7;
   }
-
-  String get curriculum => _prefs?.getString('curriculum') ?? 'Русская программа';
-
-  Future<void> setCurriculum(String value) async {
-    await _prefs?.setString('curriculum', value);
-  }
-
-  int get schoolClass => _prefs?.getInt('schoolClass') ?? 7;
 
   Future<void> setSchoolClass(int value) async {
-    await _prefs?.setInt('schoolClass', value);
+    // Временная заглушка
   }
 
-  List<String> get mistakes => _prefs?.getStringList('mistakes') ?? <String>[];
+  int get stars {
+    // Временная заглушка
+    return 0;
+  }
+
+  Future<void> addStars(int value) async {
+    // Временная заглушка
+  }
+
+  List<String> get mistakes {
+    // Временная заглушка
+    return <String>[];
+  }
+
   Future<void> addMistake(String value) async {
-    final current = _prefs?.getStringList('mistakes') ?? <String>[];
-    current.add(value);
-    await _prefs?.setStringList('mistakes', current);
+    // Временная заглушка
   }
 
   Future<void> removeMistake(String value) async {
-    final current = _prefs?.getStringList('mistakes') ?? <String>[];
-    current.remove(value);
-    await _prefs?.setStringList('mistakes', current);
+    // Временная заглушка
+  }
+
+  bool get voiceEnabled {
+    // Временная заглушка
+    return true;
+  }
+
+  Future<void> setVoiceEnabled(bool value) async {
+    // Временная заглушка
+  }
+
+  String get curriculum {
+    // Временная заглушка
+    return 'Русская программа';
+  }
+
+  Future<void> setCurriculum(String value) async {
+    // Временная заглушка
   }
 }
