@@ -17,10 +17,12 @@ jobs:
       with:
         flutter-version: '3.13.9'
     
-    - name: Install dependencies
+    - name: Clean and install dependencies
       run: |
+        flutter clean
+        rm -rf build/
         flutter pub get
-        cd android && ./gradlew --version
+        cd android && ./gradlew --clean
     
     - name: Build APK
       run: |
