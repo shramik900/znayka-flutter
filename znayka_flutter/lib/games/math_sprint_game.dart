@@ -93,14 +93,14 @@ class _MathSprintGameState extends State<MathSprintGame> {
     _MathProblem(
       question: '25 + 17 = ?',
       answer: '42',
-      options: '40 41 42 43'.split(' '),
+      options: const ['40', '41', '42', '43'],
       timeLimit: 12,
       level: 5,
     ),
     _MathProblem(
       question: '53 - 28 = ?',
       answer: '25',
-      options: '23 24 25 26'.split(' '),
+      options: const ['23', '24', '25', '26'],
       timeLimit: 10,
       level: 5,
     ),

@@ -224,7 +224,9 @@ class _RobotRouteGameState extends State<RobotRouteGame> {
     });
 
     final newDir = (_dir + direction) % 4;
-    if (newDir < 0) newDir += 4;
+    if (newDir < 0) {
+      newDir += 4;
+    }
 
     int newRow = _row;
     int newCol = _col;

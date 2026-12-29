@@ -216,8 +216,8 @@ class _MemoryPairsGameState extends State<MemoryPairsGame> {
       setState(() {
         _gameActive = false;
         _gameOver = true;
-        final timeBonus = max(0, 300 - _timerSeconds); // Бонус за время
-        _score += timeBonus;
+        final timeBonus = math.max(0, 300 - _timerSeconds); // Бонус за время
+        _score += timeBonus.toInt();
         _message = 'Поздравляем! Все пары найдены! Бонус за время: $timeBonus';
       });
     } else {
