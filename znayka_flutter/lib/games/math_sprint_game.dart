@@ -19,7 +19,7 @@ class _MathSprintGameState extends State<MathSprintGame> {
   int _score = 0, _lives = 3, _combo = 1;
   bool _boom = false;
   List<String> _wave = ['56', '7 × 8', '6 × 9', '8 × 8'];
-  List<int> _order =;
+  List<int> _order = List<int>.of([1, 2, 3]);
 
   static const _waves = [
     ['56', '7 × 8', '6 × 9', '8 × 8'],

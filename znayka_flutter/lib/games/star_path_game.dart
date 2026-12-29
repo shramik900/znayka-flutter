@@ -32,7 +32,7 @@ class _StarPathGameState extends State<StarPathGame> {
 
   @override
   Widget build(BuildContext context) {
-    final nums =;
+    final nums = List<int>.of([1, 4, 2, 6, 3, 5]);
     return Scaffold(
       appBar: AppBar(title: Text('Орбита Чисел · Ур.$_lvl'), backgroundColor: const Color(0xFF0A192F), foregroundColor: Colors.white),
       body: Stack(children: [

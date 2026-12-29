@@ -1,3 +1,5 @@
+import '../games/star_path_game.dart';
+import '../games/tatar_cyber_game.dart';
 import 'package:flutter/material.dart';
 import 'package:znayka/games/atom_game.dart';
 import 'package:znayka/games/algebra_scales_game.dart';
@@ -342,6 +344,8 @@ class GamePlayScreen extends StatelessWidget {
         'memory_pairs' => MemoryPairsGame(),
         'math_sprint' => MathSprintGame(),
         'algebra_scales' => AlgebraScalesGame(),
+        'algebra_scales' => StarPathGame(),
+        'algebra_scales' => TatarCyberGame(),
         'blitz_quiz' => BlitzQuizGame(),
         _ => BalanceGame(asset: game.asset),
       },
