@@ -1,54 +1,27 @@
-// Временно используем заглушку
-// import 'package:flutter_tts/flutter_tts.dart';
-// import 'package:flutter_tts/flutter_tts.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 import 'save_manager.dart';
 
-enum VoiceCharacter { helper, owl, robot, cat, znayka }
+enum VoiceCharacter { helper, owl }
 
 class VoiceManager {
   VoiceManager._();
 
   static final instance = VoiceManager._();
-  // final FlutterTts _tts = FlutterTts(); - временно закомментировано
+  final FlutterTts _tts = FlutterTts();
 
   Future<void> speak(
     String text, {
     VoiceCharacter character = VoiceCharacter.helper,
   }) async {
-    // Временная заглушка
     if (!SaveManager.instance.voiceEnabled) return;
-    
-    // Добавляем префикс в зависимости от персонажа
-    String prefix = '';
-    switch (character) {
-      case VoiceCharacter.robot:
-        prefix = 'Робот: ';
-        break;
-      case VoiceCharacter.cat:
-        prefix = 'Котик: ';
-        break;
-      case VoiceCharacter.znayka:
-        prefix = 'Знайка: ';
-        break;
-      case VoiceCharacter.owl:
-        prefix = 'Сова: ';
-        break;
-      case VoiceCharacter.helper:
-        prefix = '';
-        break;
-    }
-    
-    final fullText = '$prefix$text';
-    
-    // TTS функционал временно отключен
-    if (kDebugMode) {
-      print('Голосовой вывод: $fullText');
-    }
+    await _tts.setLanguage('ru-RU');
+    await _tts.setSpeechRate(character == VoiceCharacter.owl ? 0.43 : 0.52);
+    await _tts.setPitch(character == VoiceCharacter.owl ? 0.92 : 1.12);
+    await _tts.stop();
+    await _tts.speak(text);
   }
 
   Future<void> stop() async {
-    // Временная заглушка
-    // TTS функционал временно отключен
+    await _tts.stop();
   }
 }

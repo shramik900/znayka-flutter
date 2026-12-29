@@ -1,15 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../widgets/pixar_sky_background.dart';
-import '../../core/services/voice_manager.dart';
 import '../../core/services/save_manager.dart';
-import 'writing_screen.dart';
-import 'counting_screen.dart';
-import 'alphabet_screen.dart';
-import 'colors_screen.dart';
-import 'logic_screen.dart';
-import 'puzzles_screen.dart';
-import 'music_screen.dart';
-import 'animals_screen.dart';
+import '../../core/services/voice_manager.dart';
 
 class PreschoolScreen extends StatefulWidget {
   const PreschoolScreen({super.key});
@@ -21,7 +12,7 @@ class PreschoolScreen extends StatefulWidget {
 class _PreschoolScreenState extends State<PreschoolScreen> {
   int _age = 1;
   int _stars = 0;
-  bool _showVoiceButton = true;
+  bool _pictureMode = false;
 
   @override
   void initState() {
@@ -29,734 +20,299 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
     _stars = SaveManager.instance.stars;
   }
 
-  static final _ages = ['2–3 года', '3–4 года', '4–5 лет', '5–7 лет'];
-  static final _activities = <_Activity>[
-    _Activity(
-      'Волшебные прописи',
-      '✏️',
-      Color(0xFFFFE7A8),
-      'Научись писать буквы и цифры!',
-      () => WritingScreen(),
-    ),
-    _Activity(
-      'Весёлый счёт до 10',
-      '🔢',
-      Color(0xFFDDF4E5),
-      'Считай предметы и числа!',
-      () => CountingScreen(),
-      'preschool-Весёлый счёт до 10',
-    ),
-    _Activity(
-      'Буквы и звуки',
-      '🔤',
-      Color(0xFFE9DFFF),
-      'Буквы, звуки и первые слова!',
-      () => AlphabetScreen(),
-      'preschool-Буквы и звуки',
-    ),
-    _Activity(
-      'Цвета и фигуры',
-      '🎨',
-      Color(0xFFFFE1E5),
-      'Учим цвета и формы!',
-      () => ColorsScreen(),
-      'preschool-Цвета и фигуры',
-    ),
-    _Activity(
-      'Мама и малыш',
-      '🐾',
-      Color(0xFFE8F5E8),
-      'Кто как говорит, чей домик!',
-      () => AnimalsScreen(),
-      'preschool-Мама и малыш',
-    ),
-    _Activity(
-      'Волшебное пианино',
-      '🎵',
-      Color(0xFFFFE8F0),
-      'Клавиши радуги и звуки зверят!',
-      () => const PreschoolMusicScreen(),
-    ),
-    _Activity(
-      'Логика: Найди лишнее',
-      '🧩',
-      Color(0xFFF0E6FF),
-      'Визуальные задачки на смекалку!',
-      () => LogicScreen(),
-    ),
-    _Activity(
-      'Собери картинку (Пазл)',
-      '🧩',
-      Color(0xFFFFF4E6),
-      'Собери яркую картинку из частей!',
-      () => PuzzlesScreen(),
-    ),
+  static const _ages = ['2–3 года', '3–4 года', '4–5 лет', '5–7 лет'];
+  static const _activities = <_PreschoolActivity>[
+    _PreschoolActivity('Буквы и звуки', '🔤', Color(0xFFFFE7A8), [
+      _PreschoolQuestion('На какую букву начинается слово «Аист»?', ['А', 'О', 'У'], 0, 'Аист начинается со звука [а].'),
+      _PreschoolQuestion('Найди букву, с которой начинается слово «Мама»', ['С', 'М', 'Т'], 1, 'Мама начинается с буквы М.'),
+    ]),
+    _PreschoolActivity('Считаем вместе', '🔢', Color(0xFFDDF4E5), [
+      _PreschoolQuestion('Сколько будет 2 яблока и ещё 1 яблоко?', ['2', '3', '4'], 1, 'Два и ещё одно — всего три яблока.'),
+      _PreschoolQuestion('Какое число идёт после 4?', ['3', '5', '7'], 1, 'После четырёх идёт пять.'),
+    ]),
+    _PreschoolActivity('Логика и внимание', '🧩', Color(0xFFE9DFFF), [
+      _PreschoolQuestion('Что лишнее: кошка, собака, морковь?', ['Кошка', 'Собака', 'Морковь'], 2, 'Кошка и собака — животные, морковь — овощ.'),
+      _PreschoolQuestion('Продолжи ряд: круг, квадрат, круг, ...', ['Круг', 'Квадрат', 'Треугольник'], 1, 'Фигуры чередуются: круг, квадрат.'),
+    ]),
+    _PreschoolActivity('Мир вокруг нас', '🌱', Color(0xFFDDF2F7), [
+      _PreschoolQuestion('Что нужно растению, чтобы расти?', ['Вода и свет', 'Игрушки', 'Телефон'], 0, 'Растениям нужны вода, свет, воздух и подходящая почва.'),
+      _PreschoolQuestion('Кто из этих животных живёт в воде?', ['Лиса', 'Рыба', 'Заяц'], 1, 'Рыбы живут в воде и дышат с помощью жабр.'),
+    ]),
+    _PreschoolActivity('Цвета и формы', '🎨', Color(0xFFFFE1E5), [
+      _PreschoolQuestion('Какого цвета обычно спелый банан?', ['Синий', 'Жёлтый', 'Фиолетовый'], 1, 'Спелый банан обычно жёлтый.'),
+      _PreschoolQuestion('У какой фигуры три угла?', ['Круг', 'Квадрат', 'Треугольник'], 2, 'У треугольника три угла и три стороны.'),
+    ]),
+    _PreschoolActivity('Татарский язык', '🌺', Color(0xFFFFEAD8), [
+      _PreschoolQuestion('Как по-татарски сказать «мама»?', ['әни', 'су', 'мәктәп'], 0, '«Әни» означает «мама».'),
+      _PreschoolQuestion('Как звучит приветствие «Здравствуйте» по-татарски?', ['Сау бул', 'Исәнмесез', 'Рәхмәт'], 1, '«Исәнмесез» — вежливое приветствие.'),
+    ]),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Знайка Малыш'),
-        backgroundColor: Color(0xFFFF6B6B),
-        foregroundColor: Colors.white,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded),
-          onPressed: () => Navigator.pop(context),
+      appBar: AppBar(title: const Text('Знайка Малыш')),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFFEAF5FF), Color(0xFFF7F3FF), Color(0xFFFFF5ED)],
+          ),
         ),
-      ),
-      body: PixarSkyBackground(
-        child: Column(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
           children: [
-            // 3D-баннер с анимацией, счётчиком звёзд и кнопками
             Container(
-              margin: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Color(0xFFFF6B6B),
-                    Color(0xFF4ECDC4),
-                    Color(0xFF45B7D1),
-                  ],
-                ),
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.9),
-                  width: 4,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Color(0xFF45B7D1).withValues(alpha: 0.4),
-                    blurRadius: 20,
-                    offset: const Offset(0, 8),
-                  ),
-                  BoxShadow(
-                    color: Colors.white,
-                    blurRadius: 12,
-                    offset: const Offset(0, -3),
-                  ),
-                ],
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(26),
+                boxShadow: const [BoxShadow(color: Color(0x18345B91), blurRadius: 18, offset: Offset(0, 7))],
               ),
-              child: Stack(
-                children: [
-                  // Анимированный фон
-                  Positioned.fill(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        gradient: RadialGradient(
-                          center: Alignment.center,
-                          radius: 1.0,
-                          colors: [
-                            Colors.white.withValues(alpha: 0.3),
-                            Colors.transparent,
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  // Основное содержимое
-                  Row(
-                    children: [
-                      // Левая часть: маскот и звёзды
-                      Expanded(
-                        flex: 3,
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // Пульсирующий маскот
-                              AnimatedContainer(
-                                duration: Duration(milliseconds: 1500),
-                                curve: Curves.easeInOut,
-                                child: Container(
-                                  width: 80,
-                                  height: 80,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    gradient: LinearGradient(
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                      colors: [
-                                        Colors.white,
-                                        Colors.white.withValues(alpha: 0.8),
-                                      ],
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black.withValues(alpha: 0.2),
-                                        blurRadius: 15,
-                                        offset: const Offset(0, 5),
-                                      ),
-                                    ],
-                                  ),
-                                  child: ClipOval(
-                                    child: Image.asset(
-                                      'assets/images/robot_mascot_clean.png',
-                                      fit: BoxFit.contain,
-                                      color: Color(0xFFFF6B6B),
-                                      errorBuilder: (context, error, stackTrace) {
-                                        return Container(
-                                          width: 60,
-                                          height: 60,
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            gradient: LinearGradient(
-                                              begin: Alignment.topLeft,
-                                              end: Alignment.bottomRight,
-                                              colors: [
-                                                Color(0xFFFF6B6B),
-                                                Color(0xFF4ECDC4),
-                                              ],
-                                            ),
-                                          ),
-                                          child: Icon(
-                                            Icons.emoji_emotions_rounded,
-                                            color: Colors.white,
-                                            size: 30,
-                                          ),
-                                        );
-                                      },
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                              // Счётчик звёзд
-                              Container(
-                                key: const ValueKey('preschool-stars'),
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.9),
-                                  borderRadius: BorderRadius.circular(16),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withValues(alpha: 0.1),
-                                      blurRadius: 8,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.star_rounded,
-                                      color: Color(0xFFFFB300),
-                                      size: 20,
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Text(
-                                      '$_stars',
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w900,
-                                        color: Color(0xFF2E7D32),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      // Правая часть: кнопки
-                      Expanded(
-                        flex: 2,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            // Кнопка "Мой Альбом Наклеек"
-                            Container(
-                              height: 40,
-                              child: ElevatedButton(
-                                onPressed: () => _showStickerAlbum(context),
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Color(0xFFFFD93D),
-                                  foregroundColor: Color(0xFF2E7D32),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  elevation: 4,
-                                  shadowColor: Color(0xFF2E7D32).withValues(alpha: 0.3),
-                                ),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.photo_album_rounded,
-                                        size: 18,
-                                      ),
-                                      const SizedBox(width: 6),
-                                      Text(
-                                        'Альбом',
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w900,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            // Голосовая кнопка
-                            GestureDetector(
-                              onTap: () {
-                                VoiceManager.instance.speak('Привет, малыш! Выбери игру!');
-                              },
-                              child: Container(
-                                width: 60,
-                                height: 60,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
-                                    colors: [
-                                      Color(0xFF9AD9FF),
-                                      Color(0xFF2B8CFF),
-                                      Color(0xFF0D5CE5),
-                                    ],
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Color(0xFF0D5CE5).withValues(alpha: 0.4),
-                                      blurRadius: 15,
-                                      offset: const Offset(0, 5),
-                                    ),
-                                  ],
-                                ),
-                                child: Icon(
-                                  Icons.volume_up_rounded,
-                                  color: Colors.white,
-                                  size: 28,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            
-            // Переключатель озвучки
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
                 children: [
-                  Icon(
-                    Icons.record_voice_over_rounded,
-                    color: Color(0xFF45B7D1),
-                    size: 20,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Я пока не читаю',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF45B7D1),
-                    ),
-                  ),
+                  const Text('🤖', style: TextStyle(fontSize: 54)),
                   const SizedBox(width: 12),
-                  Switch(
-                    value: _showVoiceButton,
-                    onChanged: (value) => setState(() => _showVoiceButton = value),
-                    activeColor: Color(0xFF45B7D1),
-                  ),
-                ],
-              ),
-            ),
-            
-            const SizedBox(height: 12),
-            
-            // Ряд выбора возраста
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    'Выбери возраст',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w900,
-                      color: Color(0xFF1E5A8E),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('Привет, исследователь!', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF183B70))),
+                        const SizedBox(height: 5),
+                        const Text('Давай играть и узнавать новое!', style: TextStyle(color: Color(0xFF526A8C))),
+                        Text('⭐ Звёзды: $_stars', key: const ValueKey('preschool-stars'), style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFFB17A00))),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: List.generate(_ages.length, (index) {
-                      final isSelected = _age == index;
-                      return Expanded(
-                        child: Container(
-                          margin: const EdgeInsets.only(right: 8),
-                          child: GestureDetector(
-                            onTap: () => setState(() => _age = index),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 300),
-                              curve: Curves.elasticOut,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                gradient: isSelected
-                                    ? LinearGradient(
-                                        begin: Alignment.topLeft,
-                                        end: Alignment.bottomRight,
-                                        colors: [
-                                          Color(0xFFFF6B6B),
-                                          Color(0xFF4ECDC4),
-                                        ],
-                                      )
-                                    : LinearGradient(
-                                        begin: Alignment.topLeft,
-                                        end: Alignment.bottomRight,
-                                        colors: [
-                                          Colors.white.withValues(alpha: 0.9),
-                                          Colors.white.withValues(alpha: 0.7),
-                                        ],
-                                      ),
-                                border: Border.all(
-                                  color: isSelected ? Colors.white : Color(0xFFD6E0ED),
-                                  width: isSelected ? 3 : 2,
-                                ),
-                                boxShadow: isSelected ? [
-                                  BoxShadow(
-                                    color: Color(0xFF45B7D1).withValues(alpha: 0.4),
-                                    blurRadius: 12,
-                                    offset: const Offset(0, 4),
-                                  ),
-                                ] : null,
-                              ),
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                  child: Text(
-                                    _ages[index],
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w700,
-                                      color: isSelected ? Colors.white : Color(0xFF1E5A8E),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
-                  ),
                 ],
               ),
             ),
-            
-            const SizedBox(height: 16),
-            
-            // Сетка из 8 крупных сочных 3D-карточек
-            Expanded(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 16),
-                child: GridView.builder(
-                  padding: const EdgeInsets.all(8),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
-                    childAspectRatio: 0.92,
+            const SizedBox(height: 18),
+            const Text('Выбери возраст', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 9),
+            Wrap(
+              spacing: 8,
+              children: List.generate(_ages.length, (index) => ChoiceChip(
+                label: Text(_ages[index]),
+                selected: _age == index,
+                onSelected: (_) => setState(() { _age = index; if (index == 0) _pictureMode = true; }),
+              )),
+            ),
+            const SizedBox(height: 12),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              value: _pictureMode,
+              onChanged: (value) => setState(() => _pictureMode = value),
+              title: const Text('Я пока не читаю', style: TextStyle(fontWeight: FontWeight.w900)),
+              subtitle: const Text('Картинки и голосовые подсказки вместо текста'),
+              secondary: const Text('🔊', style: TextStyle(fontSize: 28)),
+            ),
+            const SizedBox(height: 8),
+            const Text('Чему будем учиться?', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 10),
+            ..._activities.map((activity) => Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Material(
+                color: activity.color,
+                borderRadius: BorderRadius.circular(22),
+                child: InkWell(
+                  key: ValueKey('preschool-${activity.title}'),
+                  borderRadius: BorderRadius.circular(22),
+                  onTap: () => _openActivity(activity, pictureMode: _pictureMode),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+                    child: Row(
+                      children: [
+                        Text(activity.emoji, style: const TextStyle(fontSize: 34)),
+                        const SizedBox(width: 14),
+                        Expanded(child: Text(activity.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF243B5C)))),
+                        const Icon(Icons.arrow_forward_ios_rounded, size: 17, color: Color(0xFF536A89)),
+                      ],
+                    ),
                   ),
-                  itemCount: _activities.length,
-                  itemBuilder: (context, index) {
-                    final activity = _activities[index];
-                    return GestureDetector(
-                      key: ValueKey('preschool-${activity.title}'),
-                      onTap: () {
-                        VoiceManager.instance.speak('Открываю ${activity.title}');
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => activity.screenBuilder()),
-                        );
-                      },
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.elasticOut,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [activity.color, activity.color.withValues(alpha: 0.8)],
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Color(0xFF45B7D1).withValues(alpha: 0.3),
-                              blurRadius: 20,
-                              offset: const Offset(0, 8),
-                            ),
-                            BoxShadow(
-                              color: Colors.white,
-                              blurRadius: 8,
-                              offset: const Offset(0, -3),
-                            ),
-                          ],
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.8),
-                            width: 3,
-                          ),
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            // 3D-иконка
-                            Container(
-                              width: 80,
-                              height: 80,
-                              margin: const EdgeInsets.all(16),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                gradient: LinearGradient(
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                  colors: [
-                                    Colors.white,
-                                    Colors.white.withValues(alpha: 0.8),
-                                  ],
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.2),
-                                    blurRadius: 10,
-                                    offset: const Offset(0, 4),
-                                  ),
-                                ],
-                              ),
-                              child: Text(
-                                activity.emoji,
-                                style: TextStyle(fontSize: 40),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            // Заголовок
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 12),
-                                child: Text(
-                                  activity.title,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w900,
-                                    color: Color(0xFF1E5A8E),
-                                  ),
-                                  textAlign: TextAlign.center,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ),
-                            // Описание
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.3),
-                                borderRadius: BorderRadius.only(
-                                  bottomLeft: Radius.circular(17),
-                                  bottomRight: Radius.circular(17),
-                                ),
-                              ),
-                              child: Text(
-                                activity.description,
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF1E5A8E).withValues(alpha: 0.9),
-                                ),
-                                textAlign: TextAlign.center,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
                 ),
               ),
-            ),
-            
-            const SizedBox(height: 20),
+            )),
+            const SizedBox(height: 8),
+            const Text('Короткие занятия с подсказками. Взрослый может заниматься вместе с ребёнком.', style: TextStyle(fontSize: 12, color: Color(0xFF62748D))),
           ],
         ),
       ),
     );
   }
-  
-  void _showStickerAlbum(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => Container(
-        height: MediaQuery.of(context).size.height * 0.8,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-        ),
-        child: Column(
-          children: [
-            // Шапка альбома
-            Container(
-              height: 60,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Color(0xFFFF6B6B),
-                    Color(0xFF4ECDC4),
-                  ],
-                ),
-              ),
-              child: Row(
-                children: [
-                  const SizedBox(width: 20),
-                  Icon(
-                    Icons.photo_album_rounded,
-                    color: Colors.white,
-                    size: 24,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Мой Альбом Наклеек',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const Spacer(),
-                  IconButton(
-                    onPressed: () => Navigator.pop(context),
-                    icon: Icon(
-                      Icons.close_rounded,
-                      color: Colors.white,
-                      size: 24,
-                    ),
-                  ),
-                  const SizedBox(width: 20),
-                ],
-              ),
-            ),
-            
-            // Сетка наклеек
-            Expanded(
-              child: Container(
-                padding: const EdgeInsets.all(16),
-                child: GridView.builder(
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 4,
-                    crossAxisSpacing: 12,
-                    mainAxisSpacing: 12,
-                  ),
-                  itemCount: 8,
-                  itemBuilder: (context, index) {
-                    final stickers = [
-                      'sticker_dino.png',
-                      'sticker_rocket.png',
-                      'sticker_unicorn.png',
-                      'sticker_robot.png',
-                      'sticker_star.png',
-                      'sticker_heart.png',
-                      'sticker_sun.png',
-                      'sticker_moon.png',
-                    ];
-                    
-                    return AnimatedContainer(
-                      duration: const Duration(milliseconds: 300),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                            Color(0xFFFFE8E8),
-                            Color(0xFFE8F5E8),
-                          ],
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.1),
-                            blurRadius: 8,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            width: 50,
-                            height: 50,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors: [
-                                  Color(0xFFFF6B6B),
-                                  Color(0xFF4ECDC4),
-                                ],
-                              ),
-                            ),
-                            child: Icon(
-                              Icons.star_rounded,
-                              color: Colors.white,
-                              size: 24,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Наклейка ${index + 1}',
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
-                              color: Color(0xFF1E5A8E),
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ),
-          ],
-        ),
+
+  Future<void> _openActivity(_PreschoolActivity activity, {required bool pictureMode}) async {
+    final earned = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        fullscreenDialog: true,
+        builder: (_) => _PreschoolActivityPage(activity: activity, pictureMode: pictureMode),
       ),
     );
+    if (earned == true && mounted) {
+      await SaveManager.instance.addStars(1);
+      if (mounted) setState(() => _stars = SaveManager.instance.stars);
+    }
   }
 }
 
-class _Activity {
-  const _Activity(this.title, this.emoji, this.color, this.description, this.screenBuilder, [this.keyName]);
+class _PreschoolActivity {
+  const _PreschoolActivity(this.title, this.emoji, this.color, this.questions);
   final String title;
   final String emoji;
   final Color color;
-  final String description;
-  final Widget Function() screenBuilder;
-  final String? keyName;
+  final List<_PreschoolQuestion> questions;
 }
+
+class _PreschoolQuestion {
+  const _PreschoolQuestion(this.prompt, this.answers, this.correctIndex, this.explanation);
+  final String prompt;
+  final List<String> answers;
+  final int correctIndex;
+  final String explanation;
+}
+
+class _PreschoolActivityPage extends StatefulWidget {
+  const _PreschoolActivityPage({required this.activity, required this.pictureMode});
+  final _PreschoolActivity activity;
+  final bool pictureMode;
+
+  @override
+  State<_PreschoolActivityPage> createState() => _PreschoolActivityPageState();
+}
+
+class _PreschoolActivityPageState extends State<_PreschoolActivityPage> {
+  String _answerPicture(String answer) {
+    const pictures = <String, String>{
+      'А':'🦢', 'О':'🐙', 'У':'☂️', 'С':'🐘', 'М':'🐻', 'Т':'🐯',
+      '2':'🍎🍎', '3':'🍎🍎🍎', '4':'🍎🍎🍎🍎',
+      'Кошка':'🐱', 'Собака':'🐶', 'Морковь':'🥕',
+      'Круг':'🔵', 'Квадрат':'🟦', 'Треугольник':'🔺',
+      'Вода и свет':'💧☀️', 'Игрушки':'🧸', 'Телефон':'📱',
+      'Лиса':'🦊', 'Рыба':'🐟', 'Заяц':'🐰',
+      'Синий':'🔵', 'Жёлтый':'🟡', 'Фиолетовый':'🟣',
+      'әни':'👩', 'су':'💧', 'мәктәп':'🏫',
+      'Сау бул':'👋', 'Исәнмесез':'🤝', 'Рәхмәт':'❤️',
+    };
+    return pictures[answer] ?? '✨';
+  }
+  int _questionIndex = 0;
+  int? _selected;
+  bool _checked = false;
+  int _correct = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final question = widget.activity.questions[_questionIndex];
+    final isCorrect = _selected == question.correctIndex;
+    final isLast = _questionIndex == widget.activity.questions.length - 1;
+    final progress = (_questionIndex + (_checked ? 1 : 0)) / widget.activity.questions.length;
+    return Scaffold(
+      backgroundColor: const Color(0xFFFFF8ED),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFFFF8ED),
+        elevation: 0,
+        leading: IconButton(
+          tooltip: 'Назад',
+          onPressed: () => Navigator.pop(context, _correct == widget.activity.questions.length),
+          icon: const Icon(Icons.close_rounded),
+        ),
+        title: Text(widget.activity.title, style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF29466A))),
+        centerTitle: false,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: Center(child: Text('⭐ $_correct', style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFFB77B13)))),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: LayoutBuilder(builder: (context, constraints) => SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight - 32),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFFFE6A8), Color(0xFFFFF1C9)]),
+                    borderRadius: BorderRadius.circular(26),
+                    boxShadow: const [BoxShadow(color: Color(0x22B88735), blurRadius: 15, offset: Offset(0, 6))],
+                  ),
+                  child: Column(children: [
+                    Row(children: [
+                      Text(widget.activity.emoji, style: const TextStyle(fontSize: 38)),
+                      const SizedBox(width: 12),
+                      Expanded(child: Text('Маленькое приключение', style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF684A20)))),
+                    ]),
+                    const SizedBox(height: 12),
+                    ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(value: progress.clamp(0, 1), minHeight: 9, backgroundColor: Colors.white, color: const Color(0xFFE8A52F))),
+                    const SizedBox(height: 7),
+                    Align(alignment: Alignment.centerLeft, child: Text('Задание ${_questionIndex + 1} из ${widget.activity.questions.length}', style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF8B682F)))),
+                  ]),
+                ),
+                const SizedBox(height: 18),
+                Container(
+                  padding: const EdgeInsets.fromLTRB(18, 22, 18, 20),
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(28), border: Border.all(color: const Color(0xFFF0E4D2)), boxShadow: const [BoxShadow(color: Color(0x142E537B), blurRadius: 14, offset: Offset(0, 5))]),
+                  child: Column(children: [
+                    const Text('🌈', style: TextStyle(fontSize: 43)),
+                    const SizedBox(height: 8),
+                    Text(question.prompt, style: const TextStyle(fontSize: 21, height: 1.25, fontWeight: FontWeight.w900, color: Color(0xFF29466A)), textAlign: TextAlign.center),
+                    IconButton(tooltip: 'Послушать задание', onPressed: () => VoiceManager.instance.speak(question.prompt), icon: const Icon(Icons.volume_up_rounded, size: 30, color: Color(0xFF477CB2))),
+                  ]),
+                ),
+                const SizedBox(height: 16),
+                for (var index = 0; index < question.answers.length; index++)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Material(
+                      color: _checked && index == question.correctIndex ? const Color(0xFFE3F7E8) : _selected == index ? const Color(0xFFE7F1FF) : Colors.white,
+                      borderRadius: BorderRadius.circular(22),
+                      child: InkWell(
+                        key: ValueKey('preschool-answer-$index'),
+                        borderRadius: BorderRadius.circular(22),
+                        onTap: _checked ? null : () => setState(() => _selected = index),
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 76),
+                          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(22), border: Border.all(color: _selected == index ? const Color(0xFF5795E2) : const Color(0xFFE1E8F0), width: _selected == index ? 2.2 : 1.2)),
+                          child: Center(child: Text(widget.pictureMode ? _answerPicture(question.answers[index]) : question.answers[index], style: TextStyle(fontSize: widget.pictureMode ? 35 : 18, fontWeight: FontWeight.w900, color: const Color(0xFF29466A)), textAlign: TextAlign.center)),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (_checked)
+                  Container(
+                    key: const ValueKey('preschool-feedback'),
+                    margin: const EdgeInsets.only(top: 2, bottom: 12),
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(color: isCorrect ? const Color(0xFFE3F7E8) : const Color(0xFFFFEDE2), borderRadius: BorderRadius.circular(18)),
+                    child: Text('${isCorrect ? 'Ура! Правильно! ⭐' : 'Ничего страшного! Попробуем ещё.'} ${question.explanation}', style: TextStyle(fontWeight: FontWeight.w800, color: isCorrect ? const Color(0xFF237445) : const Color(0xFF9B5736))),
+                  ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  height: 54,
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(backgroundColor: const Color(0xFF397FC3), foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
+                    onPressed: _selected == null ? null : () {
+                      if (!_checked) {
+                        setState(() { _checked = true; if (isCorrect) _correct++; });
+                      } else if (isLast) {
+                        Navigator.pop(context, _correct == widget.activity.questions.length);
+                      } else {
+                        setState(() { _questionIndex++; _selected = null; _checked = false; });
+                      }
+                    },
+                    child: Text(!_checked ? 'Проверить ответ' : isLast ? 'Завершить приключение' : 'Следующее задание', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        )),
+      ),
+    );
+  }}
