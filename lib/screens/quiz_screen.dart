@@ -5,13 +5,10 @@ import 'package:flutter/services.dart';
 import 'package:znayka/models/subject_model.dart';
 import 'package:znayka/state/app_state.dart';
 import 'package:znayka/theme/app_theme.dart';
-import 'package:znayka/widgets/3d_button.dart';
-import 'package:znayka/widgets/3d_card.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/app_drawer.dart';
 import 'package:znayka/widgets/feedback_effects.dart';
 import 'package:znayka/widgets/fitted_grid.dart';
-import 'package:znayka/widgets/glossy_app_bar.dart';
-import 'package:znayka/widgets/pixar_sky_background.dart';
 import 'package:znayka/widgets/progress_indicator.dart';
 
 class QuizScreen extends StatefulWidget {
