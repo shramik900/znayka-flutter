@@ -12,7 +12,6 @@ import 'package:znayka/widgets/app_drawer.dart';
 import 'package:znayka/widgets/feedback_effects.dart';
 import 'package:znayka/widgets/fitted_grid.dart';
 import 'package:znayka/widgets/glossy_app_bar.dart';
-import 'package:znayka/widgets/pixar_sky_background.dart';
 import 'package:znayka/widgets/progress_indicator.dart';
 
 class QuizScreen extends StatefulWidget {
@@ -194,7 +193,7 @@ class _QuizScreenState extends State<QuizScreen> {
                       flex: 2,
                       child: Align(
                         alignment: Alignment.bottomCenter,
-                        child: Image.asset('assets/images/robot_mascot_clean.png', width: 80),
+                        child: SafeMascotImage('assets/images/robot_mascot_clean.png', width: 80),
                       ),
                     ),
                   ],
@@ -295,7 +294,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   children: [
                     Expanded(child: question),
                     const SizedBox(width: 4),
-                    Image.asset('assets/images/robot_mascot_clean.png', width: 58),
+                    SafeMascotImage('assets/images/robot_mascot_clean.png', width: 58),
                   ],
                 );
               },

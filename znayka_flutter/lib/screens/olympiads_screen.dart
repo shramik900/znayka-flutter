@@ -7,8 +7,6 @@ import 'package:znayka/theme/app_theme.dart';
 import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/app_drawer.dart';
 import 'package:znayka/widgets/glossy_app_bar.dart';
-import 'package:znayka/widgets/pixar_sky_background.dart';
-import 'package:znayka/widgets/3d_card.dart';
 
 class OlympiadItem {
   final String title;
@@ -132,7 +130,7 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
       extendBodyBehindAppBar: true,
       appBar: const GlossyAppBar(title: 'Олимпиады'),
       drawer: const AppDrawer(),
-      body: PixarSkyBackground(
+      body: ZnaykaSkyBackground(
         child: SafeArea(
           top: false,
           child: Padding(
@@ -405,7 +403,7 @@ class _OlympiadCard extends StatelessWidget {
                 ),
                 padding: const EdgeInsets.all(4),
                 child: ClipOval(
-                  child: Image.asset(item.asset, fit: BoxFit.contain),
+                  child: SafeMascotImage(item.asset, fit: BoxFit.contain),
                 ),
               ),
               const SizedBox(width: 6),

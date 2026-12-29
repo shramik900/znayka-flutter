@@ -6,8 +6,6 @@ import 'package:znayka/theme/app_theme.dart';
 import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/app_drawer.dart';
 import 'package:znayka/widgets/fitted_grid.dart';
-import 'package:znayka/widgets/glossy_app_bar.dart';
-import 'package:znayka/widgets/pixar_sky_background.dart';
 
 class SchoolScreen extends StatefulWidget {
   final String title;
@@ -42,7 +40,7 @@ class _SchoolScreenState extends State<SchoolScreen> {
       extendBodyBehindAppBar: true,
       appBar: GlossyAppBar(title: widget.title),
       drawer: const AppDrawer(),
-      body: PixarSkyBackground(
+      body: ZnaykaSkyBackground(
         child: SafeArea(
           top: false,
           child: Column(
@@ -214,7 +212,7 @@ class _SchoolScreenState extends State<SchoolScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Image.asset('assets/images/robot_mascot_clean.png', width: 40),
+                    SafeMascotImage('assets/images/robot_mascot_clean.png', width: 40),
                   ],
                 ),
               ),

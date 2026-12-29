@@ -8,7 +8,6 @@ import 'package:znayka/widgets/3d_button.dart';
 import 'package:znayka/widgets/3d_card.dart';
 import 'package:znayka/widgets/app_drawer.dart';
 import 'package:znayka/widgets/glossy_app_bar.dart';
-import 'package:znayka/widgets/pixar_sky_background.dart';
 
 class LessonScreen extends StatefulWidget {
   final Subject subject;
@@ -60,7 +59,7 @@ class _LessonScreenState extends State<LessonScreen> {
                         flex: 4,
                         child: Align(
                           alignment: Alignment.bottomCenter,
-                          child: Image.asset('assets/images/boy_mascot_clean.png', width: 120),
+                          child: SafeMascotImage('assets/images/boy_mascot_clean.png', width: 120),
                         ),
                       ),
                     ],
