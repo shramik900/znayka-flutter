@@ -266,7 +266,7 @@ class _RobotRouteGameState extends State<RobotRouteGame> {
     }
 
     setState(() {
-      _dir = newDir;
+      _dir = adjustedDir;
       _row = newRow;
       _col = newCol;
       _moves++;
