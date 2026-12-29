@@ -1,6 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:znayka/widgets/pixar_sky_background.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart';
+import 'package:znayka/widgets/3d_card.dart';
+import 'package:znayka/widgets/glossy_app_bar.dart';
+import 'package:znayka/widgets/znayka_3d_mascot.dart';
 import 'package:znayka/data/subjects_data.dart';
 import 'package:znayka/screens/quiz_screen.dart';
 import 'package:znayka/theme/app_theme.dart';
@@ -130,7 +135,7 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
       extendBodyBehindAppBar: true,
       appBar: const GlossyAppBar(title: 'Олимпиады'),
       drawer: const AppDrawer(),
-      body: ZnaykaSkyBackground(
+      body: PixarSkyBackground(
         child: SafeArea(
           top: false,
           child: Padding(
@@ -403,7 +408,7 @@ class _OlympiadCard extends StatelessWidget {
                 ),
                 padding: const EdgeInsets.all(4),
                 child: ClipOval(
-                  child: SafeMascotImage(item.asset, fit: BoxFit.contain),
+                  // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // child: Znayka3DMascot(mascotType: 'boy', size: 80),
                 ),
               ),
               const SizedBox(width: 6),

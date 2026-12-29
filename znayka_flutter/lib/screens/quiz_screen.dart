@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:znayka/widgets/pixar_sky_background.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart';
+import 'package:znayka/widgets/znayka_3d_mascot.dart';
 import 'package:flutter/services.dart';
 import 'package:znayka/models/subject_model.dart';
 import 'package:znayka/state/app_state.dart';
@@ -193,7 +196,7 @@ class _QuizScreenState extends State<QuizScreen> {
                       flex: 2,
                       child: Align(
                         alignment: Alignment.bottomCenter,
-                        child: SafeMascotImage('assets/images/robot_mascot_clean.png', width: 80),
+                        child: Znayka3DMascot(mascotType: 'robot', size: 80),
                       ),
                     ),
                   ],
@@ -294,7 +297,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   children: [
                     Expanded(child: question),
                     const SizedBox(width: 4),
-                    SafeMascotImage('assets/images/robot_mascot_clean.png', width: 58),
+                    Znayka3DMascot(mascotType: 'robot', size: 58),
                   ],
                 );
               },

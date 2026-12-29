@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:znayka/widgets/pixar_sky_background.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart';
+import 'package:znayka/widgets/3d_card.dart';
+import 'package:znayka/widgets/glossy_app_bar.dart';
+import 'package:znayka/widgets/znayka_3d_mascot.dart';
 import 'package:znayka/data/subjects_data.dart';
 import 'package:znayka/widgets/subject_tile.dart';
 import 'package:znayka/screens/subject_screen.dart';
@@ -40,7 +45,7 @@ class _SchoolScreenState extends State<SchoolScreen> {
       extendBodyBehindAppBar: true,
       appBar: GlossyAppBar(title: widget.title),
       drawer: const AppDrawer(),
-      body: ZnaykaSkyBackground(
+      body: PixarSkyBackground(
         child: SafeArea(
           top: false,
           child: Column(
@@ -212,7 +217,7 @@ class _SchoolScreenState extends State<SchoolScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    SafeMascotImage('assets/images/robot_mascot_clean.png', width: 40),
+                    Znayka3DMascot(mascotType: 'robot', size: 40),
                   ],
                 ),
               ),

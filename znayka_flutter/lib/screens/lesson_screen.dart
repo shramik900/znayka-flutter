@@ -3,6 +3,8 @@ import 'package:znayka/data/subjects_data.dart';
 import 'package:znayka/models/subject_model.dart';
 import 'package:znayka/screens/quiz_screen.dart';
 import 'package:znayka/theme/app_theme.dart';
+import 'package:znayka/widgets/pixar_sky_background.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/3d_button.dart';
 import 'package:znayka/widgets/3d_card.dart';
@@ -59,7 +61,7 @@ class _LessonScreenState extends State<LessonScreen> {
                         flex: 4,
                         child: Align(
                           alignment: Alignment.bottomCenter,
-                          child: SafeMascotImage('assets/images/boy_mascot_clean.png', width: 120),
+                          // child: SafeMascotImage('assets/images/boy_mascot_clean.png', width: 120),
                         ),
                       ),
                     ],
