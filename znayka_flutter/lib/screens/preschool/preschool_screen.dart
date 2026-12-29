@@ -196,31 +196,9 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                                   ),
                                   child: ClipOval(
                                     child: Image.asset(
-                                      'assets/images/robot_mascot_clean.png',
+                                      'assets/images/robot_quiz.png',
                                       fit: BoxFit.contain,
-                                      color: Color(0xFFFF6B6B),
-                                      errorBuilder: (context, error, stackTrace) {
-                                        return Container(
-                                          width: 60,
-                                          height: 60,
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            gradient: LinearGradient(
-                                              begin: Alignment.topLeft,
-                                              end: Alignment.bottomRight,
-                                              colors: [
-                                                Color(0xFFFF6B6B),
-                                                Color(0xFF4ECDC4),
-                                              ],
-                                            ),
-                                          ),
-                                          child: Icon(
-                                            Icons.emoji_emotions_rounded,
-                                            color: Colors.white,
-                                            size: 30,
-                                          ),
-                                        );
-                                      },
+                                      errorBuilder: (_, __, ___) => const Icon(Icons.smart_toy_rounded, size: 48, color: Colors.white),
                                     ),
                                   ),
                                 ),
@@ -472,6 +450,8 @@ class _PreschoolScreenState extends State<PreschoolScreen> {
                 margin: const EdgeInsets.symmetric(horizontal: 16),
                 child: GridView.builder(
                   padding: const EdgeInsets.all(8),
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     crossAxisSpacing: 16,

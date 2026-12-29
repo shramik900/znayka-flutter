@@ -197,7 +197,7 @@ class _PortraitBanner extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          // Фон снаружи SafeArea - HyperParallaxSky
+          // Фон на 100% экрана - небесный 3D-фон строго СНАРУЖИ SafeArea
           const HyperParallaxSky(),
           // Полупрозрачный градиент для текста
           const DecoratedBox(
@@ -350,7 +350,7 @@ class _LandscapeHome extends StatelessWidget {
                       physics: const NeverScrollableScrollPhysics(),
                       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 5,
-                        childAspectRatio: 1.22,
+                        childAspectRatio: 1.24,
                         crossAxisSpacing: 6,
                         mainAxisSpacing: 6,
                       ),
@@ -461,7 +461,7 @@ class _LandscapeBanner extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          // Фон снаружи SafeArea - HyperParallaxSky
+          // Фон на 100% экрана - небесный 3D-фон строго СНАРУЖИ SafeArea
           const HyperParallaxSky(),
           // Полупрозрачный градиент для текста
           const DecoratedBox(

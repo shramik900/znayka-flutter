@@ -8,6 +8,42 @@ import 'package:znayka/widgets/glossy_app_bar.dart';
 import 'package:znayka/widgets/pixar_sky_background.dart';
 import 'package:znayka/widgets/progress_indicator.dart';
 
+/// Простая шапка для игр с названием и счётом
+class GameAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final String title;
+  final int score;
+
+  const GameAppBar({
+    super.key,
+    required this.title,
+    required this.score,
+  });
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      title: Text(title),
+      backgroundColor: AppTheme.primaryBlue,
+      foregroundColor: Colors.white,
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: 16),
+          child: Text(
+            'Счёт: $score',
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// Оболочка экрана мини-игры: фирменная шапка, небо и отсутствие прокрутки.
 class GameShell extends StatelessWidget {
   final String title;

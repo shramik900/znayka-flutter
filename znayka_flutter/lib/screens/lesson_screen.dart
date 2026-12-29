@@ -219,6 +219,34 @@ class _LessonScreenState extends State<LessonScreen> {
                     ),
                   ),
                 ),
+                Expanded(
+                  flex: 2,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Image.asset(
+                        'assets/images/boy_graduate.png',
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, __, ___) => const Icon(Icons.emoji_people_rounded, size: 60, color: Colors.blue),
+                      ),
+                      const SizedBox(height: 8),
+                      ElevatedButton(
+                        onPressed: () {
+                          VoiceManager.instance.speak('${widget.lesson.title}: ${widget.lesson.description}');
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.blue,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
+                        child: const Text('Прослушать объяснение'),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),

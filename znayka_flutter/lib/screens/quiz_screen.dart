@@ -219,6 +219,51 @@ class _QuizScreenState extends State<QuizScreen> {
 
     return Column(
       children: [
+        // Комбо-бейдж
+        if (_correctCount > 1)
+          Container(
+            height: 30,
+            margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                colors: [
+                  Colors.orange,
+                  Colors.deepOrange,
+                  Colors.red,
+                ],
+              ),
+              borderRadius: BorderRadius.circular(15),
+              border: Border.all(color: Colors.white, width: 2),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.orange.withValues(alpha: 0.5),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.auto_awesome_rounded,
+                  color: Colors.white,
+                  size: 16,
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  'Комбо x$_correctCount',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ),
         SizedBox(
           height: isLandscape ? 34 : 40,
           child: Card3D(
@@ -344,7 +389,7 @@ class _QuizScreenState extends State<QuizScreen> {
                               style: const TextStyle(
                                 fontSize: 21,
                                 fontWeight: FontWeight.w900,
-                                color: Colors.white,
+                                color: Color(0x0D1B2A),
                                 height: 1.1,
                                 shadows: [
                                   Shadow(

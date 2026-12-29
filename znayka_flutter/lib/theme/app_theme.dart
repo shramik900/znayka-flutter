@@ -46,6 +46,9 @@ class AppTheme {
     end: Alignment.bottomRight,
   );
 
+  static const Color sapphireLight = Color(0xFFE6F3FF);
+  static const Color sapphireDark = Color(0xFF0D5CE5);
+
   static const LinearGradient blueGradient = LinearGradient(
     colors: [Color(0xFF2B8CFF), Color(0xFF1976D2)],
     begin: Alignment.topLeft,

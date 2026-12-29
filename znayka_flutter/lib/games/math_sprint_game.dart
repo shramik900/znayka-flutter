@@ -1,26 +1,126 @@
-import 'package:flutter/material.dart';
-import '../widgets/game_app_bar.dart';
 import 'dart:async';
-import 'dart:math';
 
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:znayka/games/game_ui.dart';
+import 'package:znayka/theme/app_theme.dart';
+import 'package:znayka/widgets/3d_button.dart';
+import 'package:znayka/widgets/3d_card.dart';
+import 'package:znayka/widgets/feedback_effects.dart';
+
+class _MathProblem {
+  final String question;
+  final String answer;
+  final List<String> options;
+  final int timeLimit;
+  final int level;
+
+  const _MathProblem({
+    required this.question,
+    required this.answer,
+    required this.options,
+    required this.timeLimit,
+    required this.level,
+  });
+}
+
+/// «Математический спринт»: быстрые математические вычисления на время
 class MathSprintGame extends StatefulWidget {
-  final String asset;
-
-  const MathSprintGame({super.key, required this.asset});
+  const MathSprintGame({super.key});
 
   @override
   State<MathSprintGame> createState() => _MathSprintGameState();
 }
 
 class _MathSprintGameState extends State<MathSprintGame> {
+  static const List<_MathProblem> _problems = [
+    _MathProblem(
+      question: '2 + 3 = ?',
+      answer: '5',
+      options: ['3', '4', '5', '6'],
+      timeLimit: 10,
+      level: 1,
+    ),
+    _MathProblem(
+      question: '7 - 4 = ?',
+      answer: '3',
+      options: ['2', '3', '4', '5'],
+      timeLimit: 9,
+      level: 1,
+    ),
+    _MathProblem(
+      question: '4 × 3 = ?',
+      answer: '12',
+      options: ['10', '11', '12', '13'],
+      timeLimit: 12,
+      level: 2,
+    ),
+    _MathProblem(
+      question: '15 ÷ 3 = ?',
+      answer: '5',
+      options: ['3', '4', '5', '6'],
+      timeLimit: 10,
+      level: 2,
+    ),
+    _MathProblem(
+      question: '8 + 7 = ?',
+      answer: '15',
+      options: ['13', '14', '15', '16'],
+      timeLimit: 8,
+      level: 3,
+    ),
+    _MathProblem(
+      question: '12 - 8 = ?',
+      answer: '4',
+      options: ['3', '4', '5', '6'],
+      timeLimit: 7,
+      level: 3,
+    ),
+    _MathProblem(
+      question: '6 × 6 = ?',
+      answer: '36',
+      options: ['30', '33', '36', '39'],
+      timeLimit: 10,
+      level: 4,
+    ),
+    _MathProblem(
+      question: '24 ÷ 6 = ?',
+      answer: '4',
+      options: ['3', '4', '5', '6'],
+      timeLimit: 8,
+      level: 4,
+    ),
+    _MathProblem(
+      question: '25 + 17 = ?',
+      answer: '42',
+      options: '40 41 42 43'.split(' '),
+      timeLimit: 12,
+      level: 5,
+    ),
+    _MathProblem(
+      question: '53 - 28 = ?',
+      answer: '25',
+      options: '23 24 25 26'.split(' '),
+      timeLimit: 10,
+      level: 5,
+    ),
+  ];
+
   int _score = 0;
   int _lives = 3;
-  int _timeLeft = 60;
-  bool _isPlaying = false;
-  String _currentQuestion = '';
-  List<String> _currentOptions = [];
-  int _correctAnswer = 0;
+  int _streak = 0;
+  bool _gameActive = false;
+  bool _gameOver = false;
+  int _currentProblemIndex = 0;
+  String? _selectedAnswer;
+  bool _answerRevealed = false;
+  bool _correctAnswer = false;
+  int _timeLeft = 10;
   Timer? _timer;
+  Timer? _nextProblemTimer;
+  String _message = '';
+
+  _MathProblem get _currentProblem => _problems[_currentProblemIndex];
 
   @override
   void initState() {
@@ -31,6 +131,7 @@ class _MathSprintGameState extends State<MathSprintGame> {
   @override
   void dispose() {
     _timer?.cancel();
+    _nextProblemTimer?.cancel();
     super.dispose();
   }
 
@@ -38,286 +139,281 @@ class _MathSprintGameState extends State<MathSprintGame> {
     setState(() {
       _score = 0;
       _lives = 3;
-      _timeLeft = 60;
-      _isPlaying = true;
+      _streak = 0;
+      _gameActive = true;
+      _gameOver = false;
+      _currentProblemIndex = 0;
+      _selectedAnswer = null;
+      _answerRevealed = false;
+      _correctAnswer = false;
+      _timeLeft = _currentProblem.timeLimit;
+      _message = 'Готовься! Начинаем!';
     });
 
-    _generateQuestion();
     _startTimer();
   }
 
   void _startTimer() {
     _timer?.cancel();
-    _timer = Timer(const Duration(seconds: 1), () {
-      if (!mounted) return;
-
+    _timeLeft = _currentProblem.timeLimit;
+    
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       setState(() {
         _timeLeft--;
         if (_timeLeft <= 0) {
-          _loseLife();
+          _timeUp();
         }
       });
     });
   }
 
-  void _generateQuestion() {
-    final a = (Random().nextInt(10) + 1).toString();
-    final b = (Random().nextInt(10) + 1).toString();
-    final operations = ['+', '-', '×'];
-    final operation = operations[Random().nextInt(operations.length)];
-
-    int answer;
-    switch (operation) {
-      case '+':
-        answer = int.parse(a) + int.parse(b);
-        break;
-      case '-':
-        answer = int.parse(a) - int.parse(b);
-        break;
-      case '×':
-        answer = int.parse(a) * int.parse(b);
-        break;
-      default:
-        answer = int.parse(a) + int.parse(b);
-    }
-
-    final question = '$a $operation $b = ?';
-
-    // Генерируем варианты ответов
-    final options = [answer.toString()];
-    while (options.length < 4) {
-      final wrongAnswer = answer + (Random().nextInt(10) - 5);
-      if (wrongAnswer > 0 && !options.contains(wrongAnswer.toString())) {
-        options.add(wrongAnswer.toString());
-      }
-    }
-    options.shuffle();
-
-    setState(() {
-      _currentQuestion = question;
-      _currentOptions = options;
-      _correctAnswer = options.indexOf(answer.toString());
-    });
-  }
-
-  void _onAnswerSelected(int index) {
-    if (!_isPlaying) return;
-
-    setState(() {
-      _isPlaying = false;
-    });
-
-    if (index == _correctAnswer) {
-      setState(() {
-        _score += 10;
-        _timeLeft =
-            (_timeLeft + 5).clamp(0, 60); // Добавляем время за правильный ответ
-      });
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Правильно! +10 очков'),
-          backgroundColor: Colors.green,
-          duration: Duration(milliseconds: 500),
-        ),
-      );
-
-      Future.delayed(const Duration(milliseconds: 500), () {
-        if (mounted) {
-          setState(() {
-            _isPlaying = true;
-          });
-          _generateQuestion();
-        }
-      });
-    } else {
-      _loseLife();
-    }
-  }
-
-  void _loseLife() {
+  void _timeUp() {
+    _timer?.cancel();
+    _answerRevealed = true;
+    _correctAnswer = false;
+    _streak = 0;
+    
     setState(() {
       _lives--;
-      _timer?.cancel();
+      _message = 'Время вышло! Правильный ответ: ${_currentProblem.answer}';
     });
 
     if (_lives <= 0) {
       _endGame();
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Неправильно! Попробуй ещё.'),
-          backgroundColor: Colors.red,
-          duration: Duration(milliseconds: 1000),
-        ),
-      );
+      _nextProblemTimer = Timer(const Duration(seconds: 2), _nextProblem);
+    }
+  }
 
-      Future.delayed(const Duration(milliseconds: 1000), () {
-        if (mounted) {
-          setState(() {
-            _isPlaying = true;
-          });
-          _generateQuestion();
-          _startTimer();
-        }
+  void _selectAnswer(String answer) {
+    if (!_gameActive || _answerRevealed) return;
+
+    setState(() {
+      _selectedAnswer = answer;
+      _answerRevealed = true;
+      _timer?.cancel();
+    });
+
+    if (answer == _currentProblem.answer) {
+      _correctAnswer = true;
+      _streak++;
+      final points = _timeLeft + (_streak * 2);
+      _score += points;
+      setState(() {
+        _message = 'Правильно! +$points очков';
       });
+    } else {
+      _correctAnswer = false;
+      _streak = 0;
+      setState(() {
+        _message = 'Неправильно! Правильный ответ: ${_currentProblem.answer}';
+      });
+    }
+
+    _nextProblemTimer = Timer(const Duration(seconds: 2), _nextProblem);
+  }
+
+  void _nextProblem() {
+    _nextProblemTimer?.cancel();
+
+    if (_currentProblemIndex < _problems.length - 1) {
+      setState(() {
+        _currentProblemIndex++;
+        _selectedAnswer = null;
+        _answerRevealed = false;
+        _correctAnswer = false;
+        _timeLeft = _currentProblem.timeLimit;
+        _message = 'Вопрос ${_currentProblemIndex + 1} из ${_problems.length}';
+      });
+      _startTimer();
+    } else {
+      _endGame();
     }
   }
 
   void _endGame() {
-    _timer?.cancel();
+    setState(() {
+      _gameActive = false;
+      _gameOver = true;
+      _message = 'Игра окончена! Твой счёт: $_score';
+    });
+  }
 
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: const Text('Игра окончена!'),
-        content: Text('Твой счёт: $_score очков'),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _startGame();
-            },
-            child: const Text('Играть снова'),
-          ),
-        ],
-      ),
-    );
+  void _restart() {
+    _timer?.cancel();
+    _nextProblemTimer?.cancel();
+    _startGame();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Expanded(
-          child: Column(
-            children: [
-              const SizedBox(height: 20),
-              Image.asset(
-                widget.asset,
-                height: 100,
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    height: 100,
-                    decoration: BoxDecoration(
-                      color: Colors.blue.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(15),
+    return Scaffold(
+      appBar: GameAppBar(
+        title: 'Математический спринт',
+        score: _score,
+      ),
+      body: Column(
+        children: [
+          // Жизни и серия
+          Container(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: List.generate(3, (index) {
+                    return Icon(
+                      Icons.favorite,
+                      color: index < _lives ? Colors.red : Colors.grey,
+                      size: 24,
+                    );
+                  }),
+                ),
+                Text(
+                  'Серия: $_streak',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    color: AppTheme.textDark,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // Таймер
+          Container(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        height: 20,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          gradient: LinearGradient(
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                            colors: [
+                              _timeLeft > 5 ? Colors.green : Colors.red,
+                              _timeLeft > 5 ? Colors.lightGreen : Colors.orange,
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
-                    child: const Icon(
-                      Icons.calculate,
-                      size: 50,
-                      color: Colors.blue,
+                    const SizedBox(width: 10),
+                    Text(
+                      '$_timeLeft с',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w900,
+                        color: AppTheme.textDark,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          // Сообщение
+          Container(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              _message,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w900,
+                color: _correctAnswer ? Colors.green : (_answerRevealed ? Colors.red : AppTheme.textDark),
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          // Вопрос
+          Expanded(
+            flex: 2,
+            child: Container(
+              padding: const EdgeInsets.all(20),
+              child: Center(
+                child: Text(
+                  _currentProblem.question,
+                  style: const TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.w900,
+                    color: AppTheme.textDark,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+          ),
+          // Ответы
+          Expanded(
+            flex: 3,
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              child: GridView.builder(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 2.3,
+                ),
+                itemCount: _currentProblem.options.length,
+                itemBuilder: (context, index) {
+                  final option = _currentProblem.options[index];
+                  final isSelected = _selectedAnswer == option;
+                  final isCorrect = _answerRevealed && option == _currentProblem.answer;
+                  final isWrong = _answerRevealed && isSelected && !isCorrect;
+
+                  return GestureDetector(
+                    onTap: () => _selectAnswer(option),
+                    child: Card3D(
+                      padding: const EdgeInsets.all(12),
+                      radius: 16,
+                      gradient: isCorrect
+                          ? AppTheme.greenGradient
+                          : isWrong
+                              ? AppTheme.crimsonGradient
+                              : isSelected
+                                  ? AppTheme.goldGradient
+                                  : AppTheme.sapphireGradient,
+                      child: Center(
+                        child: Text(
+                          option,
+                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
                     ),
                   );
                 },
               ),
-              const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Row(
-                    children: [
-                      const Icon(Icons.star, color: Colors.amber),
-                      Text(
-                        ' $_score',
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      const Icon(Icons.favorite, color: Colors.red),
-                      Text(
-                        ' $_lives',
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      const Icon(Icons.timer, color: Colors.blue),
-                      Text(
-                        ' $_timeLeft',
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Colors.blue.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(15),
-                  border: Border.all(color: Colors.blue),
-                ),
-                child: Text(
-                  _currentQuestion,
-                  style: const TextStyle(
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 30),
-              Expanded(
-                child: GridView.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 15,
-                    mainAxisSpacing: 15,
-                  ),
-                  itemCount: _currentOptions.length,
-                  itemBuilder: (context, index) {
-                    return GestureDetector(
-                      onTap: () => _onAnswerSelected(index),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        decoration: BoxDecoration(
-                          color: Colors.blue,
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: Center(
-                          child: Text(
-                            _currentOptions[index],
-                            style: const TextStyle(
-                              fontSize: 24,
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.all(16),
-          child: ElevatedButton(
-            onPressed: _startGame,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
-              minimumSize: const Size(double.infinity, 50),
             ),
-            child: const Text('Новая игра'),
           ),
-        ),
-      ],
+          // Кнопка рестарта
+          if (_gameOver)
+            Container(
+              padding: const EdgeInsets.all(16),
+              child: ElevatedButton(
+                onPressed: _restart,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                ),
+                child: const Text('Играть снова'),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
