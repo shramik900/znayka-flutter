@@ -304,7 +304,7 @@ class HoloProjectorMascot extends InteractiveMascot {
         ),
         borderRadius: BorderRadius.circular(16),
       ),
-      child: super.build(context),
+      child: const SizedBox.shrink(),
     );
   }
 }
