@@ -9,6 +9,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: znayka_flutter
     
     steps:
     - uses: actions/checkout@v4
