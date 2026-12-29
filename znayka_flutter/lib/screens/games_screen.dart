@@ -262,10 +262,8 @@ class _GameCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Glossy3DCard(
-      borderRadius: 16,
+    return CrystalBevel3DCard(
       onTap: onTap,
-      clickable: true,
       child: Column(
         children: [
           // Large centered 3D icon (65% of height)
@@ -276,12 +274,12 @@ class _GameCard extends StatelessWidget {
                 width: double.infinity,
                 height: double.infinity,
                 padding: const EdgeInsets.all(8),
-                child: game.id == 'math_sprint' 
-                    ? SafeMascotImage('assets/images/subj_math.png', fit: BoxFit.contain)
-                    : Image.asset(
-                        game.asset,
-                        fit: BoxFit.contain,
-                      ),
+                child: Image.asset(
+                  game.id == 'math_sprint' 
+                      ? 'assets/images/subj_math.png'
+                      : game.asset,
+                  fit: BoxFit.contain,
+                ),
               ),
             ),
           ),

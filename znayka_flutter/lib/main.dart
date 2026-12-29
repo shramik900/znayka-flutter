@@ -9,7 +9,7 @@ Future<void> main() async {
   // Инициализация менеджера сохранения
   await SaveManager.instance.init();
   // Полноэкранный режим без системных панелей — каждый экран занимает 100%.
-  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,

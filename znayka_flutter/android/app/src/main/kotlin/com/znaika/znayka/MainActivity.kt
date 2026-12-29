@@ -1,5 +1,11 @@
 package com.znaika.znayka
 
 import io.flutter.embedding.android.FlutterActivity
+import androidx.core.view.WindowCompat
 
-class MainActivity : FlutterActivity()
+class MainActivity : FlutterActivity() {
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+    }
+}

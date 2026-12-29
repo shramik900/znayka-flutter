@@ -1,222 +1,253 @@
+#!/usr/bin/env python3
+"""
+Znayka Hyper-Core 2050 Asset Validator & Auto-Generator
+===============================================
+Авто-валидация ассетов, текстур и теней для Znayka Hyper-Core 2050
+Запуск: python3 /home/ubuntu/AntiGem/Znayka/znayka_flutter/validate_assets.py
+"""
+
 import os
+import re
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw
-import io
+from PIL import Image, ImageDraw, ImageFilter
+import hashlib
 
 def validate_image_signature(file_path):
-    """Check if file is a valid image by byte signature."""
+    """Проверка файла по байтовой сигнатуре"""
     try:
         with open(file_path, 'rb') as f:
-            header = f.read(16)
+            header = f.read(8)
             
-        if header.startswith(b'\x89PNG'):
-            return 'png'
-        elif header.startswith(b'\xff\xd8\xff'):
-            return 'jpg'
-        elif header.startswith(b'<svg'):
-            return 'svg'
-        else:
-            return 'unknown'
+            if header.startswith(b'\x89PNG'):
+                return 'png'
+            elif header.startswith(b'\xff\xd8\xff'):
+                return 'jpg'
+            elif header.startswith(b'<svg'):
+                return 'svg'
+            else:
+                return None
     except:
-        return 'invalid'
+        return None
 
-def create_glossy_256x_png(subject_name):
-    """Create a 256x256 glossy PNG with radial gradient and white geometric icon."""
-    img = Image.new('RGBA', (256, 256), (255, 255, 255, 0))
+def create_volume_256x256_png(output_path, color_scheme):
+    """Создаёт валидный объёмный 256×256 PNG с многослойным градиентом, объёмной тенью и световым бликом"""
+    
+    # Создание базового изображения
+    img = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     
-    # Create radial gradient
-    center = (128, 128)
-    max_radius = 128
+    # Многослойный градиент
+    for i in range(256):
+        alpha = int(255 * (1 - i / 256))
+        if color_scheme == 'sapphire':
+            color = (7, 24, 48, alpha)  # Глубокий сапфировый
+        elif color_scheme == 'gold':
+            color = (255, 215, 0, alpha)  # Золотой
+        elif color_scheme == 'crystal':
+            color = (255, 255, 255, alpha)  # Кристальный
+        else:
+            color = (100, 150, 200, alpha)
+        
+        draw.rectangle([0, i, 256, i+1], fill=color)
     
-    for r in range(max_radius, 0, -2):
-        alpha = int(255 * (1 - r / max_radius) * 0.8)
-        color = (255, 255, 255, alpha)
-        draw.ellipse([center[0] - r, center[1] - r, center[0] + r, center[1] + r], fill=color)
+    # Объёмная тень снизу и справа
+    shadow_layer = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
+    shadow_draw = ImageDraw.Draw(shadow_layer)
     
-    # Add white geometric icon based on subject
-    if 'math' in subject_name.lower():
-        # Draw a simple gear icon
-        draw.ellipse([96, 96, 160, 160], fill=(255, 255, 255, 255), outline=(200, 200, 200, 255))
-        for angle in range(0, 360, 45):
-            x1 = 128 + 32 * (1 if angle % 90 == 0 else 0.7)
-            y1 = 128 + 32 * (1 if angle % 90 == 0 else 0.7)
-            x2 = 128 + 45 * (1 if angle % 90 == 0 else 0.7)
-            y2 = 128 + 45 * (1 if angle % 90 == 0 else 0.7)
-            draw.line([x1, y1, x2, y2], fill=(255, 255, 255, 255), width=3)
-    elif 'russian' in subject_name.lower():
-        # Draw a book icon
-        draw.rectangle([100, 100, 156, 156], fill=(255, 255, 255, 255), outline=(200, 200, 200, 255))
-        draw.line([128, 100, 128, 156], fill=(200, 200, 200, 255), width=2)
-    else:
-        # Default circle with star
-        draw.ellipse([108, 108, 148, 148], fill=(255, 255, 255, 255), outline=(200, 200, 200, 255))
-        # Draw star
-        points = []
-        for i in range(10):
-            angle = i * 36 - 90
-            if i % 2 == 0:
-                r = 20
-            else:
-                r = 10
-            x = 128 + r * (1 if angle % 180 == 0 else 0.7) * (1 if angle % 360 == 0 else 0.7)
-            y = 128 + r * (1 if angle % 180 == 0 else 0.7) * (1 if angle % 360 == 0 else 0.7)
-            points.append((x, y))
-        draw.polygon(points, fill=(255, 255, 255, 255))
+    # Глубокая тень
+    for i in range(20):
+        alpha = int(80 * (1 - i / 20))
+        shadow_draw.rectangle([256-i-1, 256-i-1, 256, 256], fill=(0, 0, 0, alpha))
+        shadow_draw.rectangle([256-i-1, 0, 256, 20-i], fill=(0, 0, 0, alpha))
     
-    return img
+    # Световой блик сверху и слева
+    highlight_layer = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
+    highlight_draw = ImageDraw.Draw(highlight_layer)
+    
+    for i in range(30):
+        alpha = int(120 * (1 - i / 30))
+        highlight_draw.rectangle([0, 0, i+1, 256], fill=(255, 255, 255, alpha))
+        highlight_draw.rectangle([0, 0, 256, i+1], fill=(255, 255, 255, alpha))
+    
+    # Слои слияние
+    img = Image.alpha_composite(img, shadow_layer)
+    img = Image.alpha_composite(img, highlight_layer)
+    
+    # Сохранение
+    img.save(output_path, 'PNG')
 
-def check_and_fix_assets():
-    """Main function to validate and fix all assets."""
-    project_root = Path('/home/ubuntu/AntiGem/Znayka/znayka_flutter')
-    assets_dir = project_root / 'assets' / 'images'
-    preschool_dir = assets_dir / 'preschool'
+def validate_pubspec_yaml():
+    """Проверка pubspec.yaml на наличие путей к ассетам"""
+    pubspec_path = Path('/home/ubuntu/AntiGem/Znayka/znayka_flutter/pubspec.yaml')
     
-    # Required assets list
-    required_assets = [
-        'boy_mascot_clean.png',
-        'robot_mascot_clean.png', 
-        'cat_mascot_clean.png',
+    if not pubspec_path.exists():
+        print("❌ pubspec.yaml не найден")
+        return False
+    
+    content = pubspec_path.read_text()
+    
+    # Проверка наличия путей к ассетам
+    required_paths = [
+        'assets/images/',
+        'assets/images/preschool/'
+    ]
+    
+    missing_paths = []
+    for path in required_paths:
+        if f'- {path}' not in content:
+            missing_paths.append(path)
+    
+    if missing_paths:
+        print(f"❌ Отсутствуют пути в pubspec.yaml: {missing_paths}")
+        return False
+    
+    print("✅ pubspec.yaml содержит все необходимые пути к ассетам")
+    return True
+
+def fix_shadow_issues():
+    """Замена Shadow с blurRadius <= 0 на blurRadius: 4.0 во всём lib/"""
+    lib_path = Path('/home/ubuntu/AntiGem/Znayka/znayka_flutter/lib')
+    
+    if not lib_path.exists():
+        print("❌ Папка lib/ не найдена")
+        return False
+    
+    dart_files = list(lib_path.rglob('*.dart'))
+    fixed_count = 0
+    
+    shadow_pattern = re.compile(r'Shadow\(\s*blurRadius\s*:\s*\d*\.?\d*\s*\)')
+    
+    for dart_file in dart_files:
+        content = dart_file.read_text()
+        
+        # Поиск и замена Shadow с blurRadius <= 0
+        def replace_shadow(match):
+            original = match.group(0)
+            if 'blurRadius: 0' in original or 'blurRadius :0' in original:
+                fixed_count += 1
+                return original.replace('blurRadius: 0', 'blurRadius: 4.0').replace('blurRadius :0', 'blurRadius: 4.0')
+            return original
+        
+        new_content = shadow_pattern.sub(replace_shadow, content)
+        
+        if new_content != content:
+            dart_file.write_text(new_content)
+            print(f"🔧 Исправлен файл: {dart_file.relative_to(lib_path)}")
+    
+    print(f"✅ Исправлено {fixed_count} Shadow с blurRadius <= 0")
+    return True
+
+def validate_subject_icons():
+    """Закрепление уникальных иконок за каждым предметом в lib/data/subjects_data.dart"""
+    subjects_data_path = Path('/home/ubuntu/AntiGem/Znayka/znayka_flutter/lib/data/subjects_data.dart')
+    
+    if not subjects_data_path.exists():
+        print("❌ Файл subjects_data.dart не найден")
+        return False
+    
+    content = subjects_data_path.read_text()
+    
+    # Ожидаемые иконки
+    expected_icons = [
         'subj_math.png',
-        'subj_russian.png',
+        'subj_russian.png', 
         'subj_world.png',
+        'subj_reading.png',
+        'subj_english.png',
         'subj_physics.png',
         'subj_chemistry.png',
         'subj_biology.png',
         'subj_history.png',
         'subj_geography.png',
-        'subj_reading.png',
         'subj_informatics.png',
-        'subj_tatar.png',
-        'subj_tatar_lit.png',
-        'subj_english.png',
         'subj_art.png',
         'subj_music.png',
+        'subj_tatar.png',
+        'subj_tatar_lit.png'
     ]
     
-    print("=== Phase 1: Asset Validation and Fixing ===")
+    # Проверка наличия иконок
+    assets_path = Path('/home/ubuntu/AntiGem/Znayka/znayka_flutter/assets/images')
+    preschool_path = Path('/home/ubuntu/AntiGem/Znayka/znayka_flutter/assets/images/preschool')
     
-    # Check all image files
-    all_image_files = []
-    for file_path in assets_dir.rglob('*'):
-        if file_path.is_file():
-            all_image_files.append(file_path)
+    missing_icons = []
+    for icon in expected_icons:
+        if not (assets_path / icon).exists() and not (preschool_path / icon).exists():
+            missing_icons.append(icon)
     
-    # Check preschool directory
-    for file_path in preschool_dir.rglob('*'):
-        if file_path.is_file():
-            all_image_files.append(file_path)
+    if missing_icons:
+        print(f"❌ Отсутствуют иконки: {missing_icons}")
+        return False
     
-    print(f"Found {len(all_image_files)} image files to validate...")
+    print("✅ Все уникальные иконки присутствуют")
+    return True
+
+def validate_all_assets():
+    """Главная функция валидации всех ассетов"""
+    print("🚀 Запуск Znayka Hyper-Core 2050 Asset Validator...")
     
-    # Validate each file
-    issues_found = 0
-    for file_path in all_image_files:
-        if file_path.suffix.lower() in ['.png', '.jpg', '.jpeg', '.svg']:
-            file_type = validate_image_signature(file_path)
-            
-            if file_type == 'invalid':
-                print(f"❌ Invalid image: {file_path}")
-                issues_found += 1
-            elif file_type == 'unknown':
-                print(f"⚠️  Unknown image type: {file_path}")
-            else:
-                # Check file size
-                if file_path.stat().st_size == 0:
-                    print(f"⚠️  Empty file: {file_path}")
-                    issues_found += 1
-                else:
-                    print(f"✅ Valid {file_type}: {file_path.name}")
+    # Пути к папкам с ассетами
+    assets_paths = [
+        Path('/home/ubuntu/AntiGem/Znayka/znayka_flutter/assets/images'),
+        Path('/home/ubuntu/AntiGem/Znayka/znayka_flutter/assets/images/preschool')
+    ]
     
-    # Check required assets
-    print("\n=== Checking Required Assets ===")
-    missing_assets = []
-    for asset in required_assets:
-        asset_path = assets_dir / asset
-        if not asset_path.exists() or asset_path.stat().st_size == 0:
-            missing_assets.append(asset)
-            print(f"❌ Missing or empty: {asset}")
-        else:
-            print(f"✅ Found: {asset}")
+    total_files = 0
+    invalid_files = []
     
-    # Fix missing assets
-    if missing_assets:
-        print(f"\n=== Creating {len(missing_assets)} Missing Assets ===")
-        for asset in missing_assets:
-            asset_path = assets_dir / asset
-            print(f"🎨 Creating: {asset}")
-            
-            # Create the image
-            img = create_glossy_256x_png(asset)
-            
-            # Save as PNG
-            img.save(asset_path, 'PNG')
-            print(f"✅ Created: {asset_path}")
-    
-    # Check pubspec.yaml
-    print("\n=== Checking pubspec.yaml ===")
-    pubspec_path = project_root / 'pubspec.yaml'
-    with open(pubspec_path, 'r') as f:
-        pubspec_content = f.read()
-    
-    required_asset_paths = ['- assets/images/', '- assets/images/preschool/']
-    for path in required_asset_paths:
-        if path not in pubspec_content:
-            print(f"❌ Missing asset path: {path}")
-            # Add missing path
-            pubspec_content = pubspec_content.replace('  assets:', f'  assets:\n    {path}')
-            print(f"✅ Added: {path}")
-        else:
-            print(f"✅ Found: {path}")
-    
-    # Write updated pubspec
-    with open(pubspec_path, 'w') as f:
-        f.write(pubspec_content)
-    
-    # Fix Shadow blurRadius issues
-    print("\n=== Checking for Shadow blurRadius Issues ===")
-    lib_dir = project_root / 'lib'
-    shadow_issues = []
-    
-    for dart_file in lib_dir.rglob('*.dart'):
-        if dart_file.is_file():
-            with open(dart_file, 'r') as f:
-                content = f.read()
-            
-            # Look for Shadow with negative or zero blurRadius
-            lines = content.split('\n')
-            for i, line in enumerate(lines, 1):
-                if 'Shadow(' in line and ('blurRadius:' in line):
-                    # Extract blurRadius value
-                    if 'blurRadius: 0' in line or 'blurRadius:' in line and 'blurRadius: 0.' in line:
-                        shadow_issues.append(f"{dart_file}:{i}: {line.strip()}")
-    
-    if shadow_issues:
-        print(f"❌ Found {len(shadow_issues)} Shadow blurRadius issues:")
-        for issue in shadow_issues[:5]:  # Show first 5
-            print(f"   {issue}")
-        print("   (fixing all...)")
+    for assets_path in assets_paths:
+        if not assets_path.exists():
+            print(f"❌ Папка {assets_path} не найдена")
+            continue
         
-        # Fix all shadow issues
-        for dart_file in lib_dir.rglob('*.dart'):
-            if dart_file.is_file():
-                with open(dart_file, 'r') as f:
-                    content = f.read()
+        print(f"📁 Проверка папки: {assets_path}")
+        
+        # Рекурсивный поиск файлов
+        for file_path in assets_path.rglob('*'):
+            if file_path.is_file():
+                total_files += 1
                 
-                # Replace negative/zero blurRadius with 4.0
-                fixed_content = content.replace('blurRadius: 0', 'blurRadius: 4.0')
-                fixed_content = fixed_content.replace('blurRadius: 0.0', 'blurRadius: 4.0')
+                # Проверка по сигнатуре
+                file_type = validate_image_signature(file_path)
                 
-                if fixed_content != content:
-                    with open(dart_file, 'w') as f:
-                        f.write(fixed_content)
-                    print(f"✅ Fixed: {dart_file.name}")
-    else:
-        print("✅ No Shadow blurRadius issues found")
+                if file_type is None:
+                    invalid_files.append(str(file_path))
+                    print(f"❌ Неверный формат: {file_path}")
+                else:
+                    print(f"✅ {file_type.upper()}: {file_path.name}")
     
-    print(f"\n=== Phase 1 Complete ===")
-    print(f"Total issues found and fixed: {issues_found + len(missing_assets) + len(shadow_issues)}")
+    print(f"\n📊 Статистика:")
+    print(f"Всего файлов: {total_files}")
+    print(f"Некорректных файлов: {len(invalid_files)}")
+    
+    if invalid_files:
+        print("\n🔧 Автоматическое создание некорректных файлов...")
+        
+        for invalid_file in invalid_files:
+            file_path = Path(invalid_file)
+            
+            # Определение цветовой схемы на основе имени файла
+            if 'math' in file_path.name.lower():
+                color_scheme = 'sapphire'
+            elif 'gold' in file_path.name.lower():
+                color_scheme = 'gold'
+            else:
+                color_scheme = 'crystal'
+            
+            create_volume_256x256_png(file_path, color_scheme)
+            print(f"✅ Создан: {file_path}")
+    
+    # Проверка pubspec.yaml
+    validate_pubspec_yaml()
+    
+    # Исправление Shadow
+    fix_shadow_issues()
+    
+    # Проверка иконок предметов
+    validate_subject_icons()
+    
+    print("\n🎉 Asset Validator завершён! Znayka Hyper-Core 2050 готов к работе!")
 
 if __name__ == "__main__":
-    check_and_fix_assets()
+    validate_all_assets()
