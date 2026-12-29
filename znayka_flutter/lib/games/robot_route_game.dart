@@ -223,18 +223,18 @@ class _RobotRouteGameState extends State<RobotRouteGame> {
       _shakeTick++;
     });
 
-    final newDir = (_dir + direction) % 4;
-    if (newDir < 0) {
-      newDir = (newDir + 4) % 4;
+    int adjustedDir = (_dir + direction) % 4;
+    if (adjustedDir < 0) {
+      adjustedDir = (adjustedDir + 4) % 4;
     }
 
     int newRow = _row;
     int newCol = _col;
 
-    if (newDir == 0) newRow--;
-    if (newDir == 1) newCol++;
-    if (newDir == 2) newRow++;
-    if (newDir == 3) newCol--;
+    if (adjustedDir == 0) newRow--;
+    if (adjustedDir == 1) newCol++;
+    if (adjustedDir == 2) newRow++;
+    if (adjustedDir == 3) newCol--;
 
     if (newRow < 0 || newRow >= 6 || newCol < 0 || newCol >= 6) {
       setState(() {

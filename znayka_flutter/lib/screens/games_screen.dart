@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:znayka/games/atom_game.dart';
+import 'package:znayka/games/algebra_scales_game.dart';
 import 'package:znayka/games/balance_game.dart';
 import 'package:znayka/games/blitz_game.dart';
+import 'package:znayka/games/blitz_quiz_game.dart';
 import 'package:znayka/games/chem_lab_game.dart';
 import 'package:znayka/games/game_ui.dart';
 import 'package:znayka/games/geo_search_game.dart';
