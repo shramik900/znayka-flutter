@@ -1,0 +1,36 @@
+name: Build Znayka Android APK
+
+on:
+  push:
+    branches: [ feature/ui-merge ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.50.4'
+    
+    - name: Install dependencies
+      run: |
+        flutter pub get
+        cd android && ./gradlew --version
+    
+    - name: Build APK
+      run: |
+        echo "android.nonTransitiveRClass=false" >> android/gradle.properties
+        echo "android.experimental.aarMetadata=false" >> android/gradle.properties
+        echo "android.experimental.aarMetadataVerification=false" >> android/gradle.properties
+        flutter build apk --debug --no-shrink
+    
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: znayka-debug-apk
+        path: build/app/outputs/flutter-apk/app-debug.apk

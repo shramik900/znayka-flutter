@@ -1,0 +1,82 @@
+{
+  "$schema": "https://opencode.ai",
+  "provider": {
+    "colab": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Google Colab T4 GPU (Vision)",
+      "options": {
+        "baseURL": "https://producing-exterior-kenny-cite.trycloudflare.com/v1",
+        "apiKey": "ollama"
+      },
+      "models": {
+        "qwen3-vl:8b": {
+          "name": "Qwen 3 VL 8B (Картинки + Код + Tools)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    },
+    "llm7": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LLM7 Free (Живые модели)",
+      "options": {
+        "baseURL": "https://api.llm7.io/v1",
+        "apiKey": "free"
+      },
+      "models": {
+        "Qwen3.8-Flash": {
+          "name": "Qwen3.8-Flash (LLM7 Free)"
+        },
+        "Voxtral-Mini-3B-2507": {
+          "name": "Voxtral-Mini-3B-2507 (LLM7 Free)"
+        },
+        "Voxtral-Small-24B-2507": {
+          "name": "Voxtral-Small-24B-2507 (LLM7 Free)"
+        },
+        "XiaomiMiMo/MiMo-V2.6-Flash": {
+          "name": "XiaomiMiMo/MiMo-V2.6-Flash (LLM7 Free)"
+        },
+        "XiaomiMiMo/MiMo-V2.6-Pro": {
+          "name": "XiaomiMiMo/MiMo-V2.6-Pro (LLM7 Free)"
+        },
+        "anthropic/claude-opus-4-6": {
+          "name": "anthropic/claude-opus-4-6 (LLM7 Free)"
+        },
+        "anthropic/claude-opus-4-7": {
+          "name": "anthropic/claude-opus-4-7 (LLM7 Free)"
+        },
+        "anthropic/claude-opus-4-8": {
+          "name": "anthropic/claude-opus-4-8 (LLM7 Free)"
+        },
+        "anthropic/claude-sonnet-4-6": {
+          "name": "anthropic/claude-sonnet-4-6 (LLM7 Free)"
+        },
+        "anthropic/claude-sonnet-5": {
+          "name": "anthropic/claude-sonnet-5 (LLM7 Free)"
+        },
+        "anthropic/claude-sonnet-5-5": {
+          "name": "anthropic/claude-sonnet-5-5 (LLM7 Free)"
+        },
+        "chroma-v.46-flash": {
+          "name": "chroma-v.46-flash (LLM7 Free)"
+        },
+        "claude-fable-5": {
+          "name": "claude-fable-5 (LLM7 Free)"
+        },
+        "claude-fable-5-2": {
+          "name": "claude-fable-5-2 (LLM7 Free)"
+        },
+        "claude-haiku-4-5": {
+          "name": "claude-haiku-4-5 (LLM7 Free)"
+        }
+      }
+    }
+  }
+}

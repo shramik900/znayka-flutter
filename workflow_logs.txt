@@ -1,0 +1,282 @@
+Build final APK	Set up job	﻿2026-12-28T13:55:48.0218542Z Current runner version: '2.338.2'
+Build final APK	Set up job	2026-12-28T13:55:48.0240565Z ##[group]Runner Image Provisioner
+Build final APK	Set up job	2026-12-28T13:55:48.0241298Z Hosted Compute Agent
+Build final APK	Set up job	2026-12-28T13:55:48.0242008Z Version: 20261207.648
+Build final APK	Set up job	2026-12-28T13:55:48.0242607Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Build final APK	Set up job	2026-12-28T13:55:48.0243223Z Build Date: 2026-12-07T12:11:09Z
+Build final APK	Set up job	2026-12-28T13:55:48.0243836Z Worker ID: {3b4179fc-feba-4e47-aab9-1e17fc0cb541}
+Build final APK	Set up job	2026-12-28T13:55:48.0244455Z Region: westus3
+Build final APK	Set up job	2026-12-28T13:55:48.0244902Z Cloud: Azure
+Build final APK	Set up job	2026-12-28T13:55:48.0245401Z ##[endgroup]
+Build final APK	Set up job	2026-12-28T13:55:48.0246579Z ##[group]Operating System
+Build final APK	Set up job	2026-12-28T13:55:48.0247130Z Ubuntu
+Build final APK	Set up job	2026-12-28T13:55:48.0247601Z 26.04.1
+Build final APK	Set up job	2026-12-28T13:55:48.0248030Z LTS
+Build final APK	Set up job	2026-12-28T13:55:48.0248488Z ##[endgroup]
+Build final APK	Set up job	2026-12-28T13:55:48.0248948Z ##[group]Runner Image
+Build final APK	Set up job	2026-12-28T13:55:48.0249443Z Image: ubuntu-26.04
+Build final APK	Set up job	2026-12-28T13:55:48.0249982Z Version: 20261214.36.1
+Build final APK	Set up job	2026-12-28T13:55:48.0250829Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+Build final APK	Set up job	2026-12-28T13:55:48.0252483Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+Build final APK	Set up job	2026-12-28T13:55:48.0253260Z ##[endgroup]
+Build final APK	Set up job	2026-12-28T13:55:48.0254364Z ##[group]GITHUB_TOKEN Permissions
+Build final APK	Set up job	2026-12-28T13:55:48.0255875Z Contents: read
+Build final APK	Set up job	2026-12-28T13:55:48.0256497Z Metadata: read
+Build final APK	Set up job	2026-12-28T13:55:48.0256957Z Packages: read
+Build final APK	Set up job	2026-12-28T13:55:48.0257509Z ##[endgroup]
+Build final APK	Set up job	2026-12-28T13:55:48.0259233Z Secret source: Actions
+Build final APK	Set up job	2026-12-28T13:55:48.0260042Z Cache mode: write
+Build final APK	Set up job	2026-12-28T13:55:48.0260657Z Prepare workflow directory
+Build final APK	Set up job	2026-12-28T13:55:48.0587920Z Prepare all required actions
+Build final APK	Set up job	2026-12-28T13:55:48.0642703Z Getting action download info
+Build final APK	Set up job	2026-12-28T13:55:48.4734249Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Build final APK	Set up job	2026-12-28T13:55:48.6338848Z Download action repository 'subosito/flutter-action@v2' (SHA:65e5822761c45b7f5db6a348c78e39e77e3ff2dc)
+Build final APK	Set up job	2026-12-28T13:55:49.0314706Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Build final APK	Set up job	2026-12-28T13:55:49.2222548Z Getting action download info
+Build final APK	Set up job	2026-12-28T13:55:49.4167851Z Download action repository 'actions/cache@v5' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+Build final APK	Set up job	2026-12-28T13:55:49.6414792Z Complete job name: Build final APK
+Build final APK	Run actions/checkout@v4	﻿2026-12-28T13:55:49.7256880Z ##[group]Run actions/checkout@v4
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7258003Z with:
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7258733Z   repository: shramik900/znayka-flutter
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7265270Z   token: ***
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7265974Z   ssh-strict: true
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7266688Z   ssh-user: git
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7267409Z   persist-credentials: true
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7268197Z   clean: true
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7268916Z   sparse-checkout-cone-mode: true
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7269776Z   fetch-depth: 1
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7270481Z   fetch-tags: false
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7271209Z   show-progress: true
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7272011Z   lfs: false
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7272695Z   submodules: false
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7273462Z   set-safe-directory: true
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7274289Z   allow-unsafe-pr-checkout: false
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.7275317Z ##[endgroup]
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8210059Z Syncing repository: shramik900/znayka-flutter
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8213737Z ##[group]Getting Git version info
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8215667Z Working directory is '/home/runner/work/znayka-flutter/znayka-flutter'
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8218474Z [command]/usr/bin/git version
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8219791Z git version 2.56.1
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8224295Z ##[endgroup]
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8235936Z Temporarily overriding HOME='/home/runner/work/_temp/1bcccf12-2c0c-456e-8f34-60c7151943ff' before making global git config changes
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8239373Z Adding repository directory to the temporary git global config as a safe directory
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8242750Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/znayka-flutter/znayka-flutter
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8301372Z Deleting the contents of '/home/runner/work/znayka-flutter/znayka-flutter'
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8305096Z ##[group]Initializing the repository
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8309768Z [command]/usr/bin/git init /home/runner/work/znayka-flutter/znayka-flutter
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8407213Z hint: Using 'master' as the name for the initial branch. This default branch name
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8409885Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8412489Z hint: to use in all of your new repositories, which will suppress this warning,
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8414542Z hint: call:
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8415660Z hint:
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8417004Z hint: 	git config --global init.defaultBranch <name>
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8418640Z hint:
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8430831Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8433911Z hint: 'development'. The just-created branch can be renamed via this command:
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8436267Z hint:
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8437793Z hint: 	git branch -m <name>
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8439650Z hint:
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8442259Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8444902Z Initialized empty Git repository in /home/runner/work/znayka-flutter/znayka-flutter/.git/
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8447945Z [command]/usr/bin/git remote add origin https://github.com/shramik900/znayka-flutter
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8501037Z ##[endgroup]
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8512583Z ##[group]Disabling automatic garbage collection
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8514135Z [command]/usr/bin/git config --local gc.auto 0
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8540997Z ##[endgroup]
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8542992Z ##[group]Setting up auth
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8573293Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.8620395Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.9118178Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.9154273Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.9434483Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.9469194Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.9719144Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.9758353Z ##[endgroup]
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.9760384Z ##[group]Fetching the repository
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:49.9771178Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +501e9ad72c129cd5fe346d1d31fea3ff71adf25c:refs/remotes/origin/feature/ui-merge
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.1644774Z From https://github.com/shramik900/znayka-flutter
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.1648374Z  * [new ref]         501e9ad72c129cd5fe346d1d31fea3ff71adf25c -> origin/feature/ui-merge
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.1651090Z ##[endgroup]
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.1652097Z ##[group]Determining the checkout info
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.1653014Z ##[endgroup]
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.1657119Z [command]/usr/bin/git sparse-checkout disable
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.1787515Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.1878137Z ##[group]Checking out the ref
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.1882100Z [command]/usr/bin/git checkout --progress --force -B feature/ui-merge refs/remotes/origin/feature/ui-merge
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.5879571Z Switched to a new branch 'feature/ui-merge'
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.5883894Z branch 'feature/ui-merge' set up to track 'origin/feature/ui-merge'.
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.5911856Z ##[endgroup]
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.5962029Z [command]/usr/bin/git log -1 --format=%H
+Build final APK	Run actions/checkout@v4	2026-12-28T13:55:53.5987169Z 501e9ad72c129cd5fe346d1d31fea3ff71adf25c
+Build final APK	Run subosito/flutter-action@v2	﻿2026-12-28T13:55:53.6302247Z ##[group]Run subosito/flutter-action@v2
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6302585Z with:
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6302763Z   channel: stable
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6302947Z   cache: true
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6303122Z   architecture: X64
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6303329Z   pub-cache-path: default
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6303525Z   dry-run: false
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6303759Z   git-source: https://github.com/flutter/flutter.git
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6304027Z ##[endgroup]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6352056Z ##[start-action display=Make yq tool available on Windows runners;id=__subosito_flutter-action.__run]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6369649Z ##[end-action id=__subosito_flutter-action.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6371757Z ##[start-action display=Make setup script executable;id=__subosito_flutter-action.__run_2]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6493182Z ##[group]Run chmod +x "$GITHUB_ACTION_PATH/setup.sh"
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6493625Z [36;1mchmod +x "$GITHUB_ACTION_PATH/setup.sh"[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6532254Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6532684Z ##[endgroup]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6852635Z ##[end-action id=__subosito_flutter-action.__run_2;outcome=success;conclusion=success;duration_ms=47]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.6855402Z ##[start-action display=Set action inputs;id=__subosito_flutter-action.flutter-action]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.7215082Z ##[group]Run $GITHUB_ACTION_PATH/setup.sh -p \
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.7215480Z [36;1m$GITHUB_ACTION_PATH/setup.sh -p \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.7215750Z [36;1m  -n '' \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.7216057Z [36;1m  -f '' \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.7216240Z [36;1m  -a 'X64' \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.7216432Z [36;1m  -k '' \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.7216611Z [36;1m  -c '' \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.7216781Z [36;1m  -l '' \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.7216963Z [36;1m  -d 'default' \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.7217278Z [36;1m  -g 'https://github.com/flutter/flutter.git' \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.7217572Z [36;1m  stable[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.7253048Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.7253374Z ##[endgroup]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.9668103Z ##[end-action id=__subosito_flutter-action.flutter-action;outcome=success;conclusion=success;duration_ms=281]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.9672998Z ##[start-action display=Cache Flutter;id=__subosito_flutter-action.cache-flutter]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.9895241Z ##[group]Run actions/cache@v5
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.9895639Z with:
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.9896001Z   path: /opt/hostedtoolcache/flutter/stable-3.50.4-x64
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.9896419Z   key: flutter-linux-stable-3.50.4-x64-fd84ba6db81a704a5cc59ea539c3ecc244c930b3
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.9896792Z   enableCrossOsArchive: false
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.9897018Z   fail-on-cache-miss: false
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.9897224Z   lookup-only: false
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.9897413Z   save-always: false
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:53.9897599Z ##[endgroup]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:54.3113891Z Cache hit for: flutter-linux-stable-3.50.4-x64-fd84ba6db81a704a5cc59ea539c3ecc244c930b3
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:55.5344526Z Received 58720256 of 1680640186 (3.5%), 55.9 MBs/sec
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:56.5351945Z Received 247463936 of 1680640186 (14.7%), 117.9 MBs/sec
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:57.5392902Z Received 398458880 of 1680640186 (23.7%), 126.6 MBs/sec
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:58.5393705Z Received 465567744 of 1680640186 (27.7%), 110.9 MBs/sec
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:55:59.5412369Z Received 671088640 of 1680640186 (39.9%), 127.9 MBs/sec
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:00.5388466Z Received 843055104 of 1680640186 (50.2%), 133.9 MBs/sec
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:01.5388278Z Received 1031798784 of 1680640186 (61.4%), 140.5 MBs/sec
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:02.5399636Z Received 1207959552 of 1680640186 (71.9%), 143.9 MBs/sec
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:03.5393510Z Received 1375731712 of 1680640186 (81.9%), 145.7 MBs/sec
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:04.5447411Z Received 1539309568 of 1680640186 (91.6%), 146.7 MBs/sec
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:05.5417121Z Received 1673527296 of 1680640186 (99.6%), 145.0 MBs/sec
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:05.5639969Z Received 1680640186 of 1680640186 (100.0%), 145.3 MBs/sec
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:05.5641045Z Cache Size: ~1603 MB (1680640186 B)
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:05.5672620Z [command]/usr/bin/tar -xf /home/runner/work/_temp/38a5749d-93c3-4a04-945e-8521817467a0/cache.tzst -P -C /home/runner/work/znayka-flutter/znayka-flutter --use-compress-program unzstd
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:15.5854619Z Cache restored successfully
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:15.7894307Z Cache restored from key: flutter-linux-stable-3.50.4-x64-fd84ba6db81a704a5cc59ea539c3ecc244c930b3
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:15.8178928Z ##[end-action id=__subosito_flutter-action.cache-flutter;outcome=success;conclusion=success;duration_ms=21850]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:15.8181496Z ##[start-action display=Cache pub dependencies;id=__subosito_flutter-action.cache-pub]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:15.9930860Z ##[group]Run actions/cache@v5
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:15.9931114Z with:
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:15.9931310Z   path: /home/runner/.pub-cache
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:15.9932792Z   key: flutter-pub-linux-stable-3.50.4-x64-fd84ba6db81a704a5cc59ea539c3ecc244c930b3-bb825c110ee2108d7e2ea9d4a63584bdbb9e76e5dd953665df6c7f6a8e36c126
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:15.9933454Z   enableCrossOsArchive: false
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:15.9933688Z   fail-on-cache-miss: false
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:15.9933902Z   lookup-only: false
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:15.9934103Z   save-always: false
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:15.9934293Z ##[endgroup]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:16.3060177Z Cache not found for input keys: flutter-pub-linux-stable-3.50.4-x64-fd84ba6db81a704a5cc59ea539c3ecc244c930b3-bb825c110ee2108d7e2ea9d4a63584bdbb9e76e5dd953665df6c7f6a8e36c126
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:16.3149623Z ##[end-action id=__subosito_flutter-action.cache-pub;outcome=success;conclusion=success;duration_ms=496]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:16.3153125Z ##[start-action display=Run setup script;id=__subosito_flutter-action.__run_3]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:16.5281760Z ##[group]Run $GITHUB_ACTION_PATH/setup.sh \
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:16.5282231Z [36;1m$GITHUB_ACTION_PATH/setup.sh \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:16.5282591Z [36;1m  -n '3.50.4' \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:16.5282908Z [36;1m  -a 'x64' \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:16.5283295Z [36;1m  -c '/opt/hostedtoolcache/flutter/stable-3.50.4-x64' \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:16.5283773Z [36;1m  -d '/home/runner/.pub-cache' \[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:16.5284125Z [36;1m  stable[0m
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:16.5330255Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:16.5330581Z ##[endgroup]
+Build final APK	Run subosito/flutter-action@v2	2026-12-28T13:56:16.7470719Z ##[end-action id=__subosito_flutter-action.__run_3;outcome=success;conclusion=success;duration_ms=431]
+Build final APK	Install dependencies	﻿2026-12-28T13:56:16.7516669Z ##[group]Run flutter pub get
+Build final APK	Install dependencies	2026-12-28T13:56:16.7516960Z [36;1mflutter pub get[0m
+Build final APK	Install dependencies	2026-12-28T13:56:16.7552643Z shell: /usr/bin/bash -e {0}
+Build final APK	Install dependencies	2026-12-28T13:56:16.7552882Z env:
+Build final APK	Install dependencies	2026-12-28T13:56:16.7553153Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.4-x64/flutter
+Build final APK	Install dependencies	2026-12-28T13:56:16.7553494Z   PUB_CACHE: /home/runner/.pub-cache
+Build final APK	Install dependencies	2026-12-28T13:56:16.7553718Z ##[endgroup]
+Build final APK	Install dependencies	2026-12-28T13:56:19.3150021Z Resolving dependencies...
+Build final APK	Install dependencies	2026-12-28T13:56:19.7129741Z Downloading packages...
+Build final APK	Install dependencies	2026-12-28T13:56:23.8821302Z   _fe_analyzer_shared 85.0.0 (112.0.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8822005Z   analyzer 7.7.1 (14.8.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8822378Z   build 2.5.4 (5.0.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8822727Z   build_config 1.1.2 (1.4.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8823093Z   build_resolvers 2.5.4 (3.0.4 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8823459Z   build_runner 2.5.4 (2.17.2 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8823837Z   build_runner_core 9.1.2 (9.3.2 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8824219Z   built_collection 5.1.2 (6.0.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8824678Z   cli_util 0.4.2 (0.6.2 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8825030Z   cupertino_icons 1.0.9 (2.0.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8825401Z   dart_style 3.1.1 (3.1.14 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8825774Z   drift 2.28.2 (2.36.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8826098Z   drift_dev 2.28.0 (2.36.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8826444Z   flutter_lints 4.0.0 (6.0.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8826809Z   flutter_svg 2.5.1 (2.6.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8827571Z   freezed 2.5.8 (4.0.3 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8827938Z   freezed_annotation 2.4.4 (3.1.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8828298Z   go_router 12.1.3 (18.2.1 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8828624Z   google_fonts 6.3.3 (9.0.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8828989Z   intl 0.19.0 (0.20.3 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8829317Z   jni_util 1.0.0 (1.0.1 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8830763Z   json_annotation 4.9.0 (4.12.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8831199Z   json_serializable 6.9.5 (6.15.2 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8832016Z   lints 4.0.0 (6.1.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8832399Z   material_color_utilities 0.13.0 (0.13.1 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8833354Z   package_config 2.2.0 (3.0.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8833743Z   petitparser 7.3.0 (7.4.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8834118Z   source_gen 2.0.0 (4.3.1 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8834594Z   source_helper 1.3.7 (1.6.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8834957Z   sqlite3 2.9.4 (3.9.4 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8835361Z   sqlite3_flutter_libs 0.5.42 (0.6.0+eol available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8835783Z   sqlparser 0.41.2 (0.46.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8836137Z   test_api 0.7.14 (0.7.16 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8836522Z   vector_graphics_compiler 1.3.4 (1.3.10 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8836920Z   xml 7.0.1 (7.4.0 available)
+Build final APK	Install dependencies	2026-12-28T13:56:23.8837235Z Got dependencies!
+Build final APK	Install dependencies	2026-12-28T13:56:23.8837691Z 35 packages have newer versions incompatible with dependency constraints.
+Build final APK	Install dependencies	2026-12-28T13:56:23.8838262Z Try `flutter pub outdated` for more information.
+Build final APK	Build APK	﻿2026-12-28T13:56:24.5225376Z ##[group]Run # Создаем конфигурацию для сборки
+Build final APK	Build APK	2026-12-28T13:56:24.5225895Z [36;1m# Создаем конфигурацию для сборки[0m
+Build final APK	Build APK	2026-12-28T13:56:24.5226240Z [36;1mcd android[0m
+Build final APK	Build APK	2026-12-28T13:56:24.5226712Z [36;1mecho "org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8" > gradle.properties[0m
+Build final APK	Build APK	2026-12-28T13:56:24.5227208Z [36;1mecho "android.useAndroidX=true" >> gradle.properties[0m
+Build final APK	Build APK	2026-12-28T13:56:24.5227587Z [36;1mecho "android.enableJetifier=true" >> gradle.properties[0m
+Build final APK	Build APK	2026-12-28T13:56:24.5227925Z [36;1mecho "android.compileSdk=36" >> gradle.properties[0m
+Build final APK	Build APK	2026-12-28T13:56:24.5228242Z [36;1mecho "android.targetSdk=36" >> gradle.properties[0m
+Build final APK	Build APK	2026-12-28T13:56:24.5228596Z [36;1mecho "android.nonTransitiveRClass=false" >> gradle.properties[0m
+Build final APK	Build APK	2026-12-28T13:56:24.5229004Z [36;1mecho "android.experimental.aarMetadata=false" >> gradle.properties[0m
+Build final APK	Build APK	2026-12-28T13:56:24.5229478Z [36;1mecho "android.experimental.aarMetadataVerification=false" >> gradle.properties[0m
+Build final APK	Build APK	2026-12-28T13:56:24.5229835Z [36;1m[0m
+Build final APK	Build APK	2026-12-28T13:56:24.5230060Z [36;1m# Собираем APK[0m
+Build final APK	Build APK	2026-12-28T13:56:24.5230273Z [36;1m./gradlew assembleDebug[0m
+Build final APK	Build APK	2026-12-28T13:56:24.5272043Z shell: /usr/bin/bash -e {0}
+Build final APK	Build APK	2026-12-28T13:56:24.5272302Z env:
+Build final APK	Build APK	2026-12-28T13:56:24.5272579Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.4-x64/flutter
+Build final APK	Build APK	2026-12-28T13:56:24.5275300Z   PUB_CACHE: /home/runner/.pub-cache
+Build final APK	Build APK	2026-12-28T13:56:24.5275565Z ##[endgroup]
+Build final APK	Build APK	2026-12-28T13:56:24.6363805Z /home/runner/work/_temp/a5f58ed1-3db3-45aa-8740-8c5615d7a710.sh: line 13: ./gradlew: No such file or directory
+Build final APK	Build APK	2026-12-28T13:56:24.6376607Z ##[error]Process completed with exit code 127.
+Build final APK	Post Run subosito/flutter-action@v2	﻿2026-12-28T13:56:24.7530532Z Post job cleanup.
+Build final APK	Post Run subosito/flutter-action@v2	2026-12-28T13:56:24.7537080Z ##[start-action display=Cache pub dependencies;id=__6f3d4081-dad7-41c0-8b02-623de491d6d3.cache-pub]
+Build final APK	Post Run subosito/flutter-action@v2	2026-12-28T13:56:24.7539857Z ##[end-action id=__6f3d4081-dad7-41c0-8b02-623de491d6d3.cache-pub;outcome=skipped;conclusion=skipped;duration_ms=0]
+Build final APK	Post Run subosito/flutter-action@v2	2026-12-28T13:56:24.7541549Z ##[start-action display=Cache Flutter;id=__6f3d4081-dad7-41c0-8b02-623de491d6d3.cache-flutter]
+Build final APK	Post Run subosito/flutter-action@v2	2026-12-28T13:56:24.7543933Z ##[end-action id=__6f3d4081-dad7-41c0-8b02-623de491d6d3.cache-flutter;outcome=skipped;conclusion=skipped;duration_ms=0]
+Build final APK	Post Run actions/checkout@v4	﻿2026-12-28T13:56:24.8745557Z Post job cleanup.
+Build final APK	Post Run actions/checkout@v4	2026-12-28T13:56:24.9540964Z [command]/usr/bin/git version
+Build final APK	Post Run actions/checkout@v4	2026-12-28T13:56:24.9577640Z git version 2.56.1
+Build final APK	Post Run actions/checkout@v4	2026-12-28T13:56:24.9609158Z Temporarily overriding HOME='/home/runner/work/_temp/061342b8-62a3-42d1-9d66-44837fdced45' before making global git config changes
+Build final APK	Post Run actions/checkout@v4	2026-12-28T13:56:24.9610494Z Adding repository directory to the temporary git global config as a safe directory
+Build final APK	Post Run actions/checkout@v4	2026-12-28T13:56:24.9614229Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/znayka-flutter/znayka-flutter
+Build final APK	Post Run actions/checkout@v4	2026-12-28T13:56:24.9946122Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build final APK	Post Run actions/checkout@v4	2026-12-28T13:56:24.9999184Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build final APK	Post Run actions/checkout@v4	2026-12-28T13:56:25.0670514Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build final APK	Post Run actions/checkout@v4	2026-12-28T13:56:25.0698608Z http.https://github.com/.extraheader
+Build final APK	Post Run actions/checkout@v4	2026-12-28T13:56:25.0708529Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Build final APK	Post Run actions/checkout@v4	2026-12-28T13:56:25.1132664Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build final APK	Post Run actions/checkout@v4	2026-12-28T13:56:25.1415778Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Build final APK	Post Run actions/checkout@v4	2026-12-28T13:56:25.1448865Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Build final APK	Complete job	﻿2026-12-28T13:56:25.1846330Z Cleaning up orphan processes
+Build final APK	Complete job	2026-12-28T13:56:25.2194985Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
