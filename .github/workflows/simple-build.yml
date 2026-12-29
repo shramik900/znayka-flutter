@@ -1,0 +1,46 @@
+name: Simple Znayka APK Build
+
+on:
+  push:
+    branches: [ feature/ui-merge ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: znayka_flutter
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Java 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+    
+    - name: Install Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        channel: 'stable'
+    
+    - name: Get Flutter dependencies
+      run: flutter pub get
+    
+    - name: Build APK
+      run: |
+        # Configure Android properties
+        echo "android.compileSdk=37" >> android/gradle.properties
+        echo "android.targetSdk=37" >> android/gradle.properties
+        echo "android.nonTransitiveRClass=false" >> android/gradle.properties
+        echo "android.experimental.aarMetadata=false" >> android/gradle.properties
+        echo "android.experimental.aarMetadataVerification=false" >> android/gradle.properties
+        flutter build apk --debug --no-shrink
+    
+    - name: Upload APK artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: znayka-debug-apk
+        path: build/app/outputs/flutter-apk/app-debug.apk
