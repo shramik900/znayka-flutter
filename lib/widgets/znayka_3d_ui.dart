@@ -1730,6 +1730,7 @@ class Card3D extends StatelessWidget {
   final double? elevation;
   final VoidCallback? onTap;
   final EdgeInsets? padding;
+  final double? radius;
 
   const Card3D({
     super.key,
@@ -1738,6 +1739,7 @@ class Card3D extends StatelessWidget {
     this.elevation,
     this.onTap,
     this.padding,
+    this.radius,
   });
 
   @override
@@ -1745,7 +1747,7 @@ class Card3D extends StatelessWidget {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(radius ?? 12),
         color: color ?? Colors.white,
         boxShadow: [
           BoxShadow(
@@ -1759,7 +1761,7 @@ class Card3D extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(radius ?? 12),
           child: child,
         ),
       ),
@@ -1767,37 +1769,3 @@ class Card3D extends StatelessWidget {
   }
 }
 
-/// Глянцевая панель приложения
-class GlossyAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final String title;
-  final Color? color;
-
-  const GlossyAppBar({
-    super.key,
-    required this.title,
-    this.color,
-  });
-
-  @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
-
-  @override
-  Widget build(BuildContext context) {
-    return AppBar(
-      title: Text(title),
-      flexibleSpace: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              color ?? Znayka3DUI.sapphireBlue,
-              color ?? Znayka3DUI.azureLight,
-            ],
-          ),
-        ),
-      ),
-      elevation: 0,
-    );
-  }
-}
