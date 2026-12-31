@@ -9,9 +9,7 @@ import 'package:znayka/widgets/znayka_3d_mascot.dart';
 import 'package:znayka/data/subjects_data.dart';
 import 'package:znayka/screens/quiz_screen.dart';
 import 'package:znayka/theme/app_theme.dart';
-import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/app_drawer.dart';
-import 'package:znayka/widgets/glossy_app_bar.dart';
 
 class OlympiadItem {
   final String title;

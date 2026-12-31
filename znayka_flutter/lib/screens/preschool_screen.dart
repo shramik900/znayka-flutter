@@ -10,7 +10,7 @@
 // ============================================================
 
 import 'package:flutter/material.dart';
-import '../widgets/znayka_3d_ui.dart' hide VoiceCharacter;
+import '../widgets/znayka_3d_ui.dart';
 import '../core/services/voice_manager.dart';
 import '../core/services/save_manager.dart';
 import 'preschool/writing_screen.dart';

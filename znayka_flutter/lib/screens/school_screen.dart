@@ -8,7 +8,6 @@ import 'package:znayka/data/subjects_data.dart';
 import 'package:znayka/widgets/subject_tile.dart';
 import 'package:znayka/screens/subject_screen.dart';
 import 'package:znayka/theme/app_theme.dart';
-import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/app_drawer.dart';
 import 'package:znayka/widgets/fitted_grid.dart';
 
