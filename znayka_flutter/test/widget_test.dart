@@ -40,6 +40,7 @@ void main() {
   testWidgets('home screen displays school subjects and class selector',
       (tester) async {
     await tester.pumpWidget(const ZnaykaApp());
+    await tester.pump(); // Flush zero-duration timers scheduled by entrance animations.
 
     expect(find.text('Знайка'), findsOneWidget);
     expect(find.text('Открой свой предмет'), findsOneWidget);
@@ -61,6 +62,7 @@ void main() {
       (tester) async {
     await SaveManager.instance.setSchoolClass(3);
     await tester.pumpWidget(const ZnaykaApp());
+    await tester.pump(); // Flush zero-duration timers scheduled by entrance animations.
 
     expect(find.text('Математика'), findsOneWidget);
     expect(find.text('Русский язык'), findsOneWidget);
@@ -860,6 +862,7 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(home: ExamsScreen(schoolClass: 9)),
     );
+    await tester.pump(); // Flush zero-duration timers scheduled by entrance animations.
 
     expect(find.byKey(const ValueKey('exams-screen')), findsOneWidget);
     expect(find.text('Подготовка к ОГЭ'), findsOneWidget);
