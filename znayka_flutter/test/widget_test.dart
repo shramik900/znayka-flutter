@@ -497,7 +497,6 @@ void main() {
       expect(material.practiceHint.trim(), isNotEmpty);
     }
   });
-
   test('curriculum grade ranges match when each subject is taught', () {
     for (var schoolClass = 5; schoolClass <= 11; schoolClass++) {
       expect(hasCurriculumFor('История', schoolClass), isTrue);
@@ -909,7 +908,7 @@ void main() {
     await tester.pumpWidget(const ZnaykaApp());
 
     expect(find.byIcon(Icons.explore_outlined), findsOneWidget);
-    expect(find.text('Открытия'), findsOneWidget);
+    expect(find.text('Открытия'), findsNWidgets(2));
     expect(find.text('Игры'), findsNothing);
     await tester.tap(find.text('Открытия').last);
     await tester.pumpAndSettle();
