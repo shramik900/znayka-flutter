@@ -60,261 +60,61 @@ class _PortraitHome extends StatelessWidget {
     final subjects = SubjectsData.homePortrait;
 
     return ZnaykaScaffold(
-      scrollable: true,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Hero banner (glass 3D card, 160 px portrait)
-          Expanded(
-            flex: 2,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-              child: _PortraitHeroBanner(
-                onStart: () => _pushScreen(context, const SchoolScreen(title: 'Школа')),
-              ),
-            ),
-          ),
-          // Subject grid (3 columns, childAspectRatio 0.92)
-          Expanded(
-            flex: 6,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-              child: FittedGrid(
-                itemCount: subjects.length,
-                crossAxisCount: 3,
-                spacing: 10,
-                childAspectRatio: 0.92,
-                itemBuilder: (ctx, idx) => SubjectTile(
-                  subject: subjects[idx],
-                  onTap: () => _pushScreen(context, SubjectScreen(subject: subjects[idx])),
-                ),
-              ),
-            ),
-          ),
-          // Bottom row: 3 wide 3D buttons
-          Expanded(
-            flex: 1,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: MatrixTiltInteractive(
-                      onTap: () {
-                        VoiceManager.instance.speak('Открываю олимпиады! Соревнуйся и побеждай!');
-                        _pushScreen(context, const OlympiadsScreen());
-                      },
-                      child: LiquidGoldShimmerButton(
-                        text: 'Олимпиады',
-                        onPressed: () => _pushScreen(context, const OlympiadsScreen()),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: MatrixTiltInteractive(
-                      onTap: () {
-                        VoiceManager.instance.speak('Запускаю игровые задания! Учимся играя!');
-                        _pushScreen(context, const GamesScreen());
-                      },
-                      child: LiquidGoldShimmerButton(
-                        text: 'Игровые задания',
-                        onPressed: () => _pushScreen(context, const GamesScreen()),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: MatrixTiltInteractive(
-                      onTap: () {
-                        VoiceManager.instance.speak('Открываю развивающие игры! Учимся и развиваемся!');
-                        _pushScreen(
-                          context,
-                          const GamesScreen(educationalOnly: true),
-                        );
-                      },
-                      child: LiquidGoldShimmerButton(
-                        text: 'Развивающие игры',
-                        onPressed: () => _pushScreen(
-                          context,
-                          const GamesScreen(educationalOnly: true),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+      scrollable: false,
+      body: LayoutBuilder(
+        builder: (context, c) {
+          final availableH = c.maxHeight;
+          final heroH = (availableH * 0.25).clamp(120.0, 200.0);
+          final gridH = availableH * 0.60;
+          final btnH = availableH * 0.15;
 
-class _PortraitHeroBanner extends StatelessWidget {
-  final VoidCallback onStart;
-
-  const _PortraitHeroBanner({required this.onStart});
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(28),
-      child: SizedBox(
-        height: 160,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            // Glass 3D card background
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(28),
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF2B8CFF), Color(0xFF0D5CE5)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0x260A2463).withOpacity(0.2),
-                    blurRadius: 16,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
-              ),
-              child: Stack(
-                children: [
-                  // Left side: title, subtitle, hero button
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 20, 0, 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'Привет, Знайка!',
-                          style: const TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w900,
-                            color: Color(0x0D1B2A),
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Готов покорять новые вершины?',
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        LiquidGoldShimmerButton(
-                          text: 'Начать обучение 🚀',
-                          onPressed: onStart,
-                          height: 40,
-                        ),
-                      ],
-                    ),
-                  ),
-                  // Right side: 3D hero art (overlaps card boundary)
-                  Positioned(
-                    right: -10,
-                    top: -10,
-                    child: Safe3DAsset(
-                      path: 'assets/images/hero_boy_robot.png',
-                      fallbackIcon: Icons.science,
-                      size: 130,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _LandscapeHome extends StatelessWidget {
-  final bool menuOpen;
-  final VoidCallback onToggleMenu;
-
-  const _LandscapeHome({
-    required this.menuOpen,
-    required this.onToggleMenu,
-  });
-
-  void _pushScreen(BuildContext context, Widget screen) {
-    Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final subjects = SubjectsData.homeLandscape;
-
-    return ZnaykaScaffold(
-      scrollable: true,
-      body: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Left: menu panel (if open)
-          if (menuOpen)
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              width: 215,
-              child: _Sidebar(onClose: onToggleMenu),
-            ),
-
-          // Center: main content
-          Expanded(
-            child: Column(
-              children: [
-                // Hero banner (145 px landscape)
-                Container(
-                  height: 145,
-                  child: _LandscapeHeroBanner(
-                    onToggleMenu: onToggleMenu,
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Hero banner (glass 3D card)
+              SizedBox(
+                height: heroH,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
+                  child: _PortraitHeroBanner(
                     onStart: () => _pushScreen(context, const SchoolScreen(title: 'Школа')),
                   ),
                 ),
-                // Subject grid (5 columns)
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: GridView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 5,
-                        childAspectRatio: 1.0,
-                        crossAxisSpacing: 8,
-                        mainAxisSpacing: 6,
-                      ),
-                      itemCount: subjects.length,
-                      itemBuilder: (ctx, idx) => SubjectTile(
-                        subject: subjects[idx],
-                        onTap: () => _pushScreen(context, SubjectScreen(subject: subjects[idx])),
-                      ),
+              ),
+              const SizedBox(height: 10),
+              // Subject grid (3 columns)
+              SizedBox(
+                height: gridH,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
+                  child: FittedGrid(
+                    itemCount: subjects.length,
+                    crossAxisCount: 3,
+                    spacing: 10,
+                    childAspectRatio: 0.92,
+                    itemBuilder: (ctx, idx) => SubjectTile(
+                      subject: subjects[idx],
+                      onTap: () => _pushScreen(context, SubjectScreen(subject: subjects[idx])),
                     ),
                   ),
                 ),
-                // Bottom row: 3 wide buttons
-                Container(
-                  height: 80,
-                  padding: const EdgeInsets.all(8),
+              ),
+              const SizedBox(height: 10),
+              // Bottom row: 3 wide 3D buttons
+              SizedBox(
+                height: btnH,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
                   child: Row(
                     children: [
                       Expanded(
                         child: MatrixTiltInteractive(
                           onTap: () {
-                            VoiceManager.instance.speak('Открываю олимпиады и соревнования! Соревнуйся и побеждай!');
+                            VoiceManager.instance.speak('Открываю олимпиады! Соревнуйся и побеждай!');
                             _pushScreen(context, const OlympiadsScreen());
                           },
                           child: LiquidGoldShimmerButton(
-                            text: 'Олимпиады и соревнования',
+                            text: 'Олимпиады',
                             onPressed: () => _pushScreen(context, const OlympiadsScreen()),
                           ),
                         ),
@@ -354,15 +154,237 @@ class _LandscapeHome extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Right profile panel
-                Container(
-                  width: 210,
-                  child: const _RightPanel(),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _PortraitHeroBanner extends StatelessWidget {
+  final VoidCallback onStart;
+
+  const _PortraitHeroBanner({required this.onStart});
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(28),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Glass 3D card background
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(28),
+              gradient: const LinearGradient(
+                colors: [Color(0xFF2B8CFF), Color(0xFF0D5CE5)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0x260A2463).withOpacity(0.2),
+                  blurRadius: 16,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+            ),
+            child: Stack(
+              children: [
+                // Left side: title, subtitle, hero button
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 0, 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Привет, Знайка!',
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          color: Color(0x0D1B2A),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Готов покорять новые вершины?',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      LiquidGoldShimmerButton(
+                        text: 'Начать обучение 🚀',
+                        onPressed: onStart,
+                        height: 40,
+                      ),
+                    ],
+                  ),
+                ),
+                // Right side: 3D hero art (overlaps card boundary)
+                Positioned(
+                  right: -10,
+                  top: -10,
+                  child: Safe3DAsset(
+                    path: 'assets/images/hero_boy_robot.png',
+                    fallbackIcon: Icons.science,
+                    size: 130,
+                  ),
                 ),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _LandscapeHome extends StatelessWidget {
+  final bool menuOpen;
+  final VoidCallback onToggleMenu;
+
+  const _LandscapeHome({
+    required this.menuOpen,
+    required this.onToggleMenu,
+  });
+
+  void _pushScreen(BuildContext context, Widget screen) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final subjects = SubjectsData.homeLandscape;
+
+    return ZnaykaScaffold(
+      scrollable: false,
+      body: LayoutBuilder(
+        builder: (context, c) {
+          final availableH = c.maxHeight;
+          final heroH = 145.0;
+          final btnH = 80.0;
+          final gridH = availableH - heroH - btnH - 40; // subtract gaps/padding
+
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Left: menu panel (if open)
+              if (menuOpen)
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  width: 215,
+                  child: _Sidebar(onClose: onToggleMenu),
+                ),
+
+              // Center: main content
+              Expanded(
+                child: Column(
+                  children: [
+                    // Hero banner (fixed height)
+                    SizedBox(
+                      height: heroH,
+                      child: _LandscapeHeroBanner(
+                        onToggleMenu: onToggleMenu,
+                        onStart: () => _pushScreen(context, const SchoolScreen(title: 'Школа')),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    // Subject grid (5 columns)
+                    SizedBox(
+                      height: gridH.clamp(0.0, double.infinity),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: GridView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 5,
+                            childAspectRatio: 1.0,
+                            crossAxisSpacing: 8,
+                            mainAxisSpacing: 6,
+                          ),
+                          itemCount: subjects.length,
+                          itemBuilder: (ctx, idx) => SubjectTile(
+                            subject: subjects[idx],
+                            onTap: () => _pushScreen(context, SubjectScreen(subject: subjects[idx])),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    // Bottom row: 3 wide buttons
+                    SizedBox(
+                      height: btnH,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: MatrixTiltInteractive(
+                                onTap: () {
+                                  VoiceManager.instance.speak('Открываю олимпиады и соревнования! Соревнуйся и побеждай!');
+                                  _pushScreen(context, const OlympiadsScreen());
+                                },
+                                child: LiquidGoldShimmerButton(
+                                  text: 'Олимпиады и соревнования',
+                                  onPressed: () => _pushScreen(context, const OlympiadsScreen()),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: MatrixTiltInteractive(
+                                onTap: () {
+                                  VoiceManager.instance.speak('Запускаю игровые задания! Учимся играя!');
+                                  _pushScreen(context, const GamesScreen());
+                                },
+                                child: LiquidGoldShimmerButton(
+                                  text: 'Игровые задания',
+                                  onPressed: () => _pushScreen(context, const GamesScreen()),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: MatrixTiltInteractive(
+                                onTap: () {
+                                  VoiceManager.instance.speak('Открываю развивающие игры! Учимся и развиваемся!');
+                                  _pushScreen(
+                                    context,
+                                    const GamesScreen(educationalOnly: true),
+                                  );
+                                },
+                                child: LiquidGoldShimmerButton(
+                                  text: 'Развивающие игры',
+                                  onPressed: () => _pushScreen(
+                                    context,
+                                    const GamesScreen(educationalOnly: true),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              // Right profile panel (sibling of center content in Row)
+              Container(
+                width: 210,
+                child: const _RightPanel(),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
