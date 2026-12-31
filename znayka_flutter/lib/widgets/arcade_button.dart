@@ -5,9 +5,10 @@ import 'package:znayka/widgets/safe_3d_asset.dart';
 /// Arcade3DButton — единая акцентная 3D-кнопка для каталога и героев.
 ///
 /// Требования:
-///  - градиент + нижняя «ступенька» глубины (4px более тёмный оттенок снизу);
-///  - эффект вдавливания при нажатии (AnimatedScale до 0.95 за 100ms);
-///  - HapticFeedback.lightImpact().
+///  - градиент + нижняя «ступенька» глубины (более тёмный оттенок снизу);
+///  - эффект вдавливания при нажатии (scale + сдвиг вниз);
+///  - HapticFeedback.lightImpact();
+///  - неоновое свечение при нажатии.
 class Arcade3DButton extends StatefulWidget {
   final String label;
   final VoidCallback? onTap;
@@ -55,71 +56,89 @@ class _Arcade3DButtonState extends State<Arcade3DButton> {
         widget.onTap?.call();
       },
       onTapCancel: () => setState(() => _pressed = false),
-      child: AnimatedScale(
-        scale: _pressed ? 0.95 : 1.0,
+      child: AnimatedContainer(
         duration: const Duration(milliseconds: 100),
-        child: Container(
-          width: double.infinity,
-          height: widget.height,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            gradient: widget.gradient,
-            boxShadow: [
-              BoxShadow(
-                color: _depthColor.withOpacity(0.4),
-                blurRadius: 10,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(18),
-            child: Stack(
-              children: [
-                // Нижняя «ступенька» глубины: 4px более тёмный оттенок.
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  height: 4,
-                  child: ColoredBox(color: _depthColor.withOpacity(0.6)),
+        transform: Matrix4.translationValues(
+          0,
+          _pressed ? 4 : 0,
+          0,
+        ),
+        child: AnimatedScale(
+          scale: _pressed ? 0.96 : 1.0,
+          duration: const Duration(milliseconds: 100),
+          child: Container(
+            width: double.infinity,
+            height: widget.height,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(18),
+              gradient: widget.gradient,
+              boxShadow: [
+                BoxShadow(
+                  color: _depthColor.withOpacity(0.45),
+                  blurRadius: 12,
+                  offset: Offset(0, _pressed ? 2 : 8),
                 ),
-                Center(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (widget.asset != null) ...[
-                        Safe3DAsset(
-                          path: widget.asset ?? '',
-                          fallbackIcon: widget.icon ?? Icons.star,
-                          size: widget.height * 0.55,
-                        ),
-                        const SizedBox(width: 8),
-                      ],
-                      Flexible(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            widget.label,
-                            style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                              shadows: [
-                                Shadow(
-                                  color: Color(0x99000000),
-                                  offset: Offset(0, 1),
-                                  blurRadius: 1,
-                                ),
-                              ],
+                if (_pressed)
+                  BoxShadow(
+                    color: _depthColor.withOpacity(0.25),
+                    blurRadius: 20,
+                    offset: Offset(0, 4),
+                  ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(18),
+              child: Stack(
+                children: [
+                  // Нижняя «ступенька» глубины: более тёмный оттенок снизу.
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: 5,
+                    child: ColoredBox(
+                      color: _depthColor.withOpacity(_pressed ? 0.3 : 0.7),
+                    ),
+                  ),
+                  Center(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (widget.asset != null) ...[
+                          Safe3DAsset(
+                            path: widget.asset ?? '',
+                            fallbackIcon: widget.icon ?? Icons.star,
+                            size: widget.height * 0.55,
+                            glowColor: _depthColor,
+                            showGlow: false,
+                          ),
+                          const SizedBox(width: 10),
+                        ],
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              widget.label,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white,
+                                shadows: [
+                                  Shadow(
+                                    color: Color(0x99000000),
+                                    offset: Offset(0, 2),
+                                    blurRadius: 2,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

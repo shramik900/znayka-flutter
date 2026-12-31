@@ -179,7 +179,7 @@ class _QuizScreenState extends State<QuizScreen> {
           return Row(
             children: [
               Expanded(flex: 4, child: content),
-              const SizedBox(width: 6),
+              const SizedBox(width: 8),
               Expanded(
                 flex: 2,
                 child: Align(
@@ -257,12 +257,7 @@ class _QuizScreenState extends State<QuizScreen> {
         SizedBox(
           height: isLandscape ? 34 : 40,
           child: Container(
-            decoration: BoxDecoration(
-              color: ZnaykaTheme.glassFill,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: ZnaykaTheme.glassBorder),
-              boxShadow: ZnaykaTheme.glassShadows,
-            ),
+            decoration: ZnaykaTheme.glassCardDecoration(radius: 18),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
             child: Row(
               children: [
@@ -300,17 +295,12 @@ class _QuizScreenState extends State<QuizScreen> {
             ),
           ),
         ),
-        const SizedBox(height: 5),
+        const SizedBox(height: 6),
         Expanded(
           flex: 3,
           child: Container(
-            decoration: BoxDecoration(
-              color: ZnaykaTheme.glassFill,
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: ZnaykaTheme.glassBorder),
-              boxShadow: ZnaykaTheme.glassShadows,
-            ),
-            padding: const EdgeInsets.all(8),
+            decoration: ZnaykaTheme.glassCardDecoration(radius: 24),
+            padding: const EdgeInsets.all(10),
             child: LayoutBuilder(
               builder: (context, qc) {
                 final question = Center(
@@ -320,10 +310,10 @@ class _QuizScreenState extends State<QuizScreen> {
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 23,
+                      fontSize: 22,
                       fontWeight: FontWeight.w900,
                       color: ZnaykaTheme.textDark,
-                      height: 1.15,
+                      height: 1.18,
                     ),
                   ),
                 );
@@ -331,11 +321,11 @@ class _QuizScreenState extends State<QuizScreen> {
                 return Row(
                   children: [
                     Expanded(child: question),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 6),
                     Safe3DAsset(
                       path: 'assets/images/boy_robot.png',
                       fallbackIcon: Icons.science,
-                      size: 58,
+                      size: 56,
                       glowColor: ZnaykaTheme.neonCyan,
                     ),
                   ],
@@ -344,7 +334,7 @@ class _QuizScreenState extends State<QuizScreen> {
             ),
           ),
         ),
-        const SizedBox(height: 5),
+        const SizedBox(height: 6),
         Expanded(
           flex: 6,
           child: ShakeEffect(
@@ -353,16 +343,16 @@ class _QuizScreenState extends State<QuizScreen> {
             child: FittedGrid(
               itemCount: question.options.length,
               crossAxisCount: 2,
-              spacing: 8,
+              spacing: 10,
               itemBuilder: (context, i) {
                 final option = question.options[i];
                 final isWrong = _selected == option && !_correctSelected;
                 final isRight = _correctSelected && option == question.correctAnswer;
                 final gradient = isRight
-                    ? AppTheme.greenGradient
+                    ? ZnaykaTheme.greenGradient
                     : isWrong
-                        ? AppTheme.crimsonGradient
-                        : AppTheme.sapphireGradient;
+                        ? ZnaykaTheme.crimsonGradient
+                        : ZnaykaTheme.sapphireGradient;
                 return Container(
                   key: ValueKey('answer_$i'),
                   decoration: BoxDecoration(
@@ -388,10 +378,10 @@ class _QuizScreenState extends State<QuizScreen> {
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontSize: 21,
+                            fontSize: 20,
                             fontWeight: FontWeight.w900,
-                            color: Color(0x0D1B2A),
-                            height: 1.1,
+                            color: Color(0xFF0D1B2A),
+                            height: 1.12,
                             shadows: [
                               Shadow(
                                 color: Color(0x66000000),
@@ -409,21 +399,16 @@ class _QuizScreenState extends State<QuizScreen> {
             ),
           ),
         ),
-        const SizedBox(height: 5),
+        const SizedBox(height: 6),
         SizedBox(
           height: isLandscape ? 32 : 38,
           child: Container(
-            decoration: BoxDecoration(
-              color: ZnaykaTheme.glassFill,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: ZnaykaTheme.glassBorder),
-              boxShadow: ZnaykaTheme.glassShadows,
-            ),
+            decoration: ZnaykaTheme.glassCardDecoration(radius: 18),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
             child: Row(
               children: [
                 Icon(Icons.timer_outlined, size: 18, color: timerColor),
-                const SizedBox(width: 4),
+                const SizedBox(width: 6),
                 Text(
                   '00:${_timeLeft.toString().padLeft(2, '0')}',
                   style: TextStyle(
@@ -432,7 +417,7 @@ class _QuizScreenState extends State<QuizScreen> {
                     color: timerColor,
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 10),
                 Expanded(
                   child: LinearProgress3D(
                     progress: progress,
@@ -456,80 +441,75 @@ class _QuizScreenState extends State<QuizScreen> {
       child: FittedBox(
         fit: BoxFit.scaleDown,
         child: SizedBox(
-          width: 520,
+          width: 540,
           child: Container(
-            decoration: BoxDecoration(
-              color: ZnaykaTheme.glassFill,
-              borderRadius: BorderRadius.circular(26),
-              border: Border.all(color: ZnaykaTheme.glassBorder),
-              boxShadow: ZnaykaTheme.glassShadows,
-            ),
-            padding: const EdgeInsets.all(18),
+            decoration: ZnaykaTheme.glassCardDecoration(radius: 30),
+            padding: const EdgeInsets.all(22),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Text(
                   'Викторина завершена!',
                   style: TextStyle(
-                    fontSize: 24,
+                    fontSize: 26,
                     fontWeight: FontWeight.w900,
                     color: ZnaykaTheme.textDark,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 CircularProgress3D(
                   progress: total == 0 ? 0 : _correctCount / total,
-                  size: 104,
-                  strokeWidth: 11,
+                  size: 110,
+                  strokeWidth: 12,
                   progressColor: const Color(0xFF23C16B),
                   text: '$percent%',
                   textStyle: const TextStyle(
-                    fontSize: 24,
+                    fontSize: 26,
                     fontWeight: FontWeight.w900,
                     color: ZnaykaTheme.textDark,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 Text(
                   'Правильных ответов: $_correctCount из $total',
                   style: const TextStyle(
-                    fontSize: 16,
+                    fontSize: 17,
                     fontWeight: FontWeight.w800,
                     color: ZnaykaTheme.textDark,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 6),
                 Text(
                   'Набранные очки: $_score',
                   style: const TextStyle(
-                    fontSize: 17,
+                    fontSize: 18,
                     fontWeight: FontWeight.w900,
-                    color: Color(0xFFE6A100),
+                    color: Color(0xFFFFA000),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 16),
                 Row(
                   children: [
                     Expanded(
                       child: SizedBox(
-                        height: 44,
+                        height: 46,
                         child: Arcade3DButton(
                           label: 'Пройти ещё раз',
-                          gradient: AppTheme.orangeGradient,
-                          height: 44,
+                          gradient: ZnaykaTheme.orangeGradient,
+                          height: 46,
                           icon: Icons.refresh_rounded,
                           onTap: _restart,
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: SizedBox(
-                        height: 44,
+                        height: 46,
                         child: Arcade3DButton(
                           label: 'К урокам',
-                          gradient: AppTheme.sapphireGradient,
-                          height: 44,
+                          gradient: ZnaykaTheme.sapphireGradient,
+                          height: 46,
                           icon: Icons.arrow_back_rounded,
                           onTap: () => Navigator.pop(context),
                         ),

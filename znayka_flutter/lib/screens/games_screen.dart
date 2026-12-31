@@ -17,9 +17,7 @@ import 'package:znayka/games/puzzle_game.dart';
 import 'package:znayka/games/robot_route_game.dart';
 import 'package:znayka/games/word_game.dart';
 import 'package:znayka/theme/app_theme.dart';
-import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/app_drawer.dart';
-import 'package:znayka/widgets/fitted_grid.dart';
 import 'package:znayka/widgets/glossy_app_bar.dart';
 import 'package:znayka/widgets/pixar_sky_background.dart';
 

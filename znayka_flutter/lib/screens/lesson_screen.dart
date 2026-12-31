@@ -46,7 +46,7 @@ class _LessonScreenState extends State<LessonScreen> {
             return Row(
               children: [
                 Expanded(flex: 6, child: _buildLessonCard(context)),
-                const SizedBox(width: 8),
+                const SizedBox(width: 10),
                 Expanded(
                   flex: 4,
                   child: Align(
@@ -70,7 +70,7 @@ class _LessonScreenState extends State<LessonScreen> {
 
   Widget _gradeBadge() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         gradient: AppTheme.gradientForColor(widget.subject.color),
         borderRadius: BorderRadius.circular(12),
@@ -96,7 +96,7 @@ class _LessonScreenState extends State<LessonScreen> {
           child: Text(
             'Тема: ${widget.lesson.title}',
             style: const TextStyle(
-              fontSize: 22,
+              fontSize: 21,
               fontWeight: FontWeight.w900,
               color: ZnaykaTheme.textDark,
             ),
@@ -104,7 +104,7 @@ class _LessonScreenState extends State<LessonScreen> {
             overflow: TextOverflow.ellipsis,
           ),
         ),
-        const SizedBox(width: 6),
+        const SizedBox(width: 8),
         _gradeBadge(),
       ],
     );
@@ -118,31 +118,26 @@ class _LessonScreenState extends State<LessonScreen> {
     final num = _examples[_selectedExample][0];
     final den = _examples[_selectedExample][1];
     return Container(
-      decoration: BoxDecoration(
-        color: ZnaykaTheme.glassFill,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: ZnaykaTheme.glassBorder),
-        boxShadow: ZnaykaTheme.glassShadows,
-      ),
+      decoration: ZnaykaTheme.glassCardDecoration(radius: 28),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(14),
         child: Column(
           children: [
             _titleRow(),
-            const SizedBox(height: 2),
+            const SizedBox(height: 4),
             Text(
               widget.lesson.description,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: ZnaykaTheme.textDark,
-                height: 1.2,
+                height: 1.25,
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
             Expanded(
               child: Row(
                 children: [
@@ -158,16 +153,16 @@ class _LessonScreenState extends State<LessonScreen> {
                             Text(
                               num,
                               style: const TextStyle(
-                                fontSize: 42,
+                                fontSize: 40,
                                 fontWeight: FontWeight.w900,
                                 color: ZnaykaTheme.textDark,
                                 height: 1.0,
                               ),
                             ),
                             Container(
-                              width: 46,
+                              width: 44,
                               height: 3,
-                              margin: const EdgeInsets.symmetric(vertical: 2),
+                              margin: const EdgeInsets.symmetric(vertical: 3),
                               decoration: BoxDecoration(
                                 color: ZnaykaTheme.textDark,
                                 borderRadius: BorderRadius.circular(2),
@@ -176,7 +171,7 @@ class _LessonScreenState extends State<LessonScreen> {
                             Text(
                               den,
                               style: const TextStyle(
-                                fontSize: 42,
+                                fontSize: 40,
                                 fontWeight: FontWeight.w900,
                                 color: ZnaykaTheme.textDark,
                                 height: 1.0,
@@ -193,7 +188,7 @@ class _LessonScreenState extends State<LessonScreen> {
                       child: Safe3DAsset(
                         path: 'assets/images/pizza_fraction.png',
                         fallbackIcon: Icons.fastfood,
-                        size: 120,
+                        size: 110,
                         glowColor: Colors.orange,
                       ),
                     ),
@@ -209,11 +204,11 @@ class _LessonScreenState extends State<LessonScreen> {
                           size: 70,
                           glowColor: Colors.blue,
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 10),
                         Arcade3DButton(
                           label: 'Прослушать объяснение',
-                          gradient: AppTheme.blueGradient,
-                          height: 40,
+                          gradient: ZnaykaTheme.blueGradient,
+                          height: 42,
                           icon: Icons.volume_up_rounded,
                           onTap: () {
                             VoiceManager.instance.speak(
@@ -227,7 +222,7 @@ class _LessonScreenState extends State<LessonScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: 4),
             Row(
               children: [
                 const Text(
@@ -249,11 +244,11 @@ class _LessonScreenState extends State<LessonScreen> {
                             right: i == _examples.length - 1 ? 0 : 6,
                           ),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(vertical: 3),
+                            padding: const EdgeInsets.symmetric(vertical: 4),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(14),
                               gradient: active
-                                  ? AppTheme.orangeGradient
+                                  ? ZnaykaTheme.sunsetGradient
                                   : const LinearGradient(
                                       colors: [Colors.white, Color(0xFFE6F4FF)],
                                     ),
@@ -275,11 +270,11 @@ class _LessonScreenState extends State<LessonScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Arcade3DButton(
               label: 'Перейти к заданию →',
-              gradient: AppTheme.sapphireGradient,
-              height: 42,
+              gradient: ZnaykaTheme.sapphireGradient,
+              height: 44,
               icon: Icons.arrow_forward_rounded,
               onTap: _openQuiz,
             ),
@@ -294,31 +289,26 @@ class _LessonScreenState extends State<LessonScreen> {
     final topic = topics[_selectedTopic % topics.length];
     final compact = MediaQuery.sizeOf(context).height < 450;
     return Container(
-      decoration: BoxDecoration(
-        color: ZnaykaTheme.glassFill,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: ZnaykaTheme.glassBorder),
-        boxShadow: ZnaykaTheme.glassShadows,
-      ),
+      decoration: ZnaykaTheme.glassCardDecoration(radius: 28),
       child: Padding(
-        padding: EdgeInsets.all(compact ? 8 : 12),
+        padding: EdgeInsets.all(compact ? 8 : 14),
         child: Column(
           children: [
             _titleRow(),
-            const SizedBox(height: 2),
+            const SizedBox(height: 4),
             Text(
               widget.lesson.description,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: ZnaykaTheme.textDark,
-                height: 1.18,
+                height: 1.25,
               ),
             ),
-            SizedBox(height: compact ? 3 : 5),
+            SizedBox(height: compact ? 4 : 6),
             Expanded(
               child: Row(
                 children: [
@@ -329,7 +319,7 @@ class _LessonScreenState extends State<LessonScreen> {
                       subject: widget.subject,
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 10),
                   Expanded(
                     flex: 4,
                     child: _SubjectIllustration(subject: widget.subject),
@@ -337,7 +327,7 @@ class _LessonScreenState extends State<LessonScreen> {
                 ],
               ),
             ),
-            SizedBox(height: compact ? 3 : 5),
+            SizedBox(height: compact ? 4 : 6),
             Row(
               children: [
                 const Text(
@@ -348,7 +338,7 @@ class _LessonScreenState extends State<LessonScreen> {
                     color: ZnaykaTheme.textDark,
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Row(
                     children: List.generate(topics.length, (i) {
@@ -356,17 +346,17 @@ class _LessonScreenState extends State<LessonScreen> {
                       return Expanded(
                         child: Padding(
                           padding: EdgeInsets.only(
-                            right: i == topics.length - 1 ? 0 : 5,
+                            right: i == topics.length - 1 ? 0 : 6,
                           ),
                           child: Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 3,
-                              vertical: 4,
+                              horizontal: 4,
+                              vertical: 5,
                             ),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(14),
                               gradient: active
-                                  ? AppTheme.orangeGradient
+                                  ? ZnaykaTheme.sunsetGradient
                                   : const LinearGradient(
                                       colors: [Colors.white, Color(0xFFE6F4FF)],
                                     ),
@@ -389,11 +379,11 @@ class _LessonScreenState extends State<LessonScreen> {
                 ),
               ],
             ),
-            SizedBox(height: compact ? 4 : 6),
+            SizedBox(height: compact ? 5 : 8),
             Arcade3DButton(
               label: 'Перейти к заданию →',
-              gradient: AppTheme.sapphireGradient,
-              height: compact ? 36 : 42,
+              gradient: ZnaykaTheme.sapphireGradient,
+              height: compact ? 38 : 44,
               icon: Icons.arrow_forward_rounded,
               onTap: _openQuiz,
             ),
@@ -435,20 +425,20 @@ class _TheoryVisualCard extends StatelessWidget {
         border: Border.all(color: const Color(0xFFBFE3FF), width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: subject.color.withValues(alpha: 0.2),
+            color: subject.color.withOpacity(0.18),
             blurRadius: 8,
             offset: const Offset(0, 4),
           ),
         ],
       ),
-      padding: const EdgeInsets.all(8),
+      padding: const EdgeInsets.all(10),
       child: LayoutBuilder(
         builder: (context, c) {
           return Center(
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: SizedBox(
-                width: (c.maxWidth - 8).clamp(96.0, 300.0),
+                width: (c.maxWidth - 10).clamp(96.0, 300.0),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -456,7 +446,7 @@ class _TheoryVisualCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(topic.icon, size: 18, color: subject.color),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: 6),
                         Flexible(
                           child: Text(
                             topic.title,
@@ -471,22 +461,22 @@ class _TheoryVisualCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 6,
+                        horizontal: 12,
+                        vertical: 7,
                       ),
                       decoration: BoxDecoration(
                         gradient: AppTheme.gradientForColor(subject.color),
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.8),
+                          color: Colors.white.withOpacity(0.8),
                           width: 1.4,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: subject.color.withValues(alpha: 0.35),
+                            color: subject.color.withOpacity(0.35),
                             blurRadius: 8,
                             offset: const Offset(0, 4),
                           ),
@@ -511,7 +501,7 @@ class _TheoryVisualCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 7),
+                    const SizedBox(height: 8),
                     Text(
                       topic.body,
                       maxLines: 4,
@@ -521,7 +511,7 @@ class _TheoryVisualCard extends StatelessWidget {
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: ZnaykaTheme.textDark,
-                        height: 1.22,
+                        height: 1.25,
                       ),
                     ),
                   ],
@@ -547,25 +537,25 @@ class _SubjectIllustration extends StatelessWidget {
         gradient: AppTheme.gradientForColor(subject.color),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.8),
+          color: Colors.white.withOpacity(0.8),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: subject.color.withValues(alpha: 0.32),
+            color: subject.color.withOpacity(0.35),
             blurRadius: 10,
             offset: const Offset(0, 5),
           ),
         ],
       ),
-      padding: const EdgeInsets.all(6),
+      padding: const EdgeInsets.all(8),
       child: Center(
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
           child: Safe3DAsset(
             path: subject.icon,
             fallbackIcon: Icons.subject,
-            size: 100,
+            size: 110,
             glowColor: subject.color,
           ),
         ),

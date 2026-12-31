@@ -39,7 +39,7 @@ class SubjectScreen extends StatelessWidget {
                     gradeGroup: gradeGroup,
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 12),
                 Expanded(
                   flex: 6,
                   child: _LessonStartCard(
@@ -61,7 +61,7 @@ class SubjectScreen extends StatelessWidget {
                   gradeGroup: gradeGroup,
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               Expanded(
                 flex: 6,
                 child: _LessonStartCard(
@@ -101,30 +101,24 @@ class _SubjectHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: AppTheme.gradientForColor(subject.color),
-        boxShadow: ZnaykaTheme.glassShadows,
-      ),
+      decoration: ZnaykaTheme.glassCardDecoration(radius: 28),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(28),
         child: Stack(
           fit: StackFit.expand,
           children: [
-            // Subject icon / art with Safe3DAsset fallback
             Center(
               child: Safe3DAsset(
                 path: subject.icon,
                 fallbackIcon: Icons.subject,
-                size: 120,
+                size: 130,
                 glowColor: subject.color,
               ),
             ),
-            // Title overlay at bottom
             Positioned(
-              left: 12,
-              right: 12,
-              bottom: 12,
+              left: 14,
+              right: 14,
+              bottom: 14,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -146,14 +140,14 @@ class _SubjectHero extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 6),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.24),
+                      color: Colors.white.withOpacity(0.20),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.55),
+                        color: Colors.white.withOpacity(0.50),
                         width: 1,
                       ),
                     ),
@@ -193,14 +187,9 @@ class _LessonStartCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-        color: ZnaykaTheme.glassFill,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: ZnaykaTheme.glassBorder),
-        boxShadow: ZnaykaTheme.glassShadows,
-      ),
+      decoration: ZnaykaTheme.glassCardDecoration(radius: 28),
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -210,7 +199,7 @@ class _LessonStartCard extends StatelessWidget {
                   child: Text(
                     'Тема: ${lesson.title}',
                     style: const TextStyle(
-                      fontSize: 21,
+                      fontSize: 20,
                       fontWeight: FontWeight.w900,
                       color: ZnaykaTheme.textDark,
                     ),
@@ -218,9 +207,9 @@ class _LessonStartCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     gradient: AppTheme.gradientForColor(subject.color),
                     borderRadius: BorderRadius.circular(12),
@@ -236,37 +225,37 @@ class _LessonStartCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text(
               lesson.description,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 12.5,
+                fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: ZnaykaTheme.textDark,
-                height: 1.2,
+                height: 1.25,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             LinearProgress3D(
               progress: 0.36,
               height: 8,
               progressColor: subject.color,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             Expanded(
               child: Column(
                 children: List.generate(topics.length, (i) {
                   final topic = topics[i];
                   return Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      padding: const EdgeInsets.symmetric(vertical: 3),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.82),
+                          color: Colors.white.withOpacity(0.80),
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
                             color: const Color(0xFFCDE8FF),
@@ -274,7 +263,7 @@ class _LessonStartCard extends StatelessWidget {
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: subject.color.withValues(alpha: 0.14),
+                              color: subject.color.withOpacity(0.12),
                               blurRadius: 5,
                               offset: const Offset(0, 2),
                             ),
@@ -283,8 +272,8 @@ class _LessonStartCard extends StatelessWidget {
                         child: Row(
                           children: [
                             Container(
-                              width: 24,
-                              height: 24,
+                              width: 26,
+                              height: 26,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 gradient: AppTheme.gradientForColor(subject.color),
@@ -293,13 +282,13 @@ class _LessonStartCard extends StatelessWidget {
                               child: Text(
                                 '${i + 1}',
                                 style: const TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w900,
                                   color: Colors.white,
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: 10),
                             Expanded(
                               child: Text(
                                 topic.title,
@@ -312,7 +301,7 @@ class _LessonStartCard extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 6),
+                            const SizedBox(width: 8),
                             Icon(topic.icon, size: 18, color: subject.color),
                           ],
                         ),
@@ -322,13 +311,13 @@ class _LessonStartCard extends StatelessWidget {
                 }),
               ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Row(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Icon(Icons.star_rounded, color: Color(0xFFFFB300), size: 18),
-                const SizedBox(width: 3),
+                const SizedBox(width: 4),
                 Text(
                   '${lesson.questions.length} заданий',
                   style: const TextStyle(
@@ -337,10 +326,10 @@ class _LessonStartCard extends StatelessWidget {
                     color: ZnaykaTheme.textDark,
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 14),
                 const Icon(Icons.monetization_on_rounded,
                     color: Color(0xFFFFB300), size: 18),
-                const SizedBox(width: 3),
+                const SizedBox(width: 4),
                 Text(
                   '+${lesson.coinsReward} монет',
                   style: const TextStyle(
@@ -351,11 +340,11 @@ class _LessonStartCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             Arcade3DButton(
               label: 'Начать урок',
               gradient: AppTheme.greenGradient,
-              height: 42,
+              height: 46,
               icon: Icons.play_arrow_rounded,
               onTap: onStart,
             ),

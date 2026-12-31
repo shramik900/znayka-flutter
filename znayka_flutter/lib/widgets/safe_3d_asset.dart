@@ -12,6 +12,7 @@ class Safe3DAsset extends StatelessWidget {
   final IconData fallbackIcon;
   final double size;
   final Color glowColor;
+  final bool showGlow;
 
   const Safe3DAsset({
     super.key,
@@ -19,6 +20,7 @@ class Safe3DAsset extends StatelessWidget {
     required this.fallbackIcon,
     this.size = 80,
     this.glowColor = Colors.blueAccent,
+    this.showGlow = true,
   }) : assert(size > 0);
 
   Widget _buildFallback3DIcon() {
@@ -26,7 +28,7 @@ class Safe3DAsset extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size / 2),
+        shape: BoxShape.circle,
         gradient: const LinearGradient(
           colors: [Color(0xFF2B8CFF), Color(0xFF0D5CE5)],
           begin: Alignment.topLeft,
@@ -34,16 +36,23 @@ class Safe3DAsset extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: glowColor.withOpacity(0.35),
-            blurRadius: 12,
-            offset: Offset(0, 6),
+            color: glowColor.withOpacity(0.45),
+            blurRadius: size * 0.18,
+            offset: Offset(0, size * 0.06),
+          ),
+          BoxShadow(
+            color: glowColor.withOpacity(0.25),
+            blurRadius: size * 0.35,
+            offset: Offset(0, size * 0.12),
           ),
         ],
       ),
-      child: Icon(
-        fallbackIcon,
-        size: size * 0.55,
-        color: Colors.white,
+      child: Center(
+        child: Icon(
+          fallbackIcon,
+          size: size * 0.50,
+          color: Colors.white,
+        ),
       ),
     );
   }
@@ -53,12 +62,37 @@ class Safe3DAsset extends StatelessWidget {
     return SizedBox(
       width: size,
       height: size,
-      child: Image.asset(
-        path,
-        width: size,
-        height: size,
-        fit: BoxFit.contain,
-        errorBuilder: (context, error, stackTrace) => _buildFallback3DIcon(),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          if (showGlow)
+            Container(
+              width: size * 1.15,
+              height: size * 1.15,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    glowColor.withOpacity(0.25),
+                    glowColor.withOpacity(0.05),
+                    Colors.transparent,
+                  ],
+                  stops: const [0.0, 0.6, 1.0],
+                ),
+              ),
+            ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(size * 0.12),
+            child: Image.asset(
+              path,
+              width: size,
+              height: size,
+              fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) =>
+                  _buildFallback3DIcon(),
+            ),
+          ),
+        ],
       ),
     );
   }
