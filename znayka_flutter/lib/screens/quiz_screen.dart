@@ -1,21 +1,18 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:znayka/widgets/pixar_sky_background.dart';
-import 'package:znayka/widgets/znayka_3d_ui.dart';
-import 'package:znayka/widgets/znayka_3d_mascot.dart';
 import 'package:flutter/services.dart';
 import 'package:znayka/models/subject_model.dart';
 import 'package:znayka/state/app_state.dart';
 import 'package:znayka/theme/app_theme.dart';
-import 'package:znayka/widgets/znayka_3d_ui.dart';
-import 'package:znayka/widgets/3d_button.dart';
-import 'package:znayka/widgets/3d_card.dart';
-import 'package:znayka/widgets/app_drawer.dart';
+import 'package:znayka/theme/znayka_theme.dart';
+import 'package:znayka/widgets/arcade_button.dart';
 import 'package:znayka/widgets/feedback_effects.dart';
 import 'package:znayka/widgets/fitted_grid.dart';
-import 'package:znayka/widgets/glossy_app_bar.dart';
 import 'package:znayka/widgets/progress_indicator.dart';
+import 'package:znayka/widgets/safe_3d_asset.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart';
+import 'package:znayka/widgets/znayka_scaffold.dart';
 
 class QuizScreen extends StatefulWidget {
   final Subject subject;
@@ -173,38 +170,32 @@ class _QuizScreenState extends State<QuizScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: const GlossyAppBar(title: 'Задание'),
-      drawer: const AppDrawer(),
-      body: PixarSkyBackground(
-        child: SafeArea(
-          top: false,
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(8, GlossyAppBar.heightFor(context) + 8, 8, 8),
-            child: LayoutBuilder(
-              builder: (context, c) {
-                if (_done) return _buildResult(context);
-                final isLandscape = c.maxWidth > c.maxHeight;
-                final content = _buildQuizContent(context, isLandscape);
-                if (!isLandscape) return content;
-                return Row(
-                  children: [
-                    Expanded(flex: 4, child: content),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      flex: 2,
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: Znayka3DMascot(mascotType: 'robot', size: 80),
-                      ),
-                    ),
-                  ],
-                );
-              },
-            ),
-          ),
-        ),
+    return ZnaykaScaffold(
+      body: LayoutBuilder(
+        builder: (context, c) {
+          if (_done) return _buildResult(context);
+          final isLandscape = c.maxWidth > c.maxHeight;
+          final content = _buildQuizContent(context, isLandscape);
+          if (!isLandscape) return content;
+          return Row(
+            children: [
+              Expanded(flex: 4, child: content),
+              const SizedBox(width: 6),
+              Expanded(
+                flex: 2,
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Safe3DAsset(
+                    path: 'assets/images/boy_robot.png',
+                    fallbackIcon: Icons.science,
+                    size: 80,
+                    glowColor: ZnaykaTheme.neonCyan,
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -266,24 +257,27 @@ class _QuizScreenState extends State<QuizScreen> {
           ),
         SizedBox(
           height: isLandscape ? 34 : 40,
-          child: Card3D(
+          child: Container(
+            decoration: BoxDecoration(
+              color: ZnaykaTheme.glassFill,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: ZnaykaTheme.glassBorder),
+              boxShadow: ZnaykaTheme.glassShadows,
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-            radius: 18,
             child: Row(
               children: [
                 Expanded(
                   flex: 3,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      'Задание ${_index + 1} из $total',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
-                        color: AppTheme.textDark,
-                      ),
+                  child: Text(
+                    'Задание ${_index + 1} из $total',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w900,
+                      color: ZnaykaTheme.textDark,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 const SizedBox(width: 6),
@@ -291,17 +285,16 @@ class _QuizScreenState extends State<QuizScreen> {
                 const SizedBox(width: 2),
                 Expanded(
                   flex: 2,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      'Очки: $_score',
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w900,
-                        color: AppTheme.textDark,
-                      ),
+                  child: Text(
+                    'Очки: $_score',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w900,
+                      color: ZnaykaTheme.textDark,
                     ),
+                    textAlign: TextAlign.right,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
@@ -311,29 +304,28 @@ class _QuizScreenState extends State<QuizScreen> {
         const SizedBox(height: 5),
         Expanded(
           flex: 3,
-          child: Card3D(
+          child: Container(
+            decoration: BoxDecoration(
+              color: ZnaykaTheme.glassFill,
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: ZnaykaTheme.glassBorder),
+              boxShadow: ZnaykaTheme.glassShadows,
+            ),
             padding: const EdgeInsets.all(8),
-            radius: 22,
             child: LayoutBuilder(
               builder: (context, qc) {
                 final robotSpace = isLandscape ? 14.0 : 72.0;
                 final question = Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: SizedBox(
-                      width: (qc.maxWidth - robotSpace).clamp(80.0, 600.0),
-                      child: Text(
-                        _questions[_index].text,
-                        textAlign: TextAlign.center,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 23,
-                          fontWeight: FontWeight.w900,
-                          color: AppTheme.textDark,
-                          height: 1.15,
-                        ),
-                      ),
+                  child: Text(
+                    _questions[_index].text,
+                    textAlign: TextAlign.center,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 23,
+                      fontWeight: FontWeight.w900,
+                      color: ZnaykaTheme.textDark,
+                      height: 1.15,
                     ),
                   ),
                 );
@@ -342,7 +334,12 @@ class _QuizScreenState extends State<QuizScreen> {
                   children: [
                     Expanded(child: question),
                     const SizedBox(width: 4),
-                    Znayka3DMascot(mascotType: 'robot', size: 58),
+                    Safe3DAsset(
+                      path: 'assets/images/boy_robot.png',
+                      fallbackIcon: Icons.science,
+                      size: 58,
+                      glowColor: ZnaykaTheme.neonCyan,
+                    ),
                   ],
                 );
               },
@@ -368,42 +365,48 @@ class _QuizScreenState extends State<QuizScreen> {
                     : isWrong
                         ? AppTheme.crimsonGradient
                         : AppTheme.sapphireGradient;
-                return Card3D(
+                return Container(
                   key: ValueKey('answer_$i'),
-                  padding: const EdgeInsets.all(6),
-                  radius: 20,
-                  gradient: gradient,
-                  onTap: () => _choose(option),
-                  child: LayoutBuilder(
-                    builder: (context, ac) {
-                      return Center(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: SizedBox(
-                            width: (ac.maxWidth - 8).clamp(40.0, 480.0),
-                            child: Text(
-                              option,
-                              textAlign: TextAlign.center,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 21,
-                                fontWeight: FontWeight.w900,
-                                color: Color(0x0D1B2A),
-                                height: 1.1,
-                                shadows: [
-                                  Shadow(
-                                    color: Color(0x66000000),
-                                    blurRadius: 3,
-                                    offset: Offset(0, 1),
-                                  ),
-                                ],
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    gradient: gradient,
+                    boxShadow: [
+                      BoxShadow(
+                        color: gradient is LinearGradient
+                            ? (gradient as LinearGradient).colors.last.withOpacity(0.4)
+                            : Colors.black.withOpacity(0.3),
+                        blurRadius: 8,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(20),
+                      onTap: () => _choose(option),
+                      child: Center(
+                        child: Text(
+                          option,
+                          textAlign: TextAlign.center,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 21,
+                            fontWeight: FontWeight.w900,
+                            color: Color(0x0D1B2A),
+                            height: 1.1,
+                            shadows: [
+                              Shadow(
+                                color: Color(0x66000000),
+                                blurRadius: 3,
+                                offset: Offset(0, 1),
                               ),
-                            ),
+                            ],
                           ),
                         ),
-                      );
-                    },
+                      ),
+                    ),
                   ),
                 );
               },
@@ -413,9 +416,14 @@ class _QuizScreenState extends State<QuizScreen> {
         const SizedBox(height: 5),
         SizedBox(
           height: isLandscape ? 32 : 38,
-          child: Card3D(
+          child: Container(
+            decoration: BoxDecoration(
+              color: ZnaykaTheme.glassFill,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: ZnaykaTheme.glassBorder),
+              boxShadow: ZnaykaTheme.glassShadows,
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-            radius: 18,
             child: Row(
               children: [
                 Icon(Icons.timer_outlined, size: 18, color: timerColor),
@@ -453,9 +461,14 @@ class _QuizScreenState extends State<QuizScreen> {
         fit: BoxFit.scaleDown,
         child: SizedBox(
           width: 520,
-          child: Card3D(
+          child: Container(
+            decoration: BoxDecoration(
+              color: ZnaykaTheme.glassFill,
+              borderRadius: BorderRadius.circular(26),
+              border: Border.all(color: ZnaykaTheme.glassBorder),
+              boxShadow: ZnaykaTheme.glassShadows,
+            ),
             padding: const EdgeInsets.all(18),
-            radius: 26,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -464,7 +477,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w900,
-                    color: AppTheme.textDark,
+                    color: ZnaykaTheme.textDark,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -477,7 +490,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   textStyle: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w900,
-                    color: AppTheme.textDark,
+                    color: ZnaykaTheme.textDark,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -486,7 +499,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
-                    color: AppTheme.textDark,
+                    color: ZnaykaTheme.textDark,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -504,11 +517,12 @@ class _QuizScreenState extends State<QuizScreen> {
                     Expanded(
                       child: SizedBox(
                         height: 44,
-                        child: Button3D(
-                          text: 'Пройти ещё раз',
+                        child: Arcade3DButton(
+                          label: 'Пройти ещё раз',
                           gradient: AppTheme.orangeGradient,
-                          fontSize: 14,
-                          onPressed: _restart,
+                          height: 44,
+                          icon: Icons.refresh_rounded,
+                          onTap: _restart,
                         ),
                       ),
                     ),
@@ -516,11 +530,12 @@ class _QuizScreenState extends State<QuizScreen> {
                     Expanded(
                       child: SizedBox(
                         height: 44,
-                        child: Button3D(
-                          text: 'К урокам',
+                        child: Arcade3DButton(
+                          label: 'К урокам',
                           gradient: AppTheme.sapphireGradient,
-                          fontSize: 14,
-                          onPressed: () => Navigator.pop(context),
+                          height: 44,
+                          icon: Icons.arrow_back_rounded,
+                          onTap: () => Navigator.pop(context),
                         ),
                       ),
                     ),
