@@ -18,7 +18,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     TestWidgetsFlutterBinding.instance.platformDispatcher
         .accessibilityFeaturesTestValue =
-        const AccessibilityFeatures(disableAnimations: true);
+        const FakeAccessibilityFeatures(disableAnimations: true);
     await SaveManager.instance.init();
   });
 
