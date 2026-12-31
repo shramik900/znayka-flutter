@@ -4,8 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:znayka/data/subjects_data.dart';
 import 'package:znayka/screens/quiz_screen.dart';
 import 'package:znayka/theme/app_theme.dart';
-import 'package:znayka/widgets/znayka_3d_ui.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart' hide Card3D, GlossyAppBar, PixarSkyBackground, VoiceCharacter;
+import 'package:znayka/widgets/3d_card.dart';
 import 'package:znayka/widgets/app_drawer.dart';
+import 'package:znayka/widgets/glossy_app_bar.dart';
+import 'package:znayka/widgets/pixar_sky_background.dart';
 import 'package:znayka/widgets/glossy_app_bar.dart';
 
 class OlympiadItem {
@@ -130,7 +133,7 @@ class _OlympiadsScreenState extends State<OlympiadsScreen> {
       extendBodyBehindAppBar: true,
       appBar: const GlossyAppBar(title: 'Олимпиады'),
       drawer: const AppDrawer(),
-      body: ZnaykaSkyBackground(
+      body: PixarSkyBackground(
         child: SafeArea(
           top: false,
           child: Padding(
