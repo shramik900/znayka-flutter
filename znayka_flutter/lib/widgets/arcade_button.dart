@@ -90,7 +90,7 @@ class _Arcade3DButtonState extends State<Arcade3DButton> {
                     children: [
                       if (widget.asset != null) ...[
                         Safe3DAsset(
-                          path: widget.asset!,
+                          path: widget.asset ?? '',
                           fallbackIcon: widget.icon ?? Icons.star,
                           size: widget.height * 0.55,
                         ),

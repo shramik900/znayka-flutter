@@ -11,7 +11,6 @@ import 'package:znayka/widgets/feedback_effects.dart';
 import 'package:znayka/widgets/fitted_grid.dart';
 import 'package:znayka/widgets/progress_indicator.dart';
 import 'package:znayka/widgets/safe_3d_asset.dart';
-import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/znayka_scaffold.dart';
 
 class QuizScreen extends StatefulWidget {
@@ -314,7 +313,6 @@ class _QuizScreenState extends State<QuizScreen> {
             padding: const EdgeInsets.all(8),
             child: LayoutBuilder(
               builder: (context, qc) {
-                final robotSpace = isLandscape ? 14.0 : 72.0;
                 final question = Center(
                   child: Text(
                     _questions[_index].text,
@@ -372,9 +370,7 @@ class _QuizScreenState extends State<QuizScreen> {
                     gradient: gradient,
                     boxShadow: [
                       BoxShadow(
-                        color: gradient is LinearGradient
-                            ? (gradient as LinearGradient).colors.last.withOpacity(0.4)
-                            : Colors.black.withOpacity(0.3),
+                        color: Colors.black.withOpacity(0.3),
                         blurRadius: 8,
                         offset: const Offset(0, 4),
                       ),
