@@ -27,18 +27,7 @@ class _SkyBackgroundState extends State<SkyBackground>
   late final AnimationController _drift = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),
-  );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _drift.stop();
-      _drift.value = 1;
-    } else if (!_drift.isAnimating && _drift.value < 1) {
-      _drift.forward();
-    }
-  }
+  )..forward();
 
   @override
   void dispose() {
@@ -637,31 +626,8 @@ class Floating3D extends StatefulWidget {
 class _Floating3DState extends State<Floating3D>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller =
-      AnimationController(vsync: this, duration: widget.period);
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _controller.stop();
-      _controller.value = .5;
-    } else if (!_controller.isAnimating) {
-      _controller.repeat(reverse: true, count: 2);
-    }
-  }
-
-  @override
-  void didUpdateWidget(covariant Floating3D oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.period != widget.period) {
-      _controller.duration = widget.period;
-      if (!MediaQuery.disableAnimationsOf(context)) {
-        _controller
-          ..stop()
-          ..repeat(reverse: true, count: 2);
-      }
-    }
-  }
+      AnimationController(vsync: this, duration: widget.period)
+        ..repeat(reverse: true, count: 2);
 
   @override
   void dispose() {

@@ -16,9 +16,6 @@ void main() {
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
-    TestWidgetsFlutterBinding.instance.platformDispatcher
-        .accessibilityFeaturesTestValue =
-        const FakeAccessibilityFeatures(disableAnimations: true);
     await SaveManager.instance.init();
   });
 
@@ -497,6 +494,7 @@ void main() {
       expect(material.practiceHint.trim(), isNotEmpty);
     }
   });
+
   test('curriculum grade ranges match when each subject is taught', () {
     for (var schoolClass = 5; schoolClass <= 11; schoolClass++) {
       expect(hasCurriculumFor('История', schoolClass), isTrue);
@@ -903,16 +901,16 @@ void main() {
     expect(find.text('Подготовка к экзаменам'), findsNothing);
   });
 
-  testWidgets('hidden games are replaced by discovery navigation', (tester) async {
+  testWidgets('hidden games are removed from home navigation', (tester) async {
     await SaveManager.instance.setGamesHidden(true);
     await tester.pumpWidget(const ZnaykaApp());
 
-    expect(find.byIcon(Icons.explore_outlined), findsOneWidget);
-    expect(find.text('Открытия'), findsNWidgets(2));
-    expect(find.text('Игры'), findsNothing);
-    await tester.tap(find.text('Открытия').last);
+    expect(find.byIcon(Icons.sports_esports_outlined), findsOneWidget);
+    expect(find.text('Игры'), findsOneWidget);
+    await tester.tap(find.text('Игры').last);
     await tester.pumpAndSettle();
-    expect(find.text('Мир открытий'), findsOneWidget);
+    expect(find.byKey(const ValueKey('profile-achievements-page')),
+        findsOneWidget);
   });
 
   String usageDayKey(DateTime date) =>

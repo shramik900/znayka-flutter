@@ -22,7 +22,6 @@ class SaveManager extends ChangeNotifier {
 
   Future<void> addStars(int value) async {
     await _prefs.setInt('stars', stars + value);
-    notifyListeners();
   }
 
   List<String> get mistakes => _prefs.getStringList('mistakes') ?? <String>[];
@@ -32,13 +31,11 @@ class SaveManager extends ChangeNotifier {
       ..remove(value)
       ..insert(0, value);
     await _prefs.setStringList('mistakes', items.take(100).toList());
-    notifyListeners();
   }
 
   Future<void> removeMistake(String value) async {
     final items = mistakes..remove(value);
     await _prefs.setStringList('mistakes', items);
-    notifyListeners();
   }
 
   List<String> get favorites => _prefs.getStringList('favorites') ?? <String>[];
@@ -58,7 +55,6 @@ class SaveManager extends ChangeNotifier {
 
   Future<void> setVoiceEnabled(bool value) async {
     await _prefs.setBool('voice_enabled', value);
-    notifyListeners();
   }
 
   int get dailyLimitMinutes => _prefs.getInt('daily_limit_minutes') ?? 210;
@@ -72,7 +68,6 @@ class SaveManager extends ChangeNotifier {
 
   Future<void> setGamesHidden(bool value) async {
     await _prefs.setBool('games_hidden', value);
-    notifyListeners();
   }
 
   String get curriculum =>
@@ -80,6 +75,5 @@ class SaveManager extends ChangeNotifier {
 
   Future<void> setCurriculum(String value) async {
     await _prefs.setString('curriculum', value);
-    notifyListeners();
   }
 }

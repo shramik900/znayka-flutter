@@ -185,11 +185,12 @@ class _HomeScreenState extends State<HomeScreen> {
               ? null
               : FloatingGlassNav(
                   selectedIndex: _bottomNavigationIndex(),
-                  onDestinationSelected: (v) => _selectTab(
-                    (SaveManager.instance.gamesHidden ? [0, 5, 7] : [0, 2, 7])[v],
-                  ),
-                  destinations: [
-                    const NavigationDestination(
+                  onDestinationSelected: (v) => setState(() => _tab =
+                      (SaveManager.instance.gamesHidden
+                          ? [0, 7, 7]
+                          : [0, 2, 7])[v]),
+                  destinations: const [
+                    NavigationDestination(
                       icon: Icon(Icons.school_outlined),
                       selectedIcon: GraphicImage(
                         'assets/pixar_fresh/subj_math.png',
@@ -198,27 +199,16 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       label: 'Учёба',
                     ),
-                    if (SaveManager.instance.gamesHidden)
-                      const NavigationDestination(
-                        icon: Icon(Icons.explore_outlined),
-                        selectedIcon: GraphicImage(
-                          'assets/pixar_fresh/subj_math.png',
-                          width: 34,
-                          height: 34,
-                        ),
-                        label: 'Открытия',
-                      )
-                    else
-                      const NavigationDestination(
-                        icon: Icon(Icons.sports_esports_outlined),
-                        selectedIcon: GraphicImage(
-                          'assets/pixar_fresh/subj_math.png',
-                          width: 34,
-                          height: 34,
-                        ),
-                        label: 'Игры',
+                    NavigationDestination(
+                      icon: Icon(Icons.sports_esports_outlined),
+                      selectedIcon: GraphicImage(
+                        'assets/pixar_fresh/subj_math.png',
+                        width: 34,
+                        height: 34,
                       ),
-                    const NavigationDestination(
+                      label: 'Игры',
+                    ),
+                    NavigationDestination(
                       icon: Icon(Icons.emoji_events_outlined),
                       selectedIcon: GraphicImage(
                         'assets/pixar_fresh/subj_math.png',
@@ -282,12 +272,7 @@ class _HomeScreenState extends State<HomeScreen> {
       );
 
   int _bottomNavigationIndex() {
-    if (SaveManager.instance.gamesHidden) {
-      if (_tab == 5) return 1;
-      if (_tab == 7) return 2;
-      return 0;
-    }
-    if (_tab == 2) return 1;
+    if (_tab == 2 && !SaveManager.instance.gamesHidden) return 1;
     if (_tab == 7) return 2;
     return 0;
   }

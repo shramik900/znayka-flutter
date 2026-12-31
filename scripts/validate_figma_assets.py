@@ -18,16 +18,6 @@ def fail(message: str) -> None:
 
 
 def main() -> None:
-    # Some project branches use the curated pixar_fresh asset set and do not
-    # contain the optional raw Figma export. Do not block Android builds when
-    # that optional directory has not been added; validate it strictly once it
-    # exists so incomplete exports are still caught.
-    if not ASSET_DIR.exists():
-        print(
-            "Figma asset validation SKIPPED: optional raw export directory "
-            "is not present; the app uses its configured asset set."
-        )
-        return
     if not MANIFEST_PATH.is_file():
         fail(f"manifest not found: {MANIFEST_PATH}")
 
