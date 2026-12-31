@@ -28,7 +28,7 @@ import 'package:znayka/state/app_state.dart';
 import 'package:znayka/theme/app_theme.dart';
 import 'package:znayka/widgets/fitted_grid.dart';
 import 'package:znayka/widgets/game_app_bar.dart';
-import 'package:znayka/widgets/znayka_3d_ui.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart' hide VoiceCharacter;
 import 'package:znayka/widgets/subject_tile.dart';
 import 'package:znayka/core/services/voice_manager.dart';
 
@@ -265,7 +265,7 @@ class _PortraitBanner extends StatelessWidget {
                         bottom: 0,
                         right: 0,
                         child: HoloProjectorMascot(
-                          mascotType: 'znayka',
+                          mascotType: MascotType.znayka,
                           message: 'Готов к приключениям!',
                           onTap: () {
                             VoiceManager.instance.speak('Привет! Я Знайка, твой космический помощник. Готов к новым приключениям в Hyper-Core 2050!', character: VoiceCharacter.znayka);
@@ -276,7 +276,7 @@ class _PortraitBanner extends StatelessWidget {
                         bottom: 10,
                         left: 10,
                         child: HoloProjectorMascot(
-                          mascotType: 'robot',
+                          mascotType: MascotType.robot,
                           message: 'Всё системы в норме!',
                           onTap: () {
                             VoiceManager.instance.speak('Системы в полном порядке! Все модули работают исправно. Готов к обучению!', character: VoiceCharacter.robot);
@@ -478,14 +478,17 @@ class _LandscapeBanner extends StatelessWidget {
           Positioned(
             top: 6,
             left: 6,
-            child: CrystalBevel3DCard(
+            child: SizedBox(
               width: 48,
               height: 48,
-              onTap: onToggleMenu,
-              child: Icon(
-                Icons.menu_rounded,
-                color: Colors.white,
-                size: 24,
+              child: CrystalBevel3DCard(
+                padding: EdgeInsets.zero,
+                onTap: onToggleMenu,
+                child: const Icon(
+                  Icons.menu_rounded,
+                  color: Colors.white,
+                  size: 24,
+                ),
               ),
             ),
           ),
@@ -528,7 +531,7 @@ class _LandscapeBanner extends StatelessWidget {
             child: Row(
               children: [
                 HoloProjectorMascot(
-                  mascotType: 'znayka',
+                  mascotType: MascotType.znayka,
                   message: 'Готов к приключениям!',
                   onTap: () {
                     VoiceManager.instance.speak('Привет! Я Знайка, твой космический помощник. Готов к новым приключениям в Hyper-Core 2050!', character: VoiceCharacter.znayka);
@@ -536,7 +539,7 @@ class _LandscapeBanner extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 HoloProjectorMascot(
-                  mascotType: 'robot',
+                  mascotType: MascotType.robot,
                   message: 'Всё системы в норме!',
                   onTap: () {
                     VoiceManager.instance.speak('Системы в полном порядке! Все модули работают исправно. Готов к обучению!', character: VoiceCharacter.robot);
@@ -976,7 +979,7 @@ class _RightPanel extends StatelessWidget {
                   const SizedBox(height: 8),
                   // Quantum Energy Bar
                   QuantumEnergyBar(
-                    progress: state.starProgress,
+                    value: state.starProgress,
                     width: double.infinity,
                     height: 12,
                   ),
@@ -1043,7 +1046,7 @@ class _RightPanel extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   HoloProjectorMascot(
-                    mascotType: 'cat',
+                    mascotType: MascotType.cat,
                     message: 'Ты можешь больше!',
                     onTap: () {
                       // TODO: Добавить голосовое сообщение
