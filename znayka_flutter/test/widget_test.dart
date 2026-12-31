@@ -16,6 +16,9 @@ void main() {
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
+    TestWidgetsFlutterBinding.instance.platformDispatcher
+        .accessibilityFeaturesTestValue =
+        const AccessibilityFeatures(disableAnimations: true);
     await SaveManager.instance.init();
   });
 
@@ -901,16 +904,16 @@ void main() {
     expect(find.text('Подготовка к экзаменам'), findsNothing);
   });
 
-  testWidgets('hidden games are removed from home navigation', (tester) async {
+  testWidgets('hidden games are replaced by discovery navigation', (tester) async {
     await SaveManager.instance.setGamesHidden(true);
     await tester.pumpWidget(const ZnaykaApp());
 
-    expect(find.byIcon(Icons.sports_esports_outlined), findsOneWidget);
-    expect(find.text('Игры'), findsOneWidget);
-    await tester.tap(find.text('Игры').last);
+    expect(find.byIcon(Icons.explore_outlined), findsOneWidget);
+    expect(find.text('Открытия'), findsOneWidget);
+    expect(find.text('Игры'), findsNothing);
+    await tester.tap(find.text('Открытия').last);
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('profile-achievements-page')),
-        findsOneWidget);
+    expect(find.text('Мир открытий'), findsOneWidget);
   });
 
   String usageDayKey(DateTime date) =>
