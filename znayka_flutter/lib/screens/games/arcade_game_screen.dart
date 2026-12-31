@@ -73,10 +73,13 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
       ),
       body: SkyBackground(
         child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final compact = constraints.maxHeight < 520;
+              return Padding(
+                padding: EdgeInsets.all(compact ? 8 : 16),
+                child: Column(
+                  children: [
                 Row(
                   children: [
                     Expanded(
@@ -94,7 +97,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: compact ? 4 : 8),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(20),
                   child: LinearProgressIndicator(
@@ -103,9 +106,9 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
                     color: colors[widget.gameIndex],
                   ),
                 ),
-                const SizedBox(height: 14),
+                SizedBox(height: compact ? 6 : 14),
                 Expanded(child: _playArea()),
-                if (success)
+                if (success && !compact)
                   const ClayCard(
                     color: Color(0xFFB8F2C2),
                     child: Row(
@@ -125,7 +128,7 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
                       ],
                     ),
                   ),
-                const SizedBox(height: 12),
+                SizedBox(height: compact ? 4 : 12),
                 Row(
                   children: [
                     Expanded(
@@ -157,8 +160,10 @@ class _ArcadeGameScreenState extends State<ArcadeGameScreen> {
                     ),
                   ],
                 ),
-              ],
-            ),
+                  ],
+                ),
+              );
+            },
           ),
         ),
       ),
