@@ -9,7 +9,9 @@ import 'package:znayka/screens/preschool_screen.dart';
 import 'package:znayka/screens/settings_screen.dart';
 import 'package:znayka/screens/subject_screen.dart';
 import 'package:znayka/screens/school_screen.dart';
+import 'package:znayka/widgets/app_drawer.dart';
 import 'package:znayka/widgets/fitted_grid.dart';
+import 'package:znayka/widgets/glossy_app_bar.dart';
 import 'package:znayka/widgets/subject_tile.dart';
 import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/znayka_scaffold.dart';
@@ -32,9 +34,12 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: false,
-      appBar: null,
-      drawer: null,
+      extendBodyBehindAppBar: true,
+      appBar: GlossyAppBar(
+        title: 'Знайка',
+        showMenu: true,
+      ),
+      drawer: const AppDrawer(),
       body: OrientationBuilder(builder: (context, orientation) {
         if (orientation == Orientation.landscape) {
           return _LandscapeHome(
@@ -67,22 +72,18 @@ class _PortraitHome extends StatelessWidget {
       body: LayoutBuilder(
         builder: (context, c) {
           final totalH = c.maxHeight.clamp(400.0, double.infinity);
-          final gapH = 10.0; // отступ между полосами
-          final topGap = 6.0;
-          final bottomGap = 8.0;
-          final fixedGaps = topGap + bottomGap + gapH * 2; // 36 px
+          final gapH = 10.0;
+          final topGap = 8.0;
+          final bottomGap = 10.0;
+          final fixedGaps = topGap + bottomGap + gapH * 2;
 
-          // Высота героя: 24% экрана, но не менее 120 и не более 200
           final heroH = (totalH * 0.24).clamp(120.0, 200.0);
-          // Высота кнопок: 14% экрана, но не менее 50 и не более 90
           final btnH = (totalH * 0.14).clamp(50.0, 90.0);
-          // Сетка занимает всё剩ющее место
           final gridH = (totalH - fixedGaps - heroH - btnH).clamp(100.0, double.infinity);
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // 1. Герой-баннер (стекло + 3D-арт поверх границы карточки)
               SizedBox(
                 height: heroH,
                 child: Padding(
@@ -96,7 +97,6 @@ class _PortraitHome extends StatelessWidget {
                 ),
               ),
               SizedBox(height: gapH),
-              // 2. Сетка предметов (3 столбца)
               SizedBox(
                 height: gridH,
                 child: Padding(
@@ -117,7 +117,6 @@ class _PortraitHome extends StatelessWidget {
                 ),
               ),
               SizedBox(height: gapH),
-              // 3. Нижний ряд: 3 широкие 3D-кнопки
               SizedBox(
                 height: btnH,
                 child: Padding(
@@ -204,7 +203,6 @@ class _PortraitHeroBanner extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          // Стекло-карточка фона
           Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(28),
@@ -223,7 +221,6 @@ class _PortraitHeroBanner extends StatelessWidget {
             ),
             child: Stack(
               children: [
-                // Левая часть: заголовок, подзаголовок, кнопка старта
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 20, 0, 20),
                   child: Column(
@@ -264,7 +261,6 @@ class _PortraitHeroBanner extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Правая часть: 3D-арт героя (наезжает за границу карточки)
                 Positioned(
                   right: -8,
                   top: -8,
@@ -284,7 +280,7 @@ class _PortraitHeroBanner extends StatelessWidget {
 }
 
 // ============================================================================
-// ЛАНДШАФТ — боковая панель + центр + профиль справа.
+// ЛАНДШАФТ — бургер-меню + центр + профиль справа. Плитки скроллируются.
 // ============================================================================
 class _LandscapeHome extends StatelessWidget {
   final bool menuOpen;
@@ -310,30 +306,26 @@ class _LandscapeHome extends StatelessWidget {
           final totalH = c.maxHeight.clamp(300.0, double.infinity);
           final totalW = c.maxWidth.clamp(600.0, double.infinity);
           final gapH = 10.0;
-          final topGap = 6.0;
-          final bottomGap = 8.0;
-          final fixedGaps = topGap + bottomGap + gapH * 2; // 36 px
+          final topGap = 8.0;
+          final bottomGap = 10.0;
+          final fixedGaps = topGap + bottomGap + gapH * 2;
 
           final heroH = 145.0.clamp(100.0, totalH * 0.30);
           final btnH = 80.0.clamp(50.0, totalH * 0.20);
           final gridH = (totalH - fixedGaps - heroH - btnH).clamp(100.0, double.infinity);
 
-          // Ширина профильной панели: 210, но не более 18% ширины экрана
           final panelW = (totalW * 0.18).clamp(160.0, 220.0);
-          // Ширина бокового меню: 215, но не более 25% ширины
-          final menuW = (totalW * 0.25).clamp(180.0, 240.0);
+          final menuW = (totalW * 0.25).clamp(180.0, 260.0);
 
           return Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Левое меню (только если открыто)
               if (menuOpen)
                 SizedBox(
                   width: menuW,
                   child: _Sidebar(onClose: onToggleMenu, menuWidth: menuW),
                 ),
 
-              // Центр: основное содержимое
               Expanded(
                 child: Column(
                   children: [
@@ -348,13 +340,11 @@ class _LandscapeHome extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: gapH),
-                    SizedBox(
-                      height: gridH,
+                    // Сетка плиток — скроллируемая в альбоме
+                    Expanded(
                       child: Padding(
                         padding: const EdgeInsets.all(12),
                         child: GridView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
                           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 5,
                             childAspectRatio: 1.0,
@@ -442,7 +432,6 @@ class _LandscapeHome extends StatelessWidget {
                   ],
                 ),
               ),
-              // Правая профильная панель (не более 18% ширины, адаптивная)
               SizedBox(
                 width: panelW,
                 child: _RightPanel(panelWidth: panelW),
@@ -517,7 +506,6 @@ class _LandscapeHeroBanner extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Правая часть: 3D-арт героя (наезжает за границу карточки)
                 Positioned(
                   right: -8,
                   top: -8,
@@ -554,7 +542,6 @@ class _RightPanel extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Профиль-карточка
             Container(
               margin: const EdgeInsets.all(6),
               decoration: BoxDecoration(
@@ -592,7 +579,6 @@ class _RightPanel extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Аватар + имя
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
@@ -638,7 +624,6 @@ class _RightPanel extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    // XP-строка
                     Row(
                       children: [
                         const Icon(
@@ -666,7 +651,6 @@ class _RightPanel extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    // Энергетическая полоса
                     SizedBox(
                       width: double.infinity,
                       height: 12,
@@ -689,7 +673,6 @@ class _RightPanel extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    // Достижения: 3 иконки вместо пустых овалах
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -716,13 +699,11 @@ class _RightPanel extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    // Маскот
                     HoloProjectorMascot(
                       mascotType: 'cat',
                       message: 'Ты можешь больше!',
                     ),
                     const SizedBox(height: 4),
-                    // Надпись Hyper-Core
                     Text(
                       'HYPER-CORE 2050',
                       style: const TextStyle(

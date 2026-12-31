@@ -1,8 +1,8 @@
 import '../games/star_path_game.dart';
 import '../games/tatar_cyber_game.dart';
 import 'package:flutter/material.dart';
-import 'package:znayka/games/atom_game.dart';
 import 'package:znayka/games/algebra_scales_game.dart';
+import 'package:znayka/games/atom_game.dart';
 import 'package:znayka/games/balance_game.dart';
 import 'package:znayka/games/blitz_game.dart';
 import 'package:znayka/games/blitz_quiz_game.dart';
@@ -31,6 +31,7 @@ class Game {
   final Color color;
   final Gradient gradient;
   final String difficulty;
+  final bool isEducational;
 
   const Game({
     required this.id,
@@ -40,6 +41,7 @@ class Game {
     required this.color,
     required this.gradient,
     required this.difficulty,
+    this.isEducational = false,
   });
 }
 
@@ -49,10 +51,11 @@ class GamesScreen extends StatelessWidget {
   const GamesScreen({super.key, this.educationalOnly = false});
 
   static const List<Game> games = [
+    // === Образовательные игры (школьные предметы) ===
     Game(
       id: 'math_balance',
       title: 'Алгебра на весах',
-      description: 'Математический баланс',
+      description: 'Математический баланс и уравнения',
       asset: 'assets/images/game_scales.png',
       color: Color(0xFF2B8CFF),
       gradient: AppTheme.sapphireGradient,
@@ -61,7 +64,7 @@ class GamesScreen extends StatelessWidget {
     Game(
       id: 'word_abc',
       title: 'Словесный конструктор',
-      description: 'Слова и буквы',
+      description: 'Слова и буквы, чтение и письмо',
       asset: 'assets/images/game_abc.png',
       color: Color(0xFFA855F7),
       gradient: AppTheme.purpleGradient,
@@ -70,7 +73,7 @@ class GamesScreen extends StatelessWidget {
     Game(
       id: 'chem_lab',
       title: 'Лаборатория',
-      description: 'Опыты и вещества',
+      description: 'Опыты и вещества, химия для детей',
       asset: 'assets/images/game_lab.png',
       color: Color(0xFF00A859),
       gradient: AppTheme.greenGradient,
@@ -79,7 +82,7 @@ class GamesScreen extends StatelessWidget {
     Game(
       id: 'geo_search',
       title: 'Глобус-поиск',
-      description: 'География и страны',
+      description: 'География и страны света',
       asset: 'assets/images/game_globe.png',
       color: Color(0xFF10AEEB),
       gradient: AppTheme.skyButtonGradient,
@@ -88,7 +91,7 @@ class GamesScreen extends StatelessWidget {
     Game(
       id: 'history_order',
       title: 'История по порядку',
-      description: 'Хронология событий',
+      description: 'Хронология исторических событий',
       asset: 'assets/images/game_history.png',
       color: Color(0xFFFF8A1F),
       gradient: AppTheme.orangeGradient,
@@ -97,7 +100,7 @@ class GamesScreen extends StatelessWidget {
     Game(
       id: 'robot_route',
       title: 'Робот-маршрут',
-      description: 'Логика и алгоритмы',
+      description: 'Логика и алгоритмы программирования',
       asset: 'assets/images/game_robot.png',
       color: Color(0xFF5A45C8),
       gradient: AppTheme.purpleGradient,
@@ -115,38 +118,11 @@ class GamesScreen extends StatelessWidget {
     Game(
       id: 'knowledge_puzzle',
       title: 'Пазлы знаний',
-      description: 'Пятнашка 3×3',
+      description: 'Пятнашка 3×3 с учебными картинками',
       asset: 'assets/images/icon_chest.png',
       color: Color(0xFF0EA5A4),
       gradient: AppTheme.skyButtonGradient,
       difficulty: 'Средний',
-    ),
-    Game(
-      id: 'blitz_challenge',
-      title: 'И многое другое...',
-      description: 'Быстрый блиц на время',
-      asset: 'assets/images/icon_gamepad.png',
-      color: Color(0xFFFF7A59),
-      gradient: AppTheme.redOrangeGradient,
-      difficulty: 'Сложный',
-    ),
-    Game(
-      id: 'logic_sequence',
-      title: 'Логическая последовательность',
-      description: 'Запомни и повтори последовательность',
-      asset: 'assets/images/icon_chest.png',
-      color: Color(0xFF9C27B0),
-      gradient: AppTheme.purpleGradient,
-      difficulty: 'Лёгкий',
-    ),
-    Game(
-      id: 'memory_pairs',
-      title: 'Найди пары',
-      description: 'Запоминай и находи одинаковые карточки',
-      asset: 'assets/images/icon_gamepad.png',
-      color: Color(0xFF4CAF50),
-      gradient: AppTheme.greenGradient,
-      difficulty: 'Лёгкий',
     ),
     Game(
       id: 'math_sprint',
@@ -157,14 +133,101 @@ class GamesScreen extends StatelessWidget {
       gradient: AppTheme.orangeGradient,
       difficulty: 'Средний',
     ),
+
+    // === Развивающие игры (логика, память, внимание) ===
+    Game(
+      id: 'logic_sequence',
+      title: 'Логическая последовательность',
+      description: 'Запомни и повтори последовательность',
+      asset: 'assets/images/icon_chest.png',
+      color: Color(0xFF9C27B0),
+      gradient: AppTheme.purpleGradient,
+      difficulty: 'Лёгкий',
+      isEducational: true,
+    ),
+    Game(
+      id: 'memory_pairs',
+      title: 'Найди пары',
+      description: 'Запоминай и находи одинаковые карточки',
+      asset: 'assets/images/icon_gamepad.png',
+      color: Color(0xFF4CAF50),
+      gradient: AppTheme.greenGradient,
+      difficulty: 'Лёгкий',
+      isEducational: true,
+    ),
+    Game(
+      id: 'blitz_challenge',
+      title: 'Блиц-вызов',
+      description: 'Быстрый блиц на время и внимательность',
+      asset: 'assets/images/icon_gamepad.png',
+      color: Color(0xFFFF7A59),
+      gradient: AppTheme.redOrangeGradient,
+      difficulty: 'Сложный',
+      isEducational: true,
+    ),
+    Game(
+      id: 'star_path',
+      title: 'Звёздный путь',
+      description: 'Проложи маршрут через звёзды и планеты',
+      asset: 'assets/images/icon_chest.png',
+      color: Color(0xFF00E5FF),
+      gradient: AppTheme.blueGradient,
+      difficulty: 'Средний',
+      isEducational: true,
+    ),
+    Game(
+      id: 'tatar_cyber',
+      title: 'Татарский кибер',
+      description: 'Изучаем татарский язык в кибер-стиле',
+      asset: 'assets/images/icon_gamepad.png',
+      color: Color(0xFFD500F9),
+      gradient: AppTheme.purpleGradient,
+      difficulty: 'Лёгкий',
+      isEducational: true,
+    ),
+    Game(
+      id: 'algebra_scales',
+      title: 'Алгебра на весах 2',
+      description: 'Продвинутый математический баланс',
+      asset: 'assets/images/game_scales.png',
+      color: Color(0xFF2B8CFF),
+      gradient: AppTheme.sapphireGradient,
+      difficulty: 'Средний',
+      isEducational: true,
+    ),
+    Game(
+      id: 'blitz_quiz',
+      title: 'Блиц-викторина',
+      description: 'Быстрые вопросы на знания по всем предметам',
+      asset: 'assets/images/icon_gamepad.png',
+      color: Color(0xFFFFA000),
+      gradient: AppTheme.goldGradient,
+      difficulty: 'Сложный',
+      isEducational: true,
+    ),
+    Game(
+      id: 'puzzle_game',
+      title: 'Учебные пазлы',
+      description: 'Собери картинку из учебных фрагментов',
+      asset: 'assets/images/icon_chest.png',
+      color: Color(0xFF0EA5A4),
+      gradient: AppTheme.skyButtonGradient,
+      difficulty: 'Лёгкий',
+      isEducational: true,
+    ),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final list = games;
+    final list = educationalOnly
+        ? games.where((g) => g.isEducational).toList()
+        : games;
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: GlossyAppBar(title: educationalOnly ? 'Развивающие игры' : 'Игры'),
+      appBar: GlossyAppBar(
+        title: educationalOnly ? 'Развивающие игры' : 'Игры',
+        showMenu: true,
+      ),
       drawer: const AppDrawer(),
       body: PixarSkyBackground(
         child: SafeArea(
@@ -206,7 +269,7 @@ class GamesScreen extends StatelessWidget {
                       child: LayoutBuilder(
                         builder: (context, constraints) {
                           return GridView.builder(
-                            physics: const NeverScrollableScrollPhysics(),
+                            physics: const BouncingScrollPhysics(),
                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: isLandscape ? 5 : 3,
                               childAspectRatio: isLandscape ? 1.02 : 0.86,
@@ -266,62 +329,86 @@ class _GameCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CrystalBevel3DCard(
-      onTap: onTap,
-      child: Column(
-        children: [
-          // Large centered 3D icon (65% of height)
-          Expanded(
-            flex: 65,
-            child: Center(
-              child: Container(
-                width: double.infinity,
-                height: double.infinity,
-                padding: const EdgeInsets.all(8),
-                child: Image.asset(
-                  game.id == 'math_sprint' 
-                      ? 'assets/images/subj_math.png'
-                      : game.asset,
-                  fit: BoxFit.contain,
-                ),
-              ),
-            ),
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        gradient: game.gradient,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2),
+            blurRadius: 10,
+            offset: const Offset(0, 5),
           ),
-          // Bold title at bottom (35% of height)
-          Expanded(
-            flex: 35,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  game.title,
-                  maxLines: 1,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w900,
-                    color: Colors.white,
-                    shadows: [
-                      Shadow(
-                        color: Color(0x88000000),
-                        blurRadius: 2,
-                        offset: Offset(0, 1),
-                      ),
-                    ],
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: onTap,
+          child: Column(
+            children: [
+              Expanded(
+                flex: 65,
+                child: Center(
+                  child: Container(
+                    width: double.infinity,
+                    height: double.infinity,
+                    padding: const EdgeInsets.all(8),
+                    child: Image.asset(
+                      game.asset,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          decoration: BoxDecoration(
+                            color: game.color.withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(
+                            Icons.games,
+                            size: 60,
+                            color: game.color,
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),
-            ),
+              Expanded(
+                flex: 35,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      game.title,
+                      maxLines: 1,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w900,
+                        color: Colors.white,
+                        shadows: [
+                          Shadow(
+                            color: Color(0x88000000),
+                            blurRadius: 2,
+                            offset: Offset(0, 1),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 }
 
-/// Экран выбранной мини-игры. Каждая из девяти карточек открывает
-/// собственную играбельную механику без экранов-заглушек.
 class GamePlayScreen extends StatelessWidget {
   final Game game;
 
@@ -344,9 +431,11 @@ class GamePlayScreen extends StatelessWidget {
         'memory_pairs' => MemoryPairsGame(),
         'math_sprint' => MathSprintGame(),
         'algebra_scales' => AlgebraScalesGame(),
-        'algebra_scales' => StarPathGame(),
-        'algebra_scales' => TatarCyberGame(),
+        'math_balance' => BalanceGame(asset: game.asset),
+        'star_path' => StarPathGame(),
+        'tatar_cyber' => TatarCyberGame(),
         'blitz_quiz' => BlitzQuizGame(),
+        'puzzle_game' => KnowledgePuzzleGame(asset: game.asset),
         _ => BalanceGame(asset: game.asset),
       },
     );
