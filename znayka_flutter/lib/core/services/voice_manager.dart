@@ -1,7 +1,7 @@
 import 'package:flutter_tts/flutter_tts.dart';
 import 'save_manager.dart';
 
-enum VoiceCharacter { helper, owl }
+enum VoiceCharacter { helper, owl, robot, cat, znayka }
 
 class VoiceManager {
   VoiceManager._();
