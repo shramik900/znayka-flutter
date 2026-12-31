@@ -7,6 +7,7 @@ import 'package:znayka/theme/znayka_theme.dart';
 import 'package:znayka/widgets/arcade_button.dart';
 import 'package:znayka/widgets/progress_indicator.dart';
 import 'package:znayka/widgets/safe_3d_asset.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/znayka_scaffold.dart';
 
 class SubjectScreen extends StatelessWidget {
@@ -31,6 +32,7 @@ class SubjectScreen extends StatelessWidget {
           final isLandscape = c.maxWidth > c.maxHeight;
           if (isLandscape) {
             return Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
                   flex: 4,
@@ -53,6 +55,7 @@ class SubjectScreen extends StatelessWidget {
             );
           }
           return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
                 flex: 4,
@@ -192,6 +195,7 @@ class _LessonStartCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Row(
               children: [

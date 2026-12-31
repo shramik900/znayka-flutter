@@ -6,7 +6,9 @@ import 'package:znayka/screens/quiz_screen.dart';
 import 'package:znayka/theme/app_theme.dart';
 import 'package:znayka/theme/znayka_theme.dart';
 import 'package:znayka/widgets/arcade_button.dart';
+import 'package:znayka/widgets/progress_indicator.dart';
 import 'package:znayka/widgets/safe_3d_asset.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/znayka_scaffold.dart';
 
 class LessonScreen extends StatefulWidget {
@@ -44,6 +46,7 @@ class _LessonScreenState extends State<LessonScreen> {
           final isLandscape = c.maxWidth > c.maxHeight;
           if (isLandscape) {
             return Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(flex: 6, child: _buildLessonCard(context)),
                 const SizedBox(width: 10),
@@ -122,6 +125,8 @@ class _LessonScreenState extends State<LessonScreen> {
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
           children: [
             _titleRow(),
             const SizedBox(height: 4),
@@ -293,6 +298,8 @@ class _LessonScreenState extends State<LessonScreen> {
       child: Padding(
         padding: EdgeInsets.all(compact ? 8 : 14),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
           children: [
             _titleRow(),
             const SizedBox(height: 4),

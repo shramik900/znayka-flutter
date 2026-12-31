@@ -11,6 +11,7 @@ import 'package:znayka/widgets/feedback_effects.dart';
 import 'package:znayka/widgets/fitted_grid.dart';
 import 'package:znayka/widgets/progress_indicator.dart';
 import 'package:znayka/widgets/safe_3d_asset.dart';
+import 'package:znayka/widgets/znayka_3d_ui.dart';
 import 'package:znayka/widgets/znayka_scaffold.dart';
 
 class QuizScreen extends StatefulWidget {
@@ -177,6 +178,7 @@ class _QuizScreenState extends State<QuizScreen> {
           final content = _buildQuizContent(context, isLandscape);
           if (!isLandscape) return content;
           return Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(flex: 4, child: content),
               const SizedBox(width: 8),
@@ -208,6 +210,7 @@ class _QuizScreenState extends State<QuizScreen> {
         : (_timeLeft > 7 ? AppTheme.accentOrange : AppTheme.accentRed);
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // Комбо-бейдж
         if (_correctCount > 1)
